@@ -1,9 +1,5 @@
-import 'dart:io';
-import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:screenshot/screenshot.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:srankbazaar/Constant/ConstantColor.dart';
 import 'package:srankbazaar/CustomWidget/SrankText.dart';
 import 'package:srankbazaar/Screens/ReferCoin/BackEnd/ReferHelper.dart';

@@ -5,14 +5,11 @@ import 'package:share_plus/share_plus.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:srankbazaar/Comptech.dart';
-import 'package:srankbazaar/CustomWidget/BottomSheets.dart';
 import 'dart:io';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
-import 'package:youtube_details/youtube_details.dart';
 import '../../Model/Dynamic/BusinessModel.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/StateManagement/AdressProvider.dart';
@@ -21,14 +18,12 @@ import 'Constant/ConstList.dart';
 import 'Constant/ConstantString.dart';
 import 'dart:io' show Platform;
 import 'package:dio/dio.dart';
-import 'CustomHelperClass/CustomWidget.dart';
 import 'CustomHelperClass/DecorationFuntion.dart';
 import 'Model/Dynamic/BusinessImage.dart';
 import 'Model/Dynamic/BusinessProfile.dart';
 import 'Model/Dynamic/Category.dart';
 import 'StateManagement/CustomProvider.dart';
 import 'UserRepository.dart';
-import 'Utils.dart';
 
 bool checkUrlFormat(String url) {
   try {

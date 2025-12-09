@@ -5,8 +5,6 @@ import 'package:youtube_details/youtube_details.dart';
 import '../../Comptech.dart';
 
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:youtube_details/youtube_details.dart';
 
 import '../../UserRepository.dart';
 

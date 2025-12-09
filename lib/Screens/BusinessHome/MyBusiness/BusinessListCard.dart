@@ -1,4 +1,3 @@
-import 'package:iconsax/iconsax.dart';
 import 'package:youtube_details/youtube_details.dart';
 
 import '../../../Comptech.dart';

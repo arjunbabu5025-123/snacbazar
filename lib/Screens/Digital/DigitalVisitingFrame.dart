@@ -1322,7 +1322,7 @@ class VisitingCardDiagonalGradient10 extends StatelessWidget {
                         child: Text(
                           maxLines: 2,
 
-                          user?.address ?? "New Delhi",
+                          user.address,
                           style: TextStyle(color: Colors.white, fontSize: 12),
                           overflow: TextOverflow.ellipsis, // Prevent overflow
                         ),

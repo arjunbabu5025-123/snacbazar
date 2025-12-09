@@ -1,10 +1,8 @@
-import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/extensionCode.dart';
-import '../../../CustomHelperClass/DecorationFuntion.dart';
 import '../../../CustomWidget/BottomSheets.dart';
 import '../../../CustomWidget/CustomDivider.dart';
 import '../../../CustomWidget/TextFieldaddBusiness.dart';

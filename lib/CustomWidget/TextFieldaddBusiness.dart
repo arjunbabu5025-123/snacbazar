@@ -98,7 +98,6 @@ class _FromTextFieldState extends State<FromTextField> {
   // iOS / Cupertino
   // ---------------------------------------------------
   Widget _buildCupertinoField() {
-    final bool isDisabled = !widget.enabled;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14, top: 6),
@@ -169,7 +168,6 @@ class _FromTextFieldState extends State<FromTextField> {
   // Material (Android / Web)
   // ---------------------------------------------------
   Widget _buildMaterialField() {
-    final bool isDisabled = !widget.enabled;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 5),

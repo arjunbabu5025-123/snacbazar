@@ -198,7 +198,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
                               ),
 
                               SranKText(
-                                TxtName: _updatedProfile.email ?? "Not available",
+                                TxtName: _updatedProfile.email,
                                 Txtsize: 14,
                               ),
 
@@ -211,7 +211,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
                               ),
 
                               SranKText(
-                                TxtName: _updatedProfile.mobile ?? "Not available",
+                                TxtName: _updatedProfile.mobile,
                                 Txtsize: 14,
                               ),
                             ],

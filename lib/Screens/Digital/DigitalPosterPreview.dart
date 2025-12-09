@@ -1,9 +1,6 @@
 import 'package:palette_generator/palette_generator.dart';
-import 'package:share_plus/share_plus.dart';
-import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:srankbazaar/Comptech.dart';
-import 'dart:io';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import 'package:srankbazaar/HRMS/Layout/CustomLayout.dart';
 import '../../CustomWidget/Modern.dart';

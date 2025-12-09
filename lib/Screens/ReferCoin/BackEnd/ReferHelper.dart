@@ -134,7 +134,6 @@ class ReferHelper {
       final path =
           "${dir.path}/visiting_${DateTime.now().millisecondsSinceEpoch}.png";
 
-      final file = File(path)..writeAsBytesSync(bytes);
 
       RenderBox? box;
 
