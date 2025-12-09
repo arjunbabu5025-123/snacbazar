@@ -2121,10 +2121,10 @@ packages:
     dependency: "direct main"
     description:
       name: youtube_details
-      sha256: "59fa79e8cb39172cfa2b2db93a96baac3bdf08d6dd677ee5dfdc0000282ce278"
+      sha256: "0831d87518af06fb0dac9b1e51c90d178019f3e0a697911157fcb2b67e671c44"
       url: "https://pub.dev"
     source: hosted
-    version: "1.0.2"
+    version: "1.0.5"
 sdks:
   dart: ">=3.9.0 <4.0.0"
   flutter: ">=3.35.0"

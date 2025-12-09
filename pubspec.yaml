@@ -74,7 +74,7 @@ dependencies:
   gif: ^2.3.0
   apple_maps_flutter: ^1.4.0
   flutter_map: ^8.2.2
-  youtube_details: ^1.0.2
+  youtube_details: ^1.0.5
   cross_file: ^0.3.4
 
 
