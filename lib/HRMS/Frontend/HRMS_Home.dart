@@ -1,0 +1,205 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:provider/provider.dart';
+import 'package:srankbazaar/CustomWidget/ProgressBarCustom.dart';
+import 'package:srankbazaar/bittudev.dart';
+import '../../../Constant/ConstantColor.dart';
+import '../../../CustomWidget/SrankText.dart';
+import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
+import '../../../StateManagement/AdressProvider.dart';
+import '../Backend/ToggelProvider.dart';
+import '../Layout/AppbarLayout.dart';
+import '../Layout/JobList.dart';
+import '../Layout/JobVcard.dart';
+import '../Layout/QuickSearch.dart';
+
+class HrmsHomePage extends StatelessWidget {
+  const HrmsHomePage({super.key});
+
+
+
+  @override
+  Widget build(BuildContext context) {
+    final navProvider = Provider.of<HrmsBottomNavBarProvider>(context);
+    final jobSeeker = Provider.of<UserProvider>(context);
+    final jobSeekerLatest = jobSeeker.jobSeekerLatest;
+
+    final filteredJobs = jobSeekerLatest.length > 2
+        ? List.from(jobSeekerLatest.sublist(2))
+        : [];
+
+    filteredJobs.shuffle();
+    final selectedJobs = filteredJobs.take(4).toList();
+
+    return Scaffold(
+      backgroundColor: CustomColor.backgroundBar,
+      appBar: buildCustomAppBar(
+        context: context,
+        message: Expanded(
+          child: GestureDetector(
+            onTap: () => Get.toNamed('/location'),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SranKText(
+                      TxtName: 'Location',
+                      Txtfontweight: FontWeight.bold,
+                      Txtsize: 18,
+                      TxtColor: CustomColor.backgroundBar,
+                      textlength: 40,
+                    ),
+                    const SizedBox(height: 4),
+                    Consumer<AddressProvider>(
+                      builder: (context, home, child) {
+                        return SranKText(
+                          TxtName: home.placemark != null
+                              ? "${home.placemark!.subLocality}, ${home.placemark!.locality}"
+                              : "please wait...",
+                          Txtfontweight: FontWeight.w500,
+                          Txtsize: 13,
+                          TxtColor: CustomColor.backgroundBar,
+                          textlength: 40,
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+        widget: search(context),
+      ),
+      body:jobSeeker.jobSeekerProgress?
+          Center(child: PlatformProgress()):
+          jobSeekerLatest.isEmpty?
+          Center(child: Text('No jobs')):
+       Padding(
+        padding: const EdgeInsets.all(14.0),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SranKText(TxtName: 'Quick Search'),
+                jobFeatureCardRow(),
+                SranKText(TxtName: 'Latest Job'),
+                if (jobSeekerLatest.length >= 1)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Flexible(
+                        child: JobCard(
+                          onClick: () {
+                            Get.toNamed('/showJobDetails', arguments: {
+                              "/job": jobSeekerLatest[0],
+                            });
+                          },
+                          title: jobSeekerLatest[0].jobTitle,
+                          company: jobSeekerLatest[0].companyName,
+                          location: jobSeekerLatest[0].state,
+                          salary:
+                          '${jobSeekerLatest[0].monthlySalaryFrom}-${jobSeekerLatest[0].monthlySalaryTo}/month',
+                          type: jobSeekerLatest[0].jobType,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      if (jobSeekerLatest.length >= 2)
+                        Flexible(
+                          child: JobCard(
+                            onClick: () {
+                              Get.toNamed('/showJobDetails', arguments: {
+                                "/job": jobSeekerLatest[1],
+                              });
+                            },
+                            title: jobSeekerLatest[1].jobTitle,
+                            company: jobSeekerLatest[1].companyName,
+                            location: jobSeekerLatest[1].state,
+                            salary:
+                            '${jobSeekerLatest[1].monthlySalaryFrom}-${jobSeekerLatest[1].monthlySalaryTo}/month',
+                            type: jobSeekerLatest[1].jobType,
+                          ),
+                        ),
+                    ],
+                  )
+                else
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    child: SranKText(
+                      TxtName: 'More jobs will appear here soon!',
+                      Txtfontweight: FontWeight.w400,
+                      Txtsize: 14,
+                    ),
+                  ),
+                const SizedBox(height: 10),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SranKText(
+                            TxtName: 'Apply to these Jobs', Txtsize: 16),
+                        SranKText(
+                          TxtName: 'Top 5 jobs that match your profile',
+                          Txtfontweight: FontWeight.w200,
+                          Txtsize: 13,
+                          textlength: 100,
+                        ),
+                      ],
+                    ),
+                    GestureDetector(
+                      onTap: () => navProvider.setIndex(1),
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.grey.shade200,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: CustomColor.jobtopBars,
+                            width: 1.5,
+                          ),
+                        ),
+                        child: SranKText(TxtName: 'View All', Txtsize: 12),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ...List.generate(selectedJobs.length, (index) {
+                  final job = selectedJobs[index];
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: GestureDetector(
+                      onTap: () {
+                        Get.toNamed('/showJobDetails', arguments: {
+                          "/job": job,
+                        });
+                      },
+                      child: JobCardWidget(
+                        jobTitle: job.jobTitle ?? 'N/A',
+                        companyName: job.companyName ?? 'N/A',
+                        salary:
+                        '${job.monthlySalaryFrom}-${job.monthlySalaryTo} per month',
+                        location: job.state ?? 'Unknown',
+                        experience: job.yearsOfExperience != 0
+                            ? '${job.yearsOfExperience} years'
+                            : 'Fresher',
+                        vacancy: '${job.noOfOpening} vacancy',
+                        jobId: job.jobId.toString(),
+                      ),
+                    ),
+                  );
+                }),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

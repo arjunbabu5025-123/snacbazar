@@ -1,0 +1,243 @@
+import 'package:flutter/material.dart';
+import 'package:srankbazaar/UserRepository.dart';
+
+class JobSeekerProfileProvider with ChangeNotifier {
+
+
+  String? _jobAbout;
+
+  /// Getter for jobAbout
+  String? get jobAbout => _jobAbout;
+
+  /// Initialize jobAbout from SharedPreferences
+  Future<void> loadJobAbout() async {
+    _jobAbout = UserRepository.getJobAbout();
+    notifyListeners();
+  }
+
+  /// Set jobAbout both locally and in SharedPreferences
+  Future<void> setJobAbout(String step) async {
+    await UserRepository.setJobAbout(step);
+    _jobAbout = step;
+    notifyListeners();
+  }
+
+
+  String? _imagePath;
+
+  String? get imagePath => _imagePath;
+
+  void setImagePath(String? path) {
+    _imagePath = path;
+    notifyListeners();
+  }
+
+  void clearImage() {
+    _imagePath = null;
+    notifyListeners();
+  }
+
+  String? _resumeName;
+  String? _resumePath;
+
+  String? get resumeName => _resumeName;
+  String? get resumePath => _resumePath;
+
+  void setResume(String name, String path) {
+    _resumeName = name;
+    _resumePath = path;
+    notifyListeners();
+  }
+
+  void clearResume() {
+    _resumeName = null;
+    _resumePath = null;
+    notifyListeners();
+  }
+
+  final List<String> educationOptions = [
+    'Uneducated',
+    'Below 10th',
+    '10th Pass',
+    '12th pass',
+    'Under Graduate',
+    'Post Graduate',
+  ];
+ String? educationStatus ;
+
+  void seteducationStatusStatus(String? value) {
+    educationStatus = value;
+    notifyListeners();
+  }
+
+
+
+  List<String> _selectedSkills = [];
+
+  List<String> get selectedSkills => _selectedSkills;
+
+  void toggleSkill(String skill) {
+    if (_selectedSkills.contains(skill)) {
+      _selectedSkills.remove(skill);
+    } else {
+      _selectedSkills.add(skill);
+    }
+    notifyListeners();
+  }
+
+  void setSkills(List<String> skills) {
+    _selectedSkills = skills;
+    notifyListeners();
+  }
+
+  void removeSkill(String skill) {
+    _selectedSkills.remove(skill);
+    notifyListeners();
+  }
+
+  void clearSkills() {
+    _selectedSkills.clear();
+    notifyListeners();
+  }
+
+
+
+  final List<String> expertOptions = ['Yes', 'No'];
+  String? expertStatus = 'No';
+
+  void setexpertStatusStatus(String? value) {
+    expertStatus = value;
+    notifyListeners();
+  }
+
+  final List<String> workingOptions = ['Yes', 'No'];
+  String? currentWorkingStatus;
+
+  void setCurrentWorkingStatus(String? value) {
+    currentWorkingStatus = value;
+    notifyListeners();
+  }
+
+  // Basic Info
+  final nameController = TextEditingController();
+  final mobileController = TextEditingController();
+  final userEmailController = TextEditingController();
+  final genderController = TextEditingController();
+  final dobController = TextEditingController();
+  final languageController = TextEditingController();
+  final otherLanguageController = TextEditingController();
+  final aboutController = TextEditingController();
+
+  // Address Info (previously missing)
+  final houseNoController = TextEditingController();
+  final roadNameController = TextEditingController();
+
+  // Preferred Location
+  final preferredStateController = TextEditingController();
+  final preferredDistrictController = TextEditingController();
+
+  // Work Info
+  final experienceController = TextEditingController();
+  final jobTitleController = TextEditingController();
+  final companyNameController = TextEditingController();
+  final salaryController = TextEditingController();
+  final skilssController = TextEditingController();
+  final descController = TextEditingController();
+
+  // Business/Product Info (optional)
+  final businessServicesController = TextEditingController();
+  final businessFeeController = TextEditingController();
+  final businessProductNameController = TextEditingController();
+  final businessProductDescController = TextEditingController();
+  final businessProductDiscountController = TextEditingController();
+  final businessProductFeeController = TextEditingController();
+
+  // Field error map
+  Map<String, String?> fieldErrors = {};
+
+  // ---------------- VALIDATION ----------------
+  bool validateBusinessForm(bool checked) {
+    bool isValid = true;
+    fieldErrors.clear();
+
+    void check(TextEditingController controller, String key, String message) {
+      if (controller.text.trim().isEmpty) {
+        fieldErrors[key] = message;
+        isValid = false;
+      } else {
+        fieldErrors.remove(key);
+      }
+    }
+
+    void checkEmail(TextEditingController controller, String key, String message) {
+      final email = controller.text.trim();
+      final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+      if (email.isEmpty || !emailRegex.hasMatch(email)) {
+        fieldErrors[key] = message;
+        isValid = false;
+      } else {
+        fieldErrors.remove(key);
+      }
+    }
+
+    void checkMobile(TextEditingController controller, String key, String message) {
+      final text = controller.text.trim();
+      if (text.isEmpty || text.length != 10) {
+        fieldErrors[key] = message;
+        isValid = false;
+      } else {
+        fieldErrors.remove(key);
+      }
+    }
+
+    if (checked) {
+      check(nameController, 'businessName', 'Business name is required');
+      checkEmail(userEmailController, 'email', 'Enter a valid email');
+      checkMobile(genderController, 'phone', 'Enter valid 10-digit number');
+      check(dobController, 'whatapp', 'WhatsApp number is required');
+      check(languageController, 'pincode', 'Pincode is required');
+      check(otherLanguageController, 'state', 'State is required');
+      check(aboutController, 'city', 'City is required');
+      check(houseNoController, 'house', 'House/Building is required');
+      check(roadNameController, 'road', 'Road/Area is required');
+      check(descController, 'description', 'Description is required');
+    }
+
+    notifyListeners();
+    return isValid;
+  }
+
+  // ---------------- LISTENERS TO CLEAR ERRORS ----------------
+  void init() {
+    _setupListeners();
+  }
+
+  void _setupListeners() {
+    _addClearListener(nameController, 'businessName');
+    _addClearListener(userEmailController, 'email');
+    _addClearListener(genderController, 'phone');
+    _addClearListener(languageController, 'pincode');
+    _addClearListener(otherLanguageController, 'state');
+    _addClearListener(aboutController, 'city');
+    _addClearListener(houseNoController, 'house');
+    _addClearListener(roadNameController, 'road');
+    _addClearListener(descController, 'description');
+    _addClearListener(dobController, 'whatapp');
+  }
+
+  void _addClearListener(TextEditingController controller, String key) {
+    controller.addListener(() {
+      if (fieldErrors.containsKey(key)) {
+        fieldErrors.remove(key);
+        notifyListeners();
+      }
+    });
+  }
+
+  void clearFieldError(String key) {
+    if (fieldErrors.containsKey(key)) {
+      fieldErrors.remove(key);
+      notifyListeners();
+    }
+  }
+}

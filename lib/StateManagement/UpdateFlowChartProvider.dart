@@ -1,0 +1,677 @@
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:srankbazaar/UserRepository.dart';
+
+import '../CustomFunction.dart';
+import '../Model/Dynamic/Category.dart';
+import '../Model/Dynamic/hoursModel.dart';
+import '../SrankBazaar.dart';
+import 'BusinessSubCategory.dart';
+import 'SelectedCategory.dart';
+
+class UpdateFlowProvider with ChangeNotifier {
+
+  int _descSize =4;
+   int get decSize => _descSize;
+
+ void  decSizeFun(int i){
+    _descSize=i;
+   notifyListeners();
+  }
+
+
+
+  void resetControllers() {
+    businessNameController.clear();
+    businessNameController.clear();
+    businessEmailController.clear();
+    businessPhoneController.clear();
+    businesswhatAppController.clear();
+    pincodeController.clear();
+    stateController.clear();
+    cityController.clear();
+    houseNoController.clear();
+    roadNameController.clear();
+    estdController.clear();
+    tagLineController.clear();
+    descController.clear();
+    personNameController.clear();
+    setPageTitle('Add Business');
+  }
+
+  // handle Page Tittle
+
+  String? _pageTitle = '';
+
+  String? get pageTitle => _pageTitle;
+
+  void setPageTitle(String title) {
+    _pageTitle = title;
+    notifyListeners();
+  }
+
+  //  Handel Business Id
+  String? _businessId;
+
+  String? get businessId => _businessId;
+  // Future<void> loadBusinessId() async {
+  //   _businessId = UserRepository.getBusinessIdAdd();
+  //   notifyListeners();
+  // }
+
+  Future<void> setBusinessId(String id) async {
+    _businessId = id;
+    await UserRepository.setBusinessIdAdd(id);
+    _businessId = await UserRepository.getBusinessIdAdd();
+    notifyListeners();
+  }
+
+  Future<void> removeBusinessId() async {
+    await UserRepository.clearBusinessIdAdd();
+    _businessId = UserRepository.getBusinessIdAdd();
+    notifyListeners();
+  }
+
+  final businessNameController = TextEditingController();
+  final businessCategoryController = TextEditingController();
+  final personNameController = TextEditingController();
+  final businessEmailController = TextEditingController();
+  final businessPhoneController = TextEditingController();
+  final businesswhatAppController = TextEditingController();
+  final pincodeController = TextEditingController();
+  final stateController = TextEditingController();
+  final cityController = TextEditingController();
+  final houseNoController = TextEditingController();
+  final roadNameController = TextEditingController();
+  final estdController = TextEditingController();
+  final tagLineController = TextEditingController();
+  final descController = TextEditingController();
+  final businessServicesController = TextEditingController();
+  final businessFeeController = TextEditingController();
+  final businessProductNameController = TextEditingController();
+  final businessProductDescController = TextEditingController();
+  final businessProductDiscountController = TextEditingController();
+  final businessProductFeeController = TextEditingController();
+
+
+  final TextEditingController emailOtpController = TextEditingController();
+
+  bool _emailVerificationVisible = false;
+  bool _emailTextFieldVisible = true;
+  bool _emailVerified = false;
+
+  bool get emailVerificationVisible => _emailVerificationVisible;
+  bool get emailVerified => _emailVerified;
+  bool get emailTextVisible => _emailTextFieldVisible;
+  String? _generatedOtp;
+
+
+  void showEmailVerificationField() {
+    final email = businessEmailController.text.trim();
+    final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+
+    if (email.isEmpty || !emailRegex.hasMatch(email)) {
+      fieldErrors['email'] = 'Enter a valid email';
+    } else {
+      fieldErrors.remove('email');
+      _emailVerificationVisible = true;
+      _emailTextFieldVisible = false;
+      _generatedOtp = generate4DigitOtp();
+      SrankBazaar.verifyEmailOtp(
+        email: email,
+        otp: _generatedOtp!, // use stored OTP
+        message: 'Add Business Verification ',
+      ).then((value) {
+        notifyListeners();
+      });
+    }
+    notifyListeners();
+  }
+
+  void ClearVerification(){
+    _emailVerificationVisible = false;
+    _emailTextFieldVisible = true;
+    _emailVerified=false;
+    emailOtpController.clear();
+    _sameAsMobile=false;
+    notifyListeners();
+  }
+
+  void verifyedEmail() {
+    _emailVerified = true;
+    // _emailVerificationVisible = false;
+    _emailTextFieldVisible = false;
+    notifyListeners();
+  }
+
+  void verifyEmailOtp(String otp) {
+    otp = otp.trim();
+
+    if (otp.isEmpty) {
+      fieldErrors['otp'] = 'Enter an OTP';
+    } else {
+      fieldErrors.remove('otp');
+
+      if (otp == _generatedOtp) {
+        _emailVerified = true;
+        _emailVerificationVisible = false;
+      } else {
+        fieldErrors['otp'] = 'Enter Valid Otp';
+      }
+    }
+    notifyListeners();
+  }
+
+
+
+
+  bool _sameAsMobile = false;
+
+  bool get sameAsMobile => _sameAsMobile;
+
+  void toggleSameAsMobile(bool value) {
+    if(!value){
+      businesswhatAppController.clear();
+    }
+    _sameAsMobile = value;
+    notifyListeners();
+  }
+
+
+  Map<String, String?> fieldErrors = {};
+
+  bool validateBusinessForm(
+      bool  emailOtp ,
+      CategoryProvider categoryProvider,
+      SubCategory subCategoryProvider,
+      List<Category> selectedSubCategoryProvider,
+      bool checked) {
+    bool isValid = true;
+    fieldErrors.clear();
+
+    void check(TextEditingController controller, String key, String message) {
+      if (controller.text.trim().isEmpty) {
+        fieldErrors[key] = message;
+        isValid = false;
+      } else {
+        fieldErrors.remove(key); // ✅ Remove key instead of setting null
+      }
+    }
+
+    void checkEmail(
+        TextEditingController controller, String key, String message) {
+      final email = controller.text.trim();
+      final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
+      if (email.isEmpty || !emailRegex.hasMatch(email)) {
+        fieldErrors[key] = message;
+        isValid = false;
+      } else if(_emailTextFieldVisible){
+        fieldErrors[key] = "Verify your Email";
+        isValid = false;
+      } else {
+        fieldErrors.remove(key);
+      }
+    }
+
+    void checkMobile(
+        TextEditingController controller, String key, String message) {
+      final text = controller.text.trim();
+      if (text.isEmpty || text.length != 10) {
+        fieldErrors[key] = message;
+        isValid = false;
+      } else {
+        fieldErrors.remove(key);
+      }
+    }
+
+    if (checked) {
+      // ✅ Validate text fields
+      check(
+          businessNameController, 'businessName', 'Business name is required');
+      check(personNameController, 'personName', 'Person name is required');
+      checkEmail(businessEmailController, 'email', 'Enter a valid email');
+      checkMobile(
+          businessPhoneController, 'phone', 'Enter valid 10-digit number');
+      check(
+          businesswhatAppController, 'whatapp', 'WhatsApp number is required');
+      check(pincodeController, 'pincode', 'Pincode is required');
+      check(stateController, 'state', 'State is required');
+      check(cityController, 'city', 'City is required');
+      check(houseNoController, 'house', 'House/Building is required');
+      check(roadNameController, 'road', 'Road/Area is required');
+      check(descController, 'description', 'Description is required');
+      if(emailOtp){
+        check(emailOtpController, 'otp', "Invalid Otp");
+      }
+
+    }
+    // ✅ Category validation
+    if (categoryProvider.selectedCategories.isEmpty) {
+      fieldErrors['category'] = 'Please select at least one category';
+      isValid = false;
+    } else {
+      fieldErrors.remove('category');
+    }
+
+    // ✅ Subcategory validation
+    bool subCategoryRequired = false;
+    for (final category in categoryProvider.selectedCategories) {
+      final subCategories =
+          subCategoryProvider.subCategoryFilterFun(category.id);
+      if (subCategories.isNotEmpty) {
+        subCategoryRequired = true;
+        fieldErrors['subCategory'] = null;
+        break;
+      } else {
+        fieldErrors['subCategory'] = null;
+      }
+    }
+
+    if (subCategoryRequired) {
+      if (selectedSubCategoryProvider.isEmpty) {
+        fieldErrors['subCategory'] = 'Please select at least one subcategory';
+        isValid = false;
+      } else {
+        fieldErrors['subCategory'] = null;
+      }
+    } else {
+      fieldErrors['subCategory'] = null;
+    }
+    if (_emailVerified) {
+      fieldErrors.remove('otp');
+    } else {
+      fieldErrors['otp'] = 'Enter Valid Otp';
+      isValid = false;
+
+    }
+
+    notifyListeners(); // ✅ Only call this if inside a ChangeNotifier
+    return isValid;
+  }
+
+// --------Remove Text field error
+  UpdateFlowProvider() {
+    _setupListeners();
+  }
+
+// Setup listeners for clearing error when fields change
+  void _setupListeners() {
+    _addClearListener(businessNameController, 'businessName');
+    _addClearListener(personNameController, 'personName');
+    _addClearListener(businessEmailController, 'email');
+    _addClearListener(businessPhoneController, 'phone');
+    _addClearListener(pincodeController, 'pincode');
+    _addClearListener(stateController, 'state');
+    _addClearListener(cityController, 'city');
+    _addClearListener(houseNoController, 'house');
+    _addClearListener(roadNameController, 'road');
+    _addClearListener(descController, 'description');
+    _addClearListener(businesswhatAppController, 'whatapp');
+    _addClearListener(businessCategoryController, 'category');
+  }
+
+// Listen for text changes and clear field errors
+  void _addClearListener(TextEditingController controller, String key) {
+    controller.addListener(() {
+      if (fieldErrors[key] != null) {
+        fieldErrors.remove(key);
+        notifyListeners();
+      }
+    });
+  }
+
+// Clear a specific field error
+  void clearFieldError(String key) {
+    if (fieldErrors.containsKey(key)) {
+      fieldErrors.remove(key);
+      notifyListeners();
+    }
+  }
+
+  // ------------------------------
+
+  List<Map<String, dynamic>> products = []; // List to store products
+
+  // Method to add a produt
+  void addProduct({
+    required String productName,
+    required String productDescription,
+    required String productPrice,
+    required String productDiscount,
+    required String productImagePath,
+  }) {
+    products.add({
+      'name': productName,
+      'description': productDescription,
+      'price': productPrice,
+      'discount': productDiscount,
+      'image': productImagePath,
+    });
+
+    notifyListeners();
+  }
+
+  XFile? productImage;
+
+  void setProductImage(XFile image) {
+    productImage = image;
+    notifyListeners();
+  }
+
+  void removesetProductImage() {
+    productImage = null;
+    notifyListeners();
+  }
+
+  List<Map<String, String>> selectedServices = [];
+
+  void addService({required String serviceName, required String serviceFee}) {
+    selectedServices.insert(0, {
+      // 👈 Insert at Top
+      'name': serviceName,
+      'fee': serviceFee,
+    });
+    notifyListeners();
+  }
+
+  void removeService(String serviceName) {
+    selectedServices.removeWhere((service) => service['name'] == serviceName);
+    notifyListeners();
+  }
+
+  List<XFile> selectedImages = []; // Multiple Business Photos
+  XFile? logoImage; // Single Logo
+  XFile? brochureFile; // Single Brochure
+
+  void addImage(XFile image) {
+    selectedImages.add(image);
+    notifyListeners();
+  }
+
+  void removeImage(XFile image) {
+    selectedImages.remove(image);
+    notifyListeners();
+  }
+
+  void setLogo(XFile image) {
+    logoImage = image;
+    notifyListeners();
+  }
+
+  void removeLogo() {
+    logoImage = null;
+    notifyListeners();
+  }
+
+  void setBrochure(XFile file) {
+    brochureFile = file;
+    notifyListeners();
+  }
+
+  void removeBrochure() {
+    brochureFile = null;
+    notifyListeners();
+  }
+
+  String timeMode = 'custom'; // 'custom' or '24hours'
+
+  Map<String, Map<String, dynamic>> businessHours = {
+    for (var day in [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ])
+      day: {
+        "isOpen": true,
+        "open": const TimeOfDay(hour: 9, minute: 0),
+        "close": const TimeOfDay(hour: 22, minute: 0),
+      },
+    "Sunday": {
+      "isOpen": false,
+      "open": null,
+      "close": null,
+    },
+  };
+
+  void setTimeMode(String mode) {
+    timeMode = mode;
+    notifyListeners();
+  }
+
+  void toggleDayStatus(String day, bool isOpen) {
+    businessHours[day]?["isOpen"] = isOpen;
+    if (!isOpen) {
+      businessHours[day]?["open"] = null;
+      businessHours[day]?["close"] = null;
+    } else {
+      businessHours[day]?["open"] = const TimeOfDay(hour: 9, minute: 0);
+      businessHours[day]?["close"] = const TimeOfDay(hour: 22, minute: 0);
+    }
+    notifyListeners();
+  }
+
+  void updateBusinessHour(String day, String type, TimeOfDay time) {
+    if (businessHours.containsKey(day) && (type == "open" || type == "close")) {
+      businessHours[day]?[type] = time;
+      notifyListeners();
+    }
+  }
+
+  void setBusinessTimingFromModel(BusinessTiming model) {
+    // Checking whether the business uses custom hours or 24-hour time.
+    timeMode = model.customTime == '1' ? '24hours' : 'custom';
+
+    businessHours = {
+      "Monday": {
+        "isOpen": model.monStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.monOpen),
+        "close": _parseTime(model.monClose),
+      },
+      "Tuesday": {
+        "isOpen": model.tueStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.tueOpen),
+        "close": _parseTime(model.tueClose),
+      },
+      "Wednesday": {
+        "isOpen": model.wedStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.wedOpen),
+        "close": _parseTime(model.wedClose),
+      },
+      "Thursday": {
+        "isOpen": model.thurStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.thurOpen),
+        "close": _parseTime(model.thurClose),
+      },
+      "Friday": {
+        "isOpen": model.friStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.friOpen),
+        "close": _parseTime(model.friClose),
+      },
+      "Saturday": {
+        "isOpen": model.satStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.satOpen),
+        "close": _parseTime(model.satClose),
+      },
+      "Sunday": {
+        "isOpen": model.sunStatus == "Open",  // Check if it's Open
+        "open": _parseTime(model.sunOpen),
+        "close": _parseTime(model.sunClose),
+      },
+    };
+
+    notifyListeners();
+  }
+
+
+
+  void initializeDefaultBusinessHours() {
+    for (var day in [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+    ]) {
+      if (timeMode == 'custom') {
+        businessHours[day] = {
+          "isOpen": true,
+          "open": const TimeOfDay(hour: 9, minute: 0),
+          "close": const TimeOfDay(hour: 22, minute: 0),
+        };
+      } else if (timeMode == '24hours') {
+        businessHours[day] = {
+          "isOpen": true,
+          "open": const TimeOfDay(hour: 0, minute: 0),
+          "close": const TimeOfDay(hour: 23, minute: 59),
+        };
+      }
+    }
+
+    // Sunday always closed
+    businessHours["Sunday"] = {
+      "isOpen": false,
+      "open": null,
+      "close": null,
+    };
+
+    notifyListeners();
+  }
+
+
+  TimeOfDay? _parseTime(String? time) {
+    if (time == null || time.isEmpty) return null;  // Return null if time is empty or null
+    try {
+      final parts = time.split(":");
+      final hour = int.tryParse(parts[0]) ?? 0;
+      final minute = int.tryParse(parts[1]) ?? 0;
+      return TimeOfDay(hour: hour, minute: minute);
+    } catch (_) {
+      return null;  // Return null if there's an error in parsing the time
+    }
+  }
+
+  int _step = 2;
+  String _name = '';
+  String _address = '';
+  String _pictureUrl = '';
+
+  int get step => _step;
+  String get name => _name;
+  String get address => _address;
+  String get pictureUrl => _pictureUrl;
+
+  List<String> get steps => [
+        "businessInfo".tr,
+        "openingHour".tr,
+        "profilePhoto".tr,
+        "services1".tr,
+        "product1".tr,
+      ];
+
+  void nextStep() {
+    if (_step < steps.length - 1) {
+      _step++;
+      notifyListeners();
+    }
+  }
+
+  void previousStep() {
+    if (_step > 0) {
+      _step--;
+      notifyListeners();
+    }
+  }
+
+  void goToStep(int targetStep) {
+    if (targetStep >= 0 && targetStep < steps.length) {
+      _step = targetStep;
+      notifyListeners();
+    }
+  }
+
+  void updateName(String name) {
+    _name = name;
+    notifyListeners();
+  }
+
+  void updateAddress(String address) {
+    _address = address;
+    notifyListeners();
+  }
+
+  void updatePicture(String pictureUrl) {
+    _pictureUrl = pictureUrl;
+    notifyListeners();
+  }
+
+  void jumpToStep(int index) {
+    if (index <= _step) {
+      _step = index;
+      notifyListeners();
+    }
+  }
+
+
+}
+
+class TabProvider extends ChangeNotifier {
+  int _selectedTabIndex = 0;
+  final PageController pageController = PageController();
+
+  int get selectedTabIndex => _selectedTabIndex;
+
+  void setTabIndex(int index) {
+    _selectedTabIndex = index;
+    pageController.animateToPage(
+      index,
+      duration: Duration(seconds: 1),
+      curve: Curves.easeOut,
+    );
+    notifyListeners();
+  }
+
+  void updateFromSwipe(int index) {
+    _selectedTabIndex = index;
+    notifyListeners();
+  }
+
+  void resetIndex() {
+    _selectedTabIndex = 0;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    pageController.dispose();
+    super.dispose();
+  }
+}
+
+class UpdateBannerProvider with ChangeNotifier {
+  bool _showBanner = true;
+
+  bool get showBanner => _showBanner;
+
+  void hideBanner() {
+    _showBanner = false;
+    notifyListeners();
+  }
+
+  void showBannerAgain() {
+    _showBanner = true;
+    notifyListeners();
+  }
+
+
+//   ---------------Api Handle
+
+
+
+
+}

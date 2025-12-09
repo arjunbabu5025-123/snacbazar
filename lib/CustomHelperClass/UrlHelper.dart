@@ -1,0 +1,151 @@
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../CustomWidget/AlertDialog.dart';
+
+class UrlHelper {
+  /// Generic confirm wrapper
+  static void _confirmAndRun({
+    required BuildContext context,
+    required Future<void> Function() action,
+    required String title,
+    required String message,
+  }) {
+    showConfirmationDialog(
+      context: context,
+      title: title,
+      message: message,
+      cancelButtonText: 'Cancel',
+      confirmButtonText: 'Continue',
+      onConfirm: () async {
+        await action();
+        Navigator.pop(context);// ✅ run only when confirm pressed
+      },
+    );
+  }
+
+  /// 🌐 Open Website
+  static void openUrl(BuildContext context, String url) {
+    _confirmAndRun(
+      context: context,
+      title: "Open Url",
+      message: url,
+      action: () async {
+        if (!url.startsWith('http://') && !url.startsWith('https://')) {
+          url = 'https://$url';
+        }
+        final Uri uri = Uri.parse(url);
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(
+            uri,
+            mode: Platform.isIOS
+                ? LaunchMode.inAppWebView
+                : LaunchMode.externalApplication,
+          );
+        } else {
+        }
+      },
+    );
+  }
+
+  /// 📞 Phone Call
+  static void call(BuildContext context, String phoneNumber) {
+    _confirmAndRun(
+      context: context,
+      title: "Make a Call",
+      message: "Do you want to call ?",
+      action: () async {
+        final Uri uri = Uri(scheme: 'tel', path: phoneNumber);
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } else {
+        }
+      },
+    );
+  }
+
+  /// 💬 WhatsApp Message
+  static void whatsapp(BuildContext context, String phoneNumber, {String message = ""}) {
+    _confirmAndRun(
+      context: context,
+      title: "Send WhatsApp",
+      message: "Do you want to open WhatsApp ?",
+      action: () async {
+        Uri uri;
+        if (Platform.isIOS) {
+          uri = Uri.parse("https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}");
+        } else {
+          uri = Uri.parse("whatsapp://send?phone=$phoneNumber&text=${Uri.encodeComponent(message)}");
+        }
+
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } else {
+        }
+      },
+    );
+  }
+
+  /// 📧 Email
+  static void email(BuildContext context, String emailAddress, {String subject = "", String body = ""}) {
+    _confirmAndRun(
+      context: context,
+      title: "Send Email",
+      message: "Do you want to send email to ?",
+      action: () async {
+        final Uri uri = Uri(
+          scheme: 'mailto',
+          path: emailAddress,
+          query: "subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}",
+        );
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } else {
+        }
+      },
+    );
+  }
+
+  /// 📍 Open Location with Lat/Long
+  static void mapWithLatLong(BuildContext context, String latitude, String longitude) {
+    _confirmAndRun(
+      context: context,
+      title: "Open Location",
+      message: "Do you want to open map ?",
+      action: () async {
+        final Uri uri = Platform.isIOS
+            ? Uri.parse("http://maps.apple.com/?ll=$latitude,$longitude")
+            : Uri.parse("geo:$latitude,$longitude?q=$latitude,$longitude");
+
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } else {
+          throw 'Could not launch $uri';
+        }
+      },
+    );
+  }
+
+  /// 📍 Open Location with Query
+  static void map(BuildContext context, String query) {
+    _confirmAndRun(
+      context: context,
+      title: "Open Map",
+      message: "Do you want to search in Maps?",
+      action: () async {
+        Uri uri;
+        if (Platform.isIOS) {
+          uri = Uri.parse("http://maps.apple.com/?q=${Uri.encodeComponent(query)}");
+        } else {
+          uri = Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(query)}");
+        }
+
+        if (await canLaunchUrl(uri)) {
+          await launchUrl(uri, mode: LaunchMode.externalApplication);
+        } else {
+        }
+      },
+    );
+  }
+}

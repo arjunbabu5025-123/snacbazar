@@ -1,0 +1,1247 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'package:apple_maps_flutter/apple_maps_flutter.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:srankbazaar/Comptech.dart';
+import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
+import 'package:srankbazaar/CustomWidget/BottomSheets.dart';
+import 'package:srankbazaar/CustomWidget/SrankPage.dart';
+import '../../../Chat/Model/chatModel.dart';
+import '../../../CustomWidget/CachedImage.dart';
+import '../../../CustomWidget/CustomDivider.dart';
+import '../../../Model/Dynamic/BusinessImage.dart';
+import '../../../Model/Dynamic/BusinessModel.dart';
+import '../../../Model/Dynamic/hoursModel.dart';
+import '../../../StateManagement/AdressProvider.dart';
+import '../../../StateManagement/CustomScrollProvider.dart';
+import '../../../StateManagement/UpdateFlowChartProvider.dart';
+import '../../../UserRepository.dart';
+
+import 'dart:ui' as ui;
+import 'package:latlong2/latlong.dart' as fm; // 👈 flutter_map LatLng alias
+import 'package:apple_maps_flutter/apple_maps_flutter.dart' as am;
+
+import '../../AccountSetting/BackEnd/AccountProvider.dart';
+import 'Map.dart'; // 👈 Apple map LatLng alias
+
+
+class MyBusinessDetails extends StatefulWidget {
+  const MyBusinessDetails({super.key});
+
+  @override
+  State<MyBusinessDetails> createState() => _MyBusinessDetailsState();
+}
+
+class _MyBusinessDetailsState extends State<MyBusinessDetails> {
+  late final BusinessModel business;
+  BusinessTiming? businessHour;
+  List<BusinessImage> businessImg = [];
+  List<BusinessService> businessServ = [];
+  List<BusinessProduct> businessPro = [];
+  // late final RatingCounts businessRat;
+  int selectedSegment = 0;
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController(initialPage: selectedSegment);
+    final Map arguments = Get.arguments ?? {};
+    business = arguments['/myBusinessInfo'];
+    businessHour = arguments['/myBusinessHours'];
+    businessImg = arguments['/myBusinessImages'] ?? [];
+    businessServ = arguments['/myBusinessServices'] ?? [];
+    businessPro = arguments['/myBusinessProduct'] ?? [];
+    // businessRat = arguments['/myBusinessRating'];
+  }
+
+
+  Widget buildSegmentLabel(String text, int index) {
+    bool isSelected = selectedSegment == index;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: isSelected ? CupertinoColors.white : CustomColor.hometopBars,
+          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+          fontSize: 14,
+        ),
+      ),
+    );
+  }
+
+  late PageController _pageController;
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+
+  @override
+  Widget build(BuildContext context) {
+    return AdaptivePage(
+      bottomNavigationBar: PreferredSize(
+        preferredSize: const Size.fromHeight(50),
+        child: CupertinoSegmentedControl<int>(
+          borderColor: CustomColor.hometopBars,
+          selectedColor: CustomColor.hometopBars,
+          unselectedColor: CupertinoColors.white,
+          pressedColor: CustomColor.hometopBars.withOpacity(0.2),
+          groupValue: selectedSegment,
+          children: {
+            0: buildSegmentLabel('Overview', 0),
+            1: buildSegmentLabel('Abouts', 1),
+            2: buildSegmentLabel('Services', 2),
+            3: buildSegmentLabel('Lead', 3),
+          },
+          onValueChanged: (value) {
+            setState(() => selectedSegment = value);
+            _pageController.animateToPage(
+              value,
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+            );
+          },
+        ),
+      ),
+      previousPageTitle: 'My Business',
+      title: business.businessName!,
+      child: PageView(
+        controller: _pageController,
+        onPageChanged: (index) {
+          setState(() => selectedSegment = index);
+        },
+        children: [
+          overviewSection(),
+          aboutSection(),
+          servicesSection(),
+          leadSection(),
+        ],
+      ),
+    );
+  }
+
+  late AppleMapController mapController;
+
+  void _onMapCreated(AppleMapController controller) {
+    mapController = controller;
+  }
+
+
+  Widget overviewSection() {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            sectionHeader(
+              title: 'Business Details'.tr,
+              onEdit: () {
+                Get.toNamed(Routes.addBusinessList, arguments: {
+                  "/title": "Business Update",
+                  "/business": business,
+                  "/businessHour": businessHour,
+                  "/businessImg": businessImg,
+                  "/businessServ": businessServ,
+                  "/businessPro": businessPro,
+                  "/goto": 0,
+                });
+              },
+            ),
+            CustomDivider(),
+            const SizedBox(height: 8),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: (business.businessImage != null &&
+                          business.businessImage!.isNotEmpty)
+                      ? CachedImage(
+                          imageUrl: business.businessImage,
+                          height: 100,
+                          width: 100,
+                          borderRadius: BorderRadius.circular(8),
+                        )
+                      : Container(
+                          height: 100,
+                          width: 100,
+                          color: Colors.grey.shade300,
+                          child: const Icon(
+                            Icons.image_not_supported,
+                            size: 40,
+                            color: Colors.grey,
+                          ),
+                        ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _titleValue1("Type", business.businessType),
+                      _titleValue1("ID", business.businessId),
+                      _titleValue1("Email", business.email),
+                      _titleValue1("Phone", business.mobileNumber),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            _titleValue("Address",
+                "${business.fullAddress}, ${business.district}, ${business.state}, ${business.pincode}"),
+            _titleValue("Map Address", "${business.gpsAddress}"),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.02),
+                    blurRadius: 8,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Left side info
+                  Expanded(
+                    flex: 1,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SranKText(
+                          TxtName: 'Business Location',
+                          Txtsize: 12,
+                          Txtfontweight: FontWeight.w600,
+                          TxtColor: Colors.green[800],
+                        ),
+                        const SizedBox(height: 4),
+                        SranKText(
+                          TxtName: business.businessName ?? '',
+                          Txtsize: 16,
+                          Txtfontweight: FontWeight.bold,
+                          TxtColor: Colors.black87,
+                        ),
+                        const SizedBox(height: 6),
+                        SranKText(
+
+                          TxtName:
+                          'This is the registered location of your business. You can update or verify it as needed.',
+                          Txtsize: 11,
+                          textlength: 200,
+                          maxLines: 5,
+                          overflow: TextOverflow.ellipsis,
+                          TxtColor: Colors.green[600],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  const SizedBox(width: 12),
+
+                  Expanded(
+                    flex: 1,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: SizedBox(
+                        height: 120,
+                        child: Platform.isIOS
+                            ? am.AppleMap(
+                          onMapCreated: _onMapCreated,
+                          mapType: am.MapType.standard,
+                          annotations: {
+                            am.Annotation(
+                              annotationId:
+                              am.AnnotationId(business.businessName ?? 'marker'),
+                              position: am.LatLng( // 👈 Apple Map LatLng
+                                double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
+                                double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                              ),
+                              icon: am.BitmapDescriptor.markerAnnotationWithHue(
+                                  am.BitmapDescriptor.hueBlue),
+                              draggable: false,
+                            ),
+                          },
+                          initialCameraPosition: am.CameraPosition(
+                            target: am.LatLng(
+                              double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
+                              double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                            ),
+                            zoom: 17,
+                          ),
+                          onTap: (am.LatLng tappedLocation) {
+                            return;
+                            onSheetShowContents(context, _goMap());
+                          },
+                        )
+                            : FlutterMap(
+                          options: MapOptions(
+                            onTap: (TapPosition,LagLat){
+                              return;
+                              onSheetShowContents(context, _goMap());
+                            },
+                            initialCenter: fm.LatLng( // 👈 flutter_map LatLng
+                              double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
+                              double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                            ),
+                            initialZoom: 15,
+                          ),
+                          children: [
+                            TileLayer(
+                              urlTemplate:
+                              "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                              subdomains: const ['a', 'b', 'c'],
+                            ),
+                            MarkerLayer(
+                              markers: [
+                                Marker(
+                                  point: fm.LatLng(
+                                    double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
+                                    double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                                  ),
+                                  width: 40,
+                                  height: 40,
+                                  child: const Icon(
+                                    Icons.location_pin,
+                                    color: Colors.red,
+                                    size: 40,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  // Expanded(
+                  //   flex: 1,
+                  //   child: ClipRRect(
+                  //     borderRadius: BorderRadius.circular(16),
+                  //     child: SizedBox(
+                  //       height: 120,
+                  //       child: FutureBuilder<Uint8List>(
+                  //         future: createMarkerWithText(
+                  //           imageUrl: business.businessImage ?? '',
+                  //           label: business.businessName ?? '',
+                  //           width: 100,
+                  //           height: 100,
+                  //           fontSize: 100,
+                  //         ),
+                  //         builder: (context, snapshot) {
+                  //           if (!snapshot.hasData) {
+                  //             return const Center(child: PlatformProgress());
+                  //           }
+                  //           return AppleMap(
+                  //             onMapCreated: _onMapCreated,
+                  //             mapType: MapType.standard,
+                  //             annotations: {
+                  //               Annotation(
+                  //                 annotationId: AnnotationId(business.businessName ?? 'marker'),
+                  //                 position: LatLng(
+                  //                   double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
+                  //                   double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                  //                 ),
+                  //                 icon: BitmapDescriptor.fromBytes(snapshot.data!),
+                  //                 draggable: false,
+                  //               ),
+                  //             },
+                  //             initialCameraPosition: CameraPosition(
+                  //               target: LatLng(
+                  //                 double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
+                  //                 double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                  //               ),
+                  //               zoom: 16,
+                  //             ),
+                  //             onTap: (LatLng tappedLocation){
+                  //           onSheetShowContents(context, _goMap());
+                  //             },
+                  //           );
+                  //         },
+                  //       ),
+                  //     ),
+                  //   ),
+                  // ),
+
+                ],
+              ),
+            ),
+            _titleValue("Category",
+                capitalizeFirstLetter(str: business.businessCategoryName!)),
+            _titleValue("Subcategory",
+                capitalizeFirstLetter(str: business.businessSubCategoryName!)),
+            _titleValue("WhatsApp", business.whatsappNumber),
+            _titleValue("Contact Person", business.contactPersonName),
+            _titleValue("Tagline", business.tagLine),
+            _titleValue("Description", business.description),
+            _titleValue("Rating", business.rating),
+            _titleValue("Total User Rating", business.totalUserRating),
+            _titleValue("Established", business.yearOfEstablishment),
+            _titleValue("Facebook", business.facebookLink),
+            _titleValue("Instagram", business.instagramLink),
+            _titleValue("Twitter", business.twitterLink),
+            _titleValue("LinkedIn", business.linkedinLink),
+            _titleValue("Payment Mode", business.modePayment),
+            _titleValue("GSTIN", business.gstin),
+            _titleValue("Created At", business.createAt),
+            _titleValue("Website", business.website),
+            SizedBox(
+              height: 25,
+            ),
+            review(context),
+            SizedBox(
+              height: 20,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+
+  Future<Uint8List> createMarkerWithText({
+    required String imageUrl,
+    required String label,
+    double width = 80,
+    double height = 100,
+    double fontSize = 14,
+  }) async {
+    // Load image from network
+    final ByteData data = await NetworkAssetBundle(Uri.parse(imageUrl)).load("");
+    final Uint8List bytes = data.buffer.asUint8List();
+    final ui.Codec codec = await ui.instantiateImageCodec(bytes, targetWidth: width.toInt());
+    final ui.FrameInfo fi = await codec.getNextFrame();
+    final ui.Image image = fi.image;
+
+    // Create a canvas to draw both icon and text
+    final recorder = ui.PictureRecorder();
+    final canvas = Canvas(recorder, Rect.fromLTWH(0, 0, width, height));
+
+    // Draw the icon image
+    canvas.drawImage(image, Offset((width - image.width.toDouble()) / 2, 0), Paint());
+
+    // Draw the text below the icon
+    final textPainter = TextPainter(
+      text: TextSpan(
+        text: label,
+        style: TextStyle(color: Colors.black, fontSize: fontSize, fontWeight: FontWeight.bold),
+      ),
+      textDirection: TextDirection.ltr,
+      textAlign: TextAlign.center,
+      maxLines: 1,
+      ellipsis: '...',
+    );
+    textPainter.layout(minWidth: 0, maxWidth: width);
+    textPainter.paint(canvas, Offset((width - textPainter.width) / 2, image.height.toDouble() + 4));
+
+    // Convert canvas to Uint8List
+    final picture = recorder.endRecording();
+    final img = await picture.toImage(width.toInt(), height.toInt());
+    final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
+    return byteData!.buffer.asUint8List();
+  }
+
+
+  Widget aboutSection() {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            sectionHeader(
+              title: 'Business Hours'.tr,
+              onEdit: () {
+                Get.toNamed(Routes.addBusinessList, arguments: {
+                  "/title": "Business Update",
+                  "/business": business,
+                  "/businessHour": businessHour,
+                  "/businessImg": businessImg,
+                  "/businessServ": businessServ,
+                  "/businessPro": businessPro,
+                  "/goto": 1,
+                });
+              },
+            ),
+            CustomDivider(),
+            const SizedBox(height: 8),
+            businessTimingWidget(businessHour),
+            SizedBox(
+              height: 25,
+            ),
+            sectionHeader(
+              title: 'Business Images'.tr,
+              onEdit: () {
+                Get.toNamed(Routes.addBusinessList, arguments: {
+                  "/title": "Business Update",
+                  "/business": business,
+                  "/businessHour": businessHour,
+                  "/businessImg": businessImg,
+                  "/businessServ": businessServ,
+                  "/businessPro": businessPro,
+                  "/goto": 2,
+                });
+              },
+            ),
+            CustomDivider(),
+            const SizedBox(height: 8),
+            businessphotoShow(context, businessImg),
+            SizedBox(
+              height: 20,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget servicesSection() {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            sectionHeader(
+              title: 'Business Services'.tr,
+              onEdit: () {
+                Get.toNamed(Routes.addBusinessList, arguments: {
+                  "/title": "Business Update",
+                  "/business": business,
+                  "/businessHour": businessHour,
+                  "/businessImg": businessImg,
+                  "/businessServ": businessServ,
+                  "/businessPro": businessPro,
+                  "/goto": 3,
+                });
+              },
+            ),
+            CustomDivider(),
+            _servicesShow(businessServ),
+            SizedBox(
+              height: 25,
+            ),
+            sectionHeader(
+              title: 'Business Products'.tr,
+              onEdit: () {
+                Get.toNamed(Routes.addBusinessList, arguments: {
+                  "/title": "Business Update",
+                  "/business": business,
+                  "/businessHour": businessHour,
+                  "/businessImg": businessImg,
+                  "/businessServ": businessServ,
+                  "/businessPro": businessPro,
+                  "/goto": 4,
+                });
+              },
+            ),
+            CustomDivider(),
+            _productsShow(businessPro),
+            SizedBox(
+              height: 20,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget leadSection() {
+    return Consumer<ScrollStateProvider>(
+      builder: (context, provider, _) {
+        if (provider.isLoading) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final campaigns = provider.campaignData?.data.campaigns ?? [];
+        final users = provider.campaignData?.data.users ?? [];
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ...users.map((user) {
+                List<String> interactions = [];
+                for (var campaign in campaigns) {
+                  List<String> callIds =
+                      jsonDecode(campaign.callSrankId).cast<String>();
+                  List<String> clickedIds =
+                      jsonDecode(campaign.clickedSrankId).cast<String>();
+                  List<String> enquiryIds =
+                      jsonDecode(campaign.enquirySrankId).cast<String>();
+                  if (callIds.contains(user.srankId) &&
+                      !interactions.contains("Called")) {
+                    interactions.add("Called");
+                  }
+                  if (clickedIds.contains(user.srankId) &&
+                      !interactions.contains("Clicked")) {
+                    interactions.add("Clicked");
+                  }
+                  if (enquiryIds.contains(user.srankId) &&
+                      !interactions.contains("Enquired")) {
+                    interactions.add("Enquired");
+                  }
+                }
+
+                return Column(
+                  children: [
+                    Row(
+                      crossAxisAlignment:
+                          CrossAxisAlignment.start, // ensures top alignment
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12.0),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: CachedImage(
+                              imageUrl: getFullImageUrl(user.photo),
+                              width: 70,
+                              height: 80,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+
+                        // User Details
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment:
+                                CrossAxisAlignment.start, // start from top
+                            mainAxisSize:
+                                MainAxisSize.min, // prevents stretching
+                            children: [
+                              // Name + Interaction Icons
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Expanded(
+                                    child: SranKText(
+                                      TxtName: user.name,
+                                      Txtsize: 16,
+                                      Txtfontweight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  if (interactions.isNotEmpty)
+                                    Row(
+                                      children: interactions
+                                          .map((interaction) => Padding(
+                                                padding: const EdgeInsets.only(
+                                                    left: 5),
+                                                child: interactionIcon(
+                                                    interaction),
+                                              ))
+                                          .toList(),
+                                    ),
+                                ],
+                              ),
+
+                              // Address
+                              SranKText(
+                                TxtName: user.address ?? user.signupAddress,
+                                Txtsize: 12,
+                                TxtColor: Colors.grey,
+                              ),
+
+                              const SizedBox(height: 6),
+
+                              // Scrollable Contact Options
+                              SingleChildScrollView(
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  children: [
+                                    buildContactOption(
+                                      icon: Icons.email,
+                                      label: 'Email',
+                                      color: Colors.blue,
+                                      onTap: () =>
+                                          UrlHelper.email(context, user.email),
+                                    ),
+                                    buildContactOption(
+                                      icon: Icons.call,
+                                      label: 'Call',
+                                      color: Colors.green,
+                                      onTap: () =>
+                                          UrlHelper.call(context, user.mobile),
+                                    ),
+                                    buildContactOption(
+                                      iconData: FontAwesomeIcons.message,
+                                      label: 'Chat',
+                                      color: Colors.orange,
+                                      onTap: () {
+                                        Get.toNamed('/chat', arguments: {
+                                          "/chatData": MessageModel(
+                                            senderId: UserRepository.getSUID(),
+                                            businessId: business.id,
+                                            businessName: business.businessName,
+                                            receiverId: user.srankId,
+                                          )
+                                        });
+                                      },
+                                    ),
+                                    buildContactOption(
+                                      iconData: FontAwesomeIcons.whatsapp,
+                                      label: 'WhatsApp',
+                                      color: Colors.teal,
+                                      onTap: () => UrlHelper.whatsapp(
+                                          context, user.mobile),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(
+                                height: 8,
+                              )
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    // Divider
+                    const CustomDivider(),
+                  ],
+                );
+              }).toList(),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Widget buildContactOption({
+    IconData? icon,
+    IconData? iconData,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(2.0),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              icon != null
+                  ? Icon(icon, color: color, size: 19)
+                  : FaIcon(iconData!, color: color, size: 19),
+              const SizedBox(width: 4),
+              Flexible(
+                // टेक्स्ट को उपलब्ध जगह में समेटें
+                child: SranKText(
+                  TxtColor: color,
+                  Txtsize: 9,
+                  TxtName: label,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget interactionIcon(String interaction) {
+    switch (interaction) {
+      case "Called":
+        return SrankIcon(
+          icon: FontAwesomeIcons.phone,
+          iconSize: 14,
+          color: CustomColor.hometopBars,
+        );
+      case "Clicked":
+        return SrankIcon(
+          icon: FontAwesomeIcons.eye,
+          iconSize: 14,
+          color: CustomColor.hometopBars,
+        );
+      case "Enquired":
+        return SrankIcon(
+          icon: FontAwesomeIcons.commentDots,
+          iconSize: 14,
+          color: CustomColor.hometopBars,
+        );
+      default:
+        return SrankIcon(
+          icon: FontAwesomeIcons.infoCircle,
+          iconSize: 14,
+          color: CustomColor.hometopBars,
+        );
+    }
+  }
+
+// Helper function to assign colors to different interaction types
+  Color interactionColor(String interaction) {
+    switch (interaction) {
+      case "Called":
+        return Colors.blue;
+      case "Clicked":
+        return Colors.orange;
+      case "Enquired":
+        return Colors.green;
+      default:
+        return Colors.grey;
+    }
+  }
+
+  Widget sectionHeader({
+    required String title,
+    required VoidCallback onEdit,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: Column(
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              SranKText(
+                TxtName: title,
+                Txtsize: 16,
+                Txtfontweight: FontWeight.bold,
+              ),
+              Row(
+                children: [
+                  const Icon(Icons.edit, size: 18, color: Colors.black87),
+                  const SizedBox(width: 4),
+                  SranKText(
+                    TxtName: "Edit",
+                    Txtsize: 14,
+                    Txtfontweight: FontWeight.w600,
+                    TxtColor: Colors.black87,
+                  ),
+                ],
+              ).onTap(() {
+                onEdit();
+              })
+            ],
+          ),
+          SizedBox(
+            height: 10,
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _titleValue(String title, String? value) {
+    if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na')
+      return const SizedBox();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 2,
+            child: SranKText(
+              Txtsize: 13,
+              TxtName: "$title : ",
+              type: SranKTextType.heading,
+            ),
+          ),
+          Expanded(
+            flex: 4,
+            child: SranKText(
+              TxtName: value,
+              type: SranKTextType.about,
+              Txtsize: 14,
+              TxtColor: Colors.black87,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _titleValue1(String title, String? value) {
+    if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na')
+      return const SizedBox();
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            flex: 1,
+            child: SranKText(
+              Txtsize: 13,
+              TxtName: "$title : ",
+              type: SranKTextType.heading,
+            ),
+          ),
+          Expanded(
+            flex: 3,
+            child: SranKText(
+              TxtName: value,
+              type: SranKTextType.about,
+              Txtsize: 14,
+              TxtColor: Colors.black87,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget buildBusinessHours(Map<String, String> hours) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ...hours.entries.map((entry) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4.0),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(entry.key, style: TextStyle(fontSize: 14)),
+                Text(
+                  entry.value,
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: entry.value.toLowerCase() == 'closed'
+                        ? Colors.red
+                        : Colors.black,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      ],
+    );
+  }
+
+  Widget businessTimingWidget(BusinessTiming? timing) {
+    if (timing == null) {
+      return const SranKText(TxtName: "No timing data available");
+    }
+
+    final isCustomTime = timing.customTime?.trim() == "1";
+
+    final week = [
+      {
+        'label': 'Monday',
+        'status': timing.monStatus,
+        'open': timing.monOpen,
+        'close': timing.monClose,
+      },
+      {
+        'label': 'Tuesday',
+        'status': timing.tueStatus,
+        'open': timing.tueOpen,
+        'close': timing.tueClose,
+      },
+      {
+        'label': 'Wednesday',
+        'status': timing.wedStatus,
+        'open': timing.wedOpen,
+        'close': timing.wedClose,
+      },
+      {
+        'label': 'Thursday',
+        'status': timing.thurStatus,
+        'open': timing.thurOpen,
+        'close': timing.thurClose,
+      },
+      {
+        'label': 'Friday',
+        'status': timing.friStatus,
+        'open': timing.friOpen,
+        'close': timing.friClose,
+      },
+      {
+        'label': 'Saturday',
+        'status': timing.satStatus,
+        'open': timing.satOpen,
+        'close': timing.satClose,
+      },
+      {
+        'label': 'Sunday',
+        'status': timing.sunStatus,
+        'open': timing.sunOpen,
+        'close': timing.sunClose,
+      },
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ...week.map((day) {
+          final label = day['label'] ?? 'Unknown';
+          final status = (day['status'] ?? '').toString().toLowerCase().trim();
+          final open = (day['open'] ?? '').toString().trim();
+          final close = (day['close'] ?? '').toString().trim();
+          final isOpen = status == 'open';
+
+          String display;
+          if (isCustomTime) {
+            display = isOpen ? 'Open' : 'Closed';
+          } else {
+            display = isOpen && open.isNotEmpty && close.isNotEmpty
+                ? '$open - $close'
+                : 'Closed';
+          }
+
+          return Padding(
+            padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SranKText(
+                  TxtName: label,
+                  type: SranKTextType.heading,
+                  Txtsize: 16,
+                ),
+                SranKText(
+                  TxtName: display,
+                  type: SranKTextType.about,
+                  Txtsize: 16,
+                  TxtColor: Colors.black87,
+                ),
+              ],
+            ),
+          );
+        }).toList(),
+      ],
+    );
+  }
+
+  Widget _servicesShow(List<BusinessService> businessServ) {
+    if (businessServ.isEmpty) {
+      return Center(
+        child: SranKText(
+          TxtName: 'No services available',
+        ),
+      );
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: businessServ.length,
+      itemBuilder: (context, index) {
+        final service = businessServ[index];
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SranKText(
+                TxtName: service.serviceName,
+                Txtsize: 18,
+                Txtfontweight: FontWeight.bold,
+                TxtColor: Colors.black87,
+              ),
+              const SizedBox(height: 6),
+              SranKText(
+                TxtName: "Price: ₹${service.servicePrice}",
+                Txtsize: 16,
+                TxtColor: Colors.green,
+                Txtfontweight: FontWeight.w600,
+              ),
+            ],
+          ),
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const Divider(
+          color: Colors.grey,
+          height: 1,
+          thickness: 0.5,
+        );
+      },
+    );
+  }
+
+  Widget _productsShow(List<BusinessProduct> products) {
+    if (products.isEmpty) {
+      return Center(
+        child: SranKText(
+          TxtName: 'No products available',
+        ),
+      );
+    }
+    return ListView.separated(
+      padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: products.length, // last divider ke liye +1
+      itemBuilder: (context, index) {
+        final product = products[index];
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: CachedImage(
+                  imageUrl: product.productImage,
+                  width: 80,
+                  height: 80,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SranKText(
+                      TxtName: product.productName,
+                      Txtsize: 16,
+                      Txtfontweight: FontWeight.w600,
+                    ),
+                    const SizedBox(height: 4),
+                    SranKText(
+                      TxtName: product.productDesc,
+                      Txtsize: 14,
+                      TxtColor: Colors.grey,
+                    ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        SranKText(
+                          TxtName:
+                              "₹${product.productDiscountPrice.toStringAsFixed(2)}",
+                          Txtsize: 16,
+                          Txtfontweight: FontWeight.bold,
+                          TxtColor: Colors.green,
+                        ),
+                        const SizedBox(width: 8),
+                        if (product.productMrp !=
+                            product.productDiscountPrice.toString())
+                          SranKText(
+                            TxtName: "₹${product.productMrp}",
+                            Txtsize: 14,
+                            TxtColor: Colors.grey,
+                            TxtfontStyle: FontStyle.italic,
+                          ),
+                        const SizedBox(width: 8),
+                        SranKText(
+                          TxtName: "${product.productDiscount}% off",
+                          Txtsize: 14,
+                          Txtfontweight: FontWeight.w500,
+                          TxtColor: Colors.redAccent,
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    SranKText(
+                      TxtName: "Qty: ${product.productQuantity}",
+                      Txtsize: 13,
+                      TxtColor: Colors.grey,
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      separatorBuilder: (context, index) {
+        return const Divider(
+          color: Colors.grey,
+          height: 1,
+          thickness: 0.5,
+        );
+      },
+    );
+  }
+  Widget _goMap() {
+
+    double selectedLat = double.tryParse(business.gpsLatitude ?? '') ?? 0.0;
+    double selectedLng = double.tryParse(business.gpsLongitude ?? '') ?? 0.0;
+
+    return SizedBox(
+      height: 500,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: SelectLocationMap(
+                initialLat: selectedLat.toString(),
+                initialLng: selectedLng.toString(),
+                onLocationSelected: (latLng) async {
+                  selectedLat = latLng.latitude;
+                  selectedLng = latLng.longitude;
+                },
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SrankButton1(text: 'Update Your Business Location', onPressed: () async {
+            debugPrint('Final Location: $selectedLat, $selectedLng');
+            Map<String, String> businessData = {
+              "gpslatitude":"$selectedLat",
+              "gpslongitude":"$selectedLng",
+              // "businessName": provider.businessNameController.text,
+              // "isSelectCategoryId":
+              // isSelectedCategory.map((e) => e.id.toString()).join(','),
+              // "isSelectCategoryName":
+              // isSelectedCategory.map((e) => e.categoryName).join(','),
+              // "isSelectSubCategoryId":
+              // isSelectSubCategory.map((e) => e.id).join(','),
+              // "isSelectSubCategoryName":
+              // isSelectSubCategory.map((e) => e.categoryName).join(','),
+              // "businessType":
+              // Provider.of<AddBusinessCategory>(context, listen: false)
+              //     .businessType,
+              // "personName": provider.personNameController.text,
+              // "phone": provider.businessPhoneController.text,
+              // "whatApps": provider.businesswhatAppController.text,
+              // "email": provider.businessEmailController.text,
+              // "address": provider.houseNoController.text,
+              // "area": provider.roadNameController.text,
+              // "city": provider.cityController.text,
+              // "state": provider.stateController.text,
+              // "pinCode": provider.pincodeController.text,
+              // "tagLine": provider.tagLineController.text,
+              // "description": provider.descController.text,
+              // "establish": provider.estdController.text,
+              // "payments": formatModes(pay)
+            };
+            final userProvider =
+            Provider.of<UserProvider>(context, listen: false);
+            final response = await SrankBazaar.addBusinessList(
+              context.read<UpdateFlowProvider>(),
+              business.businessId!,
+              businessData,
+              Provider.of<AddressProvider>(context, listen: false),
+              userProvider.user!,
+            );
+            print(response!.body);
+            Navigator.pop(context);
+          },),
+        ],
+      ),
+    );
+  }
+
+
+
+}
+
+
+
