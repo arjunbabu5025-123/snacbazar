@@ -32,6 +32,7 @@ class Home extends StatefulWidget {
   @override
   State<Home> createState() => _HomeState();
 }
+
 class _HomeState extends State<Home> {
   final AppRating appRating = AppRating();
   bool isDarkMode = false;
@@ -176,11 +177,14 @@ class _HomeState extends State<Home> {
                                     crossAxisAlignment: CrossAxisAlignment
                                         .center, // ✅ icon aur text center aligned
                                     children: [
-                                      SrankIcon(color: Colors.white,),
+                                      SrankIcon(
+                                        color: Colors.white,
+                                      ),
                                       Column(
                                         crossAxisAlignment:
                                             CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment.center, // ✅ text bhi center ho gaya
+                                        mainAxisAlignment: MainAxisAlignment
+                                            .center, // ✅ text bhi center ho gaya
                                         children: [
                                           SranKText(
                                             maxLines: 1,
@@ -299,8 +303,7 @@ class _HomeState extends State<Home> {
                         child: SingleChildScrollView(
                           physics: const AlwaysScrollableScrollPhysics(),
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment
-                                .start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const SizedBox(height: 8),
                               if (bannerProvider.showBanner)
@@ -336,11 +339,13 @@ class _HomeState extends State<Home> {
                               horizontalGradientCardList(),
                               _recomended(context),
                               Padding(
-                                padding: const EdgeInsets.only(left: 8,top: 8),
-                                child:SranKText(
+                                padding: const EdgeInsets.only(left: 8, top: 8),
+                                child: SranKText(
                                   TxtName: "${'popularBrands'.tr} ",
-                                  textStyle: AppFonts.raleway(size: 18, weight: FontWeight.w600),
-                                ),),
+                                  textStyle: AppFonts.raleway(
+                                      size: 18, weight: FontWeight.w600),
+                                ),
+                              ),
                               const SizedBox(height: 10),
                               _bannerBottomShow(context),
                               const SizedBox(height: 10),
@@ -360,7 +365,6 @@ class _HomeState extends State<Home> {
       ),
     );
   }
-
 
   Widget buildWeatherBar() {
     final weather = context.watch<AddressProvider>().weather;
@@ -399,7 +403,7 @@ class _HomeState extends State<Home> {
             const SizedBox(width: 5),
             SranKText(
               TxtName:
-              "${temp!.toStringAsFixed(1)}°C | 💨${wind!.toStringAsFixed(1)} km/h",
+                  "${temp!.toStringAsFixed(1)}°C | 💨${wind!.toStringAsFixed(1)} km/h",
               textStyle: AppFonts.poppins(
                   size: 13, color: Colors.white, weight: FontWeight.w500),
             ),
@@ -412,7 +416,7 @@ class _HomeState extends State<Home> {
               onTap: () => Get.toNamed(Routes.searchScreen),
               child: Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(16),
                   gradient: LinearGradient(
@@ -464,7 +468,6 @@ class _HomeState extends State<Home> {
       ),
     );
   }
-
 
   Widget _AdsetBanneer(BuildContext context) {
     final isLoggedIn = UserRepository.getSUID() != null;
@@ -563,7 +566,7 @@ class _HomeState extends State<Home> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(right: 8, left: 8,top: 8),
+          padding: const EdgeInsets.only(right: 8, left: 8, top: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -845,8 +848,6 @@ class _HomeState extends State<Home> {
     );
   }
 
-
-
   _category(BuildContext context) {
     final category = Provider.of<UserProvider>(context).category;
     if (category.isEmpty) {
@@ -870,7 +871,7 @@ class _HomeState extends State<Home> {
                 children: [
                   SranKText(
                     TxtName:
-                    "${'businessCategory'.tr} ${category.length.toString()}",
+                        "${'businessCategory'.tr} ${category.length.toString()}",
                     Txtsize: 14,
                     Txtfontweight: FontWeight.bold,
                   ),
@@ -909,7 +910,7 @@ class _HomeState extends State<Home> {
               ),
             ),
             SizedBox(
-              height: itemWidth , // box height
+              height: itemWidth, // box height
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: 12,
@@ -920,14 +921,15 @@ class _HomeState extends State<Home> {
                     width: itemWidth,
                     child: InkWell(
                       onTap: () {
-                        final recomended =
-                        Provider.of<RecomendedServices>(context, listen: false);
+                        final recomended = Provider.of<RecomendedServices>(
+                            context,
+                            listen: false);
                         final subCategory =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
 
                         recomended.RecomendedListCheck(category[index]);
-                        var list =
-                        subCategory.subCategoryFilterFun(category[index].id);
+                        var list = subCategory
+                            .subCategoryFilterFun(category[index].id);
 
                         if (list.isNotEmpty) {
                           Get.toNamed(Routes.subViewAll, arguments: {
@@ -953,8 +955,7 @@ class _HomeState extends State<Home> {
     );
   }
 
-
-  _homeServices(BuildContext  context) {
+  _homeServices(BuildContext context) {
     final professionalSkills =
         Provider.of<UserProvider>(context).professionalSkills;
     if (professionalSkills.isEmpty) {
@@ -978,7 +979,7 @@ class _HomeState extends State<Home> {
                 children: [
                   SranKText(
                     TxtName:
-                    "${'homeServices'.tr} ${professionalSkills.length.toString()}",
+                        "${'homeServices'.tr} ${professionalSkills.length.toString()}",
                     Txtsize: 14,
                     Txtfontweight: FontWeight.bold,
                   ),
@@ -1019,7 +1020,7 @@ class _HomeState extends State<Home> {
 
             // ✅ Horizontally scrollable category row
             SizedBox(
-              height: itemWidth , // box height
+              height: itemWidth, // box height
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: 12,
@@ -1030,20 +1031,23 @@ class _HomeState extends State<Home> {
                     width: itemWidth,
                     child: InkWell(
                       onTap: () {
-                        final recomended =
-                        Provider.of<RecomendedServices>(context, listen: false);
+                        final recomended = Provider.of<RecomendedServices>(
+                            context,
+                            listen: false);
                         final subCategory =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
 
-                        recomended.RecomendedListCheck(professionalSkills[index]);
-                        var list =
-                        subCategory.subCategoryFilterFun(professionalSkills[index].id);
+                        recomended.RecomendedListCheck(
+                            professionalSkills[index]);
+                        var list = subCategory
+                            .subCategoryFilterFun(professionalSkills[index].id);
 
                         if (list.isNotEmpty) {
                           Get.toNamed(Routes.subViewAll, arguments: {
                             'category': list,
                             'data': professionalSkills[index],
-                            'message': '${professionalSkills[index].categoryName}',
+                            'message':
+                                '${professionalSkills[index].categoryName}',
                           });
                         } else {
                           Get.toNamed(Routes.servicesPage, arguments: {
@@ -1061,18 +1065,13 @@ class _HomeState extends State<Home> {
         ),
       ),
     );
-
   }
-
-
-
-
 
   Column _ourServices(BuildContext context, UserProvider userProvider) {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.only(right: 8, left: 8,top: 8),
+          padding: const EdgeInsets.only(right: 8, left: 8, top: 8),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -1113,7 +1112,8 @@ class _HomeState extends State<Home> {
                   }
                   onSheetShowContents(
                       context,
-                      _addBusinessInform(
+                      addBusinessInform(
+                          context: context,
                           heading: 'Are you at business location?',
                           about: 'areYouBusinessLocation',
                           image: 'assets/lottie/LocationStore.json'));
@@ -1137,14 +1137,11 @@ class _HomeState extends State<Home> {
                 },
               ),
             ),
-
           ],
         ),
       ],
     );
   }
-
-
 
   Widget _uniqTools2(UserProvider userProvider) {
     return Column(
@@ -1155,24 +1152,24 @@ class _HomeState extends State<Home> {
           children: [
             Expanded(
                 child: freeToolsCard(
-                  header: 'Human Resources',
-                  about: "Connect job seekers with employers.", // shorter
-                  tittle: 'Instant Apply', // new tag
-                  imageUrl: 'assets/lottie/HRMS.json',
-                  gradientColors: gradientColors[0],
-                  width: 70,
-                  onTap: () {
-                    if (UserRepository.getSUID() == null) {
-                      Get.toNamed(Routes.login);
-                      return;
-                    }
-                    if (userProvider.hasBusiness) {
-                      Get.toNamed(Routes.jobHiring);
-                    } else {
-                      Get.toNamed(Routes.humanResource);
-                    }
-                  },
-                )),
+              header: 'Human Resources',
+              about: "Connect job seekers with employers.", // shorter
+              tittle: 'Instant Apply', // new tag
+              imageUrl: 'assets/lottie/HRMS.json',
+              gradientColors: gradientColors[0],
+              width: 70,
+              onTap: () {
+                if (UserRepository.getSUID() == null) {
+                  Get.toNamed(Routes.login);
+                  return;
+                }
+                if (userProvider.hasBusiness) {
+                  Get.toNamed(Routes.jobHiring);
+                } else {
+                  Get.toNamed(Routes.humanResource);
+                }
+              },
+            )),
             Expanded(
               child: freeToolsCard(
                 bottom: 25,
@@ -1198,89 +1195,6 @@ class _HomeState extends State<Home> {
     );
   }
 
-
-  Widget _addBusinessInform({
-    required String heading,
-    required String about,
-    required String image,
-    bool buttonShow=true
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        Text(
-          heading.tr,
-          textAlign: TextAlign.center,
-          style: AppFonts.roboto(size: 28).copyWith(
-            fontWeight: FontWeight.bold,color:  buttonShow ? Colors.green.shade500:Colors.red,
-          ),
-        ),
-        Row(
-          children: [
-            Expanded(
-              flex: 2,
-              child: Text(
-
-                about.tr,
-                style: AppFonts.firaSans(size: 16).copyWith(),
-              ),
-            ),
-            const SizedBox(width: 16),
-            Expanded(
-              flex: 1,
-              child: AspectRatio(
-                aspectRatio: 1,
-                child: Lottie.asset(
-                  image,
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
-          ],
-        ),
-        SizedBox(height: 10,),
-        if(buttonShow)
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              SrankButton(
-                width: 100,
-                text: 'No',
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  onSheetShowContents(
-                      context,
-                      _addBusinessInform(
-                          buttonShow: false,
-                          heading: 'Ohh! Sorry',
-                          about: 'Please Move to Your Business Location then Continue!',
-                          image: 'assets/lottie/WalkOnStores.json'));
-                },
-                backColor: Colors.red,
-              ),
-              SrankButton(
-                width: 150,
-                text: 'Yes',
-                onPressed: () {
-                  Navigator.of(context).pop();
-                  Get.toNamed(Routes.addBusinessDetails);
-                },
-              )
-            ],
-          ),
-        if(!buttonShow)
-          SrankButton(
-            width: 200,
-            text: 'okay',
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-          )
-      ],
-    );
-  }
-
-
   SingleChildRenderObjectWidget _dailyNeeds(BuildContext context) {
     List<Category> categories = convertPopularItemsToCategories(popularItem);
     if (categories.isEmpty) {
@@ -1304,7 +1218,7 @@ class _HomeState extends State<Home> {
                 children: [
                   SranKText(
                     TxtName:
-                    "${'dailyNeeds'.tr} ${categories.length.toString()}",
+                        "${'dailyNeeds'.tr} ${categories.length.toString()}",
                     Txtsize: 14,
                     Txtfontweight: FontWeight.bold,
                   ),
@@ -1345,7 +1259,7 @@ class _HomeState extends State<Home> {
 
             // ✅ Horizontally scrollable category row
             SizedBox(
-              height: itemWidth , // box height
+              height: itemWidth, // box height
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 itemCount: 8,
@@ -1356,14 +1270,15 @@ class _HomeState extends State<Home> {
                     width: itemWidth,
                     child: InkWell(
                       onTap: () {
-                        final recomended =
-                        Provider.of<RecomendedServices>(context, listen: false);
+                        final recomended = Provider.of<RecomendedServices>(
+                            context,
+                            listen: false);
                         final subCategory =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
 
                         recomended.RecomendedListCheck(categories[index]);
-                        var list =
-                        subCategory.subCategoryFilterFun(categories[index].id);
+                        var list = subCategory
+                            .subCategoryFilterFun(categories[index].id);
 
                         if (list.isNotEmpty) {
                           Get.toNamed('/subViewAll', arguments: {
@@ -1506,9 +1421,6 @@ class _HomeState extends State<Home> {
       return Center(child: Container());
     }
 
-
-
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       child: Container(
@@ -1541,8 +1453,7 @@ class _HomeState extends State<Home> {
                           Get.toNamed(Routes.viewAll, arguments: {
                             'category':
                                 recomended, // Assuming category is a list of Category objects
-                            'message':
-                                'recentVisit'.tr, // Your string message
+                            'message': 'recentVisit'.tr, // Your string message
                           });
                         },
                         child: Row(
@@ -1617,7 +1528,8 @@ class _HomeState extends State<Home> {
                 children: [
                   SizedBox(
                       height: 200,
-                      child: Lottie.asset('assets/lottie/Animation - 1748340266077.json')),
+                      child: Lottie.asset(
+                          'assets/lottie/Animation - 1748340266077.json')),
                   goToSite(context),
                 ],
               ),

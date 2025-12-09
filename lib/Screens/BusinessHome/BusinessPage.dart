@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import '../../CustomHelperClass/CustomWidget.dart';
 import '../../CustomHelperClass/DecorationFuntion.dart';
 import '../../CustomWidget/AlertDialog.dart';
+import '../../CustomWidget/BottomSheets.dart';
 import '../../Model/Static/MenuItems.dart';
+import '../../Route/RoutesNames.dart';
+import '../../UserRepository.dart';
 import '../AccountSetting/BackEnd/AccountProvider.dart';
 import '../AccountSetting/FrontEnd/MenuGridSection.dart';
 import 'MyBusiness/Constant/ConstantSrting.dart';
@@ -16,7 +20,7 @@ class Business extends StatelessWidget {
     final userProvider = Provider.of<UserProvider>(context);
     final shouldSkip = userProvider.businessList.isEmpty;
     final hasApproved = userProvider.businessList.any(
-          (element) => element.status?.toLowerCase() == 'approved',
+      (element) => element.status?.toLowerCase() == 'approved',
     );
     List<MenuItem> filteredList;
     if (shouldSkip && buisenessList.length > 2) {
@@ -37,14 +41,15 @@ class Business extends StatelessWidget {
           style: getTextHead2(theme),
         ),
       ),
-      body:  SafeArea(
-        child:   Padding(
+      body: SafeArea(
+        child: Padding(
           padding: const EdgeInsets.all(8),
           child: MenuGridSection(
             crossAxis: 1,
             items: filteredList,
-            user: userProvider.user!, onTap: (int value) {
-              if(filteredList.length==1){
+            user: userProvider.user!,
+            onTap: (int value) {
+              if (filteredList.length == 1) {
                 showConfirmationDialog(
                   title: 'businessLocationConfirmation'.tr,
                   message: 'areYouBusinessLocation'.tr,
@@ -56,40 +61,56 @@ class Business extends StatelessWidget {
                   cancelButtonText: 'back',
                   onCancel: () {
                     Navigator.of(context).pop();
-                    showConfirmationDialog(context: context, title:'businessLocationConfirmation'.tr, message: 'pleaseMoveYouFreeBusinessListing'.tr);
+                    showConfirmationDialog(
+                        context: context,
+                        title: 'businessLocationConfirmation'.tr,
+                        message: 'pleaseMoveYouFreeBusinessListing'.tr);
                   },
                   context: context,
                 );
-              }else{
-                _businessHandle(value,context);
+              } else {
+                _businessHandle(value, context);
               }
-          },
+            },
           ),
         ),
       ),
     );
   }
+
   Future<void> _businessHandle(int index, context) async {
     switch (index) {
       case 0:
         Get.toNamed('/myBusiness');
         break;
       case 1:
-        showConfirmationDialog(
-          title: 'businessLocationConfirmation'.tr,
-          message: 'areYouBusinessLocation'.tr,
-          confirmButtonText: 'Continue',
-          onConfirm: () {
-            Navigator.of(context).pop();
-            Get.toNamed('/addBusinessDetails');
-          },
-          cancelButtonText: 'back',
-          onCancel: () {
-            Navigator.of(context).pop();
-            showConfirmationDialog(context: context, title:'businessLocationConfirmation'.tr, message: 'pleaseMoveYouFreeBusinessListing'.tr);
-          },
-          context: context,
-        );
+        if (UserRepository.getSUID() == null) {
+          Get.toNamed(Routes.login);
+          return;
+        }
+        onSheetShowContents(
+            context,
+            addBusinessInform(
+                context: context,
+                heading: 'Are you at business location?',
+                about: 'areYouBusinessLocation',
+                image: 'assets/lottie/LocationStore.json'));
+
+        // showConfirmationDialog(
+        //   title: 'businessLocationConfirmation'.tr,
+        //   message: 'areYouBusinessLocation'.tr,
+        //   confirmButtonText: 'Continue',
+        //   onConfirm: () {
+        //     Navigator.of(context).pop();
+        //     Get.toNamed('/addBusinessDetails');
+        //   },
+        //   cancelButtonText: 'back',
+        //   onCancel: () {
+        //     Navigator.of(context).pop();
+        //     showConfirmationDialog(context: context, title:'businessLocationConfirmation'.tr, message: 'pleaseMoveYouFreeBusinessListing'.tr);
+        //   },
+        //   context: context,
+        // );
         break;
       case 2:
         Get.toNamed('/businessCertificate');

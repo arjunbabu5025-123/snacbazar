@@ -2,16 +2,23 @@ import 'dart:convert';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
+import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:youtube_details/youtube_details.dart';
 import 'package:youtube_details/src/Model/channel_details_model.dart';
+import '../Comptech.dart';
+import '../Constant/AppFonts.dart';
 import '../Constant/ConstantColor.dart';
+import '../CustomWidget/BottomSheets.dart';
+import '../CustomWidget/SrankButton.dart';
 import '../CustomWidget/SrankText.dart';
 import '../HRMS/Layout/CustomLayout.dart';
 
 goToSite(BuildContext context) {
   return GestureDetector(
-    onTap: ()=>UrlHelper.openUrl(context,'https://www.srankbazaar.com'), // Open the link on tap
+    onTap: () => UrlHelper.openUrl(
+        context, 'https://www.srankbazaar.com'), // Open the link on tap
     child: RichText(
       textAlign: TextAlign.center,
       text: TextSpan(
@@ -30,7 +37,8 @@ goToSite(BuildContext context) {
             ),
             recognizer: TapGestureRecognizer()
               ..onTap = () {
-                UrlHelper.openUrl(context,'https://www.srankbazaar.com'); // corrected link & lazy call
+                UrlHelper.openUrl(context,
+                    'https://www.srankbazaar.com'); // corrected link & lazy call
               },
           ),
         ],
@@ -47,7 +55,10 @@ Widget promoCodeHeader({
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SranKText(TxtName: 'Apply Offer / Coupon',Txtsize: 14,),
+        SranKText(
+          TxtName: 'Apply Offer / Coupon',
+          Txtsize: 14,
+        ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
           decoration: BoxDecoration(
@@ -55,7 +66,6 @@ Widget promoCodeHeader({
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: Colors.green.shade800, width: 1.3),
           ),
-
           child: Row(
             children: [
               const Text(
@@ -66,9 +76,7 @@ Widget promoCodeHeader({
                   color: Colors.black87, // text visible on transparent bg
                 ),
               ),
-
               const Spacer(),
-
               InkWell(
                 borderRadius: BorderRadius.circular(8),
                 onTap: onViewAll,
@@ -79,7 +87,8 @@ Widget promoCodeHeader({
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
-                        color: Colors.green.shade800, // light blue for premium look
+                        color: Colors
+                            .green.shade800, // light blue for premium look
                       ),
                     ),
                   ],
@@ -104,16 +113,102 @@ void printCleanJson(Map<String, dynamic> jsonData) {
 
 bool showYoutubeChannel(String categoryId) {
   List<String> data = ['62', '174', '602'];
-  List<String> idList = categoryId.split(','); // "62,174,378" → ['62','174','378']
+  List<String> idList =
+      categoryId.split(','); // "62,174,378" → ['62','174','378']
   return idList.any((id) => data.contains(id));
 }
 
+Widget addBusinessInform(
+    {required BuildContext context,
+    required String heading,
+    required String about,
+    required String image,
+    bool buttonShow = true}) {
+  return Column(
+    crossAxisAlignment: CrossAxisAlignment.center,
+    children: [
+      Text(
+        heading.tr,
+        textAlign: TextAlign.center,
+        style: AppFonts.roboto(size: 28).copyWith(
+          fontWeight: FontWeight.bold,
+          color: buttonShow ? Colors.green.shade500 : Colors.red,
+        ),
+      ),
+      Row(
+        children: [
+          Expanded(
+            flex: 2,
+            child: Text(
+              about.tr,
+              style: AppFonts.firaSans(size: 16).copyWith(),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            flex: 1,
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Lottie.asset(
+                image,
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
+        ],
+      ),
+      SizedBox(
+        height: 10,
+      ),
+      if (buttonShow)
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            SrankButton(
+              width: 100,
+              text: 'No',
+              onPressed: () {
+                Navigator.of(context).pop();
+                onSheetShowContents(
+                    context,
+                    addBusinessInform(
+                        context: context,
+                        buttonShow: false,
+                        heading: 'Ohh! Sorry',
+                        about:
+                            'Please Move to Your Business Location then Continue!',
+                        image: 'assets/lottie/WalkOnStores.json'));
+              },
+              backColor: Colors.red,
+            ),
+            SrankButton(
+              width: 150,
+              text: 'Yes',
+              onPressed: () {
+                Navigator.of(context).pop();
+                Get.toNamed(Routes.addBusinessDetails);
+              },
+            )
+          ],
+        ),
+      if (!buttonShow)
+        SrankButton(
+          width: 200,
+          text: 'okay',
+          onPressed: () {
+            Navigator.of(context).pop();
+          },
+        )
+    ],
+  );
+}
+
 Widget channelDetailsCard(
-    ChannelDetailsModel model,
-    String btnText,
-    String channelId,
-    void Function(String, ChannelDetailsModel) onTap,
-    ) {
+  ChannelDetailsModel model,
+  String btnText,
+  String channelId,
+  void Function(String, ChannelDetailsModel) onTap,
+) {
   return Row(
     children: [
       // Profile Image
