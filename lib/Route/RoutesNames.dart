@@ -78,4 +78,8 @@ class Routes {
   // Refer & Rewards
   static const refer = '/refer';
   static const referRedeem = '/refer/redeem';
+
+
+  static const serverMaintenance = '/serverMaintenance';
+
 }
