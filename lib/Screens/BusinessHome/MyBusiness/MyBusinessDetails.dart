@@ -691,7 +691,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                       label: 'WhatsApp',
                                       color: Colors.teal,
                                       onTap: () => UrlHelper.whatsapp(
-                                          context, user.mobile),
+                                          context, user.mobile,message: "Hello ${user.name}, thank you for contacting ${business.businessName}. How may I assist you?"),
                                     ),
                                   ],
                                 ),

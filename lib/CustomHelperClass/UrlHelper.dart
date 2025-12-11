@@ -70,23 +70,32 @@ class UrlHelper {
     _confirmAndRun(
       context: context,
       title: "Send WhatsApp",
-      message: "Do you want to open WhatsApp ?",
+      message: "Do you want to open WhatsApp?",
       action: () async {
+        String cleaned = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
+        if (cleaned.length != 10) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Invalid phone number. Must be 10 digits.")),
+          );
+          return;
+        }
+        String finalNumber = "91$cleaned";
         Uri uri;
         if (Platform.isIOS) {
-          uri = Uri.parse("https://wa.me/$phoneNumber?text=${Uri.encodeComponent(message)}");
+          uri = Uri.parse("https://wa.me/$finalNumber?text=${Uri.encodeComponent(message)}");
         } else {
-          uri = Uri.parse("whatsapp://send?phone=$phoneNumber&text=${Uri.encodeComponent(message)}");
+          uri = Uri.parse("whatsapp://send?phone=$finalNumber&text=${Uri.encodeComponent(message)}");
         }
-
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
         } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text("Could not open WhatsApp")),
+          );
         }
       },
     );
   }
-
   /// 📧 Email
   static void email(BuildContext context, String emailAddress, {String subject = "", String body = ""}) {
     _confirmAndRun(

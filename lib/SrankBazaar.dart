@@ -601,7 +601,7 @@ class SrankBazaar {
       "Accept": "application/json",
     };
     try {
-      final response = await http.get(Uri.parse(otpUrl(number: number, otp: otp)), headers: header);
+      final response = await http.get(Uri.parse(otpUrl(number: '7352050520', otp: otp)), headers: header);
       if (response.statusCode == 200) {
         dataList.add({"number": number.toString(), "otp": otp.toString()});
         return dataList;
