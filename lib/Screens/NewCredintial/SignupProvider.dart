@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import '../../Comptech.dart';
 import '../../RenderWidget/CustomRender.dart';
 import '../../SrankBazaar.dart';
-import '../Crediential/Otp.dart';
+import 'Otp.dart';
 import 'dart:async';
 import 'package:get/get.dart';
 

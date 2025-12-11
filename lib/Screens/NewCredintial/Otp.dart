@@ -13,7 +13,7 @@ import '../../StateManagement/LoginProvider.dart';
   import 'package:srankbazaar/SrankBazaar.dart';
   import '../../StateManagement/TimerProvider.dart';
 import '../AccountSetting/BackEnd/AccountProvider.dart';
-import '../NewCredintial/SignupProvider.dart';
+import 'SignupProvider.dart';
 
   class OtpVerify extends StatefulWidget {
     final Map<String, dynamic> data;
