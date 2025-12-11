@@ -65,7 +65,7 @@ class UrlHelper {
     );
   }
 
-  /// 💬 WhatsApp Message
+  /// 💬 WhatsApp Message with Phone Number
   static void whatsapp(BuildContext context, String phoneNumber, {String message = ""}) {
     _confirmAndRun(
       context: context,
