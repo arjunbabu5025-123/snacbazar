@@ -85,7 +85,6 @@ class _SplashScreenState extends State<SplashScreen> {
             Get.offAllNamed(Routes.serverMaintenance);
           }
         } else {
-          // Agar statusCode 200 nahi hai
           Get.offAllNamed(Routes.home);
         }
       } catch (e) {

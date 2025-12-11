@@ -93,14 +93,14 @@ class AddressProvider with ChangeNotifier {
           _position!.longitude);
       // Fetch address from coordinates (if needed)
       //
-      // List<Placemark> placemarks = await placemarkFromCoordinates(
-      //   _position!.latitude,
-      //   _position!.longitude,
-      // );
-        List<Placemark> placemarks = await placemarkFromCoordinates(
-      28.58439,
-      77.3187265,
-        );
+      List<Placemark> placemarks = await placemarkFromCoordinates(
+        _position!.latitude,
+        _position!.longitude,
+      );
+      //   List<Placemark> placemarks = await placemarkFromCoordinates(
+      // 28.58439,
+      // 77.3187265,
+      //   );
       //   List<Placemark> placemarks = await placemarkFromCoordinates(
       //     25.6080144,85.0606412
       //   );

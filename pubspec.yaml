@@ -76,6 +76,7 @@ dependencies:
   flutter_map: ^8.2.2
   youtube_details: ^1.0.5
   cross_file: ^0.3.4
+  sms_autofill: ^2.4.1
 
 
 dev_dependencies:
