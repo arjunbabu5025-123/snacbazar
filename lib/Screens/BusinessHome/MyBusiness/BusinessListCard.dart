@@ -55,16 +55,19 @@ class _BusinessListCardState extends State<BusinessListCard> {
             right: 8,
             child: buildEditButton(),
           ),
-          Positioned(
-            top: 105,
-            left: 40,
-            right: 0,
-            child: showYoutubeChannel(business.businessCategoryId!)
-                ? (UserRepository.getYouTubeID() == null
-                ? buildConnectButton(context)
-                : buildSuccessBanner())
-                : const SizedBox(),
-          ),
+
+          // Positioned(
+          //   top: 105,
+          //   left: 40,
+          //   right: 0,
+          //   child: showYoutubeChannel(business.businessCategoryId!)
+          //       ? (UserRepository.getYouTubeID() == null
+          //       ? buildConnectButton(context)
+          //       : buildSuccessBanner())
+          //       : const SizedBox(),
+          // ),
+          //
+
         ],
       ),
     );
