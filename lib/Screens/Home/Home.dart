@@ -122,17 +122,6 @@ class _HomeState extends State<Home> {
     final user = userprofile.user;
     return Container(
       decoration: BoxDecoration(
-          // gradient: LinearGradient(
-          //   colors: [
-          //     Colors.green.shade300,
-          //     Colors.green.shade200,
-          //     Colors.green.shade100,
-          //     Colors.green.shade50,
-          //     Colors.green.shade50,
-          //   ],
-          //   begin: Alignment.topCenter,
-          //   end: Alignment.bottomCenter,
-          // ),
           color: Colors.white),
       child: Scaffold(
         backgroundColor: Colors.transparent,
