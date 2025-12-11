@@ -1,5 +1,9 @@
+import 'dart:convert';
+
+import 'package:api_caller/api_caller.dart';
 import 'package:app_links/app_links.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
@@ -10,10 +14,6 @@ import 'package:srankbazaar/bittudev.dart';
 import '../Database/DBHelper.dart';
 import '../Route/RoutesNames.dart';
 import '../SrankBazaar.dart';
-import 'AccountSetting/BackEnd/AccountProvider.dart';
-import '../StateManagement/AdressProvider.dart';
-import '../StateManagement/RecomendedServices.dart';
-import '../StateManagement/SplashProvider.dart';
 import '../StateManagement/StateProvider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -59,7 +59,9 @@ class _SplashScreenState extends State<SplashScreen> {
           updateProvider.checkForUpdate(playStore, AppStoreLink),
         ]);
       } catch (e) {
-        print("Error fetching initial data: $e");
+        if (kDebugMode) {
+          print("Error fetching initial data: $e");
+        }
       }
     });
   }
@@ -69,10 +71,32 @@ class _SplashScreenState extends State<SplashScreen> {
     final splashScreenState = Provider.of<SplashScreenState>(context, listen: false);
 
     if (await splashScreenState.checkLoginStatus()) {
-      Get.offAllNamed(Routes.home);
+
+      try {
+        final response = await ApiHelperBase.get(server);
+
+        if (response != null && response.statusCode == 200) {
+          final decoded = jsonDecode(response.body);
+          final savedByMe = decoded['server'] ?? true;
+
+          if (savedByMe == true) {
+            Get.offAllNamed(Routes.home);
+          } else {
+            Get.offAllNamed(Routes.serverMaintenance);
+          }
+        } else {
+          Get.offAllNamed(Routes.home);
+        }
+      } catch (e) {
+        // Agar exception aaye
+        print("Server check failed: $e");
+        Get.offAllNamed(Routes.home);
+      }
+
+
     } else {
-      final _appLinks = AppLinks();
-      final initialUri = await _appLinks.getInitialLink();
+      final appLinks = AppLinks();
+      final initialUri = await appLinks.getInitialLink();
       if (initialUri != null && initialUri.path == Routes.registration) {
         return;
       } else {

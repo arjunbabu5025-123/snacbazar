@@ -7,6 +7,7 @@ import '../Screens/ReferCoin/RedeemHistory.dart';
 import '../Screens/ReportProblemPage.dart';
 import '../Screens/Splash.dart';
 import '../Screens/YouTube/YoutubeHome.dart';
+import '../Utils.dart';
 import 'RoutesNames.dart';
 import 'package:get/get.dart';
 import '../Comptech.dart';
@@ -90,6 +91,8 @@ class AppRoutes {
     // Refer & Rewards
     GetPage(name: Routes.refer, page: () => RewardsPage()),
     GetPage(name: Routes.referRedeem, page: () => RedeemHistoryPage()),
+
+    GetPage(name: Routes.serverMaintenance, page: () => ServerMaintenancePage()),
   ];
 }
 

@@ -464,7 +464,11 @@ class SrankBazaar {
       'otp': otp,
       'message': message,
     });
-
+    print(json.encode({
+      'email': email,
+      'otp': otp,
+      'message': message,
+    }));
     final request = http.Request('POST', url)
       ..headers.addAll(headers)
       ..body = body;
@@ -472,7 +476,7 @@ class SrankBazaar {
     try {
       final response = await request.send();
       final responseBody = await response.stream.bytesToString();
-
+        print(response.statusCode);
       if (response.statusCode == 200) {
         return {
           'success': true,
@@ -597,8 +601,7 @@ class SrankBazaar {
       "Accept": "application/json",
     };
     try {
-      final response = await http
-          .get(Uri.parse(otpUrl(number: number, otp: otp)), headers: header);
+      final response = await http.get(Uri.parse(otpUrl(number: number, otp: otp)), headers: header);
       if (response.statusCode == 200) {
         dataList.add({"number": number.toString(), "otp": otp.toString()});
         return dataList;
@@ -620,7 +623,7 @@ class SrankBazaar {
             jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}),
         headers: header,
       );
-print(jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}));
+      print(jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}));
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseBody = jsonDecode(response.body);
         if (responseBody['status'] == true) {
