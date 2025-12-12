@@ -148,7 +148,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                         buildActionButton(
                           icon: Icons.share,
                           label: "Share",
-                          onTap:()=>ReferHelper.sharePoster(context, screenshotController),
+                          onTap:()=>ReferHelper.sharePoster(postersbusiness.name,context, screenshotController),
                         ),
                       ],
                     ),

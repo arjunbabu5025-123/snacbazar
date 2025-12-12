@@ -103,7 +103,7 @@ class DigitVisitingCard extends StatelessWidget {
             children: [
               // Share button
               InkWell(
-                onTap: () => ReferHelper.sharePoster(context, controller),
+                onTap: () => ReferHelper.sharePoster("My visiting card",context, controller),
                 child: _actionButton(Icons.share),
               ),
               const SizedBox(width: 8),

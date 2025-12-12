@@ -122,33 +122,34 @@ class ReferHelper {
     }
   }
 
- static Future<void> sharePoster(
+  static Future<void> sharePoster(
+      String mess,
       BuildContext context,
       ScreenshotController controller,
       ) async {
     try {
       final bytes = await controller.capture();
-      if (bytes == null) return;
-
-      final dir = await getTemporaryDirectory();
-      final path =
-          "${dir.path}/visiting_${DateTime.now().millisecondsSinceEpoch}.png";
-
-
-      RenderBox? box;
-
-      // Get safe RenderBox
-      final renderObj = context.findRenderObject();
-      if (renderObj is RenderBox) {
-        box = renderObj;
+      if (bytes == null) {
+        print("Screenshot capture failed!");
+        return;
       }
 
+      // SAVE FILE
+      final dir = await getTemporaryDirectory();
+      final path = "${dir.path}/visiting_${DateTime.now().millisecondsSinceEpoch}.png";
+      final file = File(path);
+      await file.writeAsBytes(bytes);  // <--- MOST IMPORTANT
+
+      RenderBox? box;
+      final renderObj = context.findRenderObject();
+      if (renderObj is RenderBox) box = renderObj;
+
       final params = ShareParams(
-        text: "My visiting card",
-        files: [XFile(path)],
+        text: mess,
+        files: [XFile(file.path)],
         sharePositionOrigin: box != null
             ? box.localToGlobal(Offset.zero) & box.size
-            : const Rect.fromLTWH(0, 0, 200, 200), // fallback safe
+            : const Rect.fromLTWH(0, 0, 200, 200),
       );
 
       await SharePlus.instance.share(params);
@@ -156,6 +157,7 @@ class ReferHelper {
       print("SHARE ERROR: $e");
     }
   }
+
 
 
 
