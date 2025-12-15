@@ -277,7 +277,7 @@ Widget buildServiceHeader({
   String title = 'Services',
   String subtitle = 'Add services you offer',
   String buttonText = 'Add',
-  Color themeColor = Colors.blue,
+  Color themeColor = Colors.green,
 }) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,

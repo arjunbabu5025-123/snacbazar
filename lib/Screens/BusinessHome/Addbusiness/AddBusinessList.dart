@@ -1349,6 +1349,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
               /// PRODUCTS SECTION
               /// =======================
               buildServiceHeader(
+                title: 'Products',
+                subtitle: 'Add Products you offer',
                 buttonText: provider.products.isEmpty
                     ? 'Add Product'
                     : 'Add More Products',
@@ -1435,7 +1437,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                             showCustomSnackBar("Wow!", snackMessage);
                           }
 
-                          // Cleanup & close page
+                          provider.selectedServices.clear();
+                          provider.products.clear();
                           provider.removeBusinessId();
                           Navigator.of(context).pop();
                         }
