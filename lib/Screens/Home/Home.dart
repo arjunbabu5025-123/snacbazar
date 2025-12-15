@@ -850,7 +850,7 @@ class _HomeState extends State<Home> {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Container(
         margin: const EdgeInsets.only(top: 6),
-        decoration: servicesDecoration,
+        decoration: serviceItemDecoration,
         child: Column(
           children: [
             Padding(
@@ -958,7 +958,7 @@ class _HomeState extends State<Home> {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Container(
         margin: const EdgeInsets.only(top: 6),
-        decoration: servicesDecoration,
+        decoration: serviceItemDecoration,
         child: Column(
           children: [
             Padding(
@@ -1197,7 +1197,7 @@ class _HomeState extends State<Home> {
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Container(
         margin: const EdgeInsets.only(top: 6),
-        decoration: servicesDecoration,
+        decoration: serviceItemDecoration,
         child: Column(
           children: [
             Padding(
@@ -1414,7 +1414,7 @@ class _HomeState extends State<Home> {
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       child: Container(
         margin: EdgeInsets.only(top: 6),
-        decoration: servicesDecoration,
+        decoration: serviceItemDecoration,
         child: Column(
           children: [
             Padding(

@@ -134,7 +134,7 @@ const Map<String, String> en_US = {
   "businessCard": "Business Card",
   "share": "Share",
   "download": "Download",
-  "services1": "Services Provide",
+  "services1": "Our Services",
   "submit1": "Preview & Submit",
   "product1": "Product Add",
   "edit": "Edit",

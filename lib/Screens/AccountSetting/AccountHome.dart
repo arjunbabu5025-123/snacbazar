@@ -30,7 +30,7 @@ class Account extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        gradient: linearGradient,
+        gradient: appMainVerticalGradient,
       ),
       child: SafeArea(child: user == null
           ? const Center(child: PlatformProgress(size: 30),)

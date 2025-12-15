@@ -41,7 +41,7 @@ class _UserOfferState extends State<UserOffer> {
 
     return Container(
       decoration: BoxDecoration(
-        gradient:linearGradient,
+        gradient:appMainVerticalGradient,
       ),
       child:SafeArea(
         child: Column(

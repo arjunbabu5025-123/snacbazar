@@ -38,7 +38,7 @@ class Business extends StatelessWidget {
         elevation: 0,
         title: Text(
           'My Business',
-          style: getTextHead2(theme),
+          style: subSectionTitleText(theme),
         ),
       ),
       body: SafeArea(

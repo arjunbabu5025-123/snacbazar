@@ -1,6 +1,9 @@
 import 'dart:io';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
+import '../../../CustomHelperClass/CustomWidget.dart';
+import '../../../CustomHelperClass/DecorationFuntion.dart';
+import '../../../CustomWidget/BottomSheets.dart';
 import '../../../CustomWidget/CustomDivider.dart';
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 import '../../../Model/Dynamic/BusinessImage.dart';
@@ -283,10 +286,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
         return _BusinessProfileUpload(context, provider);
       case 3:
         return _BusinessServices(context, provider);
-      case 4:
-        return _BusinessProduct(context, provider);
-      case 5:
-        return _buildSummaryStep(provider);
+      // case 4:
+      //   return _BusinessProduct(context, provider);
+      // case 5:
+      //   return _buildSummaryStep(provider);
       default:
         return Center(child: Text("Invalid Step"));
     }
@@ -1284,17 +1287,23 @@ class _AddBusinessListState extends State<AddBusinessList> {
               child: SrankButton(
                 text: 'Next',
                 onPressed: () async {
-                    progress.show();
-                    final respone = await SrankBazaar.addBusinessImageUpload(provider);
-                    if (respone?.statusCode == 200) {
-                      progress.hide();
+
+
+                  try {
+                    if (provider.selectedImages.isEmpty) {
                       provider.nextStep();
-                      provider.selectedImages.clear();
-                      showCustomSnackBar('Wow!', 'Upload Successfully!');
-                    } else {
-                      progress.hide();
-                      showCustomSnackBar("Ohh No!", 'Upload failed.', color: Colors.red.shade700);
+                      return;
                     }
+                    progress.show();
+                    final res = await SrankBazaar.addBusinessImageUpload(provider);
+
+                    if (res != null && res.statusCode == 200) {
+                      provider.nextStep();
+                    }
+                  } finally {
+                    progress.hide(); // 🔥 ONLY HERE
+                  }
+
                 },
               ),
             ),
@@ -1308,175 +1317,409 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
 
   Widget _BusinessServices(BuildContext context, UpdateFlowProvider provider) {
-    double textSize = 14;
+    final textSize = 14.0;
 
-    return SingleChildScrollView(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const SizedBox(height: 15),
-          const Text(
-            'Add Your Business Services',
-            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+    return Stack(
+      children: [
+        /// MAIN SCROLL CONTENT
+        SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              /// =======================
+              /// SERVICES SECTION
+              /// =======================
+              buildServiceHeader(
+                buttonText: provider.selectedServices.isEmpty
+                    ? 'Add Service'
+                    : 'Add More Services',
+                onTap: () => _openServiceSheet(context, provider),
+              ),
+
+              const SizedBox(height: 12),
+
+              if (provider.selectedServices.isNotEmpty)
+                _buildServiceList(provider),
+
+              const SizedBox(height: 30),
+              const Divider(thickness: 1),
+              const SizedBox(height: 25),
+
+              /// =======================
+              /// PRODUCTS SECTION
+              /// =======================
+              buildServiceHeader(
+                buttonText: provider.products.isEmpty
+                    ? 'Add Product'
+                    : 'Add More Products',
+                onTap: () => _openProductSheet(context, provider),
+              ),
+
+              const SizedBox(height: 12),
+
+              if (provider.products.isNotEmpty)
+                _buildProductList(provider),
+
+              const SizedBox(height: 40),
+            ],
           ),
-          const SizedBox(height: 15),
+        ),
 
-          // Service Input Card
-          Card(
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-            elevation: 3,
-            child: Padding(
+        /// =======================
+        /// FIXED BOTTOM BAR
+        /// =======================
+        Positioned(
+          left: 0,
+          right: 0,
+          bottom: 0,
+          child: SafeArea(
+            top: false,
+            child: Container(
               padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Row(
                 children: [
-                  SranKText(TxtName: 'Service Name*', Txtsize: textSize),
-                  const SizedBox(height: 8),
-                  FromTextField(
-                    controller: provider.businessServicesController,
-                    hintText: "Service Name",
-                    prefixIcon: FontAwesomeIcons.briefcase,
+                  Expanded(
+                    child: SrankButton(
+                      text: 'Back',
+                      onPressed: provider.previousStep,
+                      backColor: Colors.grey,
+                    ),
                   ),
-                  const SizedBox(height: 15),
-                  SranKText(TxtName: 'Service Fee*', Txtsize: textSize),
-                  const SizedBox(height: 8),
-                  FromTextField(
-                    controller: provider.businessFeeController,
-                    hintText: "Service Fee",
-                    prefixIcon: FontAwesomeIcons.tag,
-                    keyboardType: TextInputType.number,
-                  ),
-                  const SizedBox(height: 20),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(
-                        width: 140,
-                        child: SrankButton(
-                          text: 'Skip',
-                          onPressed: provider.nextStep,
-                          backColor: Colors.grey,
-                        ),
-                      ),
-                      SizedBox(
-                        width: 140,
-                        child: SrankButton(
-                          text: "Add Service",
-                          onPressed: () {
-                            String name =
-                                provider.businessServicesController.text.trim();
-                            String fee =
-                                provider.businessFeeController.text.trim();
-                            if (name.isNotEmpty) {
-                              provider.addService(
-                                  serviceName: name, serviceFee: fee);
-                              provider.businessServicesController.clear();
-                              provider.businessFeeController.clear();
-                            } else {
-                              showCustomSnackBar(
-                                  "Ohh No!", 'Please enter a service name',
-                                  color: Colors.red.shade700);
-                            }
-                          },
-                        ),
-                      ),
-                    ],
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: SrankButton(
+                      text: 'Next',
+                      onPressed: () async {
+                        if (provider.selectedServices.isEmpty) {
+                          showCustomSnackBar(
+                            "Ohh No!",
+                            'Please add at least one service',
+                            color: Colors.red,
+                          );
+                          return;
+                        }
+
+                        progress.show();
+                        final response =
+                        await SrankBazaar.addBusinessServices(provider);
+                        progress.hide();
+
+                        if (response?.statusCode == 200) {
+                          provider.nextStep();
+                          showCustomSnackBar("Wow!", "Services Added");
+                        }
+                      },
+                    ),
                   ),
                 ],
               ),
             ),
           ),
+        ),
+      ],
+    );
+  }
 
-          const SizedBox(height: 25),
 
-          // Show Added Services
-          if (provider.selectedServices.isNotEmpty) ...[
+  void _openServiceSheet(
+      BuildContext context, UpdateFlowProvider provider) {
+
+    onSheetShowContents(
+      context,
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+
+            /// Header
             const Text(
-              'Added Services',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+              'Add Service',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
-            ListView.builder(
-              padding: EdgeInsets.symmetric(vertical: 8),
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: provider.selectedServices.length,
-              itemBuilder: (context, index) {
-                final service = provider.selectedServices[index];
-                return Card(
-                  shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)),
-                  elevation: 2,
-                  child: ListTile(
-                    leading: const Icon(FontAwesomeIcons.briefcase,
-                        color: Colors.green),
-                    title: Text(
-                      service['name'] ?? '',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle:
-                        service['fee'] != null && service['fee']!.isNotEmpty
-                            ? Text('Fee: ₹${service['fee']}')
-                            : const Text('No Fee Added'),
-                    trailing: IconButton(
-                      icon: const Icon(Icons.close, color: Colors.red),
-                      onPressed: () =>
-                          provider.removeService(service['name'] ?? ''),
-                    ),
+            const SizedBox(height: 16),
+
+            /// Service Name
+            SranKText(TxtName: 'Service Name*', Txtsize: 14),
+            FromTextField(
+              controller: provider.businessServicesController,
+              hintText: "Service Name",
+              prefixIcon: FontAwesomeIcons.briefcase,
+            ),
+
+            const SizedBox(height: 14),
+
+            /// Service Fee
+            SranKText(TxtName: 'Service Fee (Optional)', Txtsize: 14),
+            FromTextField(
+              controller: provider.businessFeeController,
+              hintText: "Service Fee",
+              prefixIcon: FontAwesomeIcons.tag,
+              keyboardType: TextInputType.number,
+            ),
+
+            const SizedBox(height: 24),
+
+            /// Buttons
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton(
+                    onPressed: () => Navigator.pop(context),
+                    child: const Text('Cancel'),
                   ),
-                );
-              },
-            ),
-          ],
-
-          // Back and Next Buttons
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              SizedBox(
-                width: 150,
-                child: SrankButton(
-                  text: 'Back',
-                  onPressed: provider.previousStep,
-                  backColor: Colors.grey,
                 ),
-              ),
-              SizedBox(
-                width: 150,
-                child: SrankButton(
-                  text: 'Next',
-                  onPressed: () async {
-                    if (provider.selectedServices.isNotEmpty) {
-                      progress.show();
-                      final response =
-                          await SrankBazaar.addBusinessServices(provider);
-                      if (response!.statusCode == 200) {
-                        progress.hide();
-                        provider.nextStep();
+                const SizedBox(width: 12),
+                Expanded(
+                  child: SrankButton(
+                    text: 'Save',
+                    onPressed: () {
+                      final name = provider
+                          .businessServicesController.text
+                          .trim();
+                      final fee = provider
+                          .businessFeeController.text
+                          .trim();
+
+                      if (name.isEmpty) {
                         showCustomSnackBar(
-                          "Wow!",
-                          'Services Added.',
+                          'Ohh No!',
+                          'Service name is required',
+                          color: Colors.red,
                         );
+                        return;
                       }
-                    } else {
-                      progress.hide();
-                      showCustomSnackBar(
-                          "Ohh No!", 'Please upload at least one Services.',
-                          color: Colors.red.shade700);
-                    }
 
-                    // ?
-                  },
+                      provider.addService(
+                        serviceName: name,
+                        serviceFee: fee,
+                      );
+
+                      provider.businessServicesController.clear();
+                      provider.businessFeeController.clear();
+
+                      Navigator.pop(context);
+                    },
+                  ),
                 ),
-              ),
-            ],
-          ),
-
-          const SizedBox(height: 20),
-        ],
+              ],
+            ),
+            const SizedBox(height: 12),
+          ],
+        ),
       ),
     );
   }
+
+  void _openProductSheet(
+      BuildContext context, UpdateFlowProvider provider) {
+
+    onSheetShowContents(
+      context,
+      Padding(
+        padding: const EdgeInsets.all(16),
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+
+              const Text(
+                'Add Product',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 16),
+
+              SranKText(TxtName: 'Product Name*', Txtsize: 14),
+              FromTextField(
+                controller: provider.businessProductNameController,
+                hintText: "Product Name",
+                prefixIcon: FontAwesomeIcons.briefcase,
+              ),
+
+              const SizedBox(height: 14),
+
+              SranKText(TxtName: 'Description', Txtsize: 14),
+              FromTextField(
+                controller: provider.businessProductDescController,
+                hintText: "Description",
+                prefixIcon: FontAwesomeIcons.alignLeft,
+              ),
+
+              const SizedBox(height: 14),
+
+              SranKText(TxtName: 'Price', Txtsize: 14),
+              FromTextField(
+                controller: provider.businessProductFeeController,
+                hintText: "Price",
+                keyboardType: TextInputType.number,
+              ),
+
+              const SizedBox(height: 14),
+
+              SranKText(TxtName: 'Discount %', Txtsize: 14),
+              FromTextField(
+                controller: provider.businessProductDiscountController,
+                keyboardType: TextInputType.number, hintText: 'Discount ',
+              ),
+
+              const SizedBox(height: 14),
+
+              SranKText(TxtName: 'Product Image*', Txtsize: 14),
+              const SizedBox(height: 8),
+
+              GestureDetector(
+                onTap: () async => await _pickProductImage(context, provider),
+                child: provider.productImage == null
+                    ? Container(
+                  height: 90,
+                  width: 90,
+                  decoration: BoxDecoration(
+                    color: Colors.green.shade50,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.green),
+                  ),
+                  child: const Icon(Icons.add_a_photo,
+                      color: Colors.green),
+                )
+                    : ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.file(
+                    File(provider.productImage!.path),
+                    height: 90,
+                    width: 90,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel'),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: SrankButton(
+                      text: 'Save Product',
+                      onPressed: () {
+                        if (provider.businessProductNameController.text
+                            .trim()
+                            .isEmpty ||
+                            provider.productImage == null) {
+                          showCustomSnackBar(
+                            'Ohh No!',
+                            'Product name & image required',
+                            color: Colors.red,
+                          );
+                          return;
+                        }
+
+                        provider.addProduct(
+                          productName:
+                          provider.businessProductNameController.text,
+                          productDescription:
+                          provider.businessProductDescController.text,
+                          productPrice:
+                          provider.businessProductFeeController.text,
+                          productDiscount:
+                          provider.businessProductDiscountController.text,
+                          productImagePath:
+                          provider.productImage!.path,
+                        );
+
+                        provider.removesetProductImage();
+                        provider.businessProductNameController.clear();
+                        provider.businessProductDescController.clear();
+                        provider.businessProductFeeController.clear();
+                        provider.businessProductDiscountController.clear();
+
+                        Navigator.pop(context);
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+
+  Widget _buildServiceList(UpdateFlowProvider provider) {
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: provider.selectedServices.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 8),
+      itemBuilder: (context, index) {
+        final service = provider.selectedServices[index];
+        return Container(
+          decoration: serviceItemDecoration,
+          child: ListTile(
+            leading: const Icon(Icons.work, color: Colors.green),
+            title: Text(service['name'] ?? '',
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+            subtitle: service['fee']?.isNotEmpty == true
+                ? Text('₹${service['fee']}')
+                : const Text('No Fee'),
+            trailing: IconButton(
+              icon: const Icon(Icons.close, color: Colors.red),
+              onPressed: () =>
+                  provider.removeService(service['name'] ?? ''),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _buildProductList(UpdateFlowProvider provider) {
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: provider.products.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 8),
+      itemBuilder: (context, index) {
+        final product = provider.products[index];
+        return Container(
+          decoration: serviceItemDecoration,
+          child: ListTile(
+            leading: ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.file(
+                File(product['image']),
+                width: 45,
+                height: 45,
+                fit: BoxFit.cover,
+              ),
+            ),
+            title: Text(product['name'] ?? '',
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+            subtitle: Text(
+              '₹${product['price']}  •  ${product['discount']}% off',
+              style: const TextStyle(fontSize: 12),
+            ),
+            trailing: IconButton(
+              icon: const Icon(Icons.close, color: Colors.red),
+              onPressed: () => provider.products.removeAt(index),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
 
   Widget _BusinessProduct(BuildContext context, UpdateFlowProvider provider) {
     double textSize = 14;

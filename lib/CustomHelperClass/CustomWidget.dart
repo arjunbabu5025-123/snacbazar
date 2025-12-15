@@ -270,3 +270,70 @@ Widget channelDetailsCard(
     ],
   );
 }
+
+
+Widget buildServiceHeader({
+  required VoidCallback onTap,
+  String title = 'Services',
+  String subtitle = 'Add services you offer',
+  String buttonText = 'Add',
+  Color themeColor = Colors.blue,
+}) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 12,
+              color: Colors.grey,
+            ),
+          ),
+        ],
+      ),
+
+      InkWell(
+        borderRadius: BorderRadius.circular(30),
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(
+            horizontal: 14,
+            vertical: 8,
+          ),
+          decoration: BoxDecoration(
+            color: themeColor.withOpacity(0.12),
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Row(
+            children: [
+              Icon(
+                Icons.add,
+                size: 18,
+                color: themeColor,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                buttonText,
+                style: TextStyle(
+                  color: themeColor,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ],
+  );
+}

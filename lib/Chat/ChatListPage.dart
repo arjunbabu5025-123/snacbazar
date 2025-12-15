@@ -46,7 +46,7 @@ class _ChatlistpageState extends State<Chatlistpage> {
 
     return Container(
       decoration: BoxDecoration(
-        gradient:linearGradient,
+        gradient:appMainVerticalGradient,
       ),
       child:SafeArea(
         child: Column(

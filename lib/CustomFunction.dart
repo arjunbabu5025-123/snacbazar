@@ -161,7 +161,7 @@ Widget enquiryBusiness(BuildContext context, BusinessProfile list) {
           children: [
             Text(
               "sendEnquiryForAboveBusiness".tr,
-              style: getTextHead2(theme),
+              style: subSectionTitleText(theme),
               maxLines: 2,
             ),
             GestureDetector(
