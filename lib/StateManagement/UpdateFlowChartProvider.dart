@@ -365,6 +365,12 @@ class UpdateFlowProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void removeProduct(int index) {
+    products.removeAt(index);
+    notifyListeners();
+  }
+
+
   List<Map<String, String>> selectedServices = [];
 
   void addService({required String serviceName, required String serviceFee}) {

@@ -1803,7 +1803,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             ),
             trailing: IconButton(
               icon: const Icon(Icons.close, color: Colors.red),
-              onPressed: () => provider.products.removeAt(index),
+              onPressed: () => provider.removeProduct(index),
             ),
           ),
         );
