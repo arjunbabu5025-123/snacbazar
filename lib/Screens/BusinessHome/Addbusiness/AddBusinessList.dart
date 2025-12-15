@@ -213,16 +213,16 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: List.generate(provider.steps.length, (index) {
                           final color = index == provider.step
-                              ? Colors.blueAccent
+                              ? Colors.green.shade500
                               : (index < provider.step
-                                  ? Colors.green.shade500
+                                  ? Colors.grey.shade900
                                   : Colors.black);
                           return GestureDetector(
                             onTap: () => provider.jumpToStep(index),
                             child: Padding(
                               padding: const EdgeInsets.only(right: 20),
-                              child: Container(
-                                width: 55,
+                              child: SizedBox(
+                                width: 75,
                                 child: Column(
                                   children: [
                                     SranKText(
@@ -230,7 +230,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                       Txtfontweight: provider.step == index
                                           ? FontWeight.bold
                                           : FontWeight.normal,
-                                      Txtsize: 12,
+                                      Txtsize: 14,
                                       TxtColor: color,
                                       textAlign: TextAlign.center,
                                     ),
@@ -1388,7 +1388,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: SrankButton(
-                      text: 'Next',
+                      text: 'Submit',
                       onPressed: () async {
                         if (provider.selectedServices.isEmpty) {
                           showCustomSnackBar(
