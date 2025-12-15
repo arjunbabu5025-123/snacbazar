@@ -1317,8 +1317,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
 
   Widget _BusinessServices(BuildContext context, UpdateFlowProvider provider) {
-    final textSize = 14.0;
-
     return Stack(
       children: [
         /// MAIN SCROLL CONTENT
@@ -1423,8 +1421,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
   }
 
 
-  void _openServiceSheet(
-      BuildContext context, UpdateFlowProvider provider) {
+  void _openServiceSheet(BuildContext context, UpdateFlowProvider provider) {
 
     onSheetShowContents(
       context,
@@ -1475,7 +1472,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: SrankButton(
-                    text: 'Save',
+                    text: 'Add',
                     onPressed: () {
                       final name = provider
                           .businessServicesController.text
@@ -1514,9 +1511,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
     );
   }
 
-  void _openProductSheet(
-      BuildContext context, UpdateFlowProvider provider) {
-
+  void _openProductSheet(BuildContext context, UpdateFlowProvider provider) {
     onSheetShowContents(
       context,
       Padding(
@@ -1569,32 +1564,53 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
               SranKText(TxtName: 'Product Image*', Txtsize: 14),
               const SizedBox(height: 8),
-
-              GestureDetector(
-                onTap: () async => await _pickProductImage(context, provider),
-                child: provider.productImage == null
-                    ? Container(
-                  height: 90,
-                  width: 90,
-                  decoration: BoxDecoration(
-                    color: Colors.green.shade50,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Colors.green),
-                  ),
-                  child: const Icon(Icons.add_a_photo,
-                      color: Colors.green),
-                )
-                    : ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.file(
-                    File(provider.productImage!.path),
-                    height: 90,
-                    width: 90,
-                    fit: BoxFit.cover,
-                  ),
-                ),
+              Consumer<UpdateFlowProvider>(
+                builder: (context, provider, _) {
+                  return GestureDetector(
+                    onTap: () async => await _pickProductImage(context, provider),
+                    child: provider.productImage == null
+                        ? Container(
+                      width: 100,
+                      height: 100,
+                      decoration: BoxDecoration(
+                        color: Colors.green.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.green),
+                      ),
+                      child: const Icon(Icons.add_a_photo,
+                          color: Colors.green, size: 30),
+                    )
+                        : Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.file(
+                            File(provider.productImage!.path),
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: provider.removesetProductImage,
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                color: Colors.black54,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.close,
+                                  color: Colors.white, size: 20),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
               ),
-
               const SizedBox(height: 24),
 
               Row(
@@ -1608,7 +1624,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: SrankButton(
-                      text: 'Save Product',
+                      text: 'Add',
                       onPressed: () {
                         if (provider.businessProductNameController.text
                             .trim()
@@ -1653,6 +1669,46 @@ class _AddBusinessListState extends State<AddBusinessList> {
         ),
       ),
     );
+  }
+
+  Future<void> _pickProductImage(BuildContext context, UpdateFlowProvider provider) async {
+    try {
+      final ImagePicker picker = ImagePicker();
+      final XFile? pickedFile =
+      await picker.pickImage(source: ImageSource.gallery);
+
+      if (pickedFile != null) {
+        final CroppedFile? croppedFile = await ImageCropper().cropImage(
+          sourcePath: pickedFile.path,
+          aspectRatio: const CropAspectRatio(
+              ratioX: 1, ratioY: 1), // You can adjust to 4/3 if needed
+          uiSettings: [
+            AndroidUiSettings(
+              toolbarTitle: 'Crop Logo',
+              toolbarColor: Colors.green,
+              toolbarWidgetColor: Colors.white,
+              activeControlsWidgetColor: Colors.green,
+              initAspectRatio: CropAspectRatioPreset.original,
+              lockAspectRatio: false,
+            ),
+            IOSUiSettings(
+              title: 'Crop Logo',
+              aspectRatioLockEnabled: false,
+            ),
+          ],
+        );
+
+        if (croppedFile != null) {
+          provider.setProductImage(
+              XFile(croppedFile.path)); // Pass cropped image to provider
+        }
+      }
+    } catch (e) {
+      print('Error picking logo: $e');
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Failed to pick or crop image.')),
+      );
+    }
   }
 
 
@@ -1717,254 +1773,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
           ),
         );
       },
-    );
-  }
-
-
-  Widget _BusinessProduct(BuildContext context, UpdateFlowProvider provider) {
-    double textSize = 14;
-
-    void _clearProductForm() {
-      provider.businessProductNameController.clear();
-      provider.businessProductDescController.clear();
-      provider.businessProductFeeController.clear();
-      provider.businessProductDiscountController.clear();
-      provider.removesetProductImage();
-    }
-
-    void _showError(String message) {
-      showCustomSnackBar('Oh no!', message, color: Colors.red.shade700);
-    }
-
-    bool _validateProductFields() {
-      return provider.businessProductNameController.text.trim().isNotEmpty &&
-          provider.productImage != null;
-    }
-
-    void _addProductAndClearForm() {
-      provider.addProduct(
-        productName: provider.businessProductNameController.text.trim(),
-        productDescription: provider.businessProductDescController.text.trim(),
-        productPrice: provider.businessProductFeeController.text.trim(),
-        productDiscount: provider.businessProductDiscountController.text.trim(),
-        productImagePath: provider.productImage!.path,
-      );
-      _clearProductForm();
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SranKText(TxtName: 'Product Name', Txtsize: textSize),
-        FromTextField(
-          controller: provider.businessProductNameController,
-          hintText: "Product Name",
-          prefixIcon: FontAwesomeIcons.briefcase,
-        ),
-        const SizedBox(height: 15),
-        SranKText(TxtName: 'Enter Product Description', Txtsize: textSize),
-        FromTextField(
-          controller: provider.businessProductDescController,
-          hintText: "Enter Product Description",
-          prefixIcon: FontAwesomeIcons.tag,
-        ),
-        const SizedBox(height: 15),
-        SranKText(TxtName: 'Product Price', Txtsize: textSize),
-        FromTextField(
-          controller: provider.businessProductFeeController,
-          hintText: "Product Price",
-          prefixIcon: FontAwesomeIcons.briefcase,
-          keyboardType: TextInputType.number,
-        ),
-        const SizedBox(height: 15),
-        SranKText(TxtName: 'Enter Product Discount', Txtsize: textSize),
-        FromTextField(
-          controller: provider.businessProductDiscountController,
-          hintText: "Enter Product Discount",
-          prefixIcon: FontAwesomeIcons.tag,
-          keyboardType: TextInputType.number,
-        ),
-        const SizedBox(height: 10),
-        SranKText(TxtName: 'Product Image', Txtsize: textSize),
-        const SizedBox(height: 9),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            GestureDetector(
-              onTap: () async => await _pickProductImage(context, provider),
-              child: provider.productImage == null
-                  ? Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  color: Colors.green.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.green),
-                ),
-                child: const Icon(Icons.add_a_photo,
-                    color: Colors.green, size: 30),
-              )
-                  : Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.file(
-                      File(provider.productImage!.path),
-                      width: 100,
-                      height: 100,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Positioned(
-                    top: 0,
-                    right: 0,
-                    child: GestureDetector(
-                      onTap: provider.removesetProductImage,
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          color: Colors.black54,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.close,
-                            color: Colors.white, size: 20),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: 180,
-              child: SrankButton(
-                text: 'Add Products',
-                onPressed: () {
-                  if (_validateProductFields()) {
-                    _addProductAndClearForm();
-                  } else {
-                    _showError(
-                        'Please enter a product name and select an image');
-                  }
-                },
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        if (provider.products.isNotEmpty) ...[
-          const Text(
-            'Added Products',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-          ),
-          ListView.builder(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: provider.products.length,
-            itemBuilder: (context, index) {
-              final product = provider.products[index];
-              return Card(
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
-                elevation: 2,
-                child: ListTile(
-                  leading: product['image'] != null
-                      ? Image.file(
-                    File(product['image']),
-                    width: 40,
-                    height: 40,
-                    fit: BoxFit.cover,
-                  )
-                      : const Icon(FontAwesomeIcons.briefcase,
-                      color: Colors.green),
-                  title: Text(
-                    product['name'] ?? '',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  subtitle: Text(
-                    '${product['description']} \nPrice: ₹${product['price']} \nDiscount: ${product['discount']}%',
-                    style: const TextStyle(color: Colors.grey),
-                  ),
-                  trailing: IconButton(
-                    icon: const Icon(Icons.close, color: Colors.red),
-                    onPressed: () {
-                      provider.products.removeAt(index);
-                    },
-                  ),
-                ),
-              );
-            },
-          ),
-        ],
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(
-              width: 150,
-              child: SrankButton(
-                text: 'Back',
-                onPressed: provider.previousStep,
-                backColor: Colors.grey,
-              ),
-            ),
-            SizedBox(
-              width: 150,
-              child: SrankButton(
-                text: 'Submit',
-                onPressed: () async {
-                  if (_validateProductFields()) {
-                    _addProductAndClearForm();
-                  }
-
-                  if (provider.products.isNotEmpty) {
-                    progress.show();
-                    provider.nextStep();
-                    final response = await SrankBazaar.addBusinessProduct(provider);
-                    progress.hide();
-
-                    if (response != null && response.statusCode == 200) {
-                      showCustomSnackBar("Wow!", 'Product Saved Successfully!');
-                      provider.removeBusinessId();
-                      Navigator.of(context).pop();
-                    } else {
-                      _showError("Something went wrong. Try again!");
-                    }
-                  } else {
-                    _showError(
-                        'Please add at least one product before submitting.');
-                  }
-                },
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-      ],
-    );
-  }
-
-
-  Widget _buildSummaryStep(UpdateFlowProvider provider) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("Name: ${provider.name}"),
-        Text("Address: ${provider.address}"),
-        Text("Picture: ${provider.pictureUrl}"),
-        // Add any other fields like services/products
-        const SizedBox(height: 20),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            ElevatedButton(
-                onPressed: provider.previousStep, child: const Text("Back")),
-            ElevatedButton(
-              onPressed: () {},
-              child: const Text("Submit"),
-            ),
-          ],
-        ),
-      ],
     );
   }
 
@@ -2252,44 +2060,5 @@ class _AddBusinessListState extends State<AddBusinessList> {
     }
   }
 
-  Future<void> _pickProductImage(
-      BuildContext context, UpdateFlowProvider provider) async {
-    try {
-      final ImagePicker picker = ImagePicker();
-      final XFile? pickedFile =
-          await picker.pickImage(source: ImageSource.gallery);
 
-      if (pickedFile != null) {
-        final CroppedFile? croppedFile = await ImageCropper().cropImage(
-          sourcePath: pickedFile.path,
-          aspectRatio: const CropAspectRatio(
-              ratioX: 1, ratioY: 1), // You can adjust to 4/3 if needed
-          uiSettings: [
-            AndroidUiSettings(
-              toolbarTitle: 'Crop Logo',
-              toolbarColor: Colors.green,
-              toolbarWidgetColor: Colors.white,
-              activeControlsWidgetColor: Colors.green,
-              initAspectRatio: CropAspectRatioPreset.original,
-              lockAspectRatio: false,
-            ),
-            IOSUiSettings(
-              title: 'Crop Logo',
-              aspectRatioLockEnabled: false,
-            ),
-          ],
-        );
-
-        if (croppedFile != null) {
-          provider.setProductImage(
-              XFile(croppedFile.path)); // Pass cropped image to provider
-        }
-      }
-    } catch (e) {
-      print('Error picking logo: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to pick or crop image.')),
-      );
-    }
-  }
 }
