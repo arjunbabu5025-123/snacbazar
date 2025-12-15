@@ -1,18 +1,12 @@
 import 'dart:convert';
-
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
+  import 'package:flutter/gestures.dart';
 import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:youtube_details/youtube_details.dart';
 import 'package:youtube_details/src/Model/channel_details_model.dart';
 import '../Comptech.dart';
 import '../Constant/AppFonts.dart';
-import '../Constant/ConstantColor.dart';
 import '../CustomWidget/BottomSheets.dart';
-import '../CustomWidget/SrankButton.dart';
-import '../CustomWidget/SrankText.dart';
 import '../HRMS/Layout/CustomLayout.dart';
 
 goToSite(BuildContext context) {
@@ -73,7 +67,7 @@ Widget promoCodeHeader({
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
-                  color: Colors.black87, // text visible on transparent bg
+                  color: Colors.black87,
                 ),
               ),
               const Spacer(),
