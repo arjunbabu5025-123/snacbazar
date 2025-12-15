@@ -1389,26 +1389,58 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   Expanded(
                     child: SrankButton(
                       text: 'Submit',
-                      onPressed: () async {
-                        if (provider.selectedServices.isEmpty) {
-                          showCustomSnackBar(
-                            "Ohh No!",
-                            'Please add at least one service',
-                            color: Colors.red,
-                          );
-                          return;
+                        onPressed: () async {
+                          bool hasData = false;
+                          String snackMessage = "";
+
+                          // ======== CHECK SERVICES ========
+                          if (provider.selectedServices.isNotEmpty) {
+                            hasData = true;
+                            progress.show();
+                            final serviceResponse = await SrankBazaar.addBusinessServices(provider);
+                            progress.hide();
+
+                            if (serviceResponse?.statusCode == 200) {
+                              snackMessage = "Services Updated";
+                            } else {
+                              showCustomSnackBar("Oops!", "Failed to update services", color: Colors.red);
+                              return; // stop if services fail
+                            }
+                          }
+
+                          // ======== ADD PRODUCTS (IF ANY) ========
+                          if (provider.products.isNotEmpty) {
+                            hasData = true;
+                            progress.show();
+                            final productResponse = await SrankBazaar.addBusinessProduct(provider);
+                            progress.hide();
+
+                            if (productResponse != null && productResponse.statusCode == 200) {
+                              snackMessage = snackMessage.isEmpty
+                                  ? "Products Updated"
+                                  : "Services & Products Updated";
+                            } else {
+                              showCustomSnackBar("Oops!", "Failed to save products", color: Colors.red);
+                              return; // stop if product save fails
+                            }
+                          }
+
+                          // ======== IF BOTH EMPTY ========
+                          if (!hasData) {
+                            snackMessage = "No services or products added";
+                          }
+
+                          // ======== SHOW MESSAGE AND CLOSE PAGE ========
+                          if (snackMessage.isNotEmpty) {
+                            showCustomSnackBar("Wow!", snackMessage);
+                          }
+
+                          // Cleanup & close page
+                          provider.removeBusinessId();
+                          Navigator.of(context).pop();
                         }
 
-                        progress.show();
-                        final response =
-                        await SrankBazaar.addBusinessServices(provider);
-                        progress.hide();
 
-                        if (response?.statusCode == 200) {
-                          provider.nextStep();
-                          showCustomSnackBar("Wow!", "Services Added");
-                        }
-                      },
                     ),
                   ),
                 ],
