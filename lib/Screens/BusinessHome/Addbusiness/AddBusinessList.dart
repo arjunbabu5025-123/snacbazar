@@ -275,8 +275,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
           ),
           persistentFooterButtons: [
             backNextButtons(
-              nextText: provider.steps[provider.step+1],
-              backText:provider.step == 0? "":provider.steps[provider.step-1],
+              nextText: provider.steps[provider.step + 1],
+              backText:
+                  provider.step == 0 ? "" : provider.steps[provider.step - 1],
               backShow: provider.step != 0,
               onBack: () {
                 provider.previousStep();
@@ -1350,7 +1351,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               /// =======================
               /// SERVICES HEADER
               /// =======================
@@ -1392,15 +1392,15 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-
                             /// EDIT
                             IconButton(
-                              icon: const Icon(Icons.edit, size: 20, color: Colors.green),
+                              icon: const Icon(Icons.edit,
+                                  size: 20, color: Colors.green),
                               onPressed: () {
-                                final nameCtrl =
-                                TextEditingController(text: service.serviceName);
-                                final feeCtrl =
-                                TextEditingController(text: service.servicePrice);
+                                final nameCtrl = TextEditingController(
+                                    text: service.serviceName);
+                                final feeCtrl = TextEditingController(
+                                    text: service.servicePrice);
 
                                 onSheetShowContents(
                                   context,
@@ -1408,7 +1408,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     padding: const EdgeInsets.all(16),
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         const Text(
                                           'Update Service',
@@ -1417,16 +1418,16 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                               fontWeight: FontWeight.bold),
                                         ),
                                         const SizedBox(height: 16),
-
-                                        SranKText(TxtName: 'Service Name*', Txtsize: 14),
+                                        SranKText(
+                                            TxtName: 'Service Name*',
+                                            Txtsize: 14),
                                         FromTextField(
                                           controller: nameCtrl,
                                           hintText: "Service Name",
-                                          prefixIcon: FontAwesomeIcons.briefcase,
+                                          prefixIcon:
+                                              FontAwesomeIcons.briefcase,
                                         ),
-
                                         const SizedBox(height: 14),
-
                                         SranKText(
                                             TxtName: 'Service Fee (Optional)',
                                             Txtsize: 14),
@@ -1436,9 +1437,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                           keyboardType: TextInputType.number,
                                           prefixIcon: FontAwesomeIcons.tag,
                                         ),
-
                                         const SizedBox(height: 24),
-
                                         Row(
                                           children: [
                                             Expanded(
@@ -1451,25 +1450,33 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                             const SizedBox(width: 12),
                                             Expanded(
                                               child: SrankButton(
-                                                text: 'Update',
+                                                  text: 'Update',
                                                   onPressed: () async {
-                                                    bool success = await SrankBazaar.editBusinessService(
-                                                      serviceId: service.serviceId,
-                                                      serviceName: nameCtrl.text.trim(),
-                                                      servicePrice: feeCtrl.text.trim(),
+                                                    bool success =
+                                                        await SrankBazaar
+                                                            .editBusinessService(
+                                                      serviceId:
+                                                          service.serviceId,
+                                                      serviceName:
+                                                          nameCtrl.text.trim(),
+                                                      servicePrice:
+                                                          feeCtrl.text.trim(),
                                                     );
 
                                                     if (success) {
-
                                                       // 🔥 LIST UPDATE
-                                                      businessServ![index].serviceName = nameCtrl.text.trim();
-                                                      businessServ![index].servicePrice = feeCtrl.text.trim();
+                                                      businessServ![index]
+                                                              .serviceName =
+                                                          nameCtrl.text.trim();
+                                                      businessServ![index]
+                                                              .servicePrice =
+                                                          feeCtrl.text.trim();
                                                       setState(() {
-                                                        Get.back(result: businessServ);
+                                                        Get.back(
+                                                            result:
+                                                                businessServ);
                                                       });
                                                       // 🔥 UPDATED LIST RETURN
-
-
 
                                                       showCustomSnackBar(
                                                         'Success',
@@ -1477,9 +1484,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                         color: Colors.green,
                                                       );
                                                     }
-                                                  }
-
-                                              ),
+                                                  }),
                                             ),
                                           ],
                                         ),
@@ -1498,10 +1503,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                 UrlHelper.confirmAndRun(
                                   context: context,
                                   action: () async {
-                                    bool success = await SrankBazaar.deleteService(service.serviceId);
+                                    bool success =
+                                        await SrankBazaar.deleteService(
+                                            service.serviceId);
                                     if (success) {
                                       setState(() {
-                                        businessServ!.removeAt(index); // remove from list
+                                        businessServ!.removeAt(
+                                            index); // remove from list
                                       });
                                       showCustomSnackBar(
                                         'Success',
@@ -1516,8 +1524,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                       );
                                     }
                                   },
-                                  title: "Delete Service",                     // Dialog title
-                                  message: "Are you sure you want to delete this service?", // Dialog message
+                                  title: "Delete Service", // Dialog title
+                                  message:
+                                      "Are you sure you want to delete this service?", // Dialog message
                                 );
                               },
                             ),
@@ -1544,8 +1553,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 onTap: () => _openProductSheet(context, provider),
               ),
 
-              if (provider.products.isNotEmpty)
-                _buildProductList(provider),
+              if (provider.products.isNotEmpty) _buildProductList(provider),
 
               const SizedBox(height: 12),
 
@@ -1568,19 +1576,19 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           borderRadius: BorderRadius.circular(8),
                           child: (product.productImage ?? '').startsWith('http')
                               ? Image.network(
-                            product.productImage!,
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) =>
-                                _imagePlaceholder(),
-                          )
+                                  product.productImage!,
+                                  width: 45,
+                                  height: 45,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) =>
+                                      _imagePlaceholder(),
+                                )
                               : Image.file(
-                            File(product.productImage ?? ''),
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.cover,
-                          ),
+                                  File(product.productImage ?? ''),
+                                  width: 45,
+                                  height: 45,
+                                  fit: BoxFit.cover,
+                                ),
                         ),
                         title: Text(
                           product.productName ?? '',
@@ -1596,7 +1604,196 @@ class _AddBusinessListState extends State<AddBusinessList> {
                             IconButton(
                               icon: const Icon(Icons.edit,
                                   color: Colors.green, size: 20),
-                              onPressed: () {},
+                                onPressed: () {
+                                  TextEditingController productName =
+                                  TextEditingController(text: product.productName);
+                                  TextEditingController productDesc =
+                                  TextEditingController(text: product.productDesc);
+                                  TextEditingController productMrp =
+                                  TextEditingController(text: product.productMrp);
+                                  TextEditingController productDiscount =
+                                  TextEditingController(text: product.productDiscount);
+
+                                  File? selectedImageFile; // user-selected image
+
+                                  onSheetShowContents(
+                                    context,
+                                    StatefulBuilder(
+                                      builder: (context, setState) => Padding(
+                                        padding: const EdgeInsets.all(16),
+                                        child: SingleChildScrollView(
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            children: [
+                                              const Text(
+                                                'Update Product',
+                                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                              ),
+                                              const SizedBox(height: 16),
+                                              SranKText(TxtName: 'Product Name*', Txtsize: 14),
+                                              FromTextField(
+                                                controller: productName,
+                                                hintText: "Product Name",
+                                                prefixIcon: FontAwesomeIcons.briefcase,
+                                              ),
+                                              SranKText(TxtName: 'Description', Txtsize: 14),
+                                              FromTextField(
+                                                controller: productDesc,
+                                                hintText: "Description",
+                                                prefixIcon: FontAwesomeIcons.alignLeft,
+                                              ),
+                                              SranKText(TxtName: 'Price', Txtsize: 14),
+                                              FromTextField(
+                                                controller: productMrp,
+                                                hintText: "Price",
+                                                keyboardType: TextInputType.number,
+                                              ),
+                                              SranKText(TxtName: 'Discount %', Txtsize: 14),
+                                              FromTextField(
+                                                inputFormatters: [
+                                                  LengthLimitingTextInputFormatter(2),
+                                                  FilteringTextInputFormatter.digitsOnly,
+                                                ],
+                                                controller: productDiscount,
+                                                keyboardType: TextInputType.number,
+                                                hintText: 'Discount',
+                                              ),
+                                              SranKText(TxtName: 'Product Image*', Txtsize: 14),
+                                              SizedBox(height: 6,),
+                                              Stack(
+                                                children: [
+                                                  Container(
+                                                    width: 100,
+                                                    height: 100,
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.green.shade50,
+                                                      borderRadius: BorderRadius.circular(12),
+                                                      border: Border.all(color: Colors.green),
+                                                      image: selectedImageFile != null
+                                                          ? DecorationImage(
+                                                        image: FileImage(selectedImageFile!),
+                                                        fit: BoxFit.cover,
+                                                      )
+                                                          : product.productImage.isNotEmpty
+                                                          ? DecorationImage(
+                                                        image: NetworkImage(product.productImage),
+                                                        fit: BoxFit.cover,
+                                                      )
+                                                          : null,
+                                                    ),
+                                                    child: selectedImageFile == null && product.productImage.isEmpty
+                                                        ? const Icon(Icons.add_a_photo, color: Colors.green, size: 30)
+                                                        : null,
+                                                  ),
+
+                                                  // 🔹 Edit button on top-left corner
+                                                  Positioned(
+                                                    top: 0,
+                                                    right: 0,
+                                                    child: Material(
+                                                      color: Colors.transparent,
+                                                      child: InkWell(
+                                                        borderRadius: BorderRadius.circular(12),
+                                                        onTap: () async {
+                                                          final pickedFile = await ImagePicker()
+                                                              .pickImage(source: ImageSource.gallery, imageQuality: 70);
+                                                          if (pickedFile != null) {
+                                                            setState(() {
+                                                              selectedImageFile = File(pickedFile.path);
+                                                            });
+                                                          }
+                                                        },
+                                                        child: Container(
+                                                          padding: const EdgeInsets.all(6),
+                                                          decoration: BoxDecoration(
+                                                            color: Colors.white,
+                                                            shape: BoxShape.circle,
+                                                            border: Border.all(color: Colors.green),
+                                                          ),
+                                                          child: const Icon(
+                                                            Icons.edit,
+                                                            size: 18,
+                                                            color: Colors.green,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 24),
+                                              Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: OutlinedButton(
+                                                        onPressed: () => Navigator.pop(context),
+                                                        child: const Text('Cancel')),
+                                                  ),
+                                                  const SizedBox(width: 12),
+                                                  Expanded(
+                                                    child: SrankButton(
+                                                      text: 'Update',
+                                                      onPressed: () async {
+                                                        // bool success =
+                                                        // await SrankBazaar.editBusinessProduct(
+                                                        //   productId: product.productId,
+                                                        //   productName: productName.text.trim(),
+                                                        //   productDesc: productDesc.text.trim(),
+                                                        //   productMrp:
+                                                        //   double.tryParse(productMrp.text.trim()) ?? 0,
+                                                        //   productDiscount:
+                                                        //   double.tryParse(productDiscount.text.trim()) ??
+                                                        //       0,
+                                                        //   productDprice: ((double.tryParse(
+                                                        //       productMrp.text.trim()) ??
+                                                        //       0) *
+                                                        //       (1 -
+                                                        //           ((double.tryParse(
+                                                        //               productDiscount.text.trim()) ??
+                                                        //               0) /
+                                                        //               100))),
+                                                        //   productQuantity: product.productQuantity,
+                                                        //   productImage: selectedImageFile,
+                                                        //   imageUpdate: selectedImageFile != null ? 1 : 0,
+                                                        // );
+                                                        //
+                                                        // if (success) {
+                                                        //   // Update local product object
+                                                        //   product.productName = productName.text.trim();
+                                                        //   product.productDesc = productDesc.text.trim();
+                                                        //   product.productMrp = productMrp.text.trim();
+                                                        //   product.productDiscount = productDiscount.text.trim();
+                                                        //   if (selectedImageFile != null) {
+                                                        //     // Optional: Update URL or placeholder
+                                                        //     product.productImage =
+                                                        //         selectedImageFile!.path; // temp local
+                                                        //   }
+                                                        //
+                                                        //   setState(() {});
+                                                        //   Get.back(result: businessProducts);
+
+                                                        //   showCustomSnackBar(
+                                                        //       'Success',
+                                                        //       'Product updated successfully',
+                                                        //       color: Colors.green);
+                                                        // } else {
+                                                        //   showCustomSnackBar('Error', 'Failed to update product',
+                                                        //       color: Colors.red);
+                                                        // }
+                                                      },
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                              const SizedBox(height: 12),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }
+
                             ),
                             IconButton(
                               icon: const Icon(Icons.delete,
@@ -1605,10 +1802,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                 UrlHelper.confirmAndRun(
                                   context: context,
                                   action: () async {
-                                    bool success = await SrankBazaar.deleteProduct(product.productId);
+                                    bool success =
+                                        await SrankBazaar.deleteProduct(
+                                            product.productId);
                                     if (success) {
                                       setState(() {
-                                        businessPro!.removeAt(index); // remove from list
+                                        businessPro!.removeAt(
+                                            index); // remove from list
                                       });
                                       showCustomSnackBar(
                                         'Success',
@@ -1623,10 +1823,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                       );
                                     }
                                   },
-                                  title: "Delete Product",                     // Dialog title
-                                  message: "Are you sure you want to delete this Product?", // Dialog message
+                                  title: "Delete Product", // Dialog title
+                                  message:
+                                      "Are you sure you want to delete this Product?", // Dialog message
                                 );
-
                               },
                             ),
                           ],
@@ -1643,6 +1843,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
       ],
     );
   }
+
   Widget _imagePlaceholder() {
     return Container(
       width: 45,
@@ -1757,21 +1958,18 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 hintText: "Product Name",
                 prefixIcon: FontAwesomeIcons.briefcase,
               ),
-              const SizedBox(height: 14),
               SranKText(TxtName: 'Description', Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductDescController,
                 hintText: "Description",
                 prefixIcon: FontAwesomeIcons.alignLeft,
               ),
-              const SizedBox(height: 14),
               SranKText(TxtName: 'Price', Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductFeeController,
                 hintText: "Price",
                 keyboardType: TextInputType.number,
               ),
-              const SizedBox(height: 14),
               SranKText(TxtName: 'Discount %', Txtsize: 14),
               FromTextField(
                 inputFormatters: [
@@ -1782,9 +1980,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 keyboardType: TextInputType.number,
                 hintText: 'Discount ',
               ),
-              const SizedBox(height: 14),
               SranKText(TxtName: 'Product Image*', Txtsize: 14),
-              const SizedBox(height: 8),
               Consumer<UpdateFlowProvider>(
                 builder: (context, provider, _) {
                   return GestureDetector(

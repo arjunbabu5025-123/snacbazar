@@ -1486,7 +1486,7 @@ class SrankBazaar {
     }
   }
 
- static Future<bool> deleteService(String serviceId) async {
+  static Future<bool> deleteService(String serviceId) async {
     const String url = '${serverURL}DeleteService.php';
 
     try {
@@ -1564,13 +1564,63 @@ class SrankBazaar {
     }
   }
 
-  // static Future<void> editBusinessProduct({
-  //   required String serviceId,
-  //   required String serviceName,
-  //   required String servicePrice,
-  // }){}
-  //
+  static Future<bool> editBusinessProduct({
+    required String productId,
+    required String productName,
+    required String productDesc,
+    required double productMrp,
+    required double productDiscount,
+    required double productDprice,
+    required int productQuantity,
+    File? productImage,
+    required int imageUpdate, // 1 if image updated, 0 if not
+  }) async {
+    try {
+      final uri = Uri.parse("https://srankbazaar.com/API/EditProduct.php");
 
+      var request = http.MultipartRequest('POST', uri);
+
+      // Fields
+      request.fields['_token'] = '_ikgxWCmoLNi1V0o9MfOTx93OqVtU0WnYbftd8SXm';
+      request.fields['productID'] = productId;
+      request.fields['productName'] = productName;
+      request.fields['productDesc'] = productDesc;
+      request.fields['productMrp'] = productMrp.toString();
+      request.fields['productDiscount'] = productDiscount.toString();
+      request.fields['productDprice'] = productDprice.toString();
+      request.fields['productQuantity'] = productQuantity.toString();
+      request.fields['imageUpdate'] = imageUpdate.toString();
+
+      // Optional image upload
+      if (productImage != null && imageUpdate == 1) {
+        request.files.add(await http.MultipartFile.fromPath(
+          'productImage',
+          productImage.path,
+          contentType: MediaType('image', 'jpeg'), // or png based on file
+        ));
+      }
+
+      // Send request
+      final response = await request.send();
+      final respStr = await response.stream.bytesToString();
+
+      if (response.statusCode == 200) {
+        final jsonResp = jsonDecode(respStr);
+        if (jsonResp['status'] == "200") {
+          return true; // Success
+        } else {
+          print("Error: ${jsonResp['message']}");
+          return false;
+        }
+      } else {
+        print("Server error: ${response.statusCode}");
+        return false;
+      }
+    } catch (e) {
+      print("Exception: $e");
+      return false;
+    }
+  }
 
   static Future<bool> deleteProduct(String productId) async {
     const String url = '${serverURL}DeleteProduct.php';
@@ -1601,7 +1651,6 @@ class SrankBazaar {
       return false;
     }
   }
-
 
   static String discountPrice(String mrp, String dis) {
     try {
