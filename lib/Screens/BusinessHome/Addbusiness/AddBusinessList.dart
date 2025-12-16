@@ -19,8 +19,9 @@ import '../../../StateManagement/SelectedCategory.dart';
 import '../../../StateManagement/SubCategory.dart';
 import '../../../StateManagement/UpdateFlowChartProvider.dart';
 
-
 class AddBusinessList extends StatefulWidget {
+  const AddBusinessList({super.key});
+
   @override
   State<AddBusinessList> createState() => _AddBusinessListState();
 }
@@ -88,7 +89,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
       if (business != null) {
         provider.verifyedEmail();
         provider.businessNameController.text = business!.businessName ?? '';
-        Provider.of<AddBusinessCategory>(context, listen: false).setBusinessType(business!.businessType ?? '');
+        Provider.of<AddBusinessCategory>(context, listen: false)
+            .setBusinessType(business!.businessType ?? '');
         provider.personNameController.text = business!.contactPersonName ?? '';
         provider.businessEmailController.text = business!.email ?? '';
         provider.businessPhoneController.text = business!.mobileNumber ?? '';
@@ -174,7 +176,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
   @override
   Widget build(BuildContext context) {
-
     return Consumer<UpdateFlowProvider>(
       builder: (context, provider, _) {
         return Scaffold(
@@ -244,7 +245,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     ),
                   ),
                 ),
-            
+
                 SizedBox(
                   height: 15,
                 ),
@@ -271,9 +272,243 @@ class _AddBusinessListState extends State<AddBusinessList> {
               ],
             ),
           ),
+          persistentFooterButtons: [
+            backNextButtons(
+              backShow: provider.step != 0,
+              onBack: () {
+                provider.previousStep();
+              },
+              onNext: () async {
+                switch (provider.step) {
+                  case 0:
+                    _submitBusinessDetails(provider);
+                    break;
+                  case 1:
+                    _SubmitOpeningHours(provider);
+                    break;
+                  case 2:
+                    _SubmitUploadPhoto(provider);
+                    break;
+                  case 3:
+                    _SubmitBusinessService(provider);
+                    break;
+                  default:
+                    print("Invalid step");
+                }
+              },
+            ),
+          ],
         );
       },
     );
+  }
+
+  Future<void> _submitBusinessDetails(UpdateFlowProvider provider) async {
+    final provider = context.read<UpdateFlowProvider>();
+    final categoryProvider = context.read<CategoryProvider>();
+    final isSelectSubCategory =
+        context.read<SelectedSubCategoryProvider>().selectedSubCategories;
+    var isSelectedCategory = categoryProvider.selectedCategories;
+    final subCategoryProvider = context.read<SubCategory>();
+    bool isValid = provider.validateBusinessForm(!(business != null),
+        categoryProvider, subCategoryProvider, isSelectSubCategory, true);
+    final pay = Provider.of<PaymentModeProvider>(context, listen: false)
+        .selectedModes; // Pass the CategoryProvider here
+    Map<String, String> businessData = {
+      "businessName": provider.businessNameController.text,
+      "isSelectCategoryId":
+          isSelectedCategory.map((e) => e.id.toString()).join(','),
+      "isSelectCategoryName":
+          isSelectedCategory.map((e) => e.categoryName).join(','),
+      "isSelectSubCategoryId": isSelectSubCategory.map((e) => e.id).join(','),
+      "isSelectSubCategoryName":
+          isSelectSubCategory.map((e) => e.categoryName).join(','),
+      "businessType":
+          Provider.of<AddBusinessCategory>(context, listen: false).businessType,
+      "personName": provider.personNameController.text,
+      "phone": provider.businessPhoneController.text,
+      "whatApps": provider.businesswhatAppController.text,
+      "email": provider.businessEmailController.text,
+      "address": provider.houseNoController.text,
+      "area": provider.roadNameController.text,
+      "city": provider.cityController.text,
+      "state": provider.stateController.text,
+      "pinCode": provider.pincodeController.text,
+      "tagLine": provider.tagLineController.text,
+      "description": provider.descController.text,
+      "establish": provider.estdController.text,
+      "payments": formatModes(pay)
+    };
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final categoryProvid =
+        Provider.of<AddBusinessCategory>(context, listen: false);
+    bool isVali = categoryProvid.validateBusinessType();
+    if (isValid && pay.isNotEmpty && provider.emailVerified && isVali) {
+      progress.show();
+      String businessId =
+          provider.businessId ?? 'BU_ID${Random().nextInt(999999)}';
+      final response = await SrankBazaar.addBusinessList(
+        provider,
+        businessId,
+        businessData,
+        Provider.of<AddressProvider>(context, listen: false),
+        userProvider.user!,
+      );
+
+      final success = response != null && response.statusCode == 200;
+      if (success) {
+        if (provider.businessId == null || provider.businessId == '') {
+          await provider.setBusinessId(businessId);
+        }
+        provider.nextStep();
+        userProvider.fetchBusinessList();
+        progress.hide();
+        showCustomSnackBar("Wow ", 'Details saved successfully!');
+      }
+    } else {
+      progress.hide();
+      showCustomSnackBar('Ohh No!', 'Please FillUp Required Fields',
+          color: Colors.red.shade700);
+    }
+  }
+
+  Future<void> _SubmitOpeningHours(UpdateFlowProvider provider) async {
+    final days = [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday",
+    ];
+
+    // helper to format in HH:mm
+    String _to24h(TimeOfDay t) =>
+        '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
+
+    final flags = <String>[];
+    final openStrs = <String>[];
+    final closeStrs = <String>[];
+
+    for (var day in days) {
+      final data = provider.businessHours[day]!;
+      final isOpen = data['isOpen'] as bool;
+      final ot = data['open'] as TimeOfDay?;
+      final ct = data['close'] as TimeOfDay?;
+      flags.add(isOpen ? 'Open' : 'Close');
+      if (!isOpen || provider.timeMode == '24hours') {
+        openStrs.add('');
+        closeStrs.add('');
+      } else {
+        openStrs.add(ot != null ? _to24h(ot) : '');
+        closeStrs.add(ct != null ? _to24h(ct) : '');
+      }
+    }
+
+    final payload = <String, String>{
+      "data_o_c": provider.timeMode == '24hours' ? "1" : "0",
+      "business_id": provider.businessId!,
+      'mon_open_close_twentyfour': flags[0],
+      'tue_open_close_twenty': flags[1],
+      'wed_open_close_twenty': flags[2],
+      'thur_open_close_twenty': flags[3],
+      'fri_open_close_twenty': flags[4],
+      'sat_open_close_twenty': flags[5],
+      'sun_open_close_twenty': flags[6],
+      'mon_opentime': openStrs[0],
+      'mon_closetime': closeStrs[0],
+      'tue_opentime': openStrs[1],
+      'tue_closetime': closeStrs[1],
+      'web_opentime': openStrs[2], // fixed key
+      'wed_closetime': closeStrs[2],
+      'thur_opentime': openStrs[3],
+      'thur_closetime': closeStrs[3],
+      'fri_opentime': openStrs[4],
+      'fri_closetime': closeStrs[4],
+      'sat_opentime': openStrs[5],
+      'sat_closetime': closeStrs[5],
+      'sun_opentime': openStrs[6],
+      'sun_closetime': closeStrs[6],
+    };
+
+    final response = await SrankBazaar.addBusinessTime(payload);
+    final success = response != null && response.statusCode == 200;
+    if (success) {
+      provider.nextStep();
+      showCustomSnackBar('Wow!', 'Hours saved successfully!');
+    }
+  }
+
+  Future<void> _SubmitUploadPhoto(UpdateFlowProvider provider) async {
+    try {
+      if (provider.selectedImages.isEmpty) {
+        provider.nextStep();
+        return;
+      }
+      progress.show();
+      final res = await SrankBazaar.addBusinessImageUpload(provider);
+
+      if (res != null && res.statusCode == 200) {
+        provider.nextStep();
+      }
+    } finally {
+      progress.hide(); // 🔥 ONLY HERE
+    }
+  }
+
+  Future<void> _SubmitBusinessService(UpdateFlowProvider provider) async {
+    bool hasData = false;
+    String snackMessage = "";
+
+    // ======== CHECK SERVICES ========
+    if (provider.selectedServices.isNotEmpty) {
+      hasData = true;
+      progress.show();
+      final serviceResponse = await SrankBazaar.addBusinessServices(provider);
+      progress.hide();
+
+      if (serviceResponse?.statusCode == 200) {
+        snackMessage = "Services Updated";
+      } else {
+        showCustomSnackBar("Oops!", "Failed to update services",
+            color: Colors.red);
+        return; // stop if services fail
+      }
+    }
+
+    // ======== ADD PRODUCTS (IF ANY) ========
+    if (provider.products.isNotEmpty) {
+      hasData = true;
+      progress.show();
+      final productResponse = await SrankBazaar.addBusinessProduct(provider);
+      progress.hide();
+
+      if (productResponse != null && productResponse.statusCode == 200) {
+        snackMessage = snackMessage.isEmpty
+            ? "Products Updated"
+            : "Services & Products Updated";
+      } else {
+        showCustomSnackBar("Oops!", "Failed to save products",
+            color: Colors.red);
+        return; // stop if product save fails
+      }
+    }
+
+    // ======== IF BOTH EMPTY ========
+    if (!hasData) {
+      snackMessage = "No services or products added";
+    }
+
+    // ======== SHOW MESSAGE AND CLOSE PAGE ========
+    if (snackMessage.isNotEmpty) {
+      showCustomSnackBar("Wow!", snackMessage);
+    }
+
+    provider.selectedServices.clear();
+    provider.products.clear();
+    provider.removeBusinessId();
+    Navigator.of(context).pop();
   }
 
   Widget _buildStepContent(BuildContext context, UpdateFlowProvider provider) {
@@ -421,7 +656,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           ),
                   ],
                 ),
-
                 if (provider.emailVerificationVisible)
                   Row(
                     children: [
@@ -806,88 +1040,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     ),
             ),
             const SizedBox(height: 10),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                SrankButton(
-                  text: '     Next     ',
-                  onPressed: () async {
-                    final provider = context.read<UpdateFlowProvider>();
-                    final categoryProvider = context.read<CategoryProvider>();
-                    final isSelectSubCategory = context
-                        .read<SelectedSubCategoryProvider>()
-                        .selectedSubCategories;
-                    var isSelectedCategory = categoryProvider.selectedCategories;
-                    final subCategoryProvider = context.read<SubCategory>();
-                    bool isValid = provider.validateBusinessForm(!(business != null),categoryProvider,
-                        subCategoryProvider, isSelectSubCategory, true);
-                    final pay =
-                        Provider.of<PaymentModeProvider>(context, listen: false)
-                            .selectedModes; // Pass the CategoryProvider here
-                    Map<String, String> businessData = {
-                      "businessName": provider.businessNameController.text,
-                      "isSelectCategoryId":
-                          isSelectedCategory.map((e) => e.id.toString()).join(','),
-                      "isSelectCategoryName":
-                          isSelectedCategory.map((e) => e.categoryName).join(','),
-                      "isSelectSubCategoryId":
-                          isSelectSubCategory.map((e) => e.id).join(','),
-                      "isSelectSubCategoryName": isSelectSubCategory.map((e) => e.categoryName).join(','),
-                      "businessType": Provider.of<AddBusinessCategory>(context, listen: false).businessType,
-                      "personName": provider.personNameController.text,
-                      "phone": provider.businessPhoneController.text,
-                      "whatApps": provider.businesswhatAppController.text,
-                      "email": provider.businessEmailController.text,
-                      "address": provider.houseNoController.text,
-                      "area": provider.roadNameController.text,
-                      "city": provider.cityController.text,
-                      "state": provider.stateController.text,
-                      "pinCode": provider.pincodeController.text,
-                      "tagLine": provider.tagLineController.text,
-                      "description": provider.descController.text,
-                      "establish": provider.estdController.text,
-                      "payments": formatModes(pay)
-                    };
-                    final userProvider =
-                        Provider.of<UserProvider>(context, listen: false);
-                    final categoryProvid =
-                        Provider.of<AddBusinessCategory>(context, listen: false);
-                    bool isVali = categoryProvid.validateBusinessType();
-                    if (isValid &&
-                        pay.isNotEmpty &&
-                        provider.emailVerified && isVali) {
-                      progress.show();
-                      String businessId =
-                          provider.businessId ?? 'BU_ID${Random().nextInt(999999)}';
-                      final response = await SrankBazaar.addBusinessList(
-                        provider,
-                        businessId,
-                        businessData,
-                        Provider.of<AddressProvider>(context, listen: false),
-                        userProvider.user!,
-                      );
-
-                      final success =
-                          response != null && response.statusCode == 200;
-                      if (success) {
-                        if (provider.businessId == null ||
-                            provider.businessId == '') {
-                          await provider.setBusinessId(businessId);
-                        }
-                        provider.nextStep();
-                        userProvider.fetchBusinessList();
-                        progress.hide();
-                        showCustomSnackBar("Wow ", 'Details saved successfully!');
-                      }
-                    } else {
-                      progress.hide();
-                      showCustomSnackBar('Ohh No!', 'Please FillUp Required Fields',
-                          color: Colors.red.shade700);
-                    }
-                  },
-                ),
-              ],
-            ),
           ],
         ),
       ],
@@ -1062,106 +1214,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
             ),
           );
         }).toList(),
-
-        const SizedBox(height: 10),
-        // Navigation buttons
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(
-              width: 150,
-              child: SrankButton(
-                text: 'Back',
-                onPressed: provider.previousStep,
-                backColor: Colors.grey,
-              ),
-            ),
-            SizedBox(
-              width: 150,
-              child: SrankButton(
-                text: 'Next',
-                onPressed: () => _submitBusinessHours(context),
-              ),
-            ),
-          ],
-        ),
         const SizedBox(height: 10),
       ],
     );
   }
 
-  void _submitBusinessHours(BuildContext context) async {
-    final provider = context.read<UpdateFlowProvider>();
-    final days = [
-      "Monday",
-      "Tuesday",
-      "Wednesday",
-      "Thursday",
-      "Friday",
-      "Saturday",
-      "Sunday",
-    ];
-
-    // helper to format in HH:mm
-    String _to24h(TimeOfDay t) =>
-        '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
-
-    final flags = <String>[];
-    final openStrs = <String>[];
-    final closeStrs = <String>[];
-
-    for (var day in days) {
-      final data = provider.businessHours[day]!;
-      final isOpen = data['isOpen'] as bool;
-      final ot = data['open'] as TimeOfDay?;
-      final ct = data['close'] as TimeOfDay?;
-      flags.add(isOpen ? 'Open' : 'Close');
-      if (!isOpen || provider.timeMode == '24hours') {
-        openStrs.add('');
-        closeStrs.add('');
-      } else {
-        openStrs.add(ot != null ? _to24h(ot) : '');
-        closeStrs.add(ct != null ? _to24h(ct) : '');
-      }
-    }
-
-    final payload = <String, String>{
-      "data_o_c": provider.timeMode == '24hours' ? "1" : "0",
-      "business_id": provider.businessId!,
-      'mon_open_close_twentyfour': flags[0],
-      'tue_open_close_twenty': flags[1],
-      'wed_open_close_twenty': flags[2],
-      'thur_open_close_twenty': flags[3],
-      'fri_open_close_twenty': flags[4],
-      'sat_open_close_twenty': flags[5],
-      'sun_open_close_twenty': flags[6],
-      'mon_opentime': openStrs[0],
-      'mon_closetime': closeStrs[0],
-      'tue_opentime': openStrs[1],
-      'tue_closetime': closeStrs[1],
-      'web_opentime': openStrs[2], // fixed key
-      'wed_closetime': closeStrs[2],
-      'thur_opentime': openStrs[3],
-      'thur_closetime': closeStrs[3],
-      'fri_opentime': openStrs[4],
-      'fri_closetime': closeStrs[4],
-      'sat_opentime': openStrs[5],
-      'sat_closetime': closeStrs[5],
-      'sun_opentime': openStrs[6],
-      'sun_closetime': closeStrs[6],
-    };
-
-    final response = await SrankBazaar.addBusinessTime(payload);
-    final success = response != null && response.statusCode == 200;
-    if (success) {
-      provider.nextStep();
-      showCustomSnackBar('Wow!', 'Hours saved successfully!');
-    }
-  }
-
   Widget _BusinessProfileUpload(
       BuildContext context, UpdateFlowProvider provider) {
-
     final existingImages = businessImg ?? []; // Handle null safely
     final totalImages = existingImages.length + provider.selectedImages.length;
     final canAddMore = totalImages < 5;
@@ -1196,15 +1255,15 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   child: GestureDetector(
                     onTap: () {
                       businessImg!.remove(image);
-                     setState(() {
-                     });
+                      setState(() {});
                     },
                     child: Container(
                       decoration: const BoxDecoration(
                         color: Colors.black54,
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.close, color: Colors.white, size: 20),
+                      child: const Icon(Icons.close,
+                          color: Colors.white, size: 20),
                     ),
                   ),
                 ),
@@ -1242,7 +1301,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           color: Colors.black54,
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.close, color: Colors.white, size: 20),
+                        child: const Icon(Icons.close,
+                            color: Colors.white, size: 20),
                       ),
                     ),
                   ),
@@ -1269,52 +1329,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
         ),
 
         const SizedBox(height: 20),
-
-        // Navigation Buttons
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SizedBox(
-              width: 150,
-              child: SrankButton(
-                text: 'Back',
-                onPressed: provider.previousStep,
-                backColor: Colors.grey,
-              ),
-            ),
-            SizedBox(
-              width: 150,
-              child: SrankButton(
-                text: 'Next',
-                onPressed: () async {
-
-
-                  try {
-                    if (provider.selectedImages.isEmpty) {
-                      provider.nextStep();
-                      return;
-                    }
-                    progress.show();
-                    final res = await SrankBazaar.addBusinessImageUpload(provider);
-
-                    if (res != null && res.statusCode == 200) {
-                      provider.nextStep();
-                    }
-                  } finally {
-                    progress.hide(); // 🔥 ONLY HERE
-                  }
-
-                },
-              ),
-            ),
-          ],
-        ),
-
-        const SizedBox(height: 10),
       ],
     );
   }
-
 
   Widget _BusinessServices(BuildContext context, UpdateFlowProvider provider) {
     return Stack(
@@ -1325,7 +1342,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               /// =======================
               /// SERVICES SECTION
               /// =======================
@@ -1359,8 +1375,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
               const SizedBox(height: 12),
 
-              if (provider.products.isNotEmpty)
-                _buildProductList(provider),
+              if (provider.products.isNotEmpty) _buildProductList(provider),
 
               const SizedBox(height: 40),
             ],
@@ -1370,94 +1385,11 @@ class _AddBusinessListState extends State<AddBusinessList> {
         /// =======================
         /// FIXED BOTTOM BAR
         /// =======================
-        Positioned(
-          left: 0,
-          right: 0,
-          bottom: 0,
-          child: SafeArea(
-            top: false,
-            child: Container(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: SrankButton(
-                      text: 'Back',
-                      onPressed: provider.previousStep,
-                      backColor: Colors.grey,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: SrankButton(
-                      text: 'Submit',
-                        onPressed: () async {
-                          bool hasData = false;
-                          String snackMessage = "";
-
-                          // ======== CHECK SERVICES ========
-                          if (provider.selectedServices.isNotEmpty) {
-                            hasData = true;
-                            progress.show();
-                            final serviceResponse = await SrankBazaar.addBusinessServices(provider);
-                            progress.hide();
-
-                            if (serviceResponse?.statusCode == 200) {
-                              snackMessage = "Services Updated";
-                            } else {
-                              showCustomSnackBar("Oops!", "Failed to update services", color: Colors.red);
-                              return; // stop if services fail
-                            }
-                          }
-
-                          // ======== ADD PRODUCTS (IF ANY) ========
-                          if (provider.products.isNotEmpty) {
-                            hasData = true;
-                            progress.show();
-                            final productResponse = await SrankBazaar.addBusinessProduct(provider);
-                            progress.hide();
-
-                            if (productResponse != null && productResponse.statusCode == 200) {
-                              snackMessage = snackMessage.isEmpty
-                                  ? "Products Updated"
-                                  : "Services & Products Updated";
-                            } else {
-                              showCustomSnackBar("Oops!", "Failed to save products", color: Colors.red);
-                              return; // stop if product save fails
-                            }
-                          }
-
-                          // ======== IF BOTH EMPTY ========
-                          if (!hasData) {
-                            snackMessage = "No services or products added";
-                          }
-
-                          // ======== SHOW MESSAGE AND CLOSE PAGE ========
-                          if (snackMessage.isNotEmpty) {
-                            showCustomSnackBar("Wow!", snackMessage);
-                          }
-
-                          provider.selectedServices.clear();
-                          provider.products.clear();
-                          provider.removeBusinessId();
-                          Navigator.of(context).pop();
-                        }
-
-
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
       ],
     );
   }
 
-
   void _openServiceSheet(BuildContext context, UpdateFlowProvider provider) {
-
     onSheetShowContents(
       context,
       Padding(
@@ -1466,7 +1398,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-
             /// Header
             const Text(
               'Add Service',
@@ -1509,12 +1440,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   child: SrankButton(
                     text: 'Add',
                     onPressed: () {
-                      final name = provider
-                          .businessServicesController.text
-                          .trim();
-                      final fee = provider
-                          .businessFeeController.text
-                          .trim();
+                      final name =
+                          provider.businessServicesController.text.trim();
+                      final fee = provider.businessFeeController.text.trim();
 
                       if (name.isEmpty) {
                         showCustomSnackBar(
@@ -1555,99 +1483,90 @@ class _AddBusinessListState extends State<AddBusinessList> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               const Text(
                 'Add Product',
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
-
               SranKText(TxtName: 'Product Name*', Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductNameController,
                 hintText: "Product Name",
                 prefixIcon: FontAwesomeIcons.briefcase,
               ),
-
               const SizedBox(height: 14),
-
               SranKText(TxtName: 'Description', Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductDescController,
                 hintText: "Description",
                 prefixIcon: FontAwesomeIcons.alignLeft,
               ),
-
               const SizedBox(height: 14),
-
               SranKText(TxtName: 'Price', Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductFeeController,
                 hintText: "Price",
                 keyboardType: TextInputType.number,
               ),
-
               const SizedBox(height: 14),
-
               SranKText(TxtName: 'Discount %', Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductDiscountController,
-                keyboardType: TextInputType.number, hintText: 'Discount ',
+                keyboardType: TextInputType.number,
+                hintText: 'Discount ',
               ),
-
               const SizedBox(height: 14),
-
               SranKText(TxtName: 'Product Image*', Txtsize: 14),
               const SizedBox(height: 8),
               Consumer<UpdateFlowProvider>(
                 builder: (context, provider, _) {
                   return GestureDetector(
-                    onTap: () async => await _pickProductImage(context, provider),
+                    onTap: () async =>
+                        await _pickProductImage(context, provider),
                     child: provider.productImage == null
                         ? Container(
-                      width: 100,
-                      height: 100,
-                      decoration: BoxDecoration(
-                        color: Colors.green.shade50,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.green),
-                      ),
-                      child: const Icon(Icons.add_a_photo,
-                          color: Colors.green, size: 30),
-                    )
-                        : Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.file(
-                            File(provider.productImage!.path),
                             width: 100,
                             height: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: provider.removesetProductImage,
-                            child: Container(
-                              decoration: const BoxDecoration(
-                                color: Colors.black54,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.close,
-                                  color: Colors.white, size: 20),
+                            decoration: BoxDecoration(
+                              color: Colors.green.shade50,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.green),
                             ),
+                            child: const Icon(Icons.add_a_photo,
+                                color: Colors.green, size: 30),
+                          )
+                        : Stack(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.file(
+                                  File(provider.productImage!.path),
+                                  width: 100,
+                                  height: 100,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned(
+                                top: 0,
+                                right: 0,
+                                child: GestureDetector(
+                                  onTap: provider.removesetProductImage,
+                                  child: Container(
+                                    decoration: const BoxDecoration(
+                                      color: Colors.black54,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(Icons.close,
+                                        color: Colors.white, size: 20),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
                   );
                 },
               ),
               const SizedBox(height: 24),
-
               Row(
                 children: [
                   Expanded(
@@ -1662,8 +1581,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       text: 'Add',
                       onPressed: () {
                         if (provider.businessProductNameController.text
-                            .trim()
-                            .isEmpty ||
+                                .trim()
+                                .isEmpty ||
                             provider.productImage == null) {
                           showCustomSnackBar(
                             'Ohh No!',
@@ -1675,15 +1594,14 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
                         provider.addProduct(
                           productName:
-                          provider.businessProductNameController.text,
+                              provider.businessProductNameController.text,
                           productDescription:
-                          provider.businessProductDescController.text,
+                              provider.businessProductDescController.text,
                           productPrice:
-                          provider.businessProductFeeController.text,
+                              provider.businessProductFeeController.text,
                           productDiscount:
-                          provider.businessProductDiscountController.text,
-                          productImagePath:
-                          provider.productImage!.path,
+                              provider.businessProductDiscountController.text,
+                          productImagePath: provider.productImage!.path,
                         );
 
                         provider.removesetProductImage();
@@ -1706,11 +1624,12 @@ class _AddBusinessListState extends State<AddBusinessList> {
     );
   }
 
-  Future<void> _pickProductImage(BuildContext context, UpdateFlowProvider provider) async {
+  Future<void> _pickProductImage(
+      BuildContext context, UpdateFlowProvider provider) async {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? pickedFile =
-      await picker.pickImage(source: ImageSource.gallery);
+          await picker.pickImage(source: ImageSource.gallery);
 
       if (pickedFile != null) {
         final CroppedFile? croppedFile = await ImageCropper().cropImage(
@@ -1746,7 +1665,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
     }
   }
 
-
   Widget _buildServiceList(UpdateFlowProvider provider) {
     return ListView.separated(
       shrinkWrap: true,
@@ -1766,8 +1684,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 : const Text('No Fee'),
             trailing: IconButton(
               icon: const Icon(Icons.close, color: Colors.red),
-              onPressed: () =>
-                  provider.removeService(service['name'] ?? ''),
+              onPressed: () => provider.removeService(service['name'] ?? ''),
             ),
           ),
         );
@@ -2094,6 +2011,4 @@ class _AddBusinessListState extends State<AddBusinessList> {
       print('Error picking brochure: $e');
     }
   }
-
-
 }

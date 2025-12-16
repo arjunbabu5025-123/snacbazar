@@ -196,3 +196,64 @@ class SrankButton1 extends StatelessWidget {
     );
   }
 }
+
+Widget backNextButtons({
+  required VoidCallback onBack,
+  required VoidCallback onNext,
+  String backText = 'Back',
+  String nextText = 'Next',
+  bool backShow = true,
+  bool nextShow = true,
+  Color primaryColor = Colors.green,
+  double fontSize = 16,
+}) {
+  return Row(
+    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    children: [
+      backShow?
+      OutlinedButton.icon(
+        icon: Icon(Icons.arrow_back, size: 18, color: primaryColor),
+        label: Text(
+          backText,
+          style: TextStyle(
+            color: primaryColor,
+            fontWeight: FontWeight.w500,
+            fontSize: fontSize,
+          ),
+        ),
+        style: OutlinedButton.styleFrom(
+          backgroundColor: Colors.white,
+          side: BorderSide(color: primaryColor),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        ),
+        onPressed: onBack,
+      ):
+      SizedBox(),
+
+      // Next Button
+      nextShow?
+      ElevatedButton.icon(
+        icon: Text(
+          nextText,
+          style: const TextStyle(
+            color: Colors.white,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+        label: const Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryColor,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          elevation: 2,
+        ),
+        onPressed: onNext,
+      ):SizedBox(),
+    ],
+  );
+}
