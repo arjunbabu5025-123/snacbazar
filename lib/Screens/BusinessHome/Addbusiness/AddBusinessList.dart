@@ -1336,16 +1336,22 @@ class _AddBusinessListState extends State<AddBusinessList> {
   }
 
   Widget _BusinessServices(BuildContext context, UpdateFlowProvider provider) {
+    final services = businessServ ?? [];
+    final products = businessPro ?? [];
+
     return Stack(
       children: [
-        /// MAIN SCROLL CONTENT
+        /// =======================
+        /// MAIN CONTENT
+        /// =======================
         SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 120),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
               /// =======================
-              /// SERVICES SECTION
+              /// SERVICES HEADER
               /// =======================
               buildServiceHeader(
                 buttonText: provider.selectedServices.isEmpty
@@ -1356,59 +1362,154 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
               if (provider.selectedServices.isNotEmpty)
                 _buildServiceList(provider),
+
               const SizedBox(height: 12),
-              // Server fetch
-              if(businessServ!.isNotEmpty)
+
+              /// =======================
+              /// SERVER SERVICES
+              /// =======================
+              if (services.isNotEmpty)
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: businessServ!.length,
+                  itemCount: services.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
-                    final service = businessServ![index];
+                    final service = services[index];
+
                     return Container(
                       decoration: serviceItemDecoration,
-                      child:  ListTile(
+                      child: ListTile(
                         leading: const Icon(Icons.work, color: Colors.green),
-                        title: Text(service.serviceName ?? '',
-                            style: const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: service.servicePrice.isNotEmpty == true
+                        title: Text(
+                          service.serviceName ?? '',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
+                        subtitle: (service.servicePrice ?? '').isNotEmpty
                             ? Text('₹${service.servicePrice}')
                             : const Text('No Fee'),
                         trailing: Row(
-                          mainAxisSize: MainAxisSize.min, // Important to wrap icons tightly
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Edit Button
-                            IconButton(
-                              icon: const Icon(Icons.edit, color: Colors.green, size: 20),
-                              onPressed: () {
 
+                            /// EDIT
+                            IconButton(
+                              icon: const Icon(Icons.edit, size: 20, color: Colors.green),
+                              onPressed: () {
+                                final nameCtrl =
+                                TextEditingController(text: service.serviceName);
+                                final feeCtrl =
+                                TextEditingController(text: service.servicePrice);
+
+                                onSheetShowContents(
+                                  context,
+                                  Padding(
+                                    padding: const EdgeInsets.all(16),
+                                    child: Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        const Text(
+                                          'Update Service',
+                                          style: TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold),
+                                        ),
+                                        const SizedBox(height: 16),
+
+                                        SranKText(TxtName: 'Service Name*', Txtsize: 14),
+                                        FromTextField(
+                                          controller: nameCtrl,
+                                          hintText: "Service Name",
+                                          prefixIcon: FontAwesomeIcons.briefcase,
+                                        ),
+
+                                        const SizedBox(height: 14),
+
+                                        SranKText(
+                                            TxtName: 'Service Fee (Optional)',
+                                            Txtsize: 14),
+                                        FromTextField(
+                                          controller: feeCtrl,
+                                          hintText: "Service Fee",
+                                          keyboardType: TextInputType.number,
+                                          prefixIcon: FontAwesomeIcons.tag,
+                                        ),
+
+                                        const SizedBox(height: 24),
+
+                                        Row(
+                                          children: [
+                                            Expanded(
+                                              child: OutlinedButton(
+                                                onPressed: () =>
+                                                    Navigator.pop(context),
+                                                child: const Text('Cancel'),
+                                              ),
+                                            ),
+                                            const SizedBox(width: 12),
+                                            Expanded(
+                                              child: SrankButton(
+                                                text: 'Update',
+                                                onPressed: () async {
+                                                  bool success =
+                                                  await SrankBazaar
+                                                      .editBusinessService(
+                                                    serviceId:
+                                                    service.serviceId ?? '',
+                                                    serviceName:
+                                                    nameCtrl.text.trim(),
+                                                    servicePrice:
+                                                    feeCtrl.text.trim(),
+                                                  );
+
+                                                  if (success) {
+                                                    showCustomSnackBar(
+                                                      'Success',
+                                                      'Service updated successfully',
+                                                      color: Colors.green,
+                                                    );
+                                                    Navigator.pop(context);
+                                                  } else {
+                                                    showCustomSnackBar(
+                                                      'Failed',
+                                                      'Something went wrong',
+                                                      color: Colors.red,
+                                                    );
+                                                  }
+                                                },
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                );
                               },
-                              tooltip: 'Edit',
                             ),
-                            // Delete Button
-                            IconButton(
-                              icon: const Icon(Icons.delete, color: Colors.red, size: 20),
-                              onPressed: () {
 
+                            /// DELETE
+                            IconButton(
+                              icon: const Icon(Icons.delete,
+                                  size: 20, color: Colors.red),
+                              onPressed: () {
+                                // TODO: delete API
                               },
-                              tooltip: 'Delete',
                             ),
                           ],
                         ),
-
                       ),
                     );
                   },
                 ),
 
-
               const SizedBox(height: 30),
-              const Divider(thickness: 1),
+              const Divider(),
               const SizedBox(height: 25),
 
               /// =======================
-              /// PRODUCTS SECTION
+              /// PRODUCTS HEADER
               /// =======================
               buildServiceHeader(
                 title: 'Products',
@@ -1419,73 +1520,64 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 onTap: () => _openProductSheet(context, provider),
               ),
 
-             
-
               if (provider.products.isNotEmpty)
                 _buildProductList(provider),
 
               const SizedBox(height: 12),
-              // Server fetch
-              if(businessPro!.isNotEmpty)
+
+              /// =======================
+              /// SERVER PRODUCTS
+              /// =======================
+              if (products.isNotEmpty)
                 ListView.separated(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount: businessPro!.length,
+                  itemCount: products.length,
                   separatorBuilder: (_, __) => const SizedBox(height: 8),
                   itemBuilder: (context, index) {
-                    final product = businessPro![index];
+                    final product = products[index];
+
                     return Container(
                       decoration: serviceItemDecoration,
                       child: ListTile(
                         leading: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: product.productImage.startsWith('http')
+                          child: (product.productImage ?? '').startsWith('http')
                               ? Image.network(
-                            product.productImage,
+                            product.productImage!,
                             width: 45,
                             height: 45,
                             fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Container(
-                                width: 45,
-                                height: 45,
-                                color: Colors.grey.shade200,
-                                child: const Icon(Icons.broken_image, color: Colors.grey),
-                              );
-                            },
+                            errorBuilder: (_, __, ___) =>
+                                _imagePlaceholder(),
                           )
                               : Image.file(
-                            File(product.productImage),
+                            File(product.productImage ?? ''),
                             width: 45,
                             height: 45,
                             fit: BoxFit.cover,
                           ),
                         ),
-
-                        title: Text(product.productName?? '',
-                            style: const TextStyle(fontWeight: FontWeight.w600)),
+                        title: Text(
+                          product.productName ?? '',
+                          style: const TextStyle(fontWeight: FontWeight.w600),
+                        ),
                         subtitle: Text(
-                          '₹${product.productMrp}  •  ${product.productDesc}% off',
+                          '₹${product.productMrp ?? ''}',
                           style: const TextStyle(fontSize: 12),
                         ),
                         trailing: Row(
-                          mainAxisSize: MainAxisSize.min, // Important to wrap icons tightly
+                          mainAxisSize: MainAxisSize.min,
                           children: [
-                            // Edit Button
                             IconButton(
-                              icon: const Icon(Icons.edit, color: Colors.green, size: 20),
-                              onPressed: () {
-
-                              },
-                              tooltip: 'Edit',
+                              icon: const Icon(Icons.edit,
+                                  color: Colors.green, size: 20),
+                              onPressed: () {},
                             ),
-                            // Delete Button
                             IconButton(
-                              icon: const Icon(Icons.delete, color: Colors.red, size: 20),
-                              onPressed: () {
-
-                              },
-                              tooltip: 'Delete',
+                              icon: const Icon(Icons.delete,
+                                  color: Colors.red, size: 20),
+                              onPressed: () {},
                             ),
                           ],
                         ),
@@ -1493,17 +1585,20 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     );
                   },
                 ),
-              
 
               const SizedBox(height: 40),
             ],
           ),
         ),
-
-        /// =======================
-        /// FIXED BOTTOM BAR
-        /// =======================
       ],
+    );
+  }
+  Widget _imagePlaceholder() {
+    return Container(
+      width: 45,
+      height: 45,
+      color: Colors.grey.shade200,
+      child: const Icon(Icons.image, color: Colors.grey),
     );
   }
 

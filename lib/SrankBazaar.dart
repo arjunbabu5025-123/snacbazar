@@ -36,7 +36,6 @@ import 'package:flutter/widgets.dart';
 class SrankBazaar {
   final header = {"Content-Type": "application/x-www-form-urlencoded"};
 
-
   static Future<Uint8List> getBytesFromUrl(String imageUrl,
       {int width = 100}) async {
     final response = await http.get(Uri.parse(imageUrl));
@@ -300,9 +299,9 @@ class SrankBazaar {
 
   static Future<http.Response?> editProfile({
     UserProfileUpdate? updatedProfile, // optional profile data
-    List<int>? profilePictureBytes,    // optional image
-    String? fcmToken,                  // optional FCM token
-    String? verifyEmail,               // ✅ optional email verification flag or code
+    List<int>? profilePictureBytes, // optional image
+    String? fcmToken, // optional FCM token
+    String? verifyEmail, // ✅ optional email verification flag or code
   }) async {
     try {
       final userId = UserRepository.getSUID();
@@ -324,7 +323,8 @@ class SrankBazaar {
         fields['fcm'] = fcmToken!;
       }
 
-      if (verifyEmail?.isNotEmpty == true && !fields.containsKey('verifyemail')) {
+      if (verifyEmail?.isNotEmpty == true &&
+          !fields.containsKey('verifyemail')) {
         fields['verifyemail'] = verifyEmail!;
       }
 
@@ -345,7 +345,6 @@ class SrankBazaar {
       final response = await request.send();
 
       if (response.statusCode == 200) {
-
         return await http.Response.fromStream(response);
       } else {
         debugPrint("❌ Server responded with status: ${response.statusCode}");
@@ -358,7 +357,6 @@ class SrankBazaar {
       return null;
     }
   }
-
 
   static Future<void> savePayment({
     required String adsetId,
@@ -423,13 +421,17 @@ class SrankBazaar {
     } catch (e) {}
   }
 
-
-  static Future<http.Response?> emailVerificationLink(id, email,) async {
+  static Future<http.Response?> emailVerificationLink(
+    id,
+    email,
+  ) async {
     Map<String, String> header = {
       "Content-Type": "application/x-www-form-urlencoded"
     };
     try {
-      final response = await http.post(Uri.parse('https://srankbazaar.com/api/email/verification-notification'),
+      final response = await http.post(
+          Uri.parse(
+              'https://srankbazaar.com/api/email/verification-notification'),
           body: jsonEncode(<String, String>{
             "id": id,
             "email": email,
@@ -444,7 +446,6 @@ class SrankBazaar {
       return null;
     }
   }
-
 
   static Future<Map<String, dynamic>> verifyEmailOtp({
     required String email,
@@ -476,7 +477,7 @@ class SrankBazaar {
     try {
       final response = await request.send();
       final responseBody = await response.stream.bytesToString();
-        print(response.statusCode);
+      print(response.statusCode);
       if (response.statusCode == 200) {
         return {
           'success': true,
@@ -601,7 +602,8 @@ class SrankBazaar {
       "Accept": "application/json",
     };
     try {
-      final response = await http.get(Uri.parse(otpUrl(number: number, otp: otp)), headers: header);
+      final response = await http
+          .get(Uri.parse(otpUrl(number: number, otp: otp)), headers: header);
       if (response.statusCode == 200) {
         dataList.add({"number": number.toString(), "otp": otp.toString()});
         return dataList;
@@ -999,10 +1001,10 @@ class SrankBazaar {
           "srank_id": user?.srankId,
         }),
       );
-    print(jsonEncode({
-          "id": id,
-          "srank_id": user?.srankId,
-        }));
+      print(jsonEncode({
+        "id": id,
+        "srank_id": user?.srankId,
+      }));
       if (response.statusCode == 200) {
         final jsonData = jsonDecode(response.body);
         return PosterResponse.fromJson(jsonData);
@@ -1444,6 +1446,46 @@ class SrankBazaar {
     return null;
   }
 
+  static Future<bool> editBusinessService({
+    required String serviceId,
+    required String serviceName,
+    required String servicePrice,
+  }) async {
+    try {
+      final uri = Uri.parse('${serverURL}EditBusinessService.php');
+
+      final request = http.MultipartRequest('POST', uri);
+
+      // ✅ form-data fields
+      request.fields['_token'] = 'ikgxWCmoLNi1V0o9MfOTx93OqVtU0WnYbftd8SXm';
+      request.fields['serviceID'] = serviceId;
+      request.fields['serviceName'] = serviceName;
+      request.fields['service_price'] = servicePrice;
+
+      // ✅ send request
+      final streamedResponse = await request.send();
+      final response = await http.Response.fromStream(streamedResponse);
+
+      if (response.statusCode == 200) {
+        debugPrint('Response: ${response.body}');
+        final data = json.decode(response.body);
+
+        // 🔁 adjust according to API response
+        if (data['status'] == "200" || data['message'] == 'updated') {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        debugPrint('HTTP Error: ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      debugPrint('Edit Service Error: $e');
+      return false;
+    }
+  }
+
   static Future<http.Response?> addBusinessProduct(
       UpdateFlowProvider file) async {
     try {
@@ -1759,7 +1801,6 @@ class SrankBazaar {
   }
 
   static Future<http.Response?> jobEdit(JobModelHire job) async {
-
     try {
       Map<String, String> header = {"Content-Type": "application/json"};
 
