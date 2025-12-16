@@ -839,7 +839,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             ),
             Row(
               children: [
-                Container(
+                SizedBox(
                   width: MediaQuery.of(context).size.width / 2 - 25,
                   child: Column(
                     children: [
@@ -1215,7 +1215,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               ],
             ),
           );
-        }).toList(),
+        }),
         const SizedBox(height: 10),
       ],
     );
@@ -1310,7 +1310,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   ),
                 ],
               );
-            }).toList(),
+            }),
 
             // Add Image Button
             if (canAddMore)
@@ -1513,6 +1513,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
               const SizedBox(height: 14),
               SranKText(TxtName: 'Discount %', Txtsize: 14),
               FromTextField(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(2),
+                  FilteringTextInputFormatter.digitsOnly,
+                ],
                 controller: provider.businessProductDiscountController,
                 keyboardType: TextInputType.number,
                 hintText: 'Discount ',
