@@ -1,7 +1,6 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
 
-
 class CoinsBalanceCard extends StatelessWidget {
   final String coins; // 👈 add this
 
@@ -9,8 +8,6 @@ class CoinsBalanceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-
     return Padding(
       padding: const EdgeInsets.all(16),
       child: ClipRRect(
@@ -73,12 +70,12 @@ class CoinsBalanceCard extends StatelessWidget {
                           color: Colors.white,
                         ),
                       ),
-
                     ],
                   ),
                 ),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   decoration: BoxDecoration(
                     gradient: const LinearGradient(
                       colors: [Colors.amber, Colors.orange],
@@ -103,7 +100,6 @@ class CoinsBalanceCard extends StatelessWidget {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),

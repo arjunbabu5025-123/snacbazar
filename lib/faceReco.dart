@@ -6,11 +6,6 @@ import 'package:camera/camera.dart';
 import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
-
-
-
-
-
 class FirstPage extends StatefulWidget {
   @override
   State<FirstPage> createState() => _FirstPageState();
@@ -63,10 +58,6 @@ class _FirstPageState extends State<FirstPage> {
   }
 }
 
-
-
-
-
 class FaceRecognitionScreen extends StatefulWidget {
   final String text;
 
@@ -100,7 +91,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
     try {
       await _checkCameraPermission();
       final cameras = await availableCameras();
-      final front = cameras.firstWhere((cam) => cam.lensDirection == CameraLensDirection.front);
+      final front = cameras
+          .firstWhere((cam) => cam.lensDirection == CameraLensDirection.front);
       _controller = CameraController(front, ResolutionPreset.medium);
       await _controller!.initialize();
       setState(() {});
@@ -203,7 +195,8 @@ class _FaceRecognitionScreenState extends State<FaceRecognitionScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("Name: ${_employeeData!['name']}", style: TextStyle(fontSize: 20)),
+              Text("Name: ${_employeeData!['name']}",
+                  style: TextStyle(fontSize: 20)),
               Text("ID: ${_employeeData!['employee_id']}"),
               Text("Position: ${_employeeData!['position']}"),
               Text("Department: ${_employeeData!['department']}"),

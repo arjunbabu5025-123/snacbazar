@@ -24,7 +24,11 @@ PreferredSizeWidget buildChatAppBar({
           child: Icon(Icons.person, color: Colors.white),
         ),
         const SizedBox(width: 8),
-        SranKText(TxtName: userName,textlength: 20,Txtsize: 14,)
+        SranKText(
+          TxtName: userName,
+          textlength: 20,
+          Txtsize: 14,
+        )
       ],
     ),
     actions: [

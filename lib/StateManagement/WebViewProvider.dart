@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_wkwebview/webview_flutter_wkwebview.dart';
+
 class WebViewProvider extends ChangeNotifier {
   late WebViewController controller;
   bool isLoading = true;
@@ -37,8 +38,6 @@ class WebViewProvider extends ChangeNotifier {
   }
 }
 
-
-
 class WebViewProviderHtml extends ChangeNotifier {
   WebViewController? controller;
   bool isLoading = true;
@@ -46,7 +45,7 @@ class WebViewProviderHtml extends ChangeNotifier {
 
   Future<void> initPrivacyPolicyWebView(String url) async {
     final PlatformWebViewControllerCreationParams params =
-    const PlatformWebViewControllerCreationParams();
+        const PlatformWebViewControllerCreationParams();
 
     controller = WebViewController.fromPlatformCreationParams(params)
       ..setJavaScriptMode(JavaScriptMode.unrestricted)
@@ -58,7 +57,8 @@ class WebViewProviderHtml extends ChangeNotifier {
           },
           onPageFinished: (_) async {
             isLoading = false;
-            currentUrl = await controller?.currentUrl(); // ✅ Capture current URL
+            currentUrl =
+                await controller?.currentUrl(); // ✅ Capture current URL
             notifyListeners();
           },
         ),

@@ -56,9 +56,9 @@ class UserProfileUpdate {
     if (address != null) map["address"] = address!;
     if (occupation != null) map["occupation"] = occupation!;
     if (fcm != null && fcm.isNotEmpty) map["fcm"] = fcm;
-    if (verifyEmail != null && verifyEmail.isNotEmpty) map["verifyemail"] = verifyEmail;
+    if (verifyEmail != null && verifyEmail.isNotEmpty)
+      map["verifyemail"] = verifyEmail;
 
     return map;
   }
 }
-

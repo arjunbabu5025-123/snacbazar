@@ -8,7 +8,6 @@ import '../../../SrankBazaar.dart';
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 import '../BackEnd/ReferHelper.dart';
 
-
 class AdBannerCard extends StatelessWidget {
   final int coins;
   final String description;
@@ -57,21 +56,27 @@ class AdBannerCard extends StatelessWidget {
             onPressed: () {
               final userPoints = int.tryParse(user.referPoints) ?? 0;
               if (userPoints >= coins) {
-                SrankBazaar.redeemPoints(user.srankId, ReferHelper.purposeBanner(coins)).then((response){
+                SrankBazaar.redeemPoints(
+                        user.srankId, ReferHelper.purposeBanner(coins))
+                    .then((response) {
                   if (response!.statusCode == 200) {
                     final data = jsonDecode(response.body);
-                    if(data['status']){
+                    if (data['status']) {
                       showConfirmationDialog(
                         context: context,
                         title: '🎉${data['message']}',
-                        message: 'You have successfully redeemed $coins coins for $description.',
+                        message:
+                            'You have successfully redeemed $coins coins for $description.',
                       );
-                      context.read<UserProvider>().fetchUserData(localUpdate: true);
-                    }else{
+                      context
+                          .read<UserProvider>()
+                          .fetchUserData(localUpdate: true);
+                    } else {
                       showConfirmationDialog(
                         context: context,
                         title: '⚠️ ${data['message']}',
-                        message: 'You need $coins coins to redeem $description.',
+                        message:
+                            'You need $coins coins to redeem $description.',
                       );
                     }
                   }
@@ -83,7 +88,6 @@ class AdBannerCard extends StatelessWidget {
                   message: 'You need $coins coins to redeem $description.',
                 );
               }
-
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,

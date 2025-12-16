@@ -18,7 +18,9 @@ class RegistrationMiddleware extends GetMiddleware {
     if (route != null) {
       final uri = Uri.parse(route);
       final referCode = uri.queryParameters['refer_code'];
-      if (uri.path == "/registration" && referCode != null && referCode.isNotEmpty) {
+      if (uri.path == "/registration" &&
+          referCode != null &&
+          referCode.isNotEmpty) {
         return RouteSettings(
           name: uri.path,
           arguments: {'refer_code': referCode},

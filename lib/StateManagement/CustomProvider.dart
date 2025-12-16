@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+
 class CustomProvider extends ChangeNotifier {
   bool _data = false;
 
@@ -17,6 +18,7 @@ class CustomProvider extends ChangeNotifier {
     _showDate = !_showDate;
     notifyListeners();
   }
+
   bool _showPaymetMode = false;
 
   bool get showPaymetMode => _showPaymetMode;
@@ -26,14 +28,12 @@ class CustomProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   void resetAll() {
     _data = false;
     _showDate = false;
     _showPaymetMode = false;
     notifyListeners();
   }
-
 }
 
 class CarouselProvider with ChangeNotifier {
@@ -90,8 +90,4 @@ class CarouselProvider with ChangeNotifier {
     _currentServicesIndex = index;
     notifyListeners();
   }
-
-
 }
-
-

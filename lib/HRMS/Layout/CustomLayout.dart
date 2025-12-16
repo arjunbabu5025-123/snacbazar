@@ -7,7 +7,8 @@ Widget ModerContainer({
   Color? txtColor,
   VoidCallback? onTap,
 }) {
-  return Material( // ← Material added here
+  return Material(
+    // ← Material added here
     color: Colors.transparent,
     borderRadius: BorderRadius.circular(10),
     child: InkWell(
@@ -32,21 +33,22 @@ Widget ModerContainer({
   );
 }
 
-
-Widget CustomConatinerBorder(Widget wigit){
+Widget CustomConatinerBorder(Widget wigit) {
   return Container(
-    margin: EdgeInsets.symmetric(horizontal: 10,vertical: 6),
+    margin: EdgeInsets.symmetric(horizontal: 10, vertical: 6),
     decoration: BoxDecoration(
       border: Border.all(
         color: Colors.grey, // Border color
-        width: 1.0,         // Border width
+        width: 1.0, // Border width
       ),
       borderRadius: BorderRadius.circular(8), // Optional: Rounded corners
-    ),child: wigit,
+    ),
+    child: wigit,
   );
 }
 
-void showUpdateSnackBar(BuildContext context, String message, {String? imageUrl}) {
+void showUpdateSnackBar(BuildContext context, String message,
+    {String? imageUrl}) {
   final overlay = Overlay.of(context);
   final animationController = AnimationController(
     vsync: Navigator.of(context),
@@ -108,12 +110,14 @@ void showUpdateSnackBar(BuildContext context, String message, {String? imageUrl}
                       SizedBox(
                         width: 80,
                         height: double.infinity,
-                        child: Lottie.asset('assets/lottie/Animation - 1748585558701.json'),
+                        child: Lottie.asset(
+                            'assets/lottie/Animation - 1748585558701.json'),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8.0, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 8.0, vertical: 12),
                           child: Text(
                             message,
                             style: const TextStyle(

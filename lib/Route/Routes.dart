@@ -11,6 +11,7 @@ import '../Utils.dart';
 import 'RoutesNames.dart';
 import 'package:get/get.dart';
 import '../Comptech.dart';
+
 class AppRoutes {
   static final routes = [
     // Authentication
@@ -21,7 +22,10 @@ class AppRoutes {
     // Main
 
     GetPage(name: Routes.login, page: () => SignIn()),
-    GetPage(name: Routes.registration, page: () => SignUp(),middlewares: [RegistrationMiddleware()]),
+    GetPage(
+        name: Routes.registration,
+        page: () => SignUp(),
+        middlewares: [RegistrationMiddleware()]),
 
     GetPage(name: Routes.home, page: () => MainPage()),
     GetPage(name: Routes.account, page: () => Account()),
@@ -29,7 +33,8 @@ class AppRoutes {
 
     // Static Pages
     GetPage(name: Routes.condition, page: () => const Terms_Conditions()),
-    GetPage(name: Routes.refund, page: () => const CancellationRefundPolicyPage()),
+    GetPage(
+        name: Routes.refund, page: () => const CancellationRefundPolicyPage()),
     GetPage(name: Routes.appSettings, page: () => const AppSettings()),
 
     // Location & Search
@@ -43,10 +48,15 @@ class AppRoutes {
     // Business
     GetPage(name: Routes.addBusinessDetails, page: () => AddBusinessDetails()),
     GetPage(name: Routes.addBusinessList, page: () => AddBusinessList()),
-    GetPage(name: Routes.myBusinessDetails, page: () => const MyBusinessDetails()),
-    GetPage(name: Routes.showBusinessDetails, page: () => const ShowBusinessDetails()),
+    GetPage(
+        name: Routes.myBusinessDetails, page: () => const MyBusinessDetails()),
+    GetPage(
+        name: Routes.showBusinessDetails,
+        page: () => const ShowBusinessDetails()),
     GetPage(name: Routes.businessCardScreen, page: () => BusinessCardScreen()),
-    GetPage(name: Routes.businessCertificate, page: () => const BusinessCertificate()),
+    GetPage(
+        name: Routes.businessCertificate,
+        page: () => const BusinessCertificate()),
     GetPage(name: Routes.business, page: () => Business()),
     GetPage(name: Routes.myBusiness, page: () => const MyBusiness()),
     GetPage(name: Routes.youTube, page: () => const Youtubehome()),
@@ -54,12 +64,15 @@ class AppRoutes {
     GetPage(name: Routes.pdfView, page: () => const PdfViewerScreen()),
     // Digital Posters
     GetPage(name: Routes.digitalPoster, page: () => const DigitalPoster()),
-    GetPage(name: Routes.digitalPosterList, page: () => const DigitalPosterList()),
-    GetPage(name: Routes.digitalPosterPreview, page: () => DigitalPosterPreview()),
+    GetPage(
+        name: Routes.digitalPosterList, page: () => const DigitalPosterList()),
+    GetPage(
+        name: Routes.digitalPosterPreview, page: () => DigitalPosterPreview()),
     GetPage(name: Routes.digitVisitingCard, page: () => DigitVisitingCard()),
 
     // HRMS
-    GetPage(name: Routes.humanResource, page: () => const HumanResourceMainPage()),
+    GetPage(
+        name: Routes.humanResource, page: () => const HumanResourceMainPage()),
     GetPage(name: Routes.hrmsBusinessAdd, page: () => const HRMSBusinessAdd()),
     GetPage(name: Routes.showJobDetails, page: () => Showjobdetails()),
     GetPage(name: Routes.hrmsSearch, page: () => Hrmssearchpage()),
@@ -73,13 +86,16 @@ class AppRoutes {
     GetPage(name: Routes.jobHiring, page: () => Jobhiring()),
     GetPage(name: Routes.jobHiringAdd, page: () => Jobhiringadd()),
     GetPage(name: Routes.jobHiringDetails, page: () => JobDetailPage()),
-    GetPage(name: Routes.jobHiringAppliedStatus, page: () => Jobhiringappliedstatus()),
+    GetPage(
+        name: Routes.jobHiringAppliedStatus,
+        page: () => Jobhiringappliedstatus()),
 
     // Adsets
     GetPage(name: Routes.adsetHome, page: () => Adsethomepage()),
     GetPage(name: Routes.adsetUpload, page: () => const AdsetUploadPage()),
     GetPage(name: Routes.adsetHistory, page: () => const AdsetHistoryPage()),
-    GetPage(name: Routes.showAdSetDetails, page: () => const ShowAdSetDetails()),
+    GetPage(
+        name: Routes.showAdSetDetails, page: () => const ShowAdSetDetails()),
 
     // Chat & Notification
     GetPage(name: Routes.chat, page: () => ChatPage()),
@@ -92,7 +108,7 @@ class AppRoutes {
     GetPage(name: Routes.refer, page: () => RewardsPage()),
     GetPage(name: Routes.referRedeem, page: () => RedeemHistoryPage()),
 
-    GetPage(name: Routes.serverMaintenance, page: () => ServerMaintenancePage()),
+    GetPage(
+        name: Routes.serverMaintenance, page: () => ServerMaintenancePage()),
   ];
 }
-

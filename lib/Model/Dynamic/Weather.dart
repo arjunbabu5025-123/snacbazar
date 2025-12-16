@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-WeatherModel weatherModelFromJson(String str) => WeatherModel.fromJson(json.decode(str));
+WeatherModel weatherModelFromJson(String str) =>
+    WeatherModel.fromJson(json.decode(str));
 
 String weatherModelToJson(WeatherModel data) => json.encode(data.toJson());
 
@@ -32,32 +33,32 @@ class WeatherModel {
   });
 
   factory WeatherModel.fromJson(Map<String, dynamic> json) => WeatherModel(
-    latitude: (json["latitude"]?.toDouble() ?? 0.0),
-    longitude: (json["longitude"]?.toDouble() ?? 0.0),
-    generationtimeMs: (json["generationtime_ms"]?.toDouble() ?? 0.0),
-    utcOffsetSeconds: json["utc_offset_seconds"] ?? 0,
-    timezone: json["timezone"] ?? '',
-    timezoneAbbreviation: json["timezone_abbreviation"] ?? '',
-    elevation: (json["elevation"]?.toDouble() ?? 0.0),
-    currentUnits: Units.fromJson(json["current_weather_units"] ?? {}),
-    currentWeather: Current.fromJson(json["current_weather"] ?? {}),
-    hourlyUnits: Units.fromJson(json["hourly_units"] ?? {}),
-    hourly: Hourly.fromJson(json["hourly"] ?? {}),
-  );
+        latitude: (json["latitude"]?.toDouble() ?? 0.0),
+        longitude: (json["longitude"]?.toDouble() ?? 0.0),
+        generationtimeMs: (json["generationtime_ms"]?.toDouble() ?? 0.0),
+        utcOffsetSeconds: json["utc_offset_seconds"] ?? 0,
+        timezone: json["timezone"] ?? '',
+        timezoneAbbreviation: json["timezone_abbreviation"] ?? '',
+        elevation: (json["elevation"]?.toDouble() ?? 0.0),
+        currentUnits: Units.fromJson(json["current_weather_units"] ?? {}),
+        currentWeather: Current.fromJson(json["current_weather"] ?? {}),
+        hourlyUnits: Units.fromJson(json["hourly_units"] ?? {}),
+        hourly: Hourly.fromJson(json["hourly"] ?? {}),
+      );
 
   Map<String, dynamic> toJson() => {
-    "latitude": latitude,
-    "longitude": longitude,
-    "generationtime_ms": generationtimeMs,
-    "utc_offset_seconds": utcOffsetSeconds,
-    "timezone": timezone,
-    "timezone_abbreviation": timezoneAbbreviation,
-    "elevation": elevation,
-    "current_weather_units": currentUnits.toJson(),
-    "current_weather": currentWeather.toJson(),
-    "hourly_units": hourlyUnits.toJson(),
-    "hourly": hourly.toJson(),
-  };
+        "latitude": latitude,
+        "longitude": longitude,
+        "generationtime_ms": generationtimeMs,
+        "utc_offset_seconds": utcOffsetSeconds,
+        "timezone": timezone,
+        "timezone_abbreviation": timezoneAbbreviation,
+        "elevation": elevation,
+        "current_weather_units": currentUnits.toJson(),
+        "current_weather": currentWeather.toJson(),
+        "hourly_units": hourlyUnits.toJson(),
+        "hourly": hourly.toJson(),
+      };
 }
 
 class Current {
@@ -104,7 +105,6 @@ class Current {
   }
 }
 
-
 class Units {
   String time;
   String? interval;
@@ -121,20 +121,20 @@ class Units {
   });
 
   factory Units.fromJson(Map<String, dynamic> json) => Units(
-    time: json["time"] ?? '',
-    interval: json["interval"],
-    temperature2M: json["temperature_2m"]?.toString() ?? '',
-    windSpeed10M: json["wind_speed_10m"]?.toString() ?? '',
-    relativeHumidity2M: json["relative_humidity_2m"]?.toString(),
-  );
+        time: json["time"] ?? '',
+        interval: json["interval"],
+        temperature2M: json["temperature_2m"]?.toString() ?? '',
+        windSpeed10M: json["wind_speed_10m"]?.toString() ?? '',
+        relativeHumidity2M: json["relative_humidity_2m"]?.toString(),
+      );
 
   Map<String, dynamic> toJson() => {
-    "time": time,
-    "interval": interval,
-    "temperature_2m": temperature2M,
-    "wind_speed_10m": windSpeed10M,
-    "relative_humidity_2m": relativeHumidity2M,
-  };
+        "time": time,
+        "interval": interval,
+        "temperature_2m": temperature2M,
+        "wind_speed_10m": windSpeed10M,
+        "relative_humidity_2m": relativeHumidity2M,
+      };
 }
 
 class Hourly {
@@ -151,24 +151,28 @@ class Hourly {
   });
 
   factory Hourly.fromJson(Map<String, dynamic> json) => Hourly(
-    time: json["time"] != null
-        ? List<String>.from(json["time"].map((x) => x.toString()))
-        : [],
-    temperature2M: json["temperature_2m"] != null
-        ? List<double>.from(json["temperature_2m"].map((x) => (x?.toDouble() ?? 0.0)))
-        : [],
-    relativeHumidity2M: json["relative_humidity_2m"] != null
-        ? List<int>.from(json["relative_humidity_2m"].map((x) => (x?.toInt() ?? 0)))
-        : [],
-    windSpeed10M: json["wind_speed_10m"] != null
-        ? List<double>.from(json["wind_speed_10m"].map((x) => (x?.toDouble() ?? 0.0)))
-        : [],
-  );
+        time: json["time"] != null
+            ? List<String>.from(json["time"].map((x) => x.toString()))
+            : [],
+        temperature2M: json["temperature_2m"] != null
+            ? List<double>.from(
+                json["temperature_2m"].map((x) => (x?.toDouble() ?? 0.0)))
+            : [],
+        relativeHumidity2M: json["relative_humidity_2m"] != null
+            ? List<int>.from(
+                json["relative_humidity_2m"].map((x) => (x?.toInt() ?? 0)))
+            : [],
+        windSpeed10M: json["wind_speed_10m"] != null
+            ? List<double>.from(
+                json["wind_speed_10m"].map((x) => (x?.toDouble() ?? 0.0)))
+            : [],
+      );
 
   Map<String, dynamic> toJson() => {
-    "time": List<dynamic>.from(time.map((x) => x)),
-    "temperature_2m": List<dynamic>.from(temperature2M.map((x) => x)),
-    "relative_humidity_2m": List<dynamic>.from(relativeHumidity2M.map((x) => x)),
-    "wind_speed_10m": List<dynamic>.from(windSpeed10M.map((x) => x)),
-  };
+        "time": List<dynamic>.from(time.map((x) => x)),
+        "temperature_2m": List<dynamic>.from(temperature2M.map((x) => x)),
+        "relative_humidity_2m":
+            List<dynamic>.from(relativeHumidity2M.map((x) => x)),
+        "wind_speed_10m": List<dynamic>.from(windSpeed10M.map((x) => x)),
+      };
 }

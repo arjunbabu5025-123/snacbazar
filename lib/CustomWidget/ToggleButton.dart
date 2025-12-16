@@ -45,15 +45,15 @@ class _SrankToggleState extends State<SrankToggle> {
         const SizedBox(width: 10),
         Platform.isIOS
             ? CupertinoSwitch(
-          value: isSwitched,
-          activeColor: widget.backColor,
-          onChanged: _handleToggle,
-        )
+                value: isSwitched,
+                activeColor: widget.backColor,
+                onChanged: _handleToggle,
+              )
             : Switch(
-          value: isSwitched,
-          activeColor: widget.backColor,
-          onChanged: _handleToggle,
-        ),
+                value: isSwitched,
+                activeColor: widget.backColor,
+                onChanged: _handleToggle,
+              ),
       ],
     );
   }

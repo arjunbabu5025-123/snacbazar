@@ -65,7 +65,9 @@ class Adsethomepage extends StatelessWidget {
                                     size: 26,
                                   ),
                                   label: Text(
-                                    provider.dataPac ? "View Less" : "View More",
+                                    provider.dataPac
+                                        ? "View Less"
+                                        : "View More",
                                     style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w600,
@@ -75,7 +77,8 @@ class Adsethomepage extends StatelessWidget {
                                   style: TextButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 14, vertical: 10),
-                                    backgroundColor: greenColor.withOpacity(0.15),
+                                    backgroundColor:
+                                        greenColor.withOpacity(0.15),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
@@ -87,7 +90,8 @@ class Adsethomepage extends StatelessWidget {
                             AnimatedSwitcher(
                               duration: const Duration(milliseconds: 400),
                               child: provider.dataPac
-                                  ? _adsetPrice(context,provider) // Your widget method
+                                  ? _adsetPrice(
+                                      context, provider) // Your widget method
                                   : const SizedBox.shrink(),
                             ),
                           ],
@@ -96,7 +100,7 @@ class Adsethomepage extends StatelessWidget {
                     },
                   ),
                   const SizedBox(height: 12),
-              
+
                   // 🔷 Image Section
                   Container(
                     decoration: BoxDecoration(
@@ -120,9 +124,9 @@ class Adsethomepage extends StatelessWidget {
                       ),
                     ),
                   ),
-              
+
                   const SizedBox(height: 10),
-              
+
                   Consumer<Adsetproviderhome>(
                     builder: (context, provider, _) {
                       return Padding(
@@ -169,7 +173,8 @@ class Adsethomepage extends StatelessWidget {
                                   style: TextButton.styleFrom(
                                     padding: const EdgeInsets.symmetric(
                                         horizontal: 14, vertical: 10),
-                                    backgroundColor: greenColor.withOpacity(0.15),
+                                    backgroundColor:
+                                        greenColor.withOpacity(0.15),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(12),
                                     ),
@@ -220,11 +225,9 @@ class Adsethomepage extends StatelessWidget {
           );
         },
       ),
- bottomNavigationBar: _AddList(context),
-
+      bottomNavigationBar: _AddList(context),
     );
   }
-
 
   _AddList(BuildContext context) {
     return SafeArea(
@@ -234,15 +237,15 @@ class Adsethomepage extends StatelessWidget {
           Expanded(
             child: buildCard(
               context,
-              imageUrl:
-              "assets/images/upload-file.png",
+              imageUrl: "assets/images/upload-file.png",
               buttonColor: Colors.blue.shade600,
               buttonText: "Upload New Adset",
               buttonIcon: FontAwesomeIcons.briefcase,
               description:
-              "Personal & Business promotion by uploading the AdSet Banner.",
+                  "Personal & Business promotion by uploading the AdSet Banner.",
               onPressed: () {
-                Provider.of<AdsetProvider>(context,listen: false  ).clearAllFields();
+                Provider.of<AdsetProvider>(context, listen: false)
+                    .clearAllFields();
                 Get.offNamed('/adsetUpload');
               },
             ),
@@ -250,14 +253,12 @@ class Adsethomepage extends StatelessWidget {
           Expanded(
             child: buildCard(
               context,
-              imageUrl:
-              "assets/images/history-36.png",
+              imageUrl: "assets/images/history-36.png",
               buttonColor: Colors.green.shade600,
               buttonText: "View Adset History",
               // ignore: deprecated_member_use
               buttonIcon: FontAwesomeIcons.cogs,
-              description:
-              "View your previous adset submission history:",
+              description: "View your previous adset submission history:",
               onPressed: () {
                 Get.toNamed('/adsetHistory');
               },
@@ -267,7 +268,7 @@ class Adsethomepage extends StatelessWidget {
       ),
     );
   }
-  
+
   Widget _readMe(BuildContext context) {
     final greenColor = Colors.green.shade700;
 
@@ -309,79 +310,86 @@ class Adsethomepage extends StatelessWidget {
               children: [
                 TextSpan(
                   text:
-                  'Adsets, commonly associated with online advertising platforms like Facebook, have several advantages:',
+                      'Adsets, commonly associated with online advertising platforms like Facebook, have several advantages:',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 TextSpan(
                   text: '\n\n✔ Budget Control: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'Adsets enable you to set budgets at a granular level, allowing better control over your advertising expenses for each audience segment.',
+                      'Adsets enable you to set budgets at a granular level, allowing better control over your advertising expenses for each audience segment.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Ad Creative Testing: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'By creating multiple adsets, you can test different ad creatives, copy, and visuals to identify what resonates best with your target audience.',
+                      'By creating multiple adsets, you can test different ad creatives, copy, and visuals to identify what resonates best with your target audience.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Placement Optimization: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'Adsets let you choose where your ads appear, optimizing placements for better performance on various platforms or devices.',
+                      'Adsets let you choose where your ads appear, optimizing placements for better performance on various platforms or devices.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Targeted Audience: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'Adsets allow you to define specific audience segments based on demographics, interests, and behaviors, ensuring your ads reach a relevant audience.',
+                      'Adsets allow you to define specific audience segments based on demographics, interests, and behaviors, ensuring your ads reach a relevant audience.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Scheduling: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'You can schedule adsets to run at specific times, ensuring your ads are displayed when your target audience is most active.',
+                      'You can schedule adsets to run at specific times, ensuring your ads are displayed when your target audience is most active.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Objective Alignment: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'Adsets align with specific campaign objectives, allowing you to tailor each adset to achieve a particular goal, such as website visits, conversions, or engagement.',
+                      'Adsets align with specific campaign objectives, allowing you to tailor each adset to achieve a particular goal, such as website visits, conversions, or engagement.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Performance Monitoring: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'Managing adsets separately allows you to monitor and analyze the performance of each audience segment, providing insights for ongoing optimization.',
+                      'Managing adsets separately allows you to monitor and analyze the performance of each audience segment, providing insights for ongoing optimization.',
                 ),
                 TextSpan(
                   text: '\n\n✔ Flexibility: ',
-                  style: TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
                   text:
-                  'Adsets provide flexibility to customize targeting options, bid strategies, and ad formats based on the characteristics of each audience segment.',
+                      'Adsets provide flexibility to customize targeting options, bid strategies, and ad formats based on the characteristics of each audience segment.',
                 ),
               ],
             ),
             style: const TextStyle(fontSize: 16, height: 1.5),
           ),
           const SizedBox(height: 25),
-
 
           /// More Business Info Section
           Text(
@@ -413,21 +421,22 @@ class Adsethomepage extends StatelessWidget {
             '* We allow you to categorize your business appropriately.',
             '* This targeted approach can lead to more qualified leads.',
           ].map((text) => Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(Icons.check_circle, color: greenColor, size: 20),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: Text(
-                    text,
-                    style: TextStyle(fontSize: 17, color: Colors.black87, height: 1.3),
-                  ),
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(Icons.check_circle, color: greenColor, size: 20),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        text,
+                        style: TextStyle(
+                            fontSize: 17, color: Colors.black87, height: 1.3),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          )),
+              )),
           const SizedBox(height: 24),
           Text(
             'Customer Reviews and Feedback',
@@ -451,36 +460,52 @@ class Adsethomepage extends StatelessWidget {
     return SingleChildScrollView(
       child: Column(
         children: [
-          adSetPriceCard(context: context,
+          adSetPriceCard(
+            context: context,
             title: "AdSet Banner (Top)",
-            imagePath: 'assets/images/AdsetBanner/srankbazaar adset banner 1 jpg.jpg',
+            imagePath:
+                'assets/images/AdsetBanner/srankbazaar adset banner 1 jpg.jpg',
             size: "1000 x 450 pixels",
-            oneMonthPrice: provider.getPrice('1 Month', "For Dashboard", "Top Banner"),
-            threeMonthPrice: provider.getPrice('3 Months', "For Dashboard", "Top Banner"),
+            oneMonthPrice:
+                provider.getPrice('1 Month', "For Dashboard", "Top Banner"),
+            threeMonthPrice:
+                provider.getPrice('3 Months', "For Dashboard", "Top Banner"),
             color: Colors.green,
           ),
-          adSetPriceCard(context: context,
+          adSetPriceCard(
+            context: context,
             title: "AdSet Banner (Middle)",
-            imagePath: 'assets/images/AdsetBanner/srankbazaar adset poster 1 psd 07-10-23 jpg.jpg',
+            imagePath:
+                'assets/images/AdsetBanner/srankbazaar adset poster 1 psd 07-10-23 jpg.jpg',
             size: "600 x 600 pixels",
-            oneMonthPrice: provider.getPrice('1 Month', "For Dashboard", "Middle Banner"),
-            threeMonthPrice: provider.getPrice('3 Months', "For Dashboard", "Middle Banner"),
+            oneMonthPrice:
+                provider.getPrice('1 Month', "For Dashboard", "Middle Banner"),
+            threeMonthPrice:
+                provider.getPrice('3 Months', "For Dashboard", "Middle Banner"),
             color: Colors.teal,
           ),
-          adSetPriceCard(context: context,
+          adSetPriceCard(
+            context: context,
             title: "AdSet Banner (Bottom)",
-            imagePath: 'assets/images/AdsetBanner/srankbazaar adset banner 2 jpg.jpg',
+            imagePath:
+                'assets/images/AdsetBanner/srankbazaar adset banner 2 jpg.jpg',
             size: "1000 x 450 pixels",
-            oneMonthPrice: provider.getPrice('1 Month', "For Dashboard", "Bottom Banner"),
-            threeMonthPrice: provider.getPrice('3 Months', "For Dashboard", "Bottom Banner"),
+            oneMonthPrice:
+                provider.getPrice('1 Month', "For Dashboard", "Bottom Banner"),
+            threeMonthPrice:
+                provider.getPrice('3 Months', "For Dashboard", "Bottom Banner"),
             color: Colors.deepOrange,
           ),
-          adSetPriceCard(context: context,
+          adSetPriceCard(
+            context: context,
             title: "Business Category",
-            imagePath: 'assets/images/AdsetBanner/srankbazaar adset banner 1 jpg.jpg',
+            imagePath:
+                'assets/images/AdsetBanner/srankbazaar adset banner 1 jpg.jpg',
             size: "1000 x 450 pixels",
-            oneMonthPrice: provider.getPrice('1 Month', "For Category", "Category"),
-            threeMonthPrice: provider.getPrice('3 Months', "For Category", "Category"),
+            oneMonthPrice:
+                provider.getPrice('1 Month', "For Category", "Category"),
+            threeMonthPrice:
+                provider.getPrice('3 Months', "For Category", "Category"),
             color: Colors.indigo,
           ),
           const SizedBox(height: 20),
@@ -507,7 +532,7 @@ class Adsethomepage extends StatelessWidget {
   }
 
   Widget adSetPriceCard({
-   required BuildContext context,
+    required BuildContext context,
     required String title,
     required String imagePath,
     required String size,
@@ -551,7 +576,8 @@ class Adsethomepage extends StatelessWidget {
                           ),
                           actions: [
                             IconButton(
-                              icon: const Icon(Icons.close, color: Colors.green),
+                              icon:
+                                  const Icon(Icons.close, color: Colors.green),
                               onPressed: () => Navigator.pop(context),
                             ),
                           ],
@@ -600,7 +626,6 @@ class Adsethomepage extends StatelessWidget {
     );
   }
 
-
   Widget _priceRow(String duration, String price) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -620,8 +645,4 @@ class Adsethomepage extends StatelessWidget {
       ],
     );
   }
-
-
-
-
 }

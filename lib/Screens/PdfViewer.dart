@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
 import 'dart:io';
+
 class PdfViewerScreen extends StatelessWidget {
   const PdfViewerScreen({Key? key}) : super(key: key);
 
@@ -47,7 +48,8 @@ class PdfViewerScreen extends StatelessWidget {
     final path = await _downloadPdf(url);
     if (path != null) {
       // ignore: deprecated_member_use
-      await Share.shareXFiles([XFile(path)], text: 'Here is your certificate PDF.');
+      await Share.shareXFiles([XFile(path)],
+          text: 'Here is your certificate PDF.');
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Failed to prepare PDF for sharing')),
@@ -88,22 +90,28 @@ class PdfViewerScreen extends StatelessWidget {
       body: Column(
         children: [
           Expanded(child: SfPdfViewer.network(pdfUrl)),
-
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
+            padding:
+                const EdgeInsets.symmetric(vertical: 12.0, horizontal: 16.0),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 SizedBox(
-                    width:150,
-                    child: SrankButton(text: "Download", onPressed: () => _downloadAndSavePdf(pdfUrl, context))),
+                    width: 150,
+                    child: SrankButton(
+                        text: "Download",
+                        onPressed: () => _downloadAndSavePdf(pdfUrl, context))),
                 SizedBox(
                     width: 150,
-                    child: SrankButton(text: "Share", onPressed: () => _sharePdf(pdfUrl, context))),
+                    child: SrankButton(
+                        text: "Share",
+                        onPressed: () => _sharePdf(pdfUrl, context))),
               ],
             ),
           ),
-          SizedBox(height: 30,)
+          SizedBox(
+            height: 30,
+          )
         ],
       ),
     );

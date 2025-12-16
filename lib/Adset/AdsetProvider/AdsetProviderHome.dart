@@ -7,7 +7,6 @@ import '../Model/AdSetModelPrice.dart';
 import '../Model/AdsetUploadResponseModel.dart';
 
 class Adsetproviderhome extends ChangeNotifier {
-
   bool _data = false;
 
   bool get data => _data;
@@ -16,7 +15,6 @@ class Adsetproviderhome extends ChangeNotifier {
     _data = !_data;
     notifyListeners();
   }
-
 
   bool _dataPac = false;
 
@@ -32,11 +30,14 @@ class Adsetproviderhome extends ChangeNotifier {
 
   Future<void> fetchAdsetPrice() async {
     try {
-      final response = await SrankBazaar.adSetPrice(); // Fetch the JSON response
+      final response =
+          await SrankBazaar.adSetPrice(); // Fetch the JSON response
 
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> adSetModelList= jsonDecode(response.body);
-        _adSetModelPrice = adSetModelList.map((json) => AdSetModelPrice.fromJson(json)).toList();
+        final List<dynamic> adSetModelList = jsonDecode(response.body);
+        _adSetModelPrice = adSetModelList
+            .map((json) => AdSetModelPrice.fromJson(json))
+            .toList();
         notifyListeners();
       } else {
         ("Failed to load categories: ${response!.statusCode}");
@@ -44,14 +45,13 @@ class Adsetproviderhome extends ChangeNotifier {
     } catch (e) {
       ("Error making the request: $e");
     }
-
   }
 
   String? getPrice(String months, String adsetType, String bannerPlace) {
     try {
       final matched = _adSetModelPrice.firstWhere(
-            (element) =>
-        element.months == months &&
+        (element) =>
+            element.months == months &&
             element.adsettype == adsetType &&
             element.bannerPlace == bannerPlace,
       );
@@ -64,15 +64,12 @@ class Adsetproviderhome extends ChangeNotifier {
   List<AdsetUploadResponseModel> _adsetHistoryPage = [];
   List<AdsetUploadResponseModel> get adsetHistoryPage => _adsetHistoryPage;
 
-
   bool _adsetHistoryProgress = true;
   bool get adsetHistoryProgress => _adsetHistoryProgress;
-
 
   Future<void> adsetHistory() async {
     _adsetHistoryProgress = true;
     notifyListeners();
-
 
     try {
       final response = await SrankBazaar.adsetHistoryPage();
@@ -95,9 +92,4 @@ class Adsetproviderhome extends ChangeNotifier {
       notifyListeners();
     }
   }
-
-
-
-
-
 }

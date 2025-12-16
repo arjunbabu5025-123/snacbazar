@@ -33,10 +33,13 @@ class _BusinessListCardState extends State<BusinessListCard> {
     final business = widget.business;
 
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 8,),
-      constraints:  BoxConstraints(minHeight: showYoutubeChannel(business.businessCategoryId!)?160:120),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16)),
+      padding: EdgeInsets.symmetric(
+        horizontal: 8,
+      ),
+      constraints: BoxConstraints(
+          minHeight:
+              showYoutubeChannel(business.businessCategoryId!) ? 160 : 120),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
       child: Stack(
         children: [
           /// background main card
@@ -67,7 +70,6 @@ class _BusinessListCardState extends State<BusinessListCard> {
           //       : const SizedBox(),
           // ),
           //
-
         ],
       ),
     );
@@ -80,7 +82,8 @@ class _BusinessListCardState extends State<BusinessListCard> {
     return Stack(
       children: [
         /// Business Card
-        Container(// space for success banner
+        Container(
+          // space for success banner
           decoration: BoxDecoration(
             color: Colors.white,
             border: Border.all(color: Colors.grey.withOpacity(0.28)),
@@ -142,14 +145,11 @@ class _BusinessListCardState extends State<BusinessListCard> {
     );
   }
 
-
-
   //========================================
   // SUCCESS BANNER — YOUTUBE LINKED UI
   //========================================
   Widget buildSuccessBanner() {
     return Container(
-
       decoration: BoxDecoration(
         color: Colors.green.shade50,
         borderRadius: const BorderRadius.only(
@@ -170,11 +170,11 @@ class _BusinessListCardState extends State<BusinessListCard> {
             snapshot.data!,
             "View",
             UserRepository.getYouTubeID()!,
-                (id, detail) {
-                  Get.toNamed(
-                    Routes.youTube,
-                    arguments: {'detail': detail}, // yahi perfect
-                  );
+            (id, detail) {
+              Get.toNamed(
+                Routes.youTube,
+                arguments: {'detail': detail}, // yahi perfect
+              );
             },
           );
         },

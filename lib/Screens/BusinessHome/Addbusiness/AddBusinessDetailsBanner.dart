@@ -14,20 +14,19 @@ import '../../../StateManagement/CustomProvider.dart';
 import '../../../StateManagement/UpdateFlowChartProvider.dart';
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 
-
 class AddBusinessDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final businessList = Provider.of<UserProvider>(context).businessList;
     return Scaffold(
-      backgroundColor:CustomColor.backgroundBar ,
+      backgroundColor: CustomColor.backgroundBar,
       appBar: AppBar(
         backgroundColor: CustomColor.topBars,
         title: Text('addBusinessDetails'.tr),
       ),
       body: businessList.isEmpty
           ? SafeArea(
-            child: SingleChildScrollView(
+              child: SingleChildScrollView(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
@@ -119,9 +118,9 @@ class AddBusinessDetails extends StatelessWidget {
                   ],
                 ),
               ),
-          )
+            )
           : SafeArea(
-            child: Column(
+              child: Column(
                 children: [
                   // Scrollable content
                   Expanded(
@@ -165,7 +164,7 @@ class AddBusinessDetails extends StatelessWidget {
                               });
                             },
                           ),
-            
+
                           SizedBox(
                             height: 20,
                           ),
@@ -175,7 +174,8 @@ class AddBusinessDetails extends StatelessWidget {
                             child: Consumer<CustomProvider>(
                               builder: (context, provider, child) {
                                 return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
                                     Row(
                                       mainAxisAlignment:
@@ -251,7 +251,7 @@ class AddBusinessDetails extends StatelessWidget {
                       ),
                     ),
                   ),
-            
+
                   // // Fixed Button at Bottom
                   // Padding(
                   //   padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -268,7 +268,7 @@ class AddBusinessDetails extends StatelessWidget {
                   )
                 ],
               ),
-          ),
+            ),
     );
   }
   //
@@ -376,17 +376,16 @@ class AddBusinessDetails extends StatelessWidget {
           child: buildCard(
             context,
             imageUrl:
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4WcXH2_LHfxK9yr9T8Gy2RdSigjafVzlZCA&s",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4WcXH2_LHfxK9yr9T8Gy2RdSigjafVzlZCA&s",
             buttonColor: Colors.blue.shade600,
             buttonText: "Add Business",
             buttonIcon: FontAwesomeIcons.briefcase,
             description:
-            "For Retailers, Traders, Manufacturers & Service Providers",
+                "For Retailers, Traders, Manufacturers & Service Providers",
             onPressed: () {
-                            Provider.of<UpdateFlowProvider>(context,
-                                listen: false)
-                                .removeBusinessId;
-                            Get.offNamed(Routes.addBusinessList);
+              Provider.of<UpdateFlowProvider>(context, listen: false)
+                  .removeBusinessId;
+              Get.offNamed(Routes.addBusinessList);
             },
           ),
         ),
@@ -394,28 +393,22 @@ class AddBusinessDetails extends StatelessWidget {
           child: buildCard(
             context,
             imageUrl:
-            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeGN3FnprEhddUxjus_h14cPdpLBXIi3L4hw&s",
+                "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeGN3FnprEhddUxjus_h14cPdpLBXIi3L4hw&s",
             buttonColor: Colors.green.shade600,
             buttonText: "Add Service",
             buttonIcon: FontAwesomeIcons.cogs,
             description:
-            "For Plumbers, Drivers, Electricians, Beauticians, etc.",
+                "For Plumbers, Drivers, Electricians, Beauticians, etc.",
             onPressed: () {
-                            Provider.of<UpdateFlowProvider>(context,
-                                listen: false)
-                                .removeBusinessId;
-                            Get.offNamed(Routes.addBusinessList,arguments: {
-                              "/data":true
-                            });
+              Provider.of<UpdateFlowProvider>(context, listen: false)
+                  .removeBusinessId;
+              Get.offNamed(Routes.addBusinessList, arguments: {"/data": true});
             },
           ),
         ),
       ],
     );
   }
-
-
-
 
   _readMe(BuildContext context) {
     return AnimatedCrossFade(
@@ -425,7 +418,6 @@ class AddBusinessDetails extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-
             SizedBox(height: 20),
             Text(
               'Enhanced Business Information',

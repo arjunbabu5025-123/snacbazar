@@ -1,4 +1,3 @@
-
 class Product {
   final String city;
   final String userId;

@@ -2,16 +2,15 @@ import 'package:lottie/lottie.dart';
 import '../Comptech.dart';
 import '../Constant/AppFonts.dart';
 
-
 Widget boxCategoryContainer(
-    String header,
-    String about,
-    String tittle,
-    String imageUrl, {
-      double width = 60,
-      double bottomContain =20,
-      required VoidCallback onTap, // <-- callback on click
-    }) {
+  String header,
+  String about,
+  String tittle,
+  String imageUrl, {
+  double width = 60,
+  double bottomContain = 20,
+  required VoidCallback onTap, // <-- callback on click
+}) {
   return GestureDetector(
     onTap: onTap, // triggers when container is tapped
     child: Container(
@@ -29,7 +28,8 @@ Widget boxCategoryContainer(
         children: [
           // Main content
           Padding(
-            padding:  EdgeInsets.only(top: 8, left: 8, right: 8, bottom: bottomContain),
+            padding: EdgeInsets.only(
+                top: 8, left: 8, right: 8, bottom: bottomContain),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -46,7 +46,8 @@ Widget boxCategoryContainer(
                 ),
                 const SizedBox(height: 8),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
                     color: Colors.green.shade200,
                     borderRadius: const BorderRadius.all(Radius.circular(4)),
@@ -88,7 +89,6 @@ Widget boxCategoryContainer(
   );
 }
 
-
 Widget bannerTextShowOnHome({
   required BuildContext context,
   required String title,
@@ -98,8 +98,8 @@ Widget bannerTextShowOnHome({
   LinearGradient? gradient,
   double? width,
   double? imageSize,
-  double bottomimageSize=10,
-  double rightimageSize=10,
+  double bottomimageSize = 10,
+  double rightimageSize = 10,
 }) {
   final double screenWidth = MediaQuery.of(context).size.width;
   return Container(
@@ -131,7 +131,8 @@ Widget bannerTextShowOnHome({
       clipBehavior: Clip.none,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: 8, left: 10, right: 8, bottom: 10),
+          padding:
+              const EdgeInsets.only(top: 8, left: 10, right: 8, bottom: 10),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
@@ -191,11 +192,12 @@ Widget freeHalfToolsCard({
       margin: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(10),
-        gradient: gradient ?? LinearGradient(
-          colors: [Colors.green.shade100, Colors.green.shade50],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        gradient: gradient ??
+            LinearGradient(
+              colors: [Colors.green.shade100, Colors.green.shade50],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
         border: Border.all(
           width: 0.6,
           color: Colors.black12,
@@ -219,7 +221,8 @@ Widget freeHalfToolsCard({
         children: [
           // Main content
           Padding(
-            padding: const EdgeInsets.only(top: 6, left: 8, right: 8, bottom: 10),
+            padding:
+                const EdgeInsets.only(top: 6, left: 8, right: 8, bottom: 10),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -227,11 +230,13 @@ Widget freeHalfToolsCard({
                 // Header (always shown)
                 SranKText(
                   TxtName: header.tr,
-                  textStyle: AppFonts.openSans(size: 14, color: Colors.black87, weight: FontWeight.w800),
+                  textStyle: AppFonts.openSans(
+                      size: 14, color: Colors.black87, weight: FontWeight.w800),
                 ),
 
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
                     color: Colors.green.shade200,
                     borderRadius: const BorderRadius.all(Radius.circular(4)),
@@ -282,7 +287,7 @@ Widget freeToolsCard({
   double width = 60,
   double bottom = 8,
   double right = 8,
-  double bottomContain =20,
+  double bottomContain = 20,
   required VoidCallback onTap,
   List<Color>? gradientColors,
 }) {
@@ -292,11 +297,11 @@ Widget freeToolsCard({
       margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
       decoration: BoxDecoration(
         gradient: LinearGradient(
-          colors:gradientColors ??  [Colors.green.shade100, Colors.green.shade50],
+          colors:
+              gradientColors ?? [Colors.green.shade100, Colors.green.shade50],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
-
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           width: 0.6,
@@ -321,7 +326,8 @@ Widget freeToolsCard({
         children: [
           // Main content
           Padding(
-            padding:  EdgeInsets.only(top: 8, left: 8, right: 8, bottom: bottomContain),
+            padding: EdgeInsets.only(
+                top: 8, left: 8, right: 8, bottom: bottomContain),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -329,7 +335,8 @@ Widget freeToolsCard({
                 // Header (always shown)
                 SranKText(
                   TxtName: header.tr,
-                  textStyle: AppFonts.openSans(size: 14, color: Colors.black87, weight: FontWeight.w800),
+                  textStyle: AppFonts.openSans(
+                      size: 14, color: Colors.black87, weight: FontWeight.w800),
                 ),
                 const SizedBox(height: 4),
 
@@ -347,7 +354,8 @@ Widget freeToolsCard({
 
                 // Tag / title
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
                   decoration: BoxDecoration(
                     color: Colors.green.shade200,
                     borderRadius: const BorderRadius.all(Radius.circular(4)),
@@ -388,5 +396,3 @@ Widget freeToolsCard({
     ),
   );
 }
-
-

@@ -144,7 +144,9 @@ class JobModel {
       jobTime: json['jobtime'] ?? '',
       interviewTime: json['interviewTime'] ?? '',
       postedAt: DateTime.tryParse(json['postedAt'] ?? '') ?? DateTime.now(),
-      applicationDeadline: DateTime.tryParse(json['applicationDeadline'] ?? '') ?? DateTime.now(),
+      applicationDeadline:
+          DateTime.tryParse(json['applicationDeadline'] ?? '') ??
+              DateTime.now(),
       totalApplications: json['totalApplications'] ?? 0,
       contactPersonName: json['contactpersoname'] ?? '',
       fullAddress: json['fulladdress'] ?? '',

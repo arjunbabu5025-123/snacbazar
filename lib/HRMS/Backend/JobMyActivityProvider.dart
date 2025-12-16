@@ -7,11 +7,9 @@ import 'Model/JobStatusModel.dart';
 import 'Model/SavedJobModel.dart';
 
 class JobMyActivityProvider with ChangeNotifier {
-
   List<JobApplicationModel> _jobSeekerStatus = [];
 
   List<JobApplicationModel> get jobSeekerStatus => _jobSeekerStatus;
-
 
   Future<void> fetchJobStatus() async {
     try {
@@ -24,10 +22,12 @@ class JobMyActivityProvider with ChangeNotifier {
       if (response != null && response.statusCode == 200) {
         final decoded = jsonDecode(response.body);
         if (decoded is List) {
-          _jobSeekerStatus =
-              decoded.map((item) => JobApplicationModel.fromJson(item)).toList();
+          _jobSeekerStatus = decoded
+              .map((item) => JobApplicationModel.fromJson(item))
+              .toList();
         } else {
-          debugPrint("Unexpected JSON format — expected a List, got ${decoded.runtimeType}");
+          debugPrint(
+              "Unexpected JSON format — expected a List, got ${decoded.runtimeType}");
           _jobSeekerStatus = [];
         }
       } else {
@@ -41,9 +41,6 @@ class JobMyActivityProvider with ChangeNotifier {
 
     notifyListeners();
   }
-
-
-
 
   List<JobApplicationModel> get appliedJobs => _jobSeekerStatus
       .where((job) => job.status.toLowerCase() == 'pending')
@@ -61,11 +58,6 @@ class JobMyActivityProvider with ChangeNotifier {
   int get appliedCount => appliedJobs.length;
   int get rejectedCount => rejectedJobs.length;
   int get shortlistedCount => shortlistedJobs.length;
-
-
-
-
-
 
   final List<SaveJobModel> _savedJobs = [];
   List<SaveJobModel> get savedJobs => _savedJobs;

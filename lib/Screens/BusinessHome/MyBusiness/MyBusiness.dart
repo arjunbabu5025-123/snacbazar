@@ -73,42 +73,43 @@ class MyBusiness extends StatelessWidget {
               itemBuilder: (context, index) {
                 final business = businessList[index];
                 return GestureDetector(
-                  onTap: () async {
-                    if (businessnaviget) {
-                      Get.toNamed('/digitalPosterPreview', arguments: {
-                        "/digitalPosterPreview": poster,
-                        "/UserData": userProvider,
-                        "/businessnsDetails": business,
-                      });
-                    } else {
-                      final results = await Future.wait([
-                        SrankBazaar.businessShowImage(business.businessId!),
-                        SrankBazaar.businessViewService(business.businessId!),
-                        SrankBazaar.businessViewProduct(business.businessId!),
-                        SrankBazaar.businessShowHour(business.businessId!),
-                        // SrankBazaar.businessRating(business.businessId!),
-                      ]);
-                      final businessImages = results[0];
-                      final businessServices = results[1];
-                      final businessProduct = results[2];
-                      final businessHours = results[3];
-                      final provider = Provider.of<ScrollStateProvider>(context, listen: false);
-                      provider.reviewModelMessFun(business.businessId!);
-                      provider.reviewCountFun(business.businessId!);
-                      provider.fetchCampaignData(business.businessId!);
-                      // final businessRating = results[4];
-                      Get.toNamed('/myBusinessDetails', arguments: {
-                        '/myBusinessInfo': business,
-                        '/myBusinessHours': businessHours,
-                        '/myBusinessImages': businessImages,
-                        '/myBusinessServices': businessServices,
-                        '/myBusinessProduct': businessProduct,
-                        // '/myBusinessRating':businessRating,
-                      });
-                    }
-                  },
-                  child: BusinessListCard(business: business)
-                );
+                    onTap: () async {
+                      if (businessnaviget) {
+                        Get.toNamed('/digitalPosterPreview', arguments: {
+                          "/digitalPosterPreview": poster,
+                          "/UserData": userProvider,
+                          "/businessnsDetails": business,
+                        });
+                      } else {
+                        final results = await Future.wait([
+                          SrankBazaar.businessShowImage(business.businessId!),
+                          SrankBazaar.businessViewService(business.businessId!),
+                          SrankBazaar.businessViewProduct(business.businessId!),
+                          SrankBazaar.businessShowHour(business.businessId!),
+                          // SrankBazaar.businessRating(business.businessId!),
+                        ]);
+                        final businessImages = results[0];
+                        final businessServices = results[1];
+                        final businessProduct = results[2];
+                        final businessHours = results[3];
+                        final provider = Provider.of<ScrollStateProvider>(
+                            context,
+                            listen: false);
+                        provider.reviewModelMessFun(business.businessId!);
+                        provider.reviewCountFun(business.businessId!);
+                        provider.fetchCampaignData(business.businessId!);
+                        // final businessRating = results[4];
+                        Get.toNamed('/myBusinessDetails', arguments: {
+                          '/myBusinessInfo': business,
+                          '/myBusinessHours': businessHours,
+                          '/myBusinessImages': businessImages,
+                          '/myBusinessServices': businessServices,
+                          '/myBusinessProduct': businessProduct,
+                          // '/myBusinessRating':businessRating,
+                        });
+                      }
+                    },
+                    child: BusinessListCard(business: business));
               },
             ),
           ),

@@ -158,7 +158,8 @@ class SelectedSubCategory extends StatelessWidget {
                                         Navigator.pop(context);
                                         final provider =
                                             context.read<UpdateFlowProvider>();
-                                        provider.validateBusinessForm(false,
+                                        provider.validateBusinessForm(
+                                            false,
                                             context.read<CategoryProvider>(),
                                             context.read<SubCategory>(),
                                             context

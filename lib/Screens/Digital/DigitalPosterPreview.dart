@@ -95,7 +95,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
       future: colorFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return  Scaffold(
+          return Scaffold(
             appBar: AppBar(
               backgroundColor: CustomColor.topBars,
               title: Text(postersbusiness.name),
@@ -142,13 +142,17 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                         buildActionButton(
                           icon: Icons.download,
                           label: "Download",
-                          onTap:()=>downloadImage(context,0,screenshotController),
+                          onTap: () =>
+                              downloadImage(context, 0, screenshotController),
                         ),
                         const SizedBox(width: 20),
                         buildActionButton(
                           icon: Icons.share,
                           label: "Share",
-                          onTap:()=>ReferHelper.sharePoster(postersbusiness.name,context, screenshotController),
+                          onTap: () => ReferHelper.sharePoster(
+                              postersbusiness.name,
+                              context,
+                              screenshotController),
                         ),
                       ],
                     ),
@@ -191,8 +195,6 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
       },
     );
   }
-
-
 
   // -------------------------
   // Business Poster Widget
@@ -391,7 +393,8 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                           SizedBox(width: spacing * 0.5),
                           SizedBox(
                             height: width * 0.035,
-                            child: const VerticalDivider(color: Colors.pinkAccent),
+                            child:
+                                const VerticalDivider(color: Colors.pinkAccent),
                           ),
                           SizedBox(width: spacing * 0.5),
                           Expanded(
@@ -409,20 +412,24 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                       padding: EdgeInsets.only(left: profileSize + spacing),
                       child: Row(
                         children: [
-                          const Icon(Icons.contact_mail, size: 14, color: Colors.black),
+                          const Icon(Icons.contact_mail,
+                              size: 14, color: Colors.black),
                           SizedBox(width: spacing * 0.5),
                           Text(
                             user?.mobile ?? "No mobile",
-                            style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
+                            style: const TextStyle(
+                                fontSize: 10, fontWeight: FontWeight.w500),
                           ),
                           SizedBox(
                             height: width * 0.035,
-                            child: const VerticalDivider(color: Colors.pinkAccent),
+                            child:
+                                const VerticalDivider(color: Colors.pinkAccent),
                           ),
                           Expanded(
                             child: Text(
                               user?.email ?? "No email",
-                              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.w500),
+                              style: const TextStyle(
+                                  fontSize: 10, fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -435,10 +442,12 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                       height: spacing,
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center, // Row ko center align karega
+                      mainAxisAlignment: MainAxisAlignment
+                          .center, // Row ko center align karega
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const Icon(Icons.location_on, size: 14, color: Colors.black),
+                        const Icon(Icons.location_on,
+                            size: 14, color: Colors.black),
                         SizedBox(width: spacing * 0.2),
                         Flexible(
                           child: Text(
@@ -446,7 +455,8 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                             style: const TextStyle(fontSize: 11),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center, // Text ko center align karega
+                            textAlign:
+                                TextAlign.center, // Text ko center align karega
                           ),
                         ),
                       ],
@@ -460,7 +470,6 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
       ),
     );
   }
-
 
   Widget SocialPoster(Color color) {
     return AspectRatio(
@@ -498,9 +507,11 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                     border: Border.all(color: Colors.white, width: 2),
                   ),
                   child: ClipOval(
-                    child: CachedImage(imageUrl:  user?.profilePicture ?? "",
+                    child: CachedImage(
+                      imageUrl: user?.profilePicture ?? "",
                       width: profileSize,
-                      height: profileSize,),
+                      height: profileSize,
+                    ),
                   ),
                 ),
               ),
@@ -558,10 +569,12 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                       height: spacing,
                     ),
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center, // Row ko center align karega
+                      mainAxisAlignment: MainAxisAlignment
+                          .center, // Row ko center align karega
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
-                        const Icon(Icons.location_on, size: 14, color: Colors.black),
+                        const Icon(Icons.location_on,
+                            size: 14, color: Colors.black),
                         SizedBox(width: spacing * 0.2),
                         Flexible(
                           child: Text(
@@ -569,7 +582,8 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                             style: const TextStyle(fontSize: 11),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center, // Text ko center align karega
+                            textAlign:
+                                TextAlign.center, // Text ko center align karega
                           ),
                         ),
                       ],

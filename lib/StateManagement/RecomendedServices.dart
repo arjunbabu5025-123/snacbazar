@@ -1,4 +1,3 @@
-
 import 'package:flutter/cupertino.dart';
 import '../Database/DBHelper.dart';
 import '../Model/Dynamic/Category.dart';
@@ -9,7 +8,8 @@ class RecomendedServices extends ChangeNotifier {
 
   Future<void> RecomendedListCheck(Category category) async {
     final db = DBHelper.getInstance;
-    bool categoryExists = _recomendedServices.any((item) => item.id == category.id);
+    bool categoryExists =
+        _recomendedServices.any((item) => item.id == category.id);
     if (categoryExists) {
       await db.updateCreatedAt(category.id);
     } else {
@@ -21,6 +21,7 @@ class RecomendedServices extends ChangeNotifier {
     RecomenededUpdate();
     notifyListeners();
   }
+
   Future<void> RecomenededUpdate() async {
     _recomendedServices = await DBHelper.getInstance.getCategoryList();
   }

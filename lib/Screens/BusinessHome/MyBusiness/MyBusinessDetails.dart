@@ -26,7 +26,6 @@ import 'package:apple_maps_flutter/apple_maps_flutter.dart' as am;
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 import 'Map.dart'; // 👈 Apple map LatLng alias
 
-
 class MyBusinessDetails extends StatefulWidget {
   const MyBusinessDetails({super.key});
 
@@ -55,7 +54,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     // businessRat = arguments['/myBusinessRating'];
   }
 
-
   Widget buildSegmentLabel(String text, int index) {
     bool isSelected = selectedSegment == index;
     return Padding(
@@ -72,7 +70,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
   late PageController _pageController;
-
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +120,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   void _onMapCreated(AppleMapController controller) {
     mapController = controller;
   }
-
 
   Widget overviewSection() {
     return SingleChildScrollView(
@@ -226,9 +222,8 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                         ),
                         const SizedBox(height: 6),
                         SranKText(
-
                           TxtName:
-                          'This is the registered location of your business. You can update or verify it as needed.',
+                              'This is the registered location of your business. You can update or verify it as needed.',
                           Txtsize: 11,
                           textlength: 200,
                           maxLines: 5,
@@ -249,70 +244,90 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                         height: 120,
                         child: Platform.isIOS
                             ? am.AppleMap(
-                          onMapCreated: _onMapCreated,
-                          mapType: am.MapType.standard,
-                          annotations: {
-                            am.Annotation(
-                              annotationId:
-                              am.AnnotationId(business.businessName ?? 'marker'),
-                              position: am.LatLng( // 👈 Apple Map LatLng
-                                double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
-                                double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
-                              ),
-                              icon: am.BitmapDescriptor.markerAnnotationWithHue(
-                                  am.BitmapDescriptor.hueBlue),
-                              draggable: false,
-                            ),
-                          },
-                          initialCameraPosition: am.CameraPosition(
-                            target: am.LatLng(
-                              double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
-                              double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
-                            ),
-                            zoom: 17,
-                          ),
-                          onTap: (am.LatLng tappedLocation) {
-                            return;
-                            onSheetShowContents(context, _goMap());
-                          },
-                        )
-                            : FlutterMap(
-                          options: MapOptions(
-                            onTap: (TapPosition,LagLat){
-                              return;
-                              onSheetShowContents(context, _goMap());
-                            },
-                            initialCenter: fm.LatLng( // 👈 flutter_map LatLng
-                              double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
-                              double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
-                            ),
-                            initialZoom: 15,
-                          ),
-                          children: [
-                            TileLayer(
-                              urlTemplate:
-                              "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                              subdomains: const ['a', 'b', 'c'],
-                            ),
-                            MarkerLayer(
-                              markers: [
-                                Marker(
-                                  point: fm.LatLng(
-                                    double.tryParse(business.gpsLatitude ?? '') ?? 0.0,
-                                    double.tryParse(business.gpsLongitude ?? '') ?? 0.0,
+                                onMapCreated: _onMapCreated,
+                                mapType: am.MapType.standard,
+                                annotations: {
+                                  am.Annotation(
+                                    annotationId: am.AnnotationId(
+                                        business.businessName ?? 'marker'),
+                                    position: am.LatLng(
+                                      // 👈 Apple Map LatLng
+                                      double.tryParse(
+                                              business.gpsLatitude ?? '') ??
+                                          0.0,
+                                      double.tryParse(
+                                              business.gpsLongitude ?? '') ??
+                                          0.0,
+                                    ),
+                                    icon: am.BitmapDescriptor
+                                        .markerAnnotationWithHue(
+                                            am.BitmapDescriptor.hueBlue),
+                                    draggable: false,
                                   ),
-                                  width: 40,
-                                  height: 40,
-                                  child: const Icon(
-                                    Icons.location_pin,
-                                    color: Colors.red,
-                                    size: 40,
+                                },
+                                initialCameraPosition: am.CameraPosition(
+                                  target: am.LatLng(
+                                    double.tryParse(
+                                            business.gpsLatitude ?? '') ??
+                                        0.0,
+                                    double.tryParse(
+                                            business.gpsLongitude ?? '') ??
+                                        0.0,
                                   ),
+                                  zoom: 17,
                                 ),
-                              ],
-                            ),
-                          ],
-                        ),
+                                onTap: (am.LatLng tappedLocation) {
+                                  return;
+                                  onSheetShowContents(context, _goMap());
+                                },
+                              )
+                            : FlutterMap(
+                                options: MapOptions(
+                                  onTap: (TapPosition, LagLat) {
+                                    return;
+                                    onSheetShowContents(context, _goMap());
+                                  },
+                                  initialCenter: fm.LatLng(
+                                    // 👈 flutter_map LatLng
+                                    double.tryParse(
+                                            business.gpsLatitude ?? '') ??
+                                        0.0,
+                                    double.tryParse(
+                                            business.gpsLongitude ?? '') ??
+                                        0.0,
+                                  ),
+                                  initialZoom: 15,
+                                ),
+                                children: [
+                                  TileLayer(
+                                    urlTemplate:
+                                        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                                    subdomains: const ['a', 'b', 'c'],
+                                  ),
+                                  MarkerLayer(
+                                    markers: [
+                                      Marker(
+                                        point: fm.LatLng(
+                                          double.tryParse(
+                                                  business.gpsLatitude ?? '') ??
+                                              0.0,
+                                          double.tryParse(
+                                                  business.gpsLongitude ??
+                                                      '') ??
+                                              0.0,
+                                        ),
+                                        width: 40,
+                                        height: 40,
+                                        child: const Icon(
+                                          Icons.location_pin,
+                                          color: Colors.red,
+                                          size: 40,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                       ),
                     ),
                   ),
@@ -364,7 +379,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                   //     ),
                   //   ),
                   // ),
-
                 ],
               ),
             ),
@@ -400,7 +414,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     );
   }
 
-
   Future<Uint8List> createMarkerWithText({
     required String imageUrl,
     required String label,
@@ -409,9 +422,11 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     double fontSize = 14,
   }) async {
     // Load image from network
-    final ByteData data = await NetworkAssetBundle(Uri.parse(imageUrl)).load("");
+    final ByteData data =
+        await NetworkAssetBundle(Uri.parse(imageUrl)).load("");
     final Uint8List bytes = data.buffer.asUint8List();
-    final ui.Codec codec = await ui.instantiateImageCodec(bytes, targetWidth: width.toInt());
+    final ui.Codec codec =
+        await ui.instantiateImageCodec(bytes, targetWidth: width.toInt());
     final ui.FrameInfo fi = await codec.getNextFrame();
     final ui.Image image = fi.image;
 
@@ -420,13 +435,17 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     final canvas = Canvas(recorder, Rect.fromLTWH(0, 0, width, height));
 
     // Draw the icon image
-    canvas.drawImage(image, Offset((width - image.width.toDouble()) / 2, 0), Paint());
+    canvas.drawImage(
+        image, Offset((width - image.width.toDouble()) / 2, 0), Paint());
 
     // Draw the text below the icon
     final textPainter = TextPainter(
       text: TextSpan(
         text: label,
-        style: TextStyle(color: Colors.black, fontSize: fontSize, fontWeight: FontWeight.bold),
+        style: TextStyle(
+            color: Colors.black,
+            fontSize: fontSize,
+            fontWeight: FontWeight.bold),
       ),
       textDirection: TextDirection.ltr,
       textAlign: TextAlign.center,
@@ -434,7 +453,8 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
       ellipsis: '...',
     );
     textPainter.layout(minWidth: 0, maxWidth: width);
-    textPainter.paint(canvas, Offset((width - textPainter.width) / 2, image.height.toDouble() + 4));
+    textPainter.paint(canvas,
+        Offset((width - textPainter.width) / 2, image.height.toDouble() + 4));
 
     // Convert canvas to Uint8List
     final picture = recorder.endRecording();
@@ -442,7 +462,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
     return byteData!.buffer.asUint8List();
   }
-
 
   Widget aboutSection() {
     return SingleChildScrollView(
@@ -526,8 +545,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             sectionHeader(
               button: false,
               title: 'Business Products'.tr,
-              onEdit: () {
-              },
+              onEdit: () {},
             ),
             CustomDivider(),
             _productsShow(businessPro),
@@ -677,7 +695,9 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                       label: 'WhatsApp',
                                       color: Colors.teal,
                                       onTap: () => UrlHelper.whatsapp(
-                                          context, user.mobile,message: "Hello ${user.name}, thank you for contacting ${business.businessName}. How may I assist you?"),
+                                          context, user.mobile,
+                                          message:
+                                              "Hello ${user.name}, thank you for contacting ${business.businessName}. How may I assist you?"),
                                     ),
                                   ],
                                 ),
@@ -802,21 +822,21 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 Txtsize: 16,
                 Txtfontweight: FontWeight.bold,
               ),
-              if(button)
-              Row(
-                children: [
-                  const Icon(Icons.edit, size: 18, color: Colors.black87),
-                  const SizedBox(width: 4),
-                  SranKText(
-                    TxtName: "Edit",
-                    Txtsize: 14,
-                    Txtfontweight: FontWeight.w600,
-                    TxtColor: Colors.black87,
-                  ),
-                ],
-              ).onTap(() {
-                onEdit();
-              })
+              if (button)
+                Row(
+                  children: [
+                    const Icon(Icons.edit, size: 18, color: Colors.black87),
+                    const SizedBox(width: 4),
+                    SranKText(
+                      TxtName: "Edit",
+                      Txtsize: 14,
+                      Txtfontweight: FontWeight.w600,
+                      TxtColor: Colors.black87,
+                    ),
+                  ],
+                ).onTap(() {
+                  onEdit();
+                })
             ],
           ),
           SizedBox(
@@ -1155,8 +1175,8 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
       },
     );
   }
-  Widget _goMap() {
 
+  Widget _goMap() {
     double selectedLat = double.tryParse(business.gpsLatitude ?? '') ?? 0.0;
     double selectedLng = double.tryParse(business.gpsLongitude ?? '') ?? 0.0;
 
@@ -1179,57 +1199,54 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             ),
           ),
           const SizedBox(height: 12),
-          SrankButton1(text: 'Update Your Business Location', onPressed: () async {
-            debugPrint('Final Location: $selectedLat, $selectedLng');
-            Map<String, String> businessData = {
-              "gpslatitude":"$selectedLat",
-              "gpslongitude":"$selectedLng",
-              // "businessName": provider.businessNameController.text,
-              // "isSelectCategoryId":
-              // isSelectedCategory.map((e) => e.id.toString()).join(','),
-              // "isSelectCategoryName":
-              // isSelectedCategory.map((e) => e.categoryName).join(','),
-              // "isSelectSubCategoryId":
-              // isSelectSubCategory.map((e) => e.id).join(','),
-              // "isSelectSubCategoryName":
-              // isSelectSubCategory.map((e) => e.categoryName).join(','),
-              // "businessType":
-              // Provider.of<AddBusinessCategory>(context, listen: false)
-              //     .businessType,
-              // "personName": provider.personNameController.text,
-              // "phone": provider.businessPhoneController.text,
-              // "whatApps": provider.businesswhatAppController.text,
-              // "email": provider.businessEmailController.text,
-              // "address": provider.houseNoController.text,
-              // "area": provider.roadNameController.text,
-              // "city": provider.cityController.text,
-              // "state": provider.stateController.text,
-              // "pinCode": provider.pincodeController.text,
-              // "tagLine": provider.tagLineController.text,
-              // "description": provider.descController.text,
-              // "establish": provider.estdController.text,
-              // "payments": formatModes(pay)
-            };
-            final userProvider =
-            Provider.of<UserProvider>(context, listen: false);
-            final response = await SrankBazaar.addBusinessList(
-              context.read<UpdateFlowProvider>(),
-              business.businessId!,
-              businessData,
-              Provider.of<AddressProvider>(context, listen: false),
-              userProvider.user!,
-            );
-            print(response!.body);
-            Navigator.pop(context);
-          },),
+          SrankButton1(
+            text: 'Update Your Business Location',
+            onPressed: () async {
+              debugPrint('Final Location: $selectedLat, $selectedLng');
+              Map<String, String> businessData = {
+                "gpslatitude": "$selectedLat",
+                "gpslongitude": "$selectedLng",
+                // "businessName": provider.businessNameController.text,
+                // "isSelectCategoryId":
+                // isSelectedCategory.map((e) => e.id.toString()).join(','),
+                // "isSelectCategoryName":
+                // isSelectedCategory.map((e) => e.categoryName).join(','),
+                // "isSelectSubCategoryId":
+                // isSelectSubCategory.map((e) => e.id).join(','),
+                // "isSelectSubCategoryName":
+                // isSelectSubCategory.map((e) => e.categoryName).join(','),
+                // "businessType":
+                // Provider.of<AddBusinessCategory>(context, listen: false)
+                //     .businessType,
+                // "personName": provider.personNameController.text,
+                // "phone": provider.businessPhoneController.text,
+                // "whatApps": provider.businesswhatAppController.text,
+                // "email": provider.businessEmailController.text,
+                // "address": provider.houseNoController.text,
+                // "area": provider.roadNameController.text,
+                // "city": provider.cityController.text,
+                // "state": provider.stateController.text,
+                // "pinCode": provider.pincodeController.text,
+                // "tagLine": provider.tagLineController.text,
+                // "description": provider.descController.text,
+                // "establish": provider.estdController.text,
+                // "payments": formatModes(pay)
+              };
+              final userProvider =
+                  Provider.of<UserProvider>(context, listen: false);
+              final response = await SrankBazaar.addBusinessList(
+                context.read<UpdateFlowProvider>(),
+                business.businessId!,
+                businessData,
+                Provider.of<AddressProvider>(context, listen: false),
+                userProvider.user!,
+              );
+              print(response!.body);
+              Navigator.pop(context);
+            },
+          ),
         ],
       ),
     );
   }
-
-
-
 }
-
-
-

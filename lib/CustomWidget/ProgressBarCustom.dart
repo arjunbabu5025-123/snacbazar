@@ -13,9 +13,9 @@ class Progressbar {
           height: 100,
           width: 100,
           child: Platform.isIOS
-              ?  CupertinoActivityIndicator(
-            radius: 20,
-          )
+              ? CupertinoActivityIndicator(
+                  radius: 20,
+                )
               : Lottie.asset('assets/lottie/loder.json'),
         ),
       ),
@@ -30,11 +30,13 @@ class Progressbar {
     }
   }
 }
+
 class PlatformProgress extends StatelessWidget {
   final double size;
   final double height;
   final double width;
-  const PlatformProgress({super.key, this.size = 20, this.height = 100, this.width = 100});
+  const PlatformProgress(
+      {super.key, this.size = 20, this.height = 100, this.width = 100});
 
   @override
   Widget build(BuildContext context) {
@@ -42,9 +44,9 @@ class PlatformProgress extends StatelessWidget {
       height: height,
       width: width,
       child: Platform.isIOS
-          ?  CupertinoActivityIndicator(
-        radius: 20,
-      )
+          ? CupertinoActivityIndicator(
+              radius: 20,
+            )
           : Lottie.asset('assets/lottie/loder.json'),
     );
   }

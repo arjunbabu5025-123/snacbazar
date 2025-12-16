@@ -1193,8 +1193,6 @@ Widget showBusinessList(BuildContext context, BusinessModel business) {
   );
 }
 
-
-
 Widget addBusinessList(BusinessModel business) {
   return Container(
     height: 90,

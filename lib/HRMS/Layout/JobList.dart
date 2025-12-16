@@ -9,6 +9,7 @@ import '../../CustomWidget/CustomDivider.dart';
 import '../Backend/JobMyActivityProvider.dart';
 import '../Backend/Model/SavedJobModel.dart';
 import 'CustomLayout.dart';
+
 class JobCardWidget extends StatelessWidget {
   final String jobId;
   final String jobTitle;
@@ -144,28 +145,31 @@ class JobCardWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-
                 like
                     ? GestureDetector(
-                  onTap: () {
-                    final jobModel = SaveJobModel(
-                      jobId: jobId,
-                      jobTitle: jobTitle,
-                      jobCompany: companyName,
-                      jobSalary: salary,
-                      jobAddress: location,
-                      jobExperience: experience,
-                      jobVacancy: vacancy,
-                      jobCreatedAt: DateTime.now().toIso8601String(),
-                    );
-                    context.read<JobMyActivityProvider>().toggleSaveJob(jobModel);
-                  },
-                  child: Icon(
-                    isSaved ? FontAwesomeIcons.solidHeart : FontAwesomeIcons.heart,
-                    size: 25,
-                    color: isSaved ? Colors.red : CustomColor.jobtopBars,
-                  ),
-                )
+                        onTap: () {
+                          final jobModel = SaveJobModel(
+                            jobId: jobId,
+                            jobTitle: jobTitle,
+                            jobCompany: companyName,
+                            jobSalary: salary,
+                            jobAddress: location,
+                            jobExperience: experience,
+                            jobVacancy: vacancy,
+                            jobCreatedAt: DateTime.now().toIso8601String(),
+                          );
+                          context
+                              .read<JobMyActivityProvider>()
+                              .toggleSaveJob(jobModel);
+                        },
+                        child: Icon(
+                          isSaved
+                              ? FontAwesomeIcons.solidHeart
+                              : FontAwesomeIcons.heart,
+                          size: 25,
+                          color: isSaved ? Colors.red : CustomColor.jobtopBars,
+                        ),
+                      )
                     : Container(),
               ],
             ),
@@ -213,5 +217,3 @@ class JobCardWidget extends StatelessWidget {
     );
   }
 }
-
-

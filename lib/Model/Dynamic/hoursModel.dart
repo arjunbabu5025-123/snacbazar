@@ -69,7 +69,8 @@ class BusinessTiming {
       sunStatus: json['sun_open_close_twenty'],
       monOpen: json['mon_opentime'],
       tueOpen: json['tue_opentime'],
-      wedOpen: json['web_opentime'], // "web_opentime" in your JSON — assumed to be "wed_opentime"
+      wedOpen: json[
+          'web_opentime'], // "web_opentime" in your JSON — assumed to be "wed_opentime"
       thurOpen: json['thur_opentime'],
       friOpen: json['fri_opentime'],
       satOpen: json['sat_opentime'],

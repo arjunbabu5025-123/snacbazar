@@ -3,8 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../../../Comptech.dart';
 
 class SaveProvider with ChangeNotifier {
-
-
   final Map<String, bool> _saved = {}; // businessId → saved status
 
   bool isSaved(String businessId) => _saved[businessId] ?? false;

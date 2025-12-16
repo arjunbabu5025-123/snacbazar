@@ -17,15 +17,17 @@ class AdaptivePage extends StatelessWidget {
     required this.title,
     required this.child,
     this.backgroundColor,
-    this.padding, this.previousPageTitle='Back',
-    this.bottomNavigationBar=const PreferredSize(preferredSize: const Size.fromHeight(0), child: SizedBox(),),
+    this.padding,
+    this.previousPageTitle = 'Back',
+    this.bottomNavigationBar = const PreferredSize(
+      preferredSize: const Size.fromHeight(0),
+      child: SizedBox(),
+    ),
   });
 
   @override
   Widget build(BuildContext context) {
-    return Platform.isIOS
-        ? _buildCupertinoPage()
-        : _buildMaterialPage();
+    return Platform.isIOS ? _buildCupertinoPage() : _buildMaterialPage();
   }
 
   Widget _buildCupertinoPage() {
@@ -49,7 +51,7 @@ class AdaptivePage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
-          bottom: bottomNavigationBar,
+        bottom: bottomNavigationBar,
       ),
       body: SafeArea(
         child: Padding(

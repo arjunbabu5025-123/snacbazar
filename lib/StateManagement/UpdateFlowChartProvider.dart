@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -12,16 +11,13 @@ import 'BusinessSubCategory.dart';
 import 'SelectedCategory.dart';
 
 class UpdateFlowProvider with ChangeNotifier {
+  int _descSize = 4;
+  int get decSize => _descSize;
 
-  int _descSize =4;
-   int get decSize => _descSize;
-
- void  decSizeFun(int i){
-    _descSize=i;
-   notifyListeners();
+  void decSizeFun(int i) {
+    _descSize = i;
+    notifyListeners();
   }
-
-
 
   void resetControllers() {
     businessNameController.clear();
@@ -95,7 +91,6 @@ class UpdateFlowProvider with ChangeNotifier {
   final businessProductDiscountController = TextEditingController();
   final businessProductFeeController = TextEditingController();
 
-
   final TextEditingController emailOtpController = TextEditingController();
 
   bool _emailVerificationVisible = false;
@@ -106,7 +101,6 @@ class UpdateFlowProvider with ChangeNotifier {
   bool get emailVerified => _emailVerified;
   bool get emailTextVisible => _emailTextFieldVisible;
   String? _generatedOtp;
-
 
   void showEmailVerificationField() {
     final email = businessEmailController.text.trim();
@@ -130,12 +124,12 @@ class UpdateFlowProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void ClearVerification(){
+  void ClearVerification() {
     _emailVerificationVisible = false;
     _emailTextFieldVisible = true;
-    _emailVerified=false;
+    _emailVerified = false;
     emailOtpController.clear();
-    _sameAsMobile=false;
+    _sameAsMobile = false;
     notifyListeners();
   }
 
@@ -164,26 +158,22 @@ class UpdateFlowProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
-
-
   bool _sameAsMobile = false;
 
   bool get sameAsMobile => _sameAsMobile;
 
   void toggleSameAsMobile(bool value) {
-    if(!value){
+    if (!value) {
       businesswhatAppController.clear();
     }
     _sameAsMobile = value;
     notifyListeners();
   }
 
-
   Map<String, String?> fieldErrors = {};
 
   bool validateBusinessForm(
-      bool  emailOtp ,
+      bool emailOtp,
       CategoryProvider categoryProvider,
       SubCategory subCategoryProvider,
       List<Category> selectedSubCategoryProvider,
@@ -207,7 +197,7 @@ class UpdateFlowProvider with ChangeNotifier {
       if (email.isEmpty || !emailRegex.hasMatch(email)) {
         fieldErrors[key] = message;
         isValid = false;
-      } else if(_emailTextFieldVisible){
+      } else if (_emailTextFieldVisible) {
         fieldErrors[key] = "Verify your Email";
         isValid = false;
       } else {
@@ -242,10 +232,9 @@ class UpdateFlowProvider with ChangeNotifier {
       check(houseNoController, 'house', 'House/Building is required');
       check(roadNameController, 'road', 'Road/Area is required');
       check(descController, 'description', 'Description is required');
-      if(emailOtp){
+      if (emailOtp) {
         check(emailOtpController, 'otp', "Invalid Otp");
       }
-
     }
     // ✅ Category validation
     if (categoryProvider.selectedCategories.isEmpty) {
@@ -284,7 +273,6 @@ class UpdateFlowProvider with ChangeNotifier {
     } else {
       fieldErrors['otp'] = 'Enter Valid Otp';
       isValid = false;
-
     }
 
     notifyListeners(); // ✅ Only call this if inside a ChangeNotifier
@@ -369,7 +357,6 @@ class UpdateFlowProvider with ChangeNotifier {
     products.removeAt(index);
     notifyListeners();
   }
-
 
   List<Map<String, String>> selectedServices = [];
 
@@ -474,37 +461,37 @@ class UpdateFlowProvider with ChangeNotifier {
 
     businessHours = {
       "Monday": {
-        "isOpen": model.monStatus == "Open",  // Check if it's Open
+        "isOpen": model.monStatus == "Open", // Check if it's Open
         "open": _parseTime(model.monOpen),
         "close": _parseTime(model.monClose),
       },
       "Tuesday": {
-        "isOpen": model.tueStatus == "Open",  // Check if it's Open
+        "isOpen": model.tueStatus == "Open", // Check if it's Open
         "open": _parseTime(model.tueOpen),
         "close": _parseTime(model.tueClose),
       },
       "Wednesday": {
-        "isOpen": model.wedStatus == "Open",  // Check if it's Open
+        "isOpen": model.wedStatus == "Open", // Check if it's Open
         "open": _parseTime(model.wedOpen),
         "close": _parseTime(model.wedClose),
       },
       "Thursday": {
-        "isOpen": model.thurStatus == "Open",  // Check if it's Open
+        "isOpen": model.thurStatus == "Open", // Check if it's Open
         "open": _parseTime(model.thurOpen),
         "close": _parseTime(model.thurClose),
       },
       "Friday": {
-        "isOpen": model.friStatus == "Open",  // Check if it's Open
+        "isOpen": model.friStatus == "Open", // Check if it's Open
         "open": _parseTime(model.friOpen),
         "close": _parseTime(model.friClose),
       },
       "Saturday": {
-        "isOpen": model.satStatus == "Open",  // Check if it's Open
+        "isOpen": model.satStatus == "Open", // Check if it's Open
         "open": _parseTime(model.satOpen),
         "close": _parseTime(model.satClose),
       },
       "Sunday": {
-        "isOpen": model.sunStatus == "Open",  // Check if it's Open
+        "isOpen": model.sunStatus == "Open", // Check if it's Open
         "open": _parseTime(model.sunOpen),
         "close": _parseTime(model.sunClose),
       },
@@ -512,8 +499,6 @@ class UpdateFlowProvider with ChangeNotifier {
 
     notifyListeners();
   }
-
-
 
   void initializeDefaultBusinessHours() {
     for (var day in [
@@ -549,16 +534,16 @@ class UpdateFlowProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
   TimeOfDay? _parseTime(String? time) {
-    if (time == null || time.isEmpty) return null;  // Return null if time is empty or null
+    if (time == null || time.isEmpty)
+      return null; // Return null if time is empty or null
     try {
       final parts = time.split(":");
       final hour = int.tryParse(parts[0]) ?? 0;
       final minute = int.tryParse(parts[1]) ?? 0;
       return TimeOfDay(hour: hour, minute: minute);
     } catch (_) {
-      return null;  // Return null if there's an error in parsing the time
+      return null; // Return null if there's an error in parsing the time
     }
   }
 
@@ -622,8 +607,6 @@ class UpdateFlowProvider with ChangeNotifier {
       notifyListeners();
     }
   }
-
-
 }
 
 class TabProvider extends ChangeNotifier {
@@ -674,10 +657,5 @@ class UpdateBannerProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
 //   ---------------Api Handle
-
-
-
-
 }

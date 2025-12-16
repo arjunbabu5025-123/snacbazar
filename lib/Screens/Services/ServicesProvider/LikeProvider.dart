@@ -8,7 +8,6 @@ class LikeProvider with ChangeNotifier {
 
   Map<String, LikeResponse> get likes => _likes;
 
-
   Future<void> fetchLike(String businessId) async {
     try {
       final response = await SrankBazaar.likeFetchBusiness(
@@ -25,7 +24,6 @@ class LikeProvider with ChangeNotifier {
       debugPrint("Error fetching like for $businessId: $e");
     }
   }
-
 
   Future<void> toggleLike(String businessId) async {
     try {

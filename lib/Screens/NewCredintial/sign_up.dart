@@ -19,7 +19,6 @@ class SignUp extends StatefulWidget {
 }
 
 class _SignUpState extends State<SignUp> {
-
   @override
   void initState() {
     super.initState();
@@ -28,11 +27,11 @@ class _SignUpState extends State<SignUp> {
     if (args is Map && args['/data'] != null) {
       final poster = args['/data'];
       final loginState = Provider.of<Signupprovider>(context, listen: false);
-      if(args['/isPhone']){
-        loginState.phoneController.text=poster;
+      if (args['/isPhone']) {
+        loginState.phoneController.text = poster;
       }
-      if(args['/isEmail']){
-        loginState.emailController.text=poster;
+      if (args['/isEmail']) {
+        loginState.emailController.text = poster;
       }
     }
 
@@ -111,7 +110,7 @@ class SignUpForm extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<Signupprovider>(context);
-       provider.referAddLink();
+    provider.referAddLink();
     return AutofillGroup(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -121,7 +120,8 @@ class SignUpForm extends StatelessWidget {
             controller: provider.nameController,
             hintText: "Name",
             prefixIcon: Icons.person,
-            errorText: provider.shouldShowErrors ? provider.fieldErrors['name'] : null,
+            errorText:
+                provider.shouldShowErrors ? provider.fieldErrors['name'] : null,
             keyboardType: TextInputType.name,
             onChanged: (_) => provider.validateSingleField('name'),
             autofillHints: const [AutofillHints.name],
@@ -131,7 +131,9 @@ class SignUpForm extends StatelessWidget {
             controller: provider.phoneController,
             hintText: "Phone",
             prefixIcon: Icons.phone_android_outlined,
-            errorText: provider.shouldShowErrors ? provider.fieldErrors['phone'] : null,
+            errorText: provider.shouldShowErrors
+                ? provider.fieldErrors['phone']
+                : null,
             keyboardType: TextInputType.phone,
             onChanged: (_) => provider.validateSingleField('phone'),
             autofillHints: const [AutofillHints.telephoneNumber],
@@ -141,7 +143,9 @@ class SignUpForm extends StatelessWidget {
             controller: provider.emailController,
             hintText: "Email",
             prefixIcon: Icons.email_outlined,
-            errorText: provider.shouldShowErrors ? provider.fieldErrors['email'] : null,
+            errorText: provider.shouldShowErrors
+                ? provider.fieldErrors['email']
+                : null,
             keyboardType: TextInputType.emailAddress,
             onChanged: (_) => provider.validateSingleField('email'),
             autofillHints: const [AutofillHints.email],
@@ -156,7 +160,6 @@ class SignUpForm extends StatelessWidget {
             autofillHints: const [AutofillHints.username],
           ),
           const SizedBox(height: 20),
-
           signInButton(
             isEnabled: provider.isFormValidForButton,
             text: 'Sign Up',
@@ -168,16 +171,12 @@ class SignUpForm extends StatelessWidget {
                     provider.emailController.text,
                     provider.phoneController.text,
                     provider.referController.text,
-                    true
-                );
+                    true);
               }
             },
           ),
-
         ],
       ),
     );
   }
 }
-
-

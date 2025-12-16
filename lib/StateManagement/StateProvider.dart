@@ -18,7 +18,7 @@ class StateProvider with ChangeNotifier {
   // Return districts of selected state
   List<String> get districts {
     final state = _states.firstWhere(
-          (element) => element.state == _selectedState,
+      (element) => element.state == _selectedState,
       orElse: () => StateModel(state: '', districts: []),
     );
     return state.districts;
@@ -27,7 +27,7 @@ class StateProvider with ChangeNotifier {
   // Load states + districts JSON
   Future<void> loadStatesFromAsset() async {
     final String response =
-    await rootBundle.loadString('assets/states-and-districts.json');
+        await rootBundle.loadString('assets/states-and-districts.json');
     final data = json.decode(response);
     final statesResponse = StatesResponse.fromJson(data);
     _states = statesResponse.states;
@@ -122,4 +122,3 @@ class StateProvider with ChangeNotifier {
     notifyListeners();
   }
 }
-

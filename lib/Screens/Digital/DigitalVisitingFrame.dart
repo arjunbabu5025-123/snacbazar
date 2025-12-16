@@ -1,4 +1,3 @@
-
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -101,9 +100,9 @@ class VisitingCardClassicGradient extends StatelessWidget {
               children: [
                 Icon(Icons.location_on, color: Colors.white, size: 16),
                 SizedBox(width: 8),
-                Expanded(  // <-- Wrap the Text here
+                Expanded(
+                  // <-- Wrap the Text here
                   child: Text(
-
                     user?.address ?? "New Delhi",
                     style: TextStyle(color: Colors.white, fontSize: 12),
                     overflow: TextOverflow.ellipsis, // Prevent overflow
@@ -112,7 +111,6 @@ class VisitingCardClassicGradient extends StatelessWidget {
               ],
             ),
           ),
-
         ],
       ),
     );
@@ -131,7 +129,6 @@ class VisitingCardClassicGradient extends StatelessWidget {
     );
   }
 }
-
 
 class VisitingCardModernGradient extends StatelessWidget {
   @override
@@ -206,7 +203,9 @@ class VisitingCardModernGradient extends StatelessWidget {
           SizedBox(height: 14),
           _infoRow(Icons.email, user?.email ?? "bittudev.info@gmail.com"),
           SizedBox(height: 14),
-          Expanded(child: _infoRow(Icons.pin_drop, user?.address ?? "Sector 10, Rohini")),
+          Expanded(
+              child: _infoRow(
+                  Icons.pin_drop, user?.address ?? "Sector 10, Rohini")),
         ],
       ),
     );
@@ -331,13 +330,12 @@ class VisitingCardImageOverlay extends StatelessWidget {
 
           // Bottom Section: Address
           Container(
-            decoration:BoxDecoration(
+            decoration: BoxDecoration(
                 color: Colors.black.withOpacity(0.2),
-                borderRadius:BorderRadius.only(bottomLeft: Radius.circular(18),bottomRight: Radius.circular(18))
-            ),
+                borderRadius: BorderRadius.only(
+                    bottomLeft: Radius.circular(18),
+                    bottomRight: Radius.circular(18))),
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-
-
             child: Row(
               children: [
                 Icon(Icons.location_on, color: Colors.white, size: 18),
@@ -424,50 +422,53 @@ class VisitingCardCenteredGradient extends StatelessWidget {
             ),
             child: Column(
               children: [
-                Row(children: [
-                  CircleAvatar(
-                    radius: 60,
-                    backgroundColor: Colors.white,
-                    child: CircleAvatar(
-                      radius: 55,
-                      backgroundImage: NetworkImage(
-                        user?.profilePicture ??
-                            "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 60,
+                      backgroundColor: Colors.white,
+                      child: CircleAvatar(
+                        radius: 55,
+                        backgroundImage: NetworkImage(
+                          user?.profilePicture ??
+                              "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                        ),
                       ),
                     ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          (user?.name ?? 'BITTU KUMAR').toUpperCase(),
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 1,
-                            color: Colors.white,
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            (user?.name ?? 'BITTU KUMAR').toUpperCase(),
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1,
+                              color: Colors.white,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 10),
-                        Text(
-                          user?.occupation ?? 'Developer',
-                          style: TextStyle(
-                            fontSize: 15,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
+                          SizedBox(height: 10),
+                          Text(
+                            user?.occupation ?? 'Developer',
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white,
+                            ),
                           ),
-                        ),
-                        SizedBox(height: 15),
-                        ContactRow1(
-                          icon: Icons.phone,
-                          text: user?.mobile ?? '0123456789',
-                          textColor: Colors.white,
-                        ),
-                      ],),
-                  )
-                ],),
+                          SizedBox(height: 15),
+                          ContactRow1(
+                            icon: Icons.phone,
+                            text: user?.mobile ?? '0123456789',
+                            textColor: Colors.white,
+                          ),
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ],
             ),
           ),
@@ -542,6 +543,7 @@ class ContactRow1 extends StatelessWidget {
     );
   }
 }
+
 // 5. Vertical Split Card (Image Left, Info Right)
 class VisitingCardDiagonalGradient extends StatelessWidget {
   @override
@@ -660,7 +662,8 @@ class VisitingCardDiagonalGradient extends StatelessWidget {
                   children: [
                     _contactRow(Icons.phone, user?.mobile ?? '7352050520'),
                     SizedBox(height: 10),
-                    _contactRow(Icons.email, user?.email ?? 'bittudev.info@gmail.com'),
+                    _contactRow(
+                        Icons.email, user?.email ?? 'bittudev.info@gmail.com'),
                   ],
                 ),
 
@@ -721,6 +724,7 @@ class VisitingCardDiagonalGradient extends StatelessWidget {
     );
   }
 }
+
 class VisitingCardColorBlocks extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -820,7 +824,8 @@ class VisitingCardColorBlocks extends StatelessWidget {
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(Icons.location_on, color: Colors.orangeAccent, size: 18),
+                    Icon(Icons.location_on,
+                        color: Colors.orangeAccent, size: 18),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -833,7 +838,6 @@ class VisitingCardColorBlocks extends StatelessWidget {
                     ),
                   ],
                 ),
-
               ],
             ),
           ),
@@ -842,6 +846,7 @@ class VisitingCardColorBlocks extends StatelessWidget {
     );
   }
 }
+
 class VisitingCardSunsetBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -933,7 +938,8 @@ class VisitingCardSunsetBottom extends StatelessWidget {
                   child: Text(
                     user?.address ?? "New Delhi",
                     style: TextStyle(color: Colors.white, fontSize: 12),
-                    overflow: TextOverflow.ellipsis, // add this to avoid overflow
+                    overflow:
+                        TextOverflow.ellipsis, // add this to avoid overflow
                   ),
                 ),
               ],
@@ -954,7 +960,6 @@ class VisitingCardSunsetBottom extends StatelessWidget {
     );
   }
 }
-
 
 class VisitingCardModernBlue extends StatelessWidget {
   @override
@@ -1058,7 +1063,6 @@ class VisitingCardModernBlue extends StatelessWidget {
                 ),
               ],
             ),
-
           ),
         ],
       ),
@@ -1172,7 +1176,8 @@ class VisitingCardMinimalGradient extends StatelessWidget {
               children: [
                 Icon(Icons.location_on, color: Colors.white, size: 16),
                 SizedBox(width: 8),
-                Expanded(  // <-- Wrap the Text here
+                Expanded(
+                  // <-- Wrap the Text here
                   child: Text(
                     maxLines: 2,
                     user?.address ?? "New Delhi",
@@ -1183,7 +1188,6 @@ class VisitingCardMinimalGradient extends StatelessWidget {
               ],
             ),
           ),
-
         ],
       ),
     );
@@ -1199,7 +1203,6 @@ class VisitingCardMinimalGradient extends StatelessWidget {
     );
   }
 }
-
 
 class VisitingCardDiagonalGradient10 extends StatelessWidget {
   @override
@@ -1318,7 +1321,8 @@ class VisitingCardDiagonalGradient10 extends StatelessWidget {
                     children: [
                       Icon(Icons.location_on, color: Colors.white, size: 16),
                       SizedBox(width: 8),
-                      Expanded(  // <-- Wrap the Text here
+                      Expanded(
+                        // <-- Wrap the Text here
                         child: Text(
                           maxLines: 2,
 
@@ -1330,7 +1334,6 @@ class VisitingCardDiagonalGradient10 extends StatelessWidget {
                     ],
                   ),
                 ),
-
               ],
             ),
           ),
@@ -1368,4 +1371,3 @@ class VisitingCardDiagonalGradient10 extends StatelessWidget {
     );
   }
 }
-

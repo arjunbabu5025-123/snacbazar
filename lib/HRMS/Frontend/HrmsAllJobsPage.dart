@@ -23,30 +23,36 @@ class HrmsAllJobsPage extends StatelessWidget {
     }
     return Scaffold(
       backgroundColor: CustomColor.backgroundBar,
-      appBar: buildCustomAppBar( context: context, message: SranKText( TxtName: 'All Jobs',TxtColor: CustomColor.backgroundBar,), widget: search(context),),
+      appBar: buildCustomAppBar(
+        context: context,
+        message: SranKText(
+          TxtName: 'All Jobs',
+          TxtColor: CustomColor.backgroundBar,
+        ),
+        widget: search(context),
+      ),
       body: ListView.builder(
         itemCount: job.length, // Print 10 JobCardWidgets
         itemBuilder: (context, index) {
-          final data=job[index];
+          final data = job[index];
           return Padding(
             padding: const EdgeInsets.all(8.0),
             child: GestureDetector(
-              onTap: (){
-                Get.toNamed('/showJobDetails',
-                    arguments: {
-                      "/job":data,
-                    }
-                );
+              onTap: () {
+                Get.toNamed('/showJobDetails', arguments: {
+                  "/job": data,
+                });
               },
               child: JobCardWidget(
-                jobTitle:data.jobTitle ,
+                jobTitle: data.jobTitle,
                 companyName: data.companyName,
                 // ignore: unnecessary_null_comparison
                 salary: (data.monthlySalaryTo != null)
                     ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
                     : 'Not disclosed',
                 location: '${data.district} | ${data.state}',
-                experience: '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+                experience:
+                    '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
                 vacancy: '${data.noOfOpening} vacancy',
                 jobId: data.jobId.toString(),
               ),
@@ -54,7 +60,6 @@ class HrmsAllJobsPage extends StatelessWidget {
           );
         },
       ),
-
     );
   }
 }

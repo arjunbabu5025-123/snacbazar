@@ -48,7 +48,8 @@ class DefaultFirebaseOptions {
     appId: '1:632665584831:android:addecf0b37ff93d97d020a',
     messagingSenderId: '632665584831',
     projectId: 'srankbazaar-9334b',
-    databaseURL: 'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
+    databaseURL:
+        'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'srankbazaar-9334b.firebasestorage.app',
   );
 
@@ -57,7 +58,8 @@ class DefaultFirebaseOptions {
     appId: '1:632665584831:ios:ceaa4edf59119eb47d020a',
     messagingSenderId: '632665584831',
     projectId: 'srankbazaar-9334b',
-    databaseURL: 'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
+    databaseURL:
+        'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'srankbazaar-9334b.firebasestorage.app',
     iosBundleId: 'com.SrankBazaar.BusinessListing',
   );
@@ -68,7 +70,8 @@ class DefaultFirebaseOptions {
     messagingSenderId: '632665584831',
     projectId: 'srankbazaar-9334b',
     authDomain: 'srankbazaar-9334b.firebaseapp.com',
-    databaseURL: 'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
+    databaseURL:
+        'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'srankbazaar-9334b.firebasestorage.app',
     measurementId: 'G-9CB1GQXEHS',
   );
@@ -78,9 +81,9 @@ class DefaultFirebaseOptions {
     appId: '1:632665584831:ios:ca97ceff14a8f3317d020a',
     messagingSenderId: '632665584831',
     projectId: 'srankbazaar-9334b',
-    databaseURL: 'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
+    databaseURL:
+        'https://srankbazaar-9334b-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageBucket: 'srankbazaar-9334b.firebasestorage.app',
     iosBundleId: 'com.SrankBazaar.srankbazaar',
   );
-
 }

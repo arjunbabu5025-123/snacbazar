@@ -7,7 +7,7 @@ import 'package:firebase_core/firebase_core.dart';
 class NotificationServices {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
   final FlutterLocalNotificationsPlugin _flutterLocalNotificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   // Request notification permission from the user (iOS)
   Future<void> requestNotificationPermission() async {
@@ -46,7 +46,8 @@ class NotificationServices {
 
     if (apnsToken == null) {
       if (kDebugMode) {
-        print('APNS token still null after retries, iOS may not have registered yet');
+        print(
+            'APNS token still null after retries, iOS may not have registered yet');
       }
     } else {
       if (kDebugMode) print('APNS token available: $apnsToken');
@@ -74,7 +75,7 @@ class NotificationServices {
   // Initialize local notifications
   Future<void> initLocalNotification() async {
     var androidInitSettings =
-    const AndroidInitializationSettings('@mipmap/ic_launcher');
+        const AndroidInitializationSettings('@mipmap/ic_launcher');
     var iosInitSettings = const DarwinInitializationSettings();
     var initSettings = InitializationSettings(
       android: androidInitSettings,

@@ -62,28 +62,28 @@ class ExpandableSectionState extends State<ExpandableSection> {
           Column(
             children: widget.items
                 .map((it) => InkWell(
-              onTap: it.onTap, // ✅ callback trigger
-              child: Container(
-                margin: const EdgeInsets.symmetric(
-                    horizontal: 12, vertical: 6),
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Row(
-                  children: [
-                    Icon(it.icon, color: Colors.grey[700]),
-                    const SizedBox(width: 12),
-                    Text(
-                      it.title,
-                      style: const TextStyle(
-                          fontSize: 15, fontWeight: FontWeight.w500),
-                    ),
-                  ],
-                ),
-              ),
-            ))
+                      onTap: it.onTap, // ✅ callback trigger
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
+                        padding: const EdgeInsets.all(14),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(it.icon, color: Colors.grey[700]),
+                            const SizedBox(width: 12),
+                            Text(
+                              it.title,
+                              style: const TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ))
                 .toList(),
           ),
       ],

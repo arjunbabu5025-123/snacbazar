@@ -10,10 +10,17 @@ class SubViewAll extends StatelessWidget {
   Widget build(BuildContext context) {
     final Map arguments = Get.arguments ?? {};
     final List<Category> categories = arguments['category'] ?? [];
-    final Category data = arguments['data'] ?? Category(
-        id: '', categoryName: '', categoryImage: '', parentCategory: '', haveChild: '',
-        searchText: '', metaDescription: '', title: '', alt: ''
-    );
+    final Category data = arguments['data'] ??
+        Category(
+            id: '',
+            categoryName: '',
+            categoryImage: '',
+            parentCategory: '',
+            haveChild: '',
+            searchText: '',
+            metaDescription: '',
+            title: '',
+            alt: '');
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.green,
@@ -34,7 +41,7 @@ class SubViewAll extends StatelessWidget {
     );
   }
 
-  Widget  ListOfContent(List<Category> categories) {
+  Widget ListOfContent(List<Category> categories) {
     if (categories.isEmpty) {
       return const Center(child: Text("No Data Found"));
     }
@@ -45,7 +52,7 @@ class SubViewAll extends StatelessWidget {
         final category = categories[index];
         return Column(
           children: [
-          const  SizedBox(height: 5.0),
+            const SizedBox(height: 5.0),
             ListTile(
               leading: CircleAvatar(
                 backgroundColor: Colors.white,

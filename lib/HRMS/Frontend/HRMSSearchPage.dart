@@ -58,7 +58,8 @@ class _HrmssearchpageState extends State<Hrmssearchpage> {
                   decoration: InputDecoration(
                     hintText: 'Search jobs...',
                     border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+                    contentPadding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
                   ),
                 ),
               ),
@@ -69,35 +70,34 @@ class _HrmssearchpageState extends State<Hrmssearchpage> {
       body: searchResults.isEmpty
           ? const Center(child: Text("No matching jobs found."))
           : ListView.builder(
-        padding: const EdgeInsets.all(0),
-        itemCount: searchResults.length,
-        itemBuilder: (context, index) {
-          final data = searchResults[index];
-          return Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: GestureDetector(
-              onTap: (){
-                Get.toNamed('/showJobDetails',
-                    arguments: {
-                      "/job":data,
-                    }
+              padding: const EdgeInsets.all(0),
+              itemCount: searchResults.length,
+              itemBuilder: (context, index) {
+                final data = searchResults[index];
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: GestureDetector(
+                    onTap: () {
+                      Get.toNamed('/showJobDetails', arguments: {
+                        "/job": data,
+                      });
+                    },
+                    child: JobCardWidget(
+                      jobTitle: data.jobTitle,
+                      companyName: data.companyName,
+                      salary: (data.monthlySalaryFrom != null)
+                          ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
+                          : 'Not disclosed',
+                      location: '${data.district} | ${data.state}',
+                      experience:
+                          '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+                      vacancy: '${data.noOfOpening} vacancy',
+                      jobId: data.jobId.toString(),
+                    ),
+                  ),
                 );
               },
-              child: JobCardWidget(
-                jobTitle:data.jobTitle ,
-                companyName: data.companyName,
-                salary: (data.monthlySalaryFrom != null)
-                    ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
-                    : 'Not disclosed',
-                location: '${data.district} | ${data.state}',
-                experience: '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
-                vacancy: '${data.noOfOpening} vacancy',
-                jobId: data.jobId.toString(),
-              ),
             ),
-          );
-        },
-      ),
     );
   }
 }

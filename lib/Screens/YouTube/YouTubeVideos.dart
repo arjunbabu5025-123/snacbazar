@@ -1,5 +1,3 @@
-
-
 import 'package:youtube_details/youtube_details.dart';
 
 import '../../Comptech.dart';
@@ -107,8 +105,7 @@ class _YoutubevideosState extends State<Youtubevideos> {
                         /// Profile icon (Optional from API)
                         CircleAvatar(
                           radius: 18,
-                          backgroundImage:
-                          NetworkImage(video.thumbnail ?? ""),
+                          backgroundImage: NetworkImage(video.thumbnail ?? ""),
                         ),
                         const SizedBox(width: 10),
 

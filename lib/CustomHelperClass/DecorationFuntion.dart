@@ -65,5 +65,3 @@ TextStyle? subSectionTitleText(ThemeData theme) {
     fontSize: 17,
   );
 }
-
-

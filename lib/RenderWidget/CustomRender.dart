@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
@@ -23,9 +22,9 @@ Widget homeShowContainer(Category category) {
           child: checkUrlFormat(category.categoryImage)
               ? CachedImage(imageUrl: category.categoryImage)
               : Image.asset(
-            category.categoryImage,
-            fit: BoxFit.cover,
-          ),
+                  category.categoryImage,
+                  fit: BoxFit.cover,
+                ),
         ),
       ),
       const SizedBox(height: 10),
@@ -41,7 +40,6 @@ Widget homeShowContainer(Category category) {
     ],
   );
 }
-
 
 Widget profileItem({
   required int index,
@@ -68,9 +66,11 @@ Widget profileItem({
                 width: 60,
                 height: 60,
                 child: ClipRRect(
-                  child: CachedImage(imageUrl: imageUrl,
+                  child: CachedImage(
+                    imageUrl: imageUrl,
                     width: 60,
-                    height: 60,),
+                    height: 60,
+                  ),
                 ),
               ),
               const SizedBox(width: 12),
@@ -139,9 +139,11 @@ Widget buildCard(
             topRight: Radius.circular(16),
           ),
           child: imageUrl.startsWith('http')
-              ? CachedImage(imageUrl:  imageUrl,
-            height: 70,
-            width: double.infinity,)
+              ? CachedImage(
+                  imageUrl: imageUrl,
+                  height: 70,
+                  width: double.infinity,
+                )
               : SizedBox(height: 70, width: 70, child: Image.asset(imageUrl)),
         ),
         const SizedBox(height: 6),
@@ -156,7 +158,8 @@ Widget buildCard(
             backgroundColor: buttonColor,
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             elevation: 3,
             minimumSize: const Size(140, 32),
           ),

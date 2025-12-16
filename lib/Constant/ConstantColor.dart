@@ -1,9 +1,4 @@
-
 import 'package:flutter/material.dart';
-
-
-
-
 
 class CustomColor {
   static var primaryColor = MaterialColor(0xff008000, color);
@@ -14,17 +9,13 @@ class CustomColor {
   static var hometopBars = Colors.green.shade800;
   static var boxColor = Color(0xffa89b9b);
 
-
   static var jobprimaryColor = MaterialColor(0xff008000, color);
   static var jobsecondaryColor = Colors.green;
   static var jobbackgroundBar = Colors.grey.shade200;
   static var jobforgroundBar = Colors.white;
   static var jobtopBars = Color(0xff183c91); // Dark green color
-   // Dark green color
-
-
+  // Dark green color
 }
-
 
 final List<List<Color>> gradientColors = [
   [Color(0xFFDAE2F8), Color(0xFFD6A4A4)],
@@ -50,7 +41,6 @@ final List<List<Color>> gradientColors = [
   [Color(0xFFf953c6), Color(0xFFb91d73)], // Pink → Deep Magenta
   [Color(0xFF43cea2), Color(0xFF185a9d)], // Aqua → Blue
 ];
-
 
 Map<int, Color> color = {
   50: Color.fromRGBO(0, 128, 0, .1),
@@ -82,4 +72,3 @@ Map<int, Color> color = {
 //   800: Color.fromRGBO(0, 0, 255, .9),
 //   900: Color.fromRGBO(0, 0, 255,  1),
 // };
-

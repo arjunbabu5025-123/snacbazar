@@ -25,7 +25,8 @@ class CurrentLocationScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
@@ -33,11 +34,11 @@ class CurrentLocationScreen extends StatelessWidget {
                     width: 2,
                   ),
                   color: Colors.white,
-
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.location_on, color: Colors.green, size: 24),
+                    const Icon(Icons.location_on,
+                        color: Colors.green, size: 24),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Tooltip(

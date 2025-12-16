@@ -7,6 +7,7 @@ class SplashScreenState with ChangeNotifier {
     _details();
     return UserRepository.getSUID() != null;
   }
+
   _details() async {
     await [
       Permission.location,
@@ -22,6 +23,4 @@ class SplashScreenState with ChangeNotifier {
   //     Permission.bluetooth,
   //   ].request();
   // }
-
-
 }

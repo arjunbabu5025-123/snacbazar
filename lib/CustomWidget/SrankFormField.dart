@@ -5,7 +5,8 @@ import 'package:get/get.dart';
 import '../CustomFunction.dart';
 
 class SrankFormFiledEmail extends StatelessWidget {
-  final TextEditingController textEditingController; // Required text editing controller
+  final TextEditingController
+      textEditingController; // Required text editing controller
   final String? labelText; // Label text for the input field
   final Icon icon; // Icon for the input field
   final TextInputType keyboardType; // Keyboard type for the input field
@@ -29,19 +30,19 @@ class SrankFormFiledEmail extends StatelessWidget {
           controller: textEditingController,
           keyboardType: TextInputType.emailAddress,
           decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(15),
-              borderSide: const BorderSide(width: 1, color: Colors.green),
-            ),
-            labelText: labelText,
-            prefixIcon: icon,
-            prefixIconColor: Colors.green
-          ),
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.normal, color: Colors.black),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(15),
+                borderSide: const BorderSide(width: 1, color: Colors.green),
+              ),
+              labelText: labelText,
+              prefixIcon: icon,
+              prefixIconColor: Colors.green),
+          style: const TextStyle(
+              fontSize: 15, fontWeight: FontWeight.normal, color: Colors.black),
           validator: (input) {
             if (input!.isEmpty) {
               return "fieldNotEmpty".tr;
-            }else if(!isValidEmail(textEditingController.text)){
+            } else if (!isValidEmail(textEditingController.text)) {
               return "validEmail".tr;
             }
             return null;
@@ -52,9 +53,9 @@ class SrankFormFiledEmail extends StatelessWidget {
   }
 }
 
-
 class SrankFormTextFiled extends StatelessWidget {
-  final TextEditingController textEditingController; // Required text editing controller
+  final TextEditingController
+      textEditingController; // Required text editing controller
   final String? labelText; // Label text for the input field
   final Icon icon; // Icon for the input field
   final TextInputType keyboardType; // Keyboard type for the input field
@@ -68,7 +69,7 @@ class SrankFormTextFiled extends StatelessWidget {
     required this.textEditingController, // Required text editing controller
     this.keyboardType = TextInputType.text, // Default keyboard type
     this.focusNode, // Optional focus node
-    this.valid=false, // Optional focus node
+    this.valid = false, // Optional focus node
   }) : super(key: key);
 
   @override
@@ -86,11 +87,11 @@ class SrankFormTextFiled extends StatelessWidget {
               ),
               labelText: labelText,
               prefixIcon: icon,
-              prefixIconColor: Colors.green
-          ),
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.normal, color: Colors.black),
+              prefixIconColor: Colors.green),
+          style: const TextStyle(
+              fontSize: 15, fontWeight: FontWeight.normal, color: Colors.black),
           validator: (input) {
-            if(valid){
+            if (valid) {
               return null;
             }
             if (input!.isEmpty) {
@@ -98,7 +99,6 @@ class SrankFormTextFiled extends StatelessWidget {
             }
             return null;
           },
-
         ),
       ),
     );

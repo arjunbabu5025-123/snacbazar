@@ -51,19 +51,19 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
               child: adsetProvider.adsetHistoryProgress
                   ? const Center(child: PlatformProgress())
                   : filteredList.isEmpty
-                  ? const Center(child: Text("No Adset Found"))
-                  : ListView.builder(
-                padding: const EdgeInsets.all(12),
-                itemCount: filteredList.length,
-                itemBuilder: (context, index) {
-                  final ad = filteredList[index];
-                  return _buildAdCard(adsetProvider, context, ad)
-                      .onTap(() {
-                    Get.toNamed('/showAdSetDetails',
-                        arguments: {"/adSet": ad});
-                  });
-                },
-              ),
+                      ? const Center(child: Text("No Adset Found"))
+                      : ListView.builder(
+                          padding: const EdgeInsets.all(12),
+                          itemCount: filteredList.length,
+                          itemBuilder: (context, index) {
+                            final ad = filteredList[index];
+                            return _buildAdCard(adsetProvider, context, ad)
+                                .onTap(() {
+                              Get.toNamed('/showAdSetDetails',
+                                  arguments: {"/adSet": ad});
+                            });
+                          },
+                        ),
             ),
           ],
         ),
@@ -102,8 +102,8 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
   ///------------------------------
   /// AD CARD
   ///------------------------------
-  Widget _buildAdCard(
-      Adsetproviderhome adset, BuildContext context, AdsetUploadResponseModel ad) {
+  Widget _buildAdCard(Adsetproviderhome adset, BuildContext context,
+      AdsetUploadResponseModel ad) {
     return Container(
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(10),
@@ -128,9 +128,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                   height: 100,
                 ),
               ),
-
               const SizedBox(width: 12),
-
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -146,13 +144,13 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                   ],
                 ),
               ),
-
               _buildStatusTag(ad.status),
             ],
           ),
 
           /// APPROVED → SHOW PAYMENT BOX
-          if (ad.status.toLowerCase() == "approved") _buildPaymentBox(adset, ad),
+          if (ad.status.toLowerCase() == "approved")
+            _buildPaymentBox(adset, ad),
         ],
       ),
     );
@@ -183,8 +181,8 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration:
-      BoxDecoration(color: bgColor, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+          color: bgColor, borderRadius: BorderRadius.circular(20)),
       child: Text(
         status.toUpperCase(),
         style: const TextStyle(
@@ -212,23 +210,20 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
       ),
       child: Row(
         children: [
-          const Icon(Icons.check_circle_outline,
-              color: Colors.green, size: 24),
+          const Icon(Icons.check_circle_outline, color: Colors.green, size: 24),
           const SizedBox(width: 10),
-
           const Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text("Ad Approved",
                     style:
-                    TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                        TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
                 Text("Please complete the payment to publish your ad.",
                     style: TextStyle(fontSize: 12, color: Colors.black54)),
               ],
             ),
           ),
-
           ElevatedButton(
             onPressed: () {
               onSheetShowContents(
@@ -238,15 +233,16 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
             },
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green.shade600,
-              padding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30)),
             ),
             child: const Text(
               "Pay Now",
               style: TextStyle(
-                  fontSize: 12, fontWeight: FontWeight.bold, color: Colors.white),
+                  fontSize: 12,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white),
             ),
           ),
         ],
@@ -257,8 +253,8 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
   ///------------------------------
   /// BILLING SHEET
   ///------------------------------
-  Widget billing(
-      BuildContext context, Adsetproviderhome adset, AdsetUploadResponseModel ad) {
+  Widget billing(BuildContext context, Adsetproviderhome adset,
+      AdsetUploadResponseModel ad) {
     final double price = double.tryParse(ad.price) ?? 0;
     final double cgst = price * 0.09;
     final double sgst = price * 0.09;
@@ -272,25 +268,21 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
         children: [
           const Text("Billing Details",
               style: TextStyle(
-                  fontSize: 20, fontWeight: FontWeight.bold, color: Colors.green)),
-
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green)),
           const Divider(height: 20, thickness: 1.2),
-
           _billingRow("Company Name", ad.companyName),
           _billingRow("Email", ad.email),
           _billingRow("Mobile", ad.mobile),
           _billingRow("Ad Type", ad.adsettype),
           _billingRow("Banner Location", ad.bannerPlace),
           _billingRow("Duration", "${ad.months} months"),
-
           const Divider(height: 24, thickness: 1),
-
           _billingRow("Base Price", currency.format(price)),
           _billingRow("CGST (9%)", currency.format(cgst)),
           _billingRow("SGST (9%)", currency.format(sgst)),
-
           const Divider(height: 24, thickness: 1.2),
-
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -299,13 +291,13 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
               Text(
                 currency.format(total),
                 style: const TextStyle(
-                    fontWeight: FontWeight.bold, fontSize: 18, color: Colors.teal),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                    color: Colors.teal),
               ),
             ],
           ),
-
           const SizedBox(height: 22),
-
           Center(
             child: ElevatedButton.icon(
               onPressed: () {
@@ -361,7 +353,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                   backgroundColor: Colors.teal,
                   foregroundColor: Colors.white,
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
+                      const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
                   shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12)),
                   elevation: 4),
@@ -380,7 +372,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
         children: [
           Text(title,
               style:
-              const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+                  const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
           Flexible(
             child: Text(
               value,

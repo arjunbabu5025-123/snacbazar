@@ -50,7 +50,7 @@ class _SelectLocationMapState extends State<SelectLocationMap> {
   Future<void> _onMapTapped(double latitude, double longitude) async {
     try {
       List<Placemark> placemarks =
-      await placemarkFromCoordinates(latitude, longitude);
+          await placemarkFromCoordinates(latitude, longitude);
 
       String formattedAddress = '';
       if (placemarks.isNotEmpty) {
@@ -69,7 +69,7 @@ class _SelectLocationMapState extends State<SelectLocationMap> {
         _applePosition = am.LatLng(latitude, longitude);
         _flutterPosition = fm.LatLng(latitude, longitude);
         _currentAddress =
-        formattedAddress.isNotEmpty ? formattedAddress : 'Unknown location';
+            formattedAddress.isNotEmpty ? formattedAddress : 'Unknown location';
       });
 
       // ✅ send back proper LatLng object
@@ -96,8 +96,8 @@ class _SelectLocationMapState extends State<SelectLocationMap> {
 
       if (permission == LocationPermission.deniedForever) return;
 
-      final position =
-      await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      final position = await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high);
 
       final lat = position.latitude;
       final lng = position.longitude;
@@ -126,55 +126,56 @@ class _SelectLocationMapState extends State<SelectLocationMap> {
         Positioned.fill(
           child: Platform.isIOS
               ? am.AppleMap(
-            onMapCreated: (controller) => _appleMapController = controller,
-            mapType: am.MapType.standard,
-            initialCameraPosition: am.CameraPosition(
-              target: _applePosition,
-              zoom: 16,
-            ),
-            annotations: {
-              am.Annotation(
-                annotationId:  am.AnnotationId('selected_marker'),
-                position: _applePosition,
-                draggable: true,
-                onDragEnd: (pos) =>
-                    _onMapTapped(pos.latitude, pos.longitude),
-                icon: am.BitmapDescriptor.markerAnnotationWithHue(
-                    am.BitmapDescriptor.hueBlue),
-              ),
-            },
-            onTap: (pos) => _onMapTapped(pos.latitude, pos.longitude),
-          )
-              : FlutterMap(
-            mapController: _flutterMapController,
-            options: MapOptions(
-              initialCenter: _flutterPosition,
-              initialZoom: 16,
-              onTap: (tapPosition, point) =>
-                  _onMapTapped(point.latitude, point.longitude),
-            ),
-            children: [
-              TileLayer(
-                urlTemplate:
-                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-                subdomains: const ['a', 'b', 'c'],
-              ),
-              MarkerLayer(
-                markers: [
-                  Marker(
-                    point: _flutterPosition,
-                    width: 50,
-                    height: 50,
-                    child: const Icon(
-                      Icons.location_pin,
-                      color: Colors.red,
-                      size: 45,
-                    ),
+                  onMapCreated: (controller) =>
+                      _appleMapController = controller,
+                  mapType: am.MapType.standard,
+                  initialCameraPosition: am.CameraPosition(
+                    target: _applePosition,
+                    zoom: 16,
                   ),
-                ],
-              ),
-            ],
-          ),
+                  annotations: {
+                    am.Annotation(
+                      annotationId: am.AnnotationId('selected_marker'),
+                      position: _applePosition,
+                      draggable: true,
+                      onDragEnd: (pos) =>
+                          _onMapTapped(pos.latitude, pos.longitude),
+                      icon: am.BitmapDescriptor.markerAnnotationWithHue(
+                          am.BitmapDescriptor.hueBlue),
+                    ),
+                  },
+                  onTap: (pos) => _onMapTapped(pos.latitude, pos.longitude),
+                )
+              : FlutterMap(
+                  mapController: _flutterMapController,
+                  options: MapOptions(
+                    initialCenter: _flutterPosition,
+                    initialZoom: 16,
+                    onTap: (tapPosition, point) =>
+                        _onMapTapped(point.latitude, point.longitude),
+                  ),
+                  children: [
+                    TileLayer(
+                      urlTemplate:
+                          "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                      subdomains: const ['a', 'b', 'c'],
+                    ),
+                    MarkerLayer(
+                      markers: [
+                        Marker(
+                          point: _flutterPosition,
+                          width: 50,
+                          height: 50,
+                          child: const Icon(
+                            Icons.location_pin,
+                            color: Colors.red,
+                            size: 45,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
         ),
 
         /// ✅ Address bar on top

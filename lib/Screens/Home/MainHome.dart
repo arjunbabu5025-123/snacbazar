@@ -27,8 +27,7 @@ class MainPage extends StatelessWidget {
               context: context,
               builder: (context) => AlertDialog(
                 title: const Text('Exit App'),
-                content:
-                const Text('Are you sure you want to exit the app?'),
+                content: const Text('Are you sure you want to exit the app?'),
                 actions: <Widget>[
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(false),
@@ -75,10 +74,11 @@ class MainPage extends StatelessWidget {
                   Account(),
                 ],
               ),
-              bottomNavigationBar: _buildBottomNavBar(context, navProvider, user),
+              bottomNavigationBar:
+                  _buildBottomNavBar(context, navProvider, user),
               floatingActionButton: _buildFAB(context, user.hasBusiness),
               floatingActionButtonLocation:
-              FloatingActionButtonLocation.centerDocked,
+                  FloatingActionButtonLocation.centerDocked,
             ),
           ),
         ),
@@ -87,8 +87,8 @@ class MainPage extends StatelessWidget {
   }
 
   // ✅ Bottom Navigation Bar
-  Widget _buildBottomNavBar(
-      BuildContext context, BottomNavBarProvider navProvider, UserProvider user) {
+  Widget _buildBottomNavBar(BuildContext context,
+      BottomNavBarProvider navProvider, UserProvider user) {
     return ClipRRect(
       borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(18), topRight: Radius.circular(18)),
@@ -142,21 +142,19 @@ class MainPage extends StatelessWidget {
             BottomNavigationBarItem(
               icon: UserRepository.getSUID() != null
                   ? SizedBox(
-                width: 25,
-                height: 25,
-                child: profileIcon(user, true),
-              )
+                      width: 25,
+                      height: 25,
+                      child: profileIcon(user, true),
+                    )
                   : const Icon(Icons.person_outline, size: 22),
               activeIcon: UserRepository.getSUID() != null
                   ? SizedBox(
-                width: 25,
-                height: 25,
-                child: profileIcon(user, false),
-              )
+                      width: 25,
+                      height: 25,
+                      child: profileIcon(user, false),
+                    )
                   : const Icon(Icons.person, size: 22),
-              label: UserRepository.getSUID() == null
-                  ? "Login"
-                  : 'account'.tr,
+              label: UserRepository.getSUID() == null ? "Login" : 'account'.tr,
             ),
           ],
         ),
@@ -213,8 +211,6 @@ class MainPage extends StatelessWidget {
     );
   }
 
-
-
   Widget profileIcon(UserProvider userProfile, bool active) {
     final user = userProfile.user;
 
@@ -236,9 +232,10 @@ class MainPage extends StatelessWidget {
               child: CircleAvatar(
                 radius: 18,
                 backgroundColor: Colors.grey.shade200,
-                backgroundImage: (user != null && user.profilePicture.isNotEmpty)
-                    ? NetworkImage(user.profilePicture)
-                    : null,
+                backgroundImage:
+                    (user != null && user.profilePicture.isNotEmpty)
+                        ? NetworkImage(user.profilePicture)
+                        : null,
                 child: (user == null || user.profilePicture.isEmpty)
                     ? const Icon(Icons.person, color: Colors.grey)
                     : null,
@@ -315,7 +312,8 @@ class MainPage extends StatelessWidget {
                   }
                 }),
                 buildMenuItem(
-                  const FaIcon(FontAwesomeIcons.users, color: Colors.deepPurple),
+                  const FaIcon(FontAwesomeIcons.users,
+                      color: Colors.deepPurple),
                   hasApproved ? "Post Job" : 'Search Job',
                   "Looking to hire Skilled/Unskilled and passionate professionals to join our growing team",
                 ).onTap(() {
@@ -323,7 +321,8 @@ class MainPage extends StatelessWidget {
                   if (UserRepository.getSUID() == null) {
                     Get.toNamed(Routes.login);
                   } else {
-                    Get.toNamed(hasApproved ? Routes.jobHiring : Routes.humanResource);
+                    Get.toNamed(
+                        hasApproved ? Routes.jobHiring : Routes.humanResource);
                   }
                 }),
               ],

@@ -39,7 +39,7 @@ class _WebviewshowState extends State<Webviewshow> {
         return true;
       },
       child: CupertinoPageScaffold(
-        navigationBar:  CupertinoNavigationBar(
+        navigationBar: CupertinoNavigationBar(
           middle: Text(Uri.tryParse(provider.currentUrl ?? '')?.host ?? ''),
         ),
         child: SafeArea(
@@ -49,14 +49,13 @@ class _WebviewshowState extends State<Webviewshow> {
                 child: provider.controller == null
                     ? const Center(child: CupertinoActivityIndicator())
                     : Stack(
-                  children: [
-                    WebViewWidget(controller: provider.controller!),
-                    if (provider.isLoading)
-                      const Center(child: CupertinoActivityIndicator()),
-                  ],
-                ),
+                        children: [
+                          WebViewWidget(controller: provider.controller!),
+                          if (provider.isLoading)
+                            const Center(child: CupertinoActivityIndicator()),
+                        ],
+                      ),
               ),
-          
             ],
           ),
         ),

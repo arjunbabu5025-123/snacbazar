@@ -12,7 +12,6 @@ import 'SignupProvider.dart';
 class SignIn extends StatelessWidget {
   SignIn({Key? key}) : super(key: key);
 
-
   @override
   Widget build(BuildContext context) {
     final size = MediaQuery.of(context).size;
@@ -37,16 +36,17 @@ class SignIn extends StatelessWidget {
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: FadeInUp(
-              child: Column(   // ✅ Use Column directly, no Expanded
+              child: Column(
+                // ✅ Use Column directly, no Expanded
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: <Widget>[
                   // 🔹 Logo
                   Center(child: logo(size.height, size.width)),
 
-                    SizedBox(
-                        height: Platform.isIOS? 180: 250,
-                        child: aboutApp(size.height)),
+                  SizedBox(
+                      height: Platform.isIOS ? 180 : 250,
+                      child: aboutApp(size.height)),
 
                   richText(mess: 'Login'),
                   const SizedBox(height: 15),
@@ -58,16 +58,15 @@ class SignIn extends StatelessWidget {
                   ),
                   // 🔹 TextField
                   emailMobileTextField(context, provider),
-              
+
                   const SizedBox(height: 45),
-              
+
                   // 🔹 Terms & Conditions
                   const TermsCondition(),
                 ],
               ),
             ),
           ),
-
         ),
       ),
     );
@@ -83,18 +82,15 @@ class SignIn extends StatelessWidget {
             prefixIcon: provider.isEmail
                 ? Icons.email
                 : provider.isPhone
-                ? Icons.phone
-                : Icons.perm_identity,
+                    ? Icons.phone
+                    : Icons.perm_identity,
             controller: provider.emailPhoneController,
             hintText: 'Phone Number or Email',
             onChanged: (value) {
               provider.updateEmailPhone(value);
             },
             errorText: provider.errorMessage,
-            autofillHints:  [
-              AutofillHints.email,
-              AutofillHints.telephoneNumber
-            ],
+            autofillHints: [AutofillHints.email, AutofillHints.telephoneNumber],
           ),
           const SizedBox(height: 10),
           signInButton(
@@ -102,10 +98,7 @@ class SignIn extends StatelessWidget {
               provider.errorEmailPhone();
               if (provider.isValid) {
                 provider.loginWithOtp(
-                    context,
-                    provider.emailPhoneController.text,
-                    true
-                );
+                    context, provider.emailPhoneController.text, true);
               }
             },
             text: 'Sign In',
@@ -115,7 +108,7 @@ class SignIn extends StatelessWidget {
           buildFooter(
             'Don’t have an account? ',
             'Sign Up here',
-            onTap: () => Get.offNamed(Routes.registration,arguments: {
+            onTap: () => Get.offNamed(Routes.registration, arguments: {
               '/data': provider.emailPhoneController.text,
               '/isEmail': provider.isEmail,
               '/isPhone': provider.isPhone,
@@ -125,7 +118,4 @@ class SignIn extends StatelessWidget {
       ),
     );
   }
-
-
-
 }

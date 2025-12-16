@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get_utils/get_utils.dart';
 
 class SrankPhoneNumber extends StatelessWidget {
-  final TextEditingController textEditingController; // Required text editing controller
+  final TextEditingController
+      textEditingController; // Required text editing controller
   final String? labelText; // Label text for the input field
   final Icon icon; // Icon for the input field
   final TextInputType keyboardType; // Keyboard type for the input field
@@ -38,14 +39,15 @@ class SrankPhoneNumber extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: const [
-                  Text('  🇮🇳'),  // Flag
+                  Text('  🇮🇳'), // Flag
                   SizedBox(width: 5),
-                  Text('+91'),  // Country Code
+                  Text('+91'), // Country Code
                 ],
               ),
             ),
           ),
-          style: const TextStyle(fontSize: 15, fontWeight: FontWeight.normal, color: Colors.black),
+          style: const TextStyle(
+              fontSize: 15, fontWeight: FontWeight.normal, color: Colors.black),
           validator: (input) {
             if (input!.isEmpty) {
               return "fieldNotEmpty".tr;

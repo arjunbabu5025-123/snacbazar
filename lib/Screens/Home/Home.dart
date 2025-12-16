@@ -121,8 +121,7 @@ class _HomeState extends State<Home> {
     final userprofile = context.watch<UserProvider>();
     final user = userprofile.user;
     return Container(
-      decoration: BoxDecoration(
-          color: Colors.white),
+      decoration: BoxDecoration(color: Colors.white),
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: Stack(

@@ -72,6 +72,7 @@ class SrankButton extends StatelessWidget {
     );
   }
 }
+
 class SrankButtonAsync extends StatelessWidget {
   final Color backColor;
   final Color textColor;
@@ -128,7 +129,7 @@ class SrankButtonAsync extends StatelessWidget {
           highlightColor: Colors.white.withOpacity(0.1),
           onTap: () async {
             if (onPressed != null) {
-              await onPressed!();   // <-- Now async works
+              await onPressed!(); // <-- Now async works
             }
           },
           child: Center(
@@ -147,7 +148,6 @@ class SrankButtonAsync extends StatelessWidget {
     );
   }
 }
-
 
 class SrankButton1 extends StatelessWidget {
   final Color backColor;
@@ -177,7 +177,7 @@ class SrankButton1 extends StatelessWidget {
       width: double.infinity,
       child: ElevatedButton.icon(
         onPressed: onPressed,
-        label:  Text(
+        label: Text(
           text,
           style: TextStyle(
             fontSize: 14,
@@ -214,52 +214,53 @@ Widget backNextButtons({
       // Back Button (iOS style arrow)
       backShow
           ? OutlinedButton.icon(
-        icon: Icon(CupertinoIcons.back, size: 18, color: primaryColor),
-        label: Text(
-          backText,
-          style: TextStyle(
-            color: primaryColor,
-            fontWeight: FontWeight.w600,
-            fontSize: fontSize,
-          ),
-        ),
-        style: OutlinedButton.styleFrom(
-          backgroundColor: Colors.transparent,
-          side: BorderSide(color: primaryColor),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          elevation: 0,
-        ),
-        onPressed: onBack,
-      )
+              icon: Icon(CupertinoIcons.back, size: 18, color: primaryColor),
+              label: Text(
+                backText,
+                style: TextStyle(
+                  color: primaryColor,
+                  fontWeight: FontWeight.w600,
+                  fontSize: fontSize,
+                ),
+              ),
+              style: OutlinedButton.styleFrom(
+                backgroundColor: Colors.transparent,
+                side: BorderSide(color: primaryColor),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                elevation: 0,
+              ),
+              onPressed: onBack,
+            )
           : const SizedBox(width: 0),
-
-
 
       // Next Button (iOS style arrow)
       nextShow
           ? ElevatedButton.icon(
-        icon: Text(
-          nextText,
-          style: TextStyle(
-            color: Colors.white,
-            fontWeight: FontWeight.w600,
-            fontSize: fontSize,
-          ),
-        ),
-        label: const Icon(CupertinoIcons.forward, size: 18, color: Colors.white),
-        style: ElevatedButton.styleFrom(
-          backgroundColor: primaryColor,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(6),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          elevation: 2,
-        ),
-        onPressed: onNext,
-      )
+              icon: Text(
+                nextText,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                  fontSize: fontSize,
+                ),
+              ),
+              label: const Icon(CupertinoIcons.forward,
+                  size: 18, color: Colors.white),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: primaryColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                elevation: 2,
+              ),
+              onPressed: onNext,
+            )
           : const SizedBox(width: 0),
     ],
   );

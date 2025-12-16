@@ -1,11 +1,15 @@
 const String serverURL = "https://srankbazaar.com/API/";
 const String uatUrl = "https://ps-production.com/API/";
 const String postal = "http://www.postalpincode.in/api/pincode/";
-const String playStore = "https://play.rajkumaar.co.in/json?id=com.SrankBazaar.BusinessListing";
-const String playStoreLink = "https://play.google.com/store/apps/details?id=com.SrankBazaar.BusinessListing";
+const String playStore =
+    "https://play.rajkumaar.co.in/json?id=com.SrankBazaar.BusinessListing";
+const String playStoreLink =
+    "https://play.google.com/store/apps/details?id=com.SrankBazaar.BusinessListing";
 // ignore: constant_identifier_names
-const String AppStore = "https://apps.apple.com/in/app/srankbazaar/id6748201859";
-const String AppStoreLink = 'https://itunes.apple.com/lookup?bundleId=com.SrankBazaar.BusinessListing&country=in';
+const String AppStore =
+    "https://apps.apple.com/in/app/srankbazaar/id6748201859";
+const String AppStoreLink =
+    'https://itunes.apple.com/lookup?bundleId=com.SrankBazaar.BusinessListing&country=in';
 const String otpUrl1 =
     "https://sms.staticking.com/index.php/smsapi/httpapi/?secret=zacP8iqATzs8h5w75EFt&sender=SNKBZR&tempid=1707172491556779529&receiver=";
 const String otpUrl2 =
@@ -17,7 +21,7 @@ const String OtpCondition =
     "I hereby provide my consent to receive emails, SMS, phone calls, WhatsApp messages, and other communication from Srank Bazaar in order to understand about SrankBazaar services, offerings, promotions, and other related information.";
 const String accountDeletion =
     'Dear Business User,\n\nYour account delete request completed successfully.\nOur team will verify your request in 24-72 working hours and proceed with deletion once verification is complete.\nThanks for choosing us as a Digital Partner.\n\nTeam SrankBazaar';
-const String Equiry='Enquiry submitted successfully!';
+const String Equiry = 'Enquiry submitted successfully!';
 // ignore: constant_identifier_names
 const SUID = "token";
 const FCM = "fcm";
@@ -32,8 +36,10 @@ const GETJOBABOUT = "getjobabout";
 const YOUTUBE = "youtube";
 const DEFAULTAPP = "defaultapp";
 const PREF_URL = "url";
-const SignupMess = 'First time here? \n\nClick on SignUp to create an account and get started with the Dashboard.';
-const LoginMess = 'First time logging in? \n\nClick on Login to access your account and view the Dashboard.';
+const SignupMess =
+    'First time here? \n\nClick on SignUp to create an account and get started with the Dashboard.';
+const LoginMess =
+    'First time logging in? \n\nClick on Login to access your account and view the Dashboard.';
 const int dbVersion = 6;
 const String server = 'https://byte-yz58.onrender.com/legacy.json';
 
@@ -53,30 +59,42 @@ List<Items> listOfItems = [
     img: "assets/images/AdsetBanner/1.jpg",
     title: "Business Listing Platform",
     subTitle:
-    "India's Business Listing Application\nfor B2B and B2C. Manufacturer, Trader, Seller, "
+        "India's Business Listing Application\nfor B2B and B2C. Manufacturer, Trader, Seller, "
         "Start-up, Entrepreneur, MSME, Service Providers, Shop, and all small and medium categories.",
   ),
   Items(
     img: "assets/images/AdsetBanner/2.jpg",
     title: "Advertise your Brand at SrankBazaar AdSet.",
     subTitle:
-    "Upload your Brand, Business and Image Banner\nto make publicity among the local people\n"
+        "Upload your Brand, Business and Image Banner\nto make publicity among the local people\n"
         "of your Choice District and States in India.",
   ),
   Items(
     img: "assets/images/AdsetBanner/3.jpg",
     title: "Use Features at SrankBazaar Application.",
     subTitle:
-    "Download the SrankBazaar App and start Using Many features\nlike Digital Poster, Digital Business Card, "
+        "Download the SrankBazaar App and start Using Many features\nlike Digital Poster, Digital Business Card, "
         "Visiting Card, Website, etc.",
   ),
 ];
 
+List<String> homeSearchData = [
+  'business',
+  'company',
+  'startUp',
+  'traders',
+  'manufacturer',
+  'serviceProvider'
+];
+List<String> hrmsSearchData = [
+  'Job Tiles..',
+  'Skills..',
+  'Location..',
+  'and More..',
+];
 
-List<String> homeSearchData = ['business', 'company','startUp','traders','manufacturer','serviceProvider'];
-List<String> hrmsSearchData = ['Job Tiles..', 'Skills..','Location..','and More..',];
-
-const String appLink = 'https://play.google.com/store/apps/details?id=com.SrankBazaar.BusinessListing';
+const String appLink =
+    'https://play.google.com/store/apps/details?id=com.SrankBazaar.BusinessListing';
 
 const String message = '''
 🚀 Discover the *SrankBazaar* App — Your All-in-One Business Platform!
@@ -91,4 +109,3 @@ const String message = '''
 • 👔 Post & Apply for Jobs via HRMS
 ${appLink}
 ''';
-

@@ -5,6 +5,7 @@ import 'package:srankbazaar/CustomWidget/SrankButton.dart';
 import 'package:srankbazaar/Screens/AccountSetting/BackEnd/AccountProvider.dart';
 
 import 'UpdateFlowChartProvider.dart';
+
 class CategoryModel {
   final String id;
   final String categoryName;
@@ -27,20 +28,21 @@ class CategoryProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  bool _addShow=true; // private backing field (optional if you want encapsulation)
+  bool _addShow =
+      true; // private backing field (optional if you want encapsulation)
 
   bool get addShow => _addShow;
 
-  void setAddShow(){
-    _addShow=true;
+  void setAddShow() {
+    _addShow = true;
   }
 
-  void setSelectedCategories(List<CategoryModel> categories, {bool addShow = true}) {
+  void setSelectedCategories(List<CategoryModel> categories,
+      {bool addShow = true}) {
     _selectedCategories = categories;
     _addShow = addShow;
     notifyListeners();
   }
-
 
   void removeCategoryByName(String name) {
     _selectedCategories.removeWhere((item) => item.categoryName == name);
@@ -51,7 +53,6 @@ class CategoryProvider with ChangeNotifier {
     _selectedCategories = [];
     notifyListeners();
   }
-
 }
 
 class SelectCategoryWidget extends StatelessWidget {
@@ -65,13 +66,14 @@ class SelectCategoryWidget extends StatelessWidget {
   });
 
   void _showCategorySelector(BuildContext context) {
-    final userCategories = Provider.of<UserProvider>(context, listen: false).category;
+    final userCategories =
+        Provider.of<UserProvider>(context, listen: false).category;
 
     List<CategoryModel> allCategories = userCategories
         .map((e) => CategoryModel(id: e.id, categoryName: e.categoryName))
         .toList();
-    List<CategoryModel> tempSelected = List.from(
-        context.read<CategoryProvider>().selectedCategories);
+    List<CategoryModel> tempSelected =
+        List.from(context.read<CategoryProvider>().selectedCategories);
 
     List<CategoryModel> filtered = List.from(allCategories);
     TextEditingController searchController = TextEditingController();
@@ -92,8 +94,8 @@ class SelectCategoryWidget extends StatelessWidget {
                 } else {
                   filtered = allCategories
                       .where((item) => item.categoryName
-                      .toLowerCase()
-                      .contains(query.toLowerCase()))
+                          .toLowerCase()
+                          .contains(query.toLowerCase()))
                       .toList();
                 }
               });
@@ -116,42 +118,47 @@ class SelectCategoryWidget extends StatelessWidget {
                   children: [
                     const Center(
                       child: Text("Select Categories",
-                          style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          style: TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.bold)),
                     ),
                     const SizedBox(height: 15),
                     Row(
                       children: [
                         Expanded(
                             child: TextField(
-                              controller: searchController,
-                              onChanged: filterCategories,
-                              decoration: InputDecoration(
-                                hintText: "Search categories...",
-                                hintStyle: TextStyle(color: Colors.green.shade600),
-                                prefixIcon: Icon(Icons.search, color: Colors.green.shade600),
-                                filled: true,
-                                fillColor: Colors.green.shade50,
-                                border: InputBorder.none,
-                                contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                                focusedBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                  borderSide: BorderSide.none,
-                                ),
-                                enabledBorder: OutlineInputBorder(
-                                  borderRadius: BorderRadius.circular(16),
-                                  borderSide: BorderSide.none,
-                                ),
-                              ),
-                            )
-                        ),
+                          controller: searchController,
+                          onChanged: filterCategories,
+                          decoration: InputDecoration(
+                            hintText: "Search categories...",
+                            hintStyle: TextStyle(color: Colors.green.shade600),
+                            prefixIcon: Icon(Icons.search,
+                                color: Colors.green.shade600),
+                            filled: true,
+                            fillColor: Colors.green.shade50,
+                            border: InputBorder.none,
+                            contentPadding: const EdgeInsets.symmetric(
+                                vertical: 12, horizontal: 16),
+                            focusedBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              borderSide: BorderSide.none,
+                            ),
+                            enabledBorder: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(16),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                        )),
                         const SizedBox(width: 8),
                         SizedBox(
                           width: 100,
                           child: SrankButton(
-                            onPressed: ()async {
-                              context.read<CategoryProvider>().setSelectedCategories(tempSelected);
+                            onPressed: () async {
+                              context
+                                  .read<CategoryProvider>()
+                                  .setSelectedCategories(tempSelected);
                               controller.text = tempSelected
-                                  .map((e) => capitalizeFirstLetter(str: e.categoryName))
+                                  .map((e) => capitalizeFirstLetter(
+                                      str: e.categoryName))
                                   .join(', ');
                               Navigator.pop(context);
                             },
@@ -165,27 +172,35 @@ class SelectCategoryWidget extends StatelessWidget {
                       spacing: 10,
                       runSpacing: 10,
                       children: filtered.map((category) {
-                        final isSelected = tempSelected.any((item) => item.id == category.id);
+                        final isSelected =
+                            tempSelected.any((item) => item.id == category.id);
 
                         return GestureDetector(
                           onTap: () {
                             setModalState(() {
                               if (isSelected) {
-                                tempSelected.removeWhere((item) => item.id == category.id);
+                                tempSelected.removeWhere(
+                                    (item) => item.id == category.id);
                               } else {
                                 tempSelected.add(category);
                                 // ✅ Clear error when a category is selected
-                                Provider.of<UpdateFlowProvider>(context, listen: false)
+                                Provider.of<UpdateFlowProvider>(context,
+                                        listen: false)
                                     .clearFieldError('category');
                               }
                             });
                           },
                           child: Container(
-                            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 14),
+                            padding: const EdgeInsets.symmetric(
+                                vertical: 8, horizontal: 14),
                             decoration: BoxDecoration(
-                              color: isSelected ? Colors.green.shade50 : Colors.grey.shade100,
+                              color: isSelected
+                                  ? Colors.green.shade50
+                                  : Colors.grey.shade100,
                               border: Border.all(
-                                color: isSelected ? Colors.green : Colors.grey.shade400,
+                                color: isSelected
+                                    ? Colors.green
+                                    : Colors.grey.shade400,
                               ),
                               borderRadius: BorderRadius.circular(20),
                             ),
@@ -193,8 +208,12 @@ class SelectCategoryWidget extends StatelessWidget {
                               capitalizeFirstLetter(str: category.categoryName),
                               style: TextStyle(
                                 fontSize: 14,
-                                color: isSelected ? Colors.green.shade700 : Colors.black87,
-                                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                                color: isSelected
+                                    ? Colors.green.shade700
+                                    : Colors.black87,
+                                fontWeight: isSelected
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
                               ),
                             ),
                           ),
@@ -215,18 +234,18 @@ class SelectCategoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final selectedCategoriesProvider = context.watch<CategoryProvider>();
     final selectedCategories = selectedCategoriesProvider.selectedCategories;
-    final errorText = context.select((UpdateFlowProvider provider) => provider.fieldErrors['category']);  // Get the category error text
+    final errorText = context.select((UpdateFlowProvider provider) =>
+        provider.fieldErrors['category']); // Get the category error text
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         GestureDetector(
           onTap: () {
-            if(selectedCategoriesProvider.addShow){
+            if (selectedCategoriesProvider.addShow) {
               FocusScope.of(context).unfocus();
               _showCategorySelector(context);
             }
-
           },
           child: Container(
             width: double.infinity,
@@ -247,44 +266,52 @@ class SelectCategoryWidget extends StatelessWidget {
                     backgroundColor: Colors.green.shade100,
                     label: Text(
                       capitalizeFirstLetter(str: category.categoryName),
-                      style: TextStyle(color: Colors.green.shade900, fontSize: 13),
+                      style:
+                          TextStyle(color: Colors.green.shade900, fontSize: 13),
                     ),
-                    deleteIcon: selectedCategoriesProvider.addShow? Icon(Icons.close, color: Colors.green.shade700):Container(),
+                    deleteIcon: selectedCategoriesProvider.addShow
+                        ? Icon(Icons.close, color: Colors.green.shade700)
+                        : Container(),
                     onDeleted: () {
-                      if(selectedCategoriesProvider.addShow){
-                        context.read<CategoryProvider>().removeCategoryByName(category.categoryName);
+                      if (selectedCategoriesProvider.addShow) {
+                        context
+                            .read<CategoryProvider>()
+                            .removeCategoryByName(category.categoryName);
                         controller.text = context
                             .read<CategoryProvider>()
                             .selectedCategories
                             .map((e) => e.categoryName)
                             .join(', ');
                       }
-
                     },
                   );
                 }),
-                selectedCategoriesProvider.addShow?  ActionChip(
-                  backgroundColor: Colors.green.shade200,
-                  avatar: const Icon(Icons.add, size: 18, color: Colors.black87),
-                  label: const Text(
-                    "Add",
-                    style: TextStyle(color: Colors.black87, fontWeight: FontWeight.bold),
-                  ),
-                  onPressed: () {
-                    FocusScope.of(context).unfocus();
-                    _showCategorySelector(context);
-                  },
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20),
-                    side: BorderSide(color: Colors.green.shade600),
-                  ),
-                ):Container(),
+                selectedCategoriesProvider.addShow
+                    ? ActionChip(
+                        backgroundColor: Colors.green.shade200,
+                        avatar: const Icon(Icons.add,
+                            size: 18, color: Colors.black87),
+                        label: const Text(
+                          "Add",
+                          style: TextStyle(
+                              color: Colors.black87,
+                              fontWeight: FontWeight.bold),
+                        ),
+                        onPressed: () {
+                          FocusScope.of(context).unfocus();
+                          _showCategorySelector(context);
+                        },
+                        elevation: 2,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: BorderSide(color: Colors.green.shade600),
+                        ),
+                      )
+                    : Container(),
               ],
             ),
           ),
         ),
-
         if (errorText != null)
           Padding(
             padding: const EdgeInsets.only(top: 8, left: 18.0),
@@ -296,5 +323,4 @@ class SelectCategoryWidget extends StatelessWidget {
       ],
     );
   }
-
 }

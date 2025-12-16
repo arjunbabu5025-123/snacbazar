@@ -3,12 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../CustomWidget/ProgressBarCustom.dart';
 
-
 class LoginState with ChangeNotifier {
   final progress = Progressbar();
-
-
-
 
   // Page view properties
   int _currentIndex = 0;

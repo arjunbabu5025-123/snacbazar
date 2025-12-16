@@ -1,4 +1,3 @@
-
 // class Item {
 //   final String title;
 //   final IconData iconData;
@@ -59,7 +58,7 @@ final List<PopularItem> popularItem = [
     imagePath: "assets/Populer_Image/automobile-logo.png",
     childId: "1",
     metaDescription:
-    "Top car dealership services in India: New & used car sales, financing, trade-ins, after-sales support, and vehicle appraisal all in one place.",
+        "Top car dealership services in India: New & used car sales, financing, trade-ins, after-sales support, and vehicle appraisal all in one place.",
   ),
   PopularItem(
     id: "21",
@@ -75,7 +74,7 @@ final List<PopularItem> popularItem = [
     imagePath: "assets/Populer_Image/grocery.png",
     childId: "0",
     metaDescription:
-    "Online Grocery Store in Delhi, India: Srankbazaar provides online grocery services. Shop for groceries, fresh fruits & vegetables, meat, eggs & fish.",
+        "Online Grocery Store in Delhi, India: Srankbazaar provides online grocery services. Shop for groceries, fresh fruits & vegetables, meat, eggs & fish.",
   ),
   PopularItem(
     id: "146",
@@ -83,7 +82,7 @@ final List<PopularItem> popularItem = [
     imagePath: "assets/Populer_Image/hotel.png",
     childId: "0",
     metaDescription:
-    "Srankbazaar offers online booking of the best hotels in India. Book luxury hotels at great prices. Clean, safe, and hygienic stays with free amenities.",
+        "Srankbazaar offers online booking of the best hotels in India. Book luxury hotels at great prices. Clean, safe, and hygienic stays with free amenities.",
   ),
   PopularItem(
     id: "272",
@@ -93,8 +92,6 @@ final List<PopularItem> popularItem = [
     metaDescription:
         "Experience exceptional quality & craftsmanship with our fine jewellery online collection in India. Engagement rings, wedding bands & more.",
   ),
-
-
   PopularItem(
     id: "5",
     title: "mobile",
@@ -103,7 +100,6 @@ final List<PopularItem> popularItem = [
     metaDescription:
         "Find the best mobile phone repair shops in India on SrankBazaar. Certified technicians, 30-day warranty, and free pickup & drop service.",
   ),
-
   PopularItem(
     id: "1",
     title: "restaurant",

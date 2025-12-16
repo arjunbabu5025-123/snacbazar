@@ -29,24 +29,25 @@ class Services extends StatelessWidget {
           end: Alignment.bottomCenter,
         ),
       ),
-
-        child: SafeArea(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // Top bar
-              Padding(
-                padding: const EdgeInsets.only(left: 20,bottom: 5,top: 5),
-                child: Text(
-                  'Services',
-                  style: theme.textTheme.headlineMedium?.copyWith(
-                    fontWeight: FontWeight.w500,
-                  ),
+      child: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Top bar
+            Padding(
+              padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
+              child: Text(
+                'Services',
+                style: theme.textTheme.headlineMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
                 ),
               ),
+            ),
 
-              Expanded(child: SingleChildScrollView(
-                child: Column(children: [
+            Expanded(
+                child: SingleChildScrollView(
+              child: Column(
+                children: [
                   _bannerTopShow(context),
                   // Category list
                   ...category.map((item) {
@@ -60,7 +61,8 @@ class Services extends StatelessWidget {
                         final subCategoryProvider = context.read<SubCategory>();
 
                         recommended.RecomendedListCheck(item);
-                        var list = subCategoryProvider.subCategoryFilterFun(item.id);
+                        var list =
+                            subCategoryProvider.subCategoryFilterFun(item.id);
 
                         if (list.isNotEmpty) {
                           Get.toNamed('/subViewAll', arguments: {
@@ -75,13 +77,12 @@ class Services extends StatelessWidget {
                       },
                     );
                   }).toList(),
-                ],),
-              ))
-
-            ],
-          ),
+                ],
+              ),
+            ))
+          ],
         ),
-
+      ),
     );
   }
 
@@ -93,8 +94,3 @@ class Services extends StatelessWidget {
     return bannerServiceShow(imageUrls);
   }
 }
-
-
-
-
-

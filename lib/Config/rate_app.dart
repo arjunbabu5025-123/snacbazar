@@ -22,7 +22,7 @@ class AppRating {
         context,
         title: 'Enjoy Our App',
         message:
-        'If you enjoy using this app, please take a moment to rate it. Your feedback helps us improve!',
+            'If you enjoy using this app, please take a moment to rate it. Your feedback helps us improve!',
         rateButton: 'RATE NOW',
         noButton: 'NO THANKS',
         laterButton: 'MAYBE LATER',

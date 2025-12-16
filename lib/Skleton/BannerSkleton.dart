@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
-
 class BannerSkleton extends StatelessWidget {
   const BannerSkleton({super.key});
 
@@ -27,9 +26,6 @@ class BannerSkleton extends StatelessWidget {
     );
   }
 }
-
-
-
 
 class CategorySkleton extends StatelessWidget {
   const CategorySkleton({super.key});
@@ -85,7 +81,7 @@ class CategorySkleton extends StatelessWidget {
                           Container(
                             width: 58,
                             height: 58,
-                            decoration:  BoxDecoration(
+                            decoration: BoxDecoration(
                               shape: BoxShape.circle,
                               color: Colors.white,
                             ),
@@ -112,4 +108,3 @@ class CategorySkleton extends StatelessWidget {
     );
   }
 }
-

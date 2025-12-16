@@ -115,10 +115,14 @@ const Map<String, String> en_US = {
   'company': "Company",
   'startUp': "StartUp",
   'serviceProvider': "Service Provider",
-  "areYouBusinessLocation": "Confirming your location boosts trust and helps customers reach you easily!",
-  "businessLocationConfirmation": "Standing at Your Shop or Office? Confirm \"YES\" to Continue!",
-  "pleaseMoveYouFreeBusinessListing": "Move to Your Shop/Office/Business Location to Continue!",
-  "setYourBusinessLocation": "We require you to be physically present at your business location and retry listing your business on SrankBazaar",
+  "areYouBusinessLocation":
+      "Confirming your location boosts trust and helps customers reach you easily!",
+  "businessLocationConfirmation":
+      "Standing at Your Shop or Office? Confirm \"YES\" to Continue!",
+  "pleaseMoveYouFreeBusinessListing":
+      "Move to Your Shop/Office/Business Location to Continue!",
+  "setYourBusinessLocation":
+      "We require you to be physically present at your business location and retry listing your business on SrankBazaar",
   "addBusinessDetails": "Add Business Details",
   "clickHereListBusiness": "Click Here List Business",
   "businessInfo": "Business Info",
@@ -145,12 +149,7 @@ const Map<String, String> en_US = {
   "account": "Account",
   "add": "Add",
   // 20 August
-  "referEarn":"Refer Earn",
-
-
-
-
-
+  "referEarn": "Refer Earn",
 
   // Category Translation work
   "agriculture": "Agriculture",
@@ -279,7 +278,6 @@ const Map<String, String> en_US = {
   "jewellery": "Jewellery",
   "grocery-general-store": "Grocery & General Store",
   "restaurant": "Restaurant",
-  "vegetable-fruits": "Vegetable & Fruits"
-    ,
+  "vegetable-fruits": "Vegetable & Fruits",
   'growth-services': 'Grow your presence & make people remember you or brand.'
 };

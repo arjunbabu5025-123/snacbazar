@@ -8,10 +8,6 @@ import '../Model/Dynamic/LikeResponse.dart';
 import '../SrankBazaar.dart';
 
 class FilterProvider with ChangeNotifier {
-
-
-
-
   // ----------------- Short By -----------------
   String _shortBy = "name";
   String get shortBy => _shortBy;
@@ -22,10 +18,10 @@ class FilterProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get shortByList => [
-    {"title": "A to Z", "value": "name"},
-    {"title": "Distance", "value": "distance"},
-    {"title": "Relevance", "value": "relevance"},
-  ];
+        {"title": "A to Z", "value": "name"},
+        {"title": "Distance", "value": "distance"},
+        {"title": "Relevance", "value": "relevance"},
+      ];
 
   // ----------------- Business Type -----------------
   String _businessType = "All";
@@ -37,14 +33,14 @@ class FilterProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-    {"title": "All", "value": "All"},
-    {"title": "Seller", "value": "Seller"},
-    {"title": "Trader", "value": "Trader"},
-    {"title": "Manufacturer", "value": "Manufacturer"},
-    {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
-    {"title": "Trader/Seller", "value": "Trader/Seller"},
-    {"title": "Service Provider", "value": "Service Provider"},
-  ];
+        {"title": "All", "value": "All"},
+        {"title": "Seller", "value": "Seller"},
+        {"title": "Trader", "value": "Trader"},
+        {"title": "Manufacturer", "value": "Manufacturer"},
+        {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
+        {"title": "Trader/Seller", "value": "Trader/Seller"},
+        {"title": "Service Provider", "value": "Service Provider"},
+      ];
 
   // ----------------- Rating -----------------
   String _rating = "All";
@@ -56,15 +52,15 @@ class FilterProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get ratingList => [
-    {"title": "All", "value": "All"},
-    {"title": "4.0+", "value": "4"},
-    {"title": "3.0+", "value": "3"},
-    {"title": "2.0+", "value": "2"},
-    {"title": "1.0+", "value": "1"},
-  ];
+        {"title": "All", "value": "All"},
+        {"title": "4.0+", "value": "4"},
+        {"title": "3.0+", "value": "3"},
+        {"title": "2.0+", "value": "2"},
+        {"title": "1.0+", "value": "1"},
+      ];
 }
-class FilteredBusinessProvider with ChangeNotifier {
 
+class FilteredBusinessProvider with ChangeNotifier {
   // -----------------Like Api Provider
   LikeResponse? _likeResponse;
   LikeResponse? get likeResponse => _likeResponse;
@@ -72,7 +68,7 @@ class FilteredBusinessProvider with ChangeNotifier {
   Future<LikeResponse?> setLikeResponse(String businessId) async {
     try {
       final response = await SrankBazaar.likeFetchBusiness(businessId);
-        print(response!.body);
+      print(response!.body);
       // ignore: unnecessary_null_comparison
       if (response != null && response.body.isNotEmpty) {
         final decoded = jsonDecode(response.body);
@@ -86,15 +82,12 @@ class FilteredBusinessProvider with ChangeNotifier {
     return null; // fallback
   }
 
-
-
-
   List<BusinessProfile> _allItems = [];
   List<BusinessProfile> _filteredItems = [];
 
   List<BusinessProfile> get filteredItems => _filteredItems;
 
-  void setAllItems(List<BusinessProfile> items,BuildContext context) {
+  void setAllItems(List<BusinessProfile> items, BuildContext context) {
     _allItems = items;
     applyFilters(filter: Provider.of<FilterProvider>(context, listen: false));
   }
@@ -104,38 +97,39 @@ class FilteredBusinessProvider with ChangeNotifier {
 
     // Filter by Business Type
     if (filter.businessType != 'All') {
-      tempList = tempList.where((item) =>
-      (item.businessType ?? '').toLowerCase() ==
-          filter.businessType.toLowerCase()).toList();
+      tempList = tempList
+          .where((item) =>
+              (item.businessType ?? '').toLowerCase() ==
+              filter.businessType.toLowerCase())
+          .toList();
     }
 
     // Filter by Rating
     if (filter.rating != 'All') {
       double selectedRating = double.tryParse(filter.rating) ?? 0.0;
-      tempList = tempList.where((item) =>
-      double.tryParse(item.rating ?? '0.0') != null &&
-          double.parse(item.rating ?? '0.0') >= selectedRating).toList();
+      tempList = tempList
+          .where((item) =>
+              double.tryParse(item.rating ?? '0.0') != null &&
+              double.parse(item.rating ?? '0.0') >= selectedRating)
+          .toList();
     }
 
     // Sort by
     if (filter.shortBy == 'name') {
-      tempList.sort((a, b) =>
-          (a.businessName ?? '').compareTo(b.businessName ?? ''));
+      tempList.sort(
+          (a, b) => (a.businessName ?? '').compareTo(b.businessName ?? ''));
     } else if (filter.shortBy == 'rating') {
-      tempList.sort((b, a) =>
-          (double.tryParse(a.rating ?? '0.0') ?? 0.0)
-              .compareTo(double.tryParse(b.rating ?? '0.0') ?? 0.0));
+      tempList.sort((b, a) => (double.tryParse(a.rating ?? '0.0') ?? 0.0)
+          .compareTo(double.tryParse(b.rating ?? '0.0') ?? 0.0));
     } else if (filter.shortBy == 'distance') {
-      tempList.sort((a, b) =>
-          (double.tryParse(a.distance ?? '0.0') ?? 0.0)
-              .compareTo(double.tryParse(b.distance ?? '0.0') ?? 0.0));
+      tempList.sort((a, b) => (double.tryParse(a.distance ?? '0.0') ?? 0.0)
+          .compareTo(double.tryParse(b.distance ?? '0.0') ?? 0.0));
     }
 
     _filteredItems = tempList;
     notifyListeners();
   }
 }
-
 
 class AddBusinessCategory with ChangeNotifier {
   // Selected business type
@@ -188,14 +182,12 @@ class AddBusinessCategory with ChangeNotifier {
 
   /// Business type dropdown list
   List<Map<String, String>> get businessTypeList => [
-    {"title": "Select Business Type", "value": "Select Business Type"},
-    {"title": "Seller", "value": "Seller"},
-    {"title": "Trader", "value": "Trader"},
-    {"title": "Manufacturer", "value": "Manufacturer"},
-    {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
-    {"title": "Trader/Seller", "value": "Trader/Seller"},
-    {"title": "Service Provider", "value": "Service Provider"},
-  ];
+        {"title": "Select Business Type", "value": "Select Business Type"},
+        {"title": "Seller", "value": "Seller"},
+        {"title": "Trader", "value": "Trader"},
+        {"title": "Manufacturer", "value": "Manufacturer"},
+        {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
+        {"title": "Trader/Seller", "value": "Trader/Seller"},
+        {"title": "Service Provider", "value": "Service Provider"},
+      ];
 }
-
-

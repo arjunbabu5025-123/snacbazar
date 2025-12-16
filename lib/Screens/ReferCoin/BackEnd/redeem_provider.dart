@@ -40,7 +40,7 @@ class RewardsProvider with ChangeNotifier {
         }
       } else {
         _errorMessage =
-        "Failed: ${response?.statusCode ?? 'No response from server'}";
+            "Failed: ${response?.statusCode ?? 'No response from server'}";
       }
     } catch (e) {
       _errorMessage = "Error: $e";

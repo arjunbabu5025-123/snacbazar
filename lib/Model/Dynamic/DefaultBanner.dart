@@ -1,4 +1,3 @@
-
 class DefaultBanner {
   final String? id;
   final String? userId;
@@ -11,7 +10,7 @@ class DefaultBanner {
   final String? paymentStatus;
   final String? gstNumber;
   final String? companyName;
-  final String? bcategory;   // ✅ Correct mapping (capital B in JSON)
+  final String? bcategory; // ✅ Correct mapping (capital B in JSON)
   final String? bannerPlace;
   final String? state;
   final String? district;

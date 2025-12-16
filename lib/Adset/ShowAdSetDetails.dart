@@ -24,10 +24,13 @@ class ShowAdSetDetails extends StatelessWidget {
             children: [
               // Image with rounded top corners
               ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
-                child: CachedImage(imageUrl: adSet.link,
+                borderRadius:
+                    const BorderRadius.vertical(top: Radius.circular(16)),
+                child: CachedImage(
+                  imageUrl: adSet.link,
                   height: 200,
-                  width: double.infinity,),
+                  width: double.infinity,
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.all(16),
@@ -40,7 +43,8 @@ class ShowAdSetDetails extends StatelessWidget {
                     _buildTitleValue("Company Name", adSet.companyName),
                     _buildTitleValue("Address", adSet.address),
                     _buildTitleValue("Pincode", adSet.pincode),
-                    _buildTitleValue("GST Number", adSet.gstNumber.isEmpty ? 'N/A' : adSet.gstNumber),
+                    _buildTitleValue("GST Number",
+                        adSet.gstNumber.isEmpty ? 'N/A' : adSet.gstNumber),
                     _buildTitleValue("Ad Type", adSet.adsettype),
                     _buildTitleValue("Banner Place", adSet.bannerPlace),
                     _buildTitleValue("Category ID", adSet.bcategory),
@@ -70,7 +74,8 @@ class ShowAdSetDetails extends StatelessWidget {
               width: 130,
               child: Text(
                 "$title:",
-                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                style:
+                    const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
               )),
           Expanded(
             child: Text(
@@ -108,7 +113,8 @@ class ShowAdSetDetails extends StatelessWidget {
       ),
       child: Text(
         status.toUpperCase(),
-        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+        style:
+            const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
       ),
     );
   }

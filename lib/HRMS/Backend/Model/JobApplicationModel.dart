@@ -29,6 +29,7 @@ class JobSeekerDetails {
     );
   }
 }
+
 class JobApplicationModel {
   final int applicationId;
   final int jobId;
@@ -62,7 +63,8 @@ class JobApplicationModel {
       appliedAt: json['applied_at'] ?? '',
       status: json['status'] ?? '',
       employerSrankId: json['employer_srank_id'] ?? '',
-      jobSeekerDetails: JobSeekerDetails.fromJson(json['jobseeker_details'] ?? {}),
+      jobSeekerDetails:
+          JobSeekerDetails.fromJson(json['jobseeker_details'] ?? {}),
     );
   }
 }

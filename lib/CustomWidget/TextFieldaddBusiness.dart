@@ -98,7 +98,6 @@ class _FromTextFieldState extends State<FromTextField> {
   // iOS / Cupertino
   // ---------------------------------------------------
   Widget _buildCupertinoField() {
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 14, top: 6),
       child: Column(
@@ -116,38 +115,34 @@ class _FromTextFieldState extends State<FromTextField> {
             onChanged: widget.onChanged,
             autofillHints: widget.autofillHints,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-
             prefix: widget.prefixText != null
                 ? Padding(
-              padding: const EdgeInsets.only(left: 12, right: 4),
-              child: Text(
-                widget.prefixText!,
-                style: const TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.w600,
-                  color: CupertinoColors.systemRed,
-                ),
-              ),
-            )
+                    padding: const EdgeInsets.only(left: 12, right: 4),
+                    child: Text(
+                      widget.prefixText!,
+                      style: const TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.w600,
+                        color: CupertinoColors.systemRed,
+                      ),
+                    ),
+                  )
                 : widget.prefixIcon != null
-                ? Padding(
-              padding: const EdgeInsets.only(left: 12),
-              child: Icon(
-                widget.prefixIcon,
-                color: CupertinoColors.systemGrey,
-              ),
-            )
-                : null,
-
+                    ? Padding(
+                        padding: const EdgeInsets.only(left: 12),
+                        child: Icon(
+                          widget.prefixIcon,
+                          color: CupertinoColors.systemGrey,
+                        ),
+                      )
+                    : null,
             suffix: _buildSuffixIcon(),
-
             decoration: BoxDecoration(
               color: CupertinoColors.white,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(color: CupertinoColors.separator, width: 1.1),
             ),
           ),
-
           if (widget.errorText != null)
             Padding(
               padding: const EdgeInsets.only(top: 4, left: 4),
@@ -168,7 +163,6 @@ class _FromTextFieldState extends State<FromTextField> {
   // Material (Android / Web)
   // ---------------------------------------------------
   Widget _buildMaterialField() {
-
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 5),
       child: TextFormField(
@@ -182,33 +176,29 @@ class _FromTextFieldState extends State<FromTextField> {
         onChanged: widget.onChanged,
         autofillHints: widget.autofillHints,
         enabled: widget.enabled,
-
         decoration: InputDecoration(
           prefixIcon: widget.prefixText != null
               ? Padding(
-            padding: const EdgeInsets.only(left: 14, right: 6),
-            child: Text(
-              widget.prefixText!,
-              style: const TextStyle(
-                fontSize: 21,
-                fontWeight: FontWeight.w600,
-                color: Colors.redAccent,
-              ),
-            ),
-          )
+                  padding: const EdgeInsets.only(left: 14, right: 6),
+                  child: Text(
+                    widget.prefixText!,
+                    style: const TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.redAccent,
+                    ),
+                  ),
+                )
               : widget.prefixIcon != null
-              ? Icon(widget.prefixIcon, color: Colors.black, size: 22)
-              : null,
-
+                  ? Icon(widget.prefixIcon, color: Colors.black, size: 22)
+                  : null,
           hintText: widget.hintText,
           filled: true,
           fillColor: Colors.grey.shade50,
-
           suffixIcon: _buildSuffixIcon(),
           errorText: widget.errorText,
           contentPadding:
-          const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
-
+              const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: Colors.grey.shade400),

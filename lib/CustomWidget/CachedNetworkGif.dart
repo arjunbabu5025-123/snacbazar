@@ -20,7 +20,8 @@ class CachedNetworkGif extends StatefulWidget {
   State<CachedNetworkGif> createState() => _CachedNetworkGifState();
 }
 
-class _CachedNetworkGifState extends State<CachedNetworkGif> with TickerProviderStateMixin {
+class _CachedNetworkGifState extends State<CachedNetworkGif>
+    with TickerProviderStateMixin {
   late GifController _controller;
 
   @override
@@ -54,7 +55,8 @@ class _CachedNetworkGifState extends State<CachedNetworkGif> with TickerProvider
         autostart: widget.loop ? Autostart.loop : Autostart.no,
         onFetchCompleted: () {
           if (widget.loop) {
-            _controller.repeat(min: 0, max: 29, period: const Duration(seconds: 2));
+            _controller.repeat(
+                min: 0, max: 29, period: const Duration(seconds: 2));
           }
         },
       ),

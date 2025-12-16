@@ -26,7 +26,8 @@ class _YoutubePostsState extends State<YoutubePosts> {
       future: _postsFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator(color: Colors.red));
+          return const Center(
+              child: CircularProgressIndicator(color: Colors.red));
         }
 
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -149,7 +150,8 @@ class _YoutubePostsState extends State<YoutubePosts> {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(Icons.error_outline, color: Colors.grey.shade400, size: 40),
+                  Icon(Icons.error_outline,
+                      color: Colors.grey.shade400, size: 40),
                   const SizedBox(height: 8),
                   Text(
                     "Failed to load image",
@@ -159,7 +161,6 @@ class _YoutubePostsState extends State<YoutubePosts> {
               ),
             ),
           ),
-
           if (isVideo)
             Positioned.fill(
               child: Container(

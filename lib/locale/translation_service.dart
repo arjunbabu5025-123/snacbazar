@@ -5,6 +5,7 @@ import 'package:get/get_navigation/src/root/internacionalization.dart';
 import 'lang/ar.dart';
 import 'lang/en_US.dart';
 import 'lang/hi.dart';
+
 class TranslationService extends Translations {
   static Locale? get locale => Get.deviceLocale;
   static const fallbackLocale = Locale('en', 'US');
@@ -13,6 +14,5 @@ class TranslationService extends Translations {
         'en_US': en_US,
         'hi': hi,
         'ar': ar,
-
       };
 }

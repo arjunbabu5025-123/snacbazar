@@ -70,11 +70,12 @@ class _ConnectYoutubeSheetState extends State<ConnectYoutubeSheet> {
           const SizedBox(height: 8),
           channelDetailsCard(
             channelDetail!,
-           'Save Now',
+            'Save Now',
             channelId.text,
             (id, detail) {
               if (widget.onTap != null) {
-                widget.onTap!(id, detail); // 👈 call callback with channelId + model
+                widget.onTap!(
+                    id, detail); // 👈 call callback with channelId + model
               }
             },
           ),

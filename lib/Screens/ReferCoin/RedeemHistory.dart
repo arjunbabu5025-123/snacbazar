@@ -16,8 +16,7 @@ class _RedeemHistoryPageState extends State<RedeemHistoryPage> {
   void initState() {
     super.initState();
     Future.microtask(() {
-      Provider.of<RewardsProvider>(context, listen: false)
-          .fetchRedeemHistory();
+      Provider.of<RewardsProvider>(context, listen: false).fetchRedeemHistory();
     });
   }
 
@@ -38,7 +37,8 @@ class _RedeemHistoryPageState extends State<RedeemHistoryPage> {
             fontSize: 20,
             color: Colors.white,
             shadows: [
-              Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(1, 2)),
+              Shadow(
+                  color: Colors.black54, blurRadius: 6, offset: Offset(1, 2)),
             ],
           ),
         ),
@@ -59,51 +59,49 @@ class _RedeemHistoryPageState extends State<RedeemHistoryPage> {
             child: rewardsProvider.isLoading
                 ? const Center(child: PlatformProgress())
                 : rewardsProvider.redeemHistory.isEmpty
-                ? const Center(
-              child: Text(
-                "No Redeem History Found 🕊️",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-            )
-                : ListView.builder(
-              itemCount: rewardsProvider.redeemHistory.length,
-              itemBuilder: (context, index) {
-                final history =
-                rewardsProvider.redeemHistory[index];
-                return Card(
-                  margin: const EdgeInsets.symmetric(
-                      horizontal: 12, vertical: 6),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  elevation: 4,
-                  child: ListTile(
-                    leading: const Icon(Icons.card_giftcard,
-                        color: Colors.purple, size: 30),
-                    title: Text(
-                      history.purpose,
-                      style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16),
-                    ),
-                    subtitle: Text(
-                      "${history.date}",
-                    ),
-                    trailing: Text(
-                      "-${history.pointsRedeemed} Coins",
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.redAccent,
+                    ? const Center(
+                        child: Text(
+                          "No Redeem History Found 🕊️",
+                          style: TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.white,
+                          ),
+                        ),
+                      )
+                    : ListView.builder(
+                        itemCount: rewardsProvider.redeemHistory.length,
+                        itemBuilder: (context, index) {
+                          final history = rewardsProvider.redeemHistory[index];
+                          return Card(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 12, vertical: 6),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            elevation: 4,
+                            child: ListTile(
+                              leading: const Icon(Icons.card_giftcard,
+                                  color: Colors.purple, size: 30),
+                              title: Text(
+                                history.purpose,
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold, fontSize: 16),
+                              ),
+                              subtitle: Text(
+                                "${history.date}",
+                              ),
+                              trailing: Text(
+                                "-${history.pointsRedeemed} Coins",
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.redAccent,
+                                ),
+                              ),
+                            ),
+                          );
+                        },
                       ),
-                    ),
-                  ),
-                );
-              },
-            ),
           ),
         ],
       ),

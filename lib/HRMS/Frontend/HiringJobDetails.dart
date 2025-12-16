@@ -132,18 +132,20 @@ class JobDetailPage extends StatelessWidget {
                 thickness: 2,
                 color: Colors.blueAccent.withOpacity(0.4),
               ),
-
               sectionHeader("Basic Information"),
               buildInfoRow(Icons.category, "Category", job.jobCategory),
               buildInfoRow(Icons.location_on, "Location", job.location),
               buildInfoRow(Icons.access_time, "Working Time", job.workingTime),
               buildInfoRow(Icons.schedule, "Job Type", job.jobType),
-              buildInfoRow(Icons.monetization_on, "Salary Range", "${job.monthlySalaryFrom} - ${job.monthlySalaryTo}"),
-              buildInfoRow(Icons.people, "Experience", "${job.totalExperience} (${job.yearsOfExperience} years)"),
+              buildInfoRow(Icons.monetization_on, "Salary Range",
+                  "${job.monthlySalaryFrom} - ${job.monthlySalaryTo}"),
+              buildInfoRow(Icons.people, "Experience",
+                  "${job.totalExperience} (${job.yearsOfExperience} years)"),
               buildInfoRow(Icons.language, "Languages", job.language),
-              buildInfoRow(Icons.perm_contact_calendar, "Contact Person", job.contactPersonName),
-              buildInfoRow(Icons.phone, "Phone Number", job.phoneNumber.toString()),
-
+              buildInfoRow(Icons.perm_contact_calendar, "Contact Person",
+                  job.contactPersonName),
+              buildInfoRow(
+                  Icons.phone, "Phone Number", job.phoneNumber.toString()),
               sectionHeader("Job Description"),
               Container(
                 padding: EdgeInsets.all(16),
@@ -152,18 +154,28 @@ class JobDetailPage extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
-                  job.description.isNotEmpty ? job.description : "No description provided.",
-                  style: TextStyle(fontSize: 16, height: 1.4, color: Colors.grey[800]),
+                  job.description.isNotEmpty
+                      ? job.description
+                      : "No description provided.",
+                  style: TextStyle(
+                      fontSize: 16, height: 1.4, color: Colors.grey[800]),
                 ),
               ),
-
               sectionHeader("Additional Details"),
-              buildInfoRow(Icons.nightlight_round, "Night Shift", job.nightShift),
+              buildInfoRow(
+                  Icons.nightlight_round, "Night Shift", job.nightShift),
               buildInfoRow(Icons.wb_sunny, "Day Shift", job.dayShift),
-              buildInfoRow(Icons.work, "Work Location Type", job.workLocationType),
+              buildInfoRow(
+                  Icons.work, "Work Location Type", job.workLocationType),
               buildInfoRow(Icons.payment, "Payment Type", job.paymentType),
-              buildInfoRow(Icons.card_giftcard, "Additional Perks", job.additionalPerks.isNotEmpty ? job.additionalPerks : "None"),
-              buildInfoRow(Icons.date_range, "Application Deadline", job.applicationDeadline),
+              buildInfoRow(
+                  Icons.card_giftcard,
+                  "Additional Perks",
+                  job.additionalPerks.isNotEmpty
+                      ? job.additionalPerks
+                      : "None"),
+              buildInfoRow(Icons.date_range, "Application Deadline",
+                  job.applicationDeadline),
               buildInfoRow(Icons.email, "Company Email", job.companyEmail),
               buildInfoRow(Icons.web, "Website", job.companyWebsite),
             ],

@@ -21,6 +21,7 @@ class StateModel {
     };
   }
 }
+
 class StatesResponse {
   final List<StateModel> states;
 

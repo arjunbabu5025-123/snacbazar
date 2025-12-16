@@ -69,7 +69,8 @@ class JobCard extends StatelessWidget {
               const SizedBox(height: 8),
               Row(
                 children: [
-                  const Icon(Icons.work_outline, size: 16, color: Colors.orange),
+                  const Icon(Icons.work_outline,
+                      size: 16, color: Colors.orange),
                   const SizedBox(width: 6),
                   Text(type),
                 ],

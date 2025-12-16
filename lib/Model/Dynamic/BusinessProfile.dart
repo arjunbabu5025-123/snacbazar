@@ -300,7 +300,5 @@ class BusinessProfile {
   }
 
   @override
-  int get hashCode =>
-      id.hashCode ^ userId.hashCode ^ businessId.hashCode;
-
+  int get hashCode => id.hashCode ^ userId.hashCode ^ businessId.hashCode;
 }

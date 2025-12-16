@@ -3,7 +3,11 @@ import 'dart:async';
 import 'package:provider/provider.dart';
 
 class TextCarouselProvider extends ChangeNotifier {
-  final List<String> _texts = ['Search Hello', 'Search Business', 'Search Company'];
+  final List<String> _texts = [
+    'Search Hello',
+    'Search Business',
+    'Search Company'
+  ];
   int _currentIndex = 0;
   Timer? _timer;
 
@@ -27,6 +31,7 @@ class TextCarouselProvider extends ChangeNotifier {
     super.dispose();
   }
 }
+
 class VerticalCarouselText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -36,12 +41,11 @@ class VerticalCarouselText extends StatelessWidget {
       height: 25,
       child: AnimatedSwitcher(
         duration: Duration(milliseconds: 600),
-
         transitionBuilder: (child, animation) {
           return SlideTransition(
             position: Tween<Offset>(
               begin: Offset(0, 1), // Enter from bottom
-              end: Offset(0, 0),   // Stay in place
+              end: Offset(0, 0), // Stay in place
             ).animate(animation),
             child: child,
           );

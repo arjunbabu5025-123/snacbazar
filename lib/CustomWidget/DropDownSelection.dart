@@ -34,14 +34,14 @@ class CustomDropdown extends StatelessWidget {
                       backgroundColor: Colors.white,
                       itemExtent: 32,
                       scrollController: FixedExtentScrollController(
-                        initialItem: value != null
-                            ? options.indexOf(value!)
-                            : 0,
+                        initialItem:
+                            value != null ? options.indexOf(value!) : 0,
                       ),
                       onSelectedItemChanged: (index) {
                         onChanged(options[index]);
                       },
-                      children: options.map((e) => Center(child: Text(e))).toList(),
+                      children:
+                          options.map((e) => Center(child: Text(e))).toList(),
                     ),
                   ),
                   CupertinoButton(
@@ -73,7 +73,6 @@ class CustomDropdown extends StatelessWidget {
           ),
         ),
       );
-
     } else {
       // ✅ Android Material Dropdown
       return DropdownButtonFormField<String>(
@@ -81,7 +80,8 @@ class CustomDropdown extends StatelessWidget {
         decoration: InputDecoration(
           filled: true,
           fillColor: Colors.blue[50],
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
             borderSide: BorderSide.none,

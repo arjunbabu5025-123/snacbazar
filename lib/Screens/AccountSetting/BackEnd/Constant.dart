@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 import '../../../Model/Static/MenuItems.dart';
+
 final menuItems = <MenuItem>[
   MenuItem(
     'business',
@@ -27,7 +28,6 @@ final menuItems = <MenuItem>[
     FontAwesomeIcons.idCard, // बेहतर visiting card icon
     const Color(0xFFE3F2FD),
   ),
-
   MenuItem(
     'adSet',
     'Grow with Ads', // छोटा, attractive tagline
@@ -40,8 +40,4 @@ final menuItems = <MenuItem>[
     FontAwesomeIcons.userPlus, // Invite / refer का perfect icon
     const Color(0xFFE7F3FF),
   ),
-
-
-
 ];
-

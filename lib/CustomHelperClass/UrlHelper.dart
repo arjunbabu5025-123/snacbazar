@@ -20,7 +20,7 @@ class UrlHelper {
       confirmButtonText: 'Continue',
       onConfirm: () async {
         await action();
-        Navigator.pop(context);// ✅ run only when confirm pressed
+        Navigator.pop(context); // ✅ run only when confirm pressed
       },
     );
   }
@@ -43,8 +43,7 @@ class UrlHelper {
                 ? LaunchMode.inAppWebView
                 : LaunchMode.externalApplication,
           );
-        } else {
-        }
+        } else {}
       },
     );
   }
@@ -59,14 +58,14 @@ class UrlHelper {
         final Uri uri = Uri(scheme: 'tel', path: phoneNumber);
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
-        } else {
-        }
+        } else {}
       },
     );
   }
 
   /// 💬 WhatsApp Message with Phone Number
-  static void whatsapp(BuildContext context, String phoneNumber, {String message = ""}) {
+  static void whatsapp(BuildContext context, String phoneNumber,
+      {String message = ""}) {
     confirmAndRun(
       context: context,
       title: "Send WhatsApp",
@@ -75,16 +74,19 @@ class UrlHelper {
         String cleaned = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
         if (cleaned.length != 10) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Invalid phone number. Must be 10 digits.")),
+            const SnackBar(
+                content: Text("Invalid phone number. Must be 10 digits.")),
           );
           return;
         }
         String finalNumber = "91$cleaned";
         Uri uri;
         if (Platform.isIOS) {
-          uri = Uri.parse("https://wa.me/$finalNumber?text=${Uri.encodeComponent(message)}");
+          uri = Uri.parse(
+              "https://wa.me/$finalNumber?text=${Uri.encodeComponent(message)}");
         } else {
-          uri = Uri.parse("whatsapp://send?phone=$finalNumber&text=${Uri.encodeComponent(message)}");
+          uri = Uri.parse(
+              "whatsapp://send?phone=$finalNumber&text=${Uri.encodeComponent(message)}");
         }
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
@@ -96,8 +98,10 @@ class UrlHelper {
       },
     );
   }
+
   /// 📧 Email
-  static void email(BuildContext context, String emailAddress, {String subject = "", String body = ""}) {
+  static void email(BuildContext context, String emailAddress,
+      {String subject = "", String body = ""}) {
     confirmAndRun(
       context: context,
       title: "Send Email",
@@ -106,18 +110,19 @@ class UrlHelper {
         final Uri uri = Uri(
           scheme: 'mailto',
           path: emailAddress,
-          query: "subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}",
+          query:
+              "subject=${Uri.encodeComponent(subject)}&body=${Uri.encodeComponent(body)}",
         );
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
-        } else {
-        }
+        } else {}
       },
     );
   }
 
   /// 📍 Open Location with Lat/Long
-  static void mapWithLatLong(BuildContext context, String latitude, String longitude) {
+  static void mapWithLatLong(
+      BuildContext context, String latitude, String longitude) {
     confirmAndRun(
       context: context,
       title: "Open Location",
@@ -145,15 +150,16 @@ class UrlHelper {
       action: () async {
         Uri uri;
         if (Platform.isIOS) {
-          uri = Uri.parse("http://maps.apple.com/?q=${Uri.encodeComponent(query)}");
+          uri = Uri.parse(
+              "http://maps.apple.com/?q=${Uri.encodeComponent(query)}");
         } else {
-          uri = Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(query)}");
+          uri = Uri.parse(
+              "https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent(query)}");
         }
 
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
-        } else {
-        }
+        } else {}
       },
     );
   }

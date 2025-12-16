@@ -83,7 +83,7 @@ class JobSeekerProfile {
       languagesKnown: json['languages_known'],
       otherLanguages: json['other_languages'],
       preferredLocation: (json['preferred_location'] != null &&
-          json['preferred_location'] is String)
+              json['preferred_location'] is String)
           ? List<String>.from(jsonDecode(json['preferred_location']))
           : null,
       createdAt: json['created_at'],
@@ -116,9 +116,8 @@ class JobSeekerProfile {
       'profile_picture': profilePicture,
       'languages_known': languagesKnown,
       'other_languages': otherLanguages,
-      'preferred_location': preferredLocation != null
-          ? jsonEncode(preferredLocation)
-          : null,
+      'preferred_location':
+          preferredLocation != null ? jsonEncode(preferredLocation) : null,
       'created_at': createdAt,
       'updated_at': updatedAt,
     };

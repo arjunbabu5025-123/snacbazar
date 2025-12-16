@@ -36,13 +36,13 @@ class Supportprovider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-    {"title": "Seller", "value": "Seller"},
-    {"title": "Trader", "value": "Trader"},
-    {"title": "Manufacturer", "value": "Manufacturer"},
-    {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
-    {"title": "Trader/Seller", "value": "Trader/Seller"},
-    {"title": "Service Provider", "value": "Service Provider"},
-  ];
+        {"title": "Seller", "value": "Seller"},
+        {"title": "Trader", "value": "Trader"},
+        {"title": "Manufacturer", "value": "Manufacturer"},
+        {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
+        {"title": "Trader/Seller", "value": "Trader/Seller"},
+        {"title": "Service Provider", "value": "Service Provider"},
+      ];
 
   bool validateFields() {
     fieldErrors.clear();
@@ -58,21 +58,21 @@ class Supportprovider with ChangeNotifier {
       isValid = false;
     }
 
-
     notifyListeners();
     return isValid;
   }
-bool validate() {
-  bool isValid = true;
-  if (_businessType == null) {
-    _validateBusinessType = true;
-    isValid = false;
-  } else {
-    _validateBusinessType = false;
+
+  bool validate() {
+    bool isValid = true;
+    if (_businessType == null) {
+      _validateBusinessType = true;
+      isValid = false;
+    } else {
+      _validateBusinessType = false;
+    }
+    notifyListeners();
+    return isValid;
   }
-  notifyListeners();
-  return isValid;
-}
 
   void clearError(String key) {
     if (fieldErrors.containsKey(key)) {

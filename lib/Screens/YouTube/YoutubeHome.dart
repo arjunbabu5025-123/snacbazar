@@ -63,7 +63,11 @@ class _YoutubehomeState extends State<Youtubehome>
                         fontWeight: FontWeight.w700,
                         color: Colors.black),
                   ),
-                  SranKText(TxtName: detail.meta ?? "",Txtsize: 11,Txtfontweight: FontWeight.w500,)
+                  SranKText(
+                    TxtName: detail.meta ?? "",
+                    Txtsize: 11,
+                    Txtfontweight: FontWeight.w500,
+                  )
                 ],
               ),
             ),
@@ -99,8 +103,8 @@ class _YoutubehomeState extends State<Youtubehome>
       body: TabBarView(
         controller: _tab,
         children: [
-         const Youtubevideos(),
-         const Youtubeshort(),
+          const Youtubevideos(),
+          const Youtubeshort(),
           const YoutubePosts()
         ],
       ),

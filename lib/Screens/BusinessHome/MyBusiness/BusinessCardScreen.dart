@@ -14,8 +14,6 @@ import '../../../CustomFunction.dart';
 import '../../../Model/Dynamic/BusinessProfile.dart';
 import '../../../RenderWidget/CustomRender.dart';
 
-
-
 class BusinessCardScreen extends StatelessWidget {
   BusinessCardScreen({Key? key}) : super(key: key);
 
@@ -28,19 +26,22 @@ class BusinessCardScreen extends StatelessWidget {
     try {
       final Uint8List? imageBytes = await screenshotController.capture();
       if (imageBytes == null) {
-        showCustomSnackBar("Ohh No!", 'Failed to capture poster', color: Colors.red.shade700);
+        showCustomSnackBar("Ohh No!", 'Failed to capture poster',
+            color: Colors.red.shade700);
         return;
       }
 
       final directory = await getTemporaryDirectory();
-      final filePath = '${directory.path}/poster_${DateTime.now().millisecondsSinceEpoch}.png';
+      final filePath =
+          '${directory.path}/poster_${DateTime.now().millisecondsSinceEpoch}.png';
       final file = File(filePath);
       await file.writeAsBytes(imageBytes);
 
       await Share.shareXFiles([XFile(filePath)]);
     } catch (e) {
       debugPrint("Error sharing: $e");
-      showCustomSnackBar("Ohh No!", 'Failed to capture poster', color: Colors.red.shade700);
+      showCustomSnackBar("Ohh No!", 'Failed to capture poster',
+          color: Colors.red.shade700);
     }
   }
 
@@ -69,20 +70,24 @@ class BusinessCardScreen extends StatelessWidget {
           child: Card(
             color: const Color(0xFFb6e2d3),
             elevation: 6,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
                   CircleAvatar(
                     radius: 50,
-                    backgroundImage: NetworkImage(businessProfile.businessImage ?? ''),
+                    backgroundImage:
+                        NetworkImage(businessProfile.businessImage ?? ''),
                     backgroundColor: Colors.grey.shade200,
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    capitalizeFirstLetter(str: businessProfile.businessName ?? ''),
-                    style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    capitalizeFirstLetter(
+                        str: businessProfile.businessName ?? ''),
+                    style: const TextStyle(
+                        fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   if (businessProfile.tagLine?.isNotEmpty ?? false)
                     Text(
@@ -105,24 +110,32 @@ class BusinessCardScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      _contactButton(Icons.phone, Colors.green, () => _launchPhone(businessProfile.mobileNumber ?? '')),
+                      _contactButton(
+                          Icons.phone,
+                          Colors.green,
+                          () =>
+                              _launchPhone(businessProfile.mobileNumber ?? '')),
                       const SizedBox(width: 20),
-                      _contactButton(Icons.email, Colors.red, () => _launchEmail(businessProfile.email ?? '')),
+                      _contactButton(Icons.email, Colors.red,
+                          () => _launchEmail(businessProfile.email ?? '')),
                     ],
                   ),
                   const SizedBox(height: 20),
                   _sectionTitle("Overview"),
                   const SizedBox(height: 10),
-                  _infoTile("Phone", businessProfile.mobileNumber ?? '', "tel:${businessProfile.mobileNumber}"),
-                  _infoTile("Email", businessProfile.email ?? '', "mailto:${businessProfile.email}"),
-                  _infoTile("Website", businessProfile.website ?? '', businessProfile.website ?? ''),
+                  _infoTile("Phone", businessProfile.mobileNumber ?? '',
+                      "tel:${businessProfile.mobileNumber}"),
+                  _infoTile("Email", businessProfile.email ?? '',
+                      "mailto:${businessProfile.email}"),
+                  _infoTile("Website", businessProfile.website ?? '',
+                      businessProfile.website ?? ''),
                   const SizedBox(height: 20),
                   _sectionTitle("Connect With Us"),
                   const SizedBox(height: 10),
                   Wrap(
                     alignment: WrapAlignment.center,
                     spacing: 12,
-                    children: _buildSocialIcons(context,businessProfile),
+                    children: _buildSocialIcons(context, businessProfile),
                   ),
                 ],
               ),
@@ -157,7 +170,8 @@ class BusinessCardScreen extends StatelessWidget {
 
   Widget _infoTile(String title, String value, String url) {
     return GestureDetector(
-      onTap: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+      onTap: () =>
+          launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 6),
         padding: const EdgeInsets.all(12),
@@ -167,15 +181,18 @@ class BusinessCardScreen extends StatelessWidget {
         ),
         child: Row(
           children: [
-            Text("$title: ", style: const TextStyle(fontWeight: FontWeight.w600)),
-            Expanded(child: Text(value, style: const TextStyle(color: Colors.teal))),
+            Text("$title: ",
+                style: const TextStyle(fontWeight: FontWeight.w600)),
+            Expanded(
+                child: Text(value, style: const TextStyle(color: Colors.teal))),
           ],
         ),
       ),
     );
   }
 
-  Widget _socialIcon(BuildContext context,IconData icon, String platform, BusinessProfile businessProfile) {
+  Widget _socialIcon(BuildContext context, IconData icon, String platform,
+      BusinessProfile businessProfile) {
     String? link;
     switch (platform) {
       case 'facebook':
@@ -193,8 +210,10 @@ class BusinessCardScreen extends StatelessWidget {
       case 'whatsapp':
         if (businessProfile.whatsappNumber?.isNotEmpty ?? false) {
           return IconButton(
-            icon: const FaIcon(FontAwesomeIcons.whatsapp, color: Colors.green, size: 28),
-            onPressed: () => UrlHelper.whatsapp(context,businessProfile.whatsappNumber!),
+            icon: const FaIcon(FontAwesomeIcons.whatsapp,
+                color: Colors.green, size: 28),
+            onPressed: () =>
+                UrlHelper.whatsapp(context, businessProfile.whatsappNumber!),
           );
         }
         return const SizedBox();
@@ -209,13 +228,19 @@ class BusinessCardScreen extends StatelessWidget {
     return const SizedBox();
   }
 
-  List<Widget> _buildSocialIcons(BuildContext context,BusinessProfile businessProfile) {
+  List<Widget> _buildSocialIcons(
+      BuildContext context, BusinessProfile businessProfile) {
     return [
-      _socialIcon(context,FontAwesomeIcons.facebookF, 'facebook', businessProfile),
-      _socialIcon(context,FontAwesomeIcons.twitter, 'twitter', businessProfile),
-      _socialIcon(context,FontAwesomeIcons.linkedinIn, 'linkedin', businessProfile),
-      _socialIcon(context,FontAwesomeIcons.instagram, 'instagram', businessProfile),
-      _socialIcon(context,FontAwesomeIcons.whatsapp, 'whatsapp', businessProfile),
+      _socialIcon(
+          context, FontAwesomeIcons.facebookF, 'facebook', businessProfile),
+      _socialIcon(
+          context, FontAwesomeIcons.twitter, 'twitter', businessProfile),
+      _socialIcon(
+          context, FontAwesomeIcons.linkedinIn, 'linkedin', businessProfile),
+      _socialIcon(
+          context, FontAwesomeIcons.instagram, 'instagram', businessProfile),
+      _socialIcon(
+          context, FontAwesomeIcons.whatsapp, 'whatsapp', businessProfile),
     ];
   }
 }

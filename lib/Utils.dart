@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-
 class ServerMaintenancePage extends StatelessWidget {
   const ServerMaintenancePage({super.key});
 
@@ -37,8 +36,8 @@ class ServerMaintenancePage extends StatelessWidget {
                 // Description
                 const Text(
                   "Our servers are currently under maintenance. "
-                      "We are working hard to get things back up as soon as possible. "
-                      "Please try again later.",
+                  "We are working hard to get things back up as soon as possible. "
+                  "Please try again later.",
                   style: TextStyle(
                     fontSize: 16,
                     color: Colors.black54,

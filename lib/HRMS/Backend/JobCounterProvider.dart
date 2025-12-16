@@ -28,7 +28,9 @@ class _JobSwipePageState extends State<JobSwipePage> {
         onTap: () => _onTabTapped(index),
         child: Container(
           decoration: BoxDecoration(
-            color: selectedIndex == index ? Colors.green.shade50 : Colors.red.shade50,
+            color: selectedIndex == index
+                ? Colors.green.shade50
+                : Colors.red.shade50,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(index == 0 ? 16 : 0),
               bottomLeft: Radius.circular(index == 0 ? 16 : 0),
@@ -54,7 +56,9 @@ class _JobSwipePageState extends State<JobSwipePage> {
                 height: 3,
                 width: 90,
                 decoration: BoxDecoration(
-                  color: selectedIndex == index ? CustomColor.jobtopBars : Colors.transparent,
+                  color: selectedIndex == index
+                      ? CustomColor.jobtopBars
+                      : Colors.transparent,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -76,7 +80,6 @@ class _JobSwipePageState extends State<JobSwipePage> {
               _buildTab('ShortList Jobs', 0),
               _buildTab('Applied Jobs', 1),
               _buildTab('Saved Jobs', 2),
-
             ],
           ),
 

@@ -11,8 +11,8 @@ class PosterResponse {
     return PosterResponse(
       status: json['status'] ?? '',
       data: (json['data'] as List<dynamic>?)
-          ?.map((e) => Poster.fromJson(e))
-          .toList() ??
+              ?.map((e) => Poster.fromJson(e))
+              .toList() ??
           [],
     );
   }

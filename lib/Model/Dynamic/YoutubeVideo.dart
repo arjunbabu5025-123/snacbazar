@@ -1,4 +1,3 @@
-
 class ScheduledVideo {
   final String id;
   final String videoId;
@@ -80,7 +79,9 @@ class NormalVideo {
       stateName: json['state_name'],
       districtId: json['district_id'],
       districtName: json['district_name'],
-      scheduleTime: json['schedule_time'] != null ? DateTime.parse(json['schedule_time']) : null,
+      scheduleTime: json['schedule_time'] != null
+          ? DateTime.parse(json['schedule_time'])
+          : null,
       scheduleLimit: json['schedule_limit'],
       createdAt: DateTime.parse(json['created_at']),
     );

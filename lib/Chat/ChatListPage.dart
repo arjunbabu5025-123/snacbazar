@@ -15,7 +15,6 @@ class Chatlistpage extends StatefulWidget {
 }
 
 class _ChatlistpageState extends State<Chatlistpage> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -25,9 +24,7 @@ class _ChatlistpageState extends State<Chatlistpage> {
         Provider.of<UserProvider>(context, listen: false).chatListFun();
       });
     });
-
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -46,15 +43,15 @@ class _ChatlistpageState extends State<Chatlistpage> {
 
     return Container(
       decoration: BoxDecoration(
-        gradient:appMainVerticalGradient,
+        gradient: appMainVerticalGradient,
       ),
-      child:SafeArea(
+      child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Top bar
             Padding(
-              padding: const EdgeInsets.only(left: 20,bottom: 5,top: 5),
+              padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
               child: Text(
                 'Chats',
                 style: theme.textTheme.headlineMedium?.copyWith(
@@ -68,25 +65,23 @@ class _ChatlistpageState extends State<Chatlistpage> {
               child: (chatList == null || chatList.isEmpty)
                   ? const Center(child: Text('No Chats Found'))
                   : ListView.builder(
-                itemCount: chatList.length,
-                itemBuilder: (context, index) {
-                  final chat = chatList[index];
-                  return _buildChatTile(chat, () {
-                    Get.toNamed(
-                      '/chat',
-                      arguments: {"/chatData": chat},
-                    );
-                  });
-                },
-              ),
+                      itemCount: chatList.length,
+                      itemBuilder: (context, index) {
+                        final chat = chatList[index];
+                        return _buildChatTile(chat, () {
+                          Get.toNamed(
+                            '/chat',
+                            arguments: {"/chatData": chat},
+                          );
+                        });
+                      },
+                    ),
             ),
           ],
         ),
       ),
     );
   }
-
-
 
   Widget _buildChatTile(MessageModel chat, VoidCallback onTap) {
     final bool isSelf = chat.senderId == UserRepository.getSUID();
@@ -98,7 +93,6 @@ class _ChatlistpageState extends State<Chatlistpage> {
       borderRadius: BorderRadius.circular(16),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-
         child: Row(
           children: [
             // **** Avatar with gradient ring ****
@@ -156,11 +150,10 @@ class _ChatlistpageState extends State<Chatlistpage> {
                   ),
                 ),
                 const SizedBox(height: 6),
-
                 if (isUnread && unreadCount > 0)
                   Container(
                     padding:
-                    const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
                       color: Colors.redAccent,
                       borderRadius: BorderRadius.circular(12),
@@ -181,5 +174,4 @@ class _ChatlistpageState extends State<Chatlistpage> {
       ),
     );
   }
-
 }

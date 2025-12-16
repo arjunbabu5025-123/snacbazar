@@ -1602,19 +1602,24 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              icon: const Icon(Icons.edit,
-                                  color: Colors.green, size: 20),
+                                icon: const Icon(Icons.edit,
+                                    color: Colors.green, size: 20),
                                 onPressed: () {
                                   TextEditingController productName =
-                                  TextEditingController(text: product.productName);
+                                      TextEditingController(
+                                          text: product.productName);
                                   TextEditingController productDesc =
-                                  TextEditingController(text: product.productDesc);
+                                      TextEditingController(
+                                          text: product.productDesc);
                                   TextEditingController productMrp =
-                                  TextEditingController(text: product.productMrp);
+                                      TextEditingController(
+                                          text: product.productMrp);
                                   TextEditingController productDiscount =
-                                  TextEditingController(text: product.productDiscount);
+                                      TextEditingController(
+                                          text: product.productDiscount);
 
-                                  File? selectedImageFile; // user-selected image
+                                  File?
+                                      selectedImageFile; // user-selected image
 
                                   onSheetShowContents(
                                     context,
@@ -1623,66 +1628,104 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                         padding: const EdgeInsets.all(16),
                                         child: SingleChildScrollView(
                                           child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
                                             children: [
                                               const Text(
                                                 'Update Product',
-                                                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                                                style: TextStyle(
+                                                    fontSize: 18,
+                                                    fontWeight:
+                                                        FontWeight.bold),
                                               ),
                                               const SizedBox(height: 16),
-                                              SranKText(TxtName: 'Product Name*', Txtsize: 14),
+                                              SranKText(
+                                                  TxtName: 'Product Name*',
+                                                  Txtsize: 14),
                                               FromTextField(
                                                 controller: productName,
                                                 hintText: "Product Name",
-                                                prefixIcon: FontAwesomeIcons.briefcase,
+                                                prefixIcon:
+                                                    FontAwesomeIcons.briefcase,
                                               ),
-                                              SranKText(TxtName: 'Description', Txtsize: 14),
+                                              SranKText(
+                                                  TxtName: 'Description',
+                                                  Txtsize: 14),
                                               FromTextField(
                                                 controller: productDesc,
                                                 hintText: "Description",
-                                                prefixIcon: FontAwesomeIcons.alignLeft,
+                                                prefixIcon:
+                                                    FontAwesomeIcons.alignLeft,
                                               ),
-                                              SranKText(TxtName: 'Price', Txtsize: 14),
+                                              SranKText(
+                                                  TxtName: 'Price',
+                                                  Txtsize: 14),
                                               FromTextField(
                                                 controller: productMrp,
                                                 hintText: "Price",
-                                                keyboardType: TextInputType.number,
+                                                keyboardType:
+                                                    TextInputType.number,
                                               ),
-                                              SranKText(TxtName: 'Discount %', Txtsize: 14),
+                                              SranKText(
+                                                  TxtName: 'Discount %',
+                                                  Txtsize: 14),
                                               FromTextField(
                                                 inputFormatters: [
-                                                  LengthLimitingTextInputFormatter(2),
-                                                  FilteringTextInputFormatter.digitsOnly,
+                                                  LengthLimitingTextInputFormatter(
+                                                      2),
+                                                  FilteringTextInputFormatter
+                                                      .digitsOnly,
                                                 ],
                                                 controller: productDiscount,
-                                                keyboardType: TextInputType.number,
+                                                keyboardType:
+                                                    TextInputType.number,
                                                 hintText: 'Discount',
                                               ),
-                                              SranKText(TxtName: 'Product Image*', Txtsize: 14),
-                                              SizedBox(height: 6,),
+                                              SranKText(
+                                                  TxtName: 'Product Image*',
+                                                  Txtsize: 14),
+                                              SizedBox(
+                                                height: 6,
+                                              ),
                                               Stack(
                                                 children: [
                                                   Container(
                                                     width: 100,
                                                     height: 100,
                                                     decoration: BoxDecoration(
-                                                      color: Colors.green.shade50,
-                                                      borderRadius: BorderRadius.circular(12),
-                                                      border: Border.all(color: Colors.green),
-                                                      image: selectedImageFile != null
+                                                      color:
+                                                          Colors.green.shade50,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12),
+                                                      border: Border.all(
+                                                          color: Colors.green),
+                                                      image: selectedImageFile !=
+                                                              null
                                                           ? DecorationImage(
-                                                        image: FileImage(selectedImageFile!),
-                                                        fit: BoxFit.cover,
-                                                      )
-                                                          : product.productImage.isNotEmpty
-                                                          ? DecorationImage(
-                                                        image: NetworkImage(product.productImage),
-                                                        fit: BoxFit.cover,
-                                                      )
-                                                          : null,
+                                                              image: FileImage(
+                                                                  selectedImageFile!),
+                                                              fit: BoxFit.cover,
+                                                            )
+                                                          : product.productImage
+                                                                  .isNotEmpty
+                                                              ? DecorationImage(
+                                                                  image: NetworkImage(
+                                                                      product
+                                                                          .productImage),
+                                                                  fit: BoxFit
+                                                                      .cover,
+                                                                )
+                                                              : null,
                                                     ),
-                                                    child: selectedImageFile == null && product.productImage.isEmpty
-                                                        ? const Icon(Icons.add_a_photo, color: Colors.green, size: 30)
+                                                    child: selectedImageFile ==
+                                                                null &&
+                                                            product.productImage
+                                                                .isEmpty
+                                                        ? const Icon(
+                                                            Icons.add_a_photo,
+                                                            color: Colors.green,
+                                                            size: 30)
                                                         : null,
                                                   ),
 
@@ -1693,22 +1736,38 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                     child: Material(
                                                       color: Colors.transparent,
                                                       child: InkWell(
-                                                        borderRadius: BorderRadius.circular(12),
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(12),
                                                         onTap: () async {
-                                                          final pickedFile = await ImagePicker()
-                                                              .pickImage(source: ImageSource.gallery, imageQuality: 70);
-                                                          if (pickedFile != null) {
+                                                          final pickedFile =
+                                                              await ImagePicker().pickImage(
+                                                                  source:
+                                                                      ImageSource
+                                                                          .gallery,
+                                                                  imageQuality:
+                                                                      70);
+                                                          if (pickedFile !=
+                                                              null) {
                                                             setState(() {
-                                                              selectedImageFile = File(pickedFile.path);
+                                                              selectedImageFile =
+                                                                  File(pickedFile
+                                                                      .path);
                                                             });
                                                           }
                                                         },
                                                         child: Container(
-                                                          padding: const EdgeInsets.all(6),
-                                                          decoration: BoxDecoration(
+                                                          padding:
+                                                              const EdgeInsets
+                                                                  .all(6),
+                                                          decoration:
+                                                              BoxDecoration(
                                                             color: Colors.white,
-                                                            shape: BoxShape.circle,
-                                                            border: Border.all(color: Colors.green),
+                                                            shape:
+                                                                BoxShape.circle,
+                                                            border: Border.all(
+                                                                color: Colors
+                                                                    .green),
                                                           ),
                                                           child: const Icon(
                                                             Icons.edit,
@@ -1726,8 +1785,11 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                 children: [
                                                   Expanded(
                                                     child: OutlinedButton(
-                                                        onPressed: () => Navigator.pop(context),
-                                                        child: const Text('Cancel')),
+                                                        onPressed: () =>
+                                                            Navigator.pop(
+                                                                context),
+                                                        child: const Text(
+                                                            'Cancel')),
                                                   ),
                                                   const SizedBox(width: 12),
                                                   Expanded(
@@ -1735,26 +1797,50 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                       text: 'Update',
                                                       onPressed: () async {
                                                         bool success =
-                                                        await SrankBazaar.editBusinessProduct(
-                                                          productId: product.productId,
-                                                          productName: productName.text.trim(),
-                                                          productDesc: productDesc.text.trim(),
+                                                            await SrankBazaar
+                                                                .editBusinessProduct(
+                                                          productId:
+                                                              product.productId,
+                                                          productName:
+                                                              productName.text
+                                                                  .trim(),
+                                                          productDesc:
+                                                              productDesc.text
+                                                                  .trim(),
                                                           productMrp:
-                                                          double.tryParse(productMrp.text.trim()) ?? 0,
+                                                              double.tryParse(
+                                                                      productMrp
+                                                                          .text
+                                                                          .trim()) ??
+                                                                  0,
                                                           productDiscount:
-                                                          double.tryParse(productDiscount.text.trim()) ??
-                                                              0,
+                                                              double.tryParse(
+                                                                      productDiscount
+                                                                          .text
+                                                                          .trim()) ??
+                                                                  0,
                                                           productDprice: ((double.tryParse(
-                                                              productMrp.text.trim()) ??
-                                                              0) *
+                                                                      productMrp
+                                                                          .text
+                                                                          .trim()) ??
+                                                                  0) *
                                                               (1 -
-                                                                  ((double.tryParse(
-                                                                      productDiscount.text.trim()) ??
-                                                                      0) /
+                                                                  ((double.tryParse(productDiscount
+                                                                              .text
+                                                                              .trim()) ??
+                                                                          0) /
                                                                       100))),
-                                                          productQuantity: int.parse(product.productQuantity.trim()),
-                                                          productImage: selectedImageFile,
-                                                          imageUpdate: selectedImageFile != null ? 1 : 0,
+                                                          productQuantity:
+                                                              int.parse(product
+                                                                  .productQuantity
+                                                                  .trim()),
+                                                          productImage:
+                                                              selectedImageFile,
+                                                          imageUpdate:
+                                                              selectedImageFile !=
+                                                                      null
+                                                                  ? 1
+                                                                  : 0,
                                                         );
 
                                                         if (success) {
@@ -1775,10 +1861,14 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                           showCustomSnackBar(
                                                               'Success',
                                                               'Product updated successfully',
-                                                              color: Colors.green);
+                                                              color:
+                                                                  Colors.green);
                                                         } else {
-                                                          showCustomSnackBar('Error', 'Failed to update product',
-                                                              color: Colors.red);
+                                                          showCustomSnackBar(
+                                                              'Error',
+                                                              'Failed to update product',
+                                                              color:
+                                                                  Colors.red);
                                                         }
                                                       },
                                                     ),
@@ -1792,9 +1882,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                       ),
                                     ),
                                   );
-                                }
-
-                            ),
+                                }),
                             IconButton(
                               icon: const Icon(Icons.delete,
                                   color: Colors.red, size: 20),

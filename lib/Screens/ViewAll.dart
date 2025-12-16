@@ -21,11 +21,13 @@ class ViewAll extends StatelessWidget {
       };
     }).toList();
     return SearchAppBarPage<Map<String, dynamic>>(
-
-      searchAppBarActions:<Widget>[
-        SranKText(TxtName: 'Search',textStyle: AppFonts.firaSans(size: 20),)
+      searchAppBarActions: <Widget>[
+        SranKText(
+          TxtName: 'Search',
+          textStyle: AppFonts.firaSans(size: 20),
+        )
       ],
-      searchAppBarBackgroundColor:Colors.green.shade200,
+      searchAppBarBackgroundColor: Colors.green.shade200,
       searchAppBarTitle: Text(capitalizeFirstLetter(str: message)),
       searchAppBarHintText: "Search categories",
       listFull: categoryItems,
@@ -46,7 +48,6 @@ class ViewAll extends StatelessWidget {
         }
 
         return SafeArea(
-
           child: Container(
             padding: EdgeInsets.all(8),
             decoration: BoxDecoration(
@@ -77,8 +78,9 @@ class ViewAll extends StatelessWidget {
                     Provider.of<RecomendedServices>(context, listen: false)
                         .RecomendedListCheck(cat);
 
-                    var subList = Provider.of<SubCategory>(context, listen: false)
-                        .subCategoryFilterFun(cat.id);
+                    var subList =
+                        Provider.of<SubCategory>(context, listen: false)
+                            .subCategoryFilterFun(cat.id);
 
                     if (subList.isNotEmpty) {
                       Get.toNamed('/subViewAll', arguments: {
@@ -87,7 +89,8 @@ class ViewAll extends StatelessWidget {
                         'message': cat.categoryName,
                       });
                     } else {
-                      Get.toNamed('/servicesPage', arguments: {'category': cat});
+                      Get.toNamed('/servicesPage',
+                          arguments: {'category': cat});
                     }
                   },
                   child: homeShowContainer(cat),

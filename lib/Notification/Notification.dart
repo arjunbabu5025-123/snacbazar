@@ -13,7 +13,8 @@ class NotificationPage extends StatefulWidget {
   State<NotificationPage> createState() => _NotificationPageState();
 }
 
-class _NotificationPageState extends State<NotificationPage> with SingleTickerProviderStateMixin {
+class _NotificationPageState extends State<NotificationPage>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
   @override
@@ -39,11 +40,11 @@ class _NotificationPageState extends State<NotificationPage> with SingleTickerPr
     return DateFormat('dd MMM, hh:mm a').format(dt);
   }
 
-
   @override
   Widget build(BuildContext context) {
     final publicNotify = Provider.of<NotificationProvider>(context).stats;
-    final privateNotify = Provider.of<NotificationProvider>(context).notifications;
+    final privateNotify =
+        Provider.of<NotificationProvider>(context).notifications;
     final enquiryNotify = Provider.of<NotificationProvider>(context).enquiries;
     return Scaffold(
       appBar: AppBar(
@@ -60,87 +61,97 @@ class _NotificationPageState extends State<NotificationPage> with SingleTickerPr
           ],
         ),
       ),
-      body: publicNotify == null?Center(child: PlatformProgress()):  TabBarView(
-      controller: _tabController,
-      children: [
-        // 🟢 Public Notifications List
-        ListView.builder(
-             itemCount: publicNotify.messages.length,
-          padding: const EdgeInsets.all(12),
-          itemBuilder: (context, index) {
-            return Card(
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              elevation: 3,
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              child: ListTile(
-                leading: const Icon(Icons.public, color: Colors.green),
-                title: Text(
-                  "Public Notification",
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+      body: publicNotify == null
+          ? Center(child: PlatformProgress())
+          : TabBarView(
+              controller: _tabController,
+              children: [
+                // 🟢 Public Notifications List
+                ListView.builder(
+                  itemCount: publicNotify.messages.length,
+                  padding: const EdgeInsets.all(12),
+                  itemBuilder: (context, index) {
+                    return Card(
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                      elevation: 3,
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      child: ListTile(
+                        leading: const Icon(Icons.public, color: Colors.green),
+                        title: Text(
+                          "Public Notification",
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(publicNotify.messages[index]),
+                      ),
+                    );
+                  },
                 ),
-                subtitle: Text(publicNotify.messages[index]),
-              ),
-            );
-          },
-        ),
 
-        // 🔵 Private Notifications List
-        ListView.builder(
-          itemCount: privateNotify.length,
-          padding: const EdgeInsets.all(12),
-          itemBuilder: (context, index) {
-            final notification = privateNotify[index];
-            return Card(
-              color: Colors.blue.shade50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              elevation: 3,
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              child: ListTile(
-                leading: const Icon(Icons.lock, color: Colors.blue),
-                title: Text(
-                  notification.type,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                // 🔵 Private Notifications List
+                ListView.builder(
+                  itemCount: privateNotify.length,
+                  padding: const EdgeInsets.all(12),
+                  itemBuilder: (context, index) {
+                    final notification = privateNotify[index];
+                    return Card(
+                      color: Colors.blue.shade50,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                      elevation: 3,
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      child: ListTile(
+                        leading: const Icon(Icons.lock, color: Colors.blue),
+                        title: Text(
+                          notification.type,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(notification.message),
+                      ),
+                    );
+                  },
                 ),
-                subtitle: Text(notification.message),
-              ),
-            );
-          },
-        ),
 
-        // 🟡 Enquiry Notifications List
-        ListView.builder(
-          itemCount: enquiryNotify.length,
-          padding: const EdgeInsets.all(12),
-          itemBuilder: (context, index) {
-            final enquiry = enquiryNotify[index];
-            return Card(
-              color: Colors.orange.shade50,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-              elevation: 3,
-              margin: const EdgeInsets.symmetric(vertical: 8),
-              child: ListTile(
-                leading: const Icon(Icons.question_answer, color: Colors.orange),
-                title: Text(
-                  enquiry.name,
-                  style: const TextStyle(fontWeight: FontWeight.bold),
+                // 🟡 Enquiry Notifications List
+                ListView.builder(
+                  itemCount: enquiryNotify.length,
+                  padding: const EdgeInsets.all(12),
+                  itemBuilder: (context, index) {
+                    final enquiry = enquiryNotify[index];
+                    return Card(
+                      color: Colors.orange.shade50,
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
+                      elevation: 3,
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      child: ListTile(
+                        leading: const Icon(Icons.question_answer,
+                            color: Colors.orange),
+                        title: Text(
+                          enquiry.name,
+                          style: const TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text("Enquiry: ${enquiry.enquiry}"),
+                            Text("From: ${enquiry.mobile}"),
+                            Text("Status: ${enquiry.status}",
+                                style: TextStyle(
+                                  color:
+                                      enquiry.status.toLowerCase() == "pending"
+                                          ? Colors.red
+                                          : Colors.green,
+                                  fontWeight: FontWeight.w500,
+                                )),
+                          ],
+                        ),
+                      ),
+                    );
+                  },
                 ),
-                subtitle: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text("Enquiry: ${enquiry.enquiry}"),
-                    Text("From: ${enquiry.mobile}"),
-                    Text("Status: ${enquiry.status}", style: TextStyle(
-                      color: enquiry.status.toLowerCase() == "pending" ? Colors.red : Colors.green,
-                      fontWeight: FontWeight.w500,
-                    )),
-                  ],
-                ),
-              ),
-            );
-          },
-        ),
-      ],
-    ),
+              ],
+            ),
     );
   }
 }

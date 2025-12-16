@@ -24,9 +24,6 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
-
-
-
   @override
   void initState() {
     super.initState();
@@ -46,9 +43,12 @@ class _SplashScreenState extends State<SplashScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       try {
         final userProvider = Provider.of<UserProvider>(context, listen: false);
-        final addressProvider = Provider.of<AddressProvider>(context, listen: false);
-        final recomended = Provider.of<RecomendedServices>(context, listen: false);
-        final updateProvider = Provider.of<UpdateProvider>(context, listen: false);
+        final addressProvider =
+            Provider.of<AddressProvider>(context, listen: false);
+        final recomended =
+            Provider.of<RecomendedServices>(context, listen: false);
+        final updateProvider =
+            Provider.of<UpdateProvider>(context, listen: false);
         await Future.wait<void>([
           addressProvider.updateLocationData(context),
           userProvider.fetchBanners(),
@@ -68,10 +68,10 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _navigateNext() async {
     await Future.delayed(const Duration(seconds: 2));
-    final splashScreenState = Provider.of<SplashScreenState>(context, listen: false);
+    final splashScreenState =
+        Provider.of<SplashScreenState>(context, listen: false);
 
     if (await splashScreenState.checkLoginStatus()) {
-
       try {
         final response = await ApiHelperBase.get(server);
 
@@ -92,8 +92,6 @@ class _SplashScreenState extends State<SplashScreen> {
         print("Server check failed: $e");
         Get.offAllNamed(Routes.home);
       }
-
-
     } else {
       final appLinks = AppLinks();
       final initialUri = await appLinks.getInitialLink();
@@ -105,7 +103,6 @@ class _SplashScreenState extends State<SplashScreen> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -115,7 +112,8 @@ class _SplashScreenState extends State<SplashScreen> {
         width: double.infinity,
         decoration: const BoxDecoration(
           image: DecorationImage(
-            image: AssetImage("assets/images/logo/WhatsApp Image 2025-07-12 at 4.00.27 PM.jpeg"),
+            image: AssetImage(
+                "assets/images/logo/WhatsApp Image 2025-07-12 at 4.00.27 PM.jpeg"),
             fit: BoxFit.fill,
           ),
         ),
@@ -129,10 +127,4 @@ class _SplashScreenState extends State<SplashScreen> {
       ),
     );
   }
-
-
-
-
-
-
 }

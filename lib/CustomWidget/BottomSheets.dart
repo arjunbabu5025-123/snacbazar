@@ -54,13 +54,12 @@ Widget bottomSheetContent(Widget widget) {
             width: 100,
             height: 5,
             decoration: BoxDecoration(
-              color: Colors.black.  withOpacity(0.25),
+              color: Colors.black.withOpacity(0.25),
               borderRadius: BorderRadius.circular(12),
             ),
           ),
         ),
         const SizedBox(height: 10),
-
         Padding(
           padding: const EdgeInsets.all(16),
           child: widget,
@@ -69,5 +68,3 @@ Widget bottomSheetContent(Widget widget) {
     ),
   );
 }
-
-

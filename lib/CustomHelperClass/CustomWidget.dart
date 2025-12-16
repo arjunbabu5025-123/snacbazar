@@ -1,5 +1,5 @@
 import 'dart:convert';
-  import 'package:flutter/gestures.dart';
+import 'package:flutter/gestures.dart';
 import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:youtube_details/youtube_details.dart';
@@ -271,7 +271,6 @@ Widget channelDetailsCard(
   );
 }
 
-
 Widget buildServiceHeader({
   required VoidCallback onTap,
   String title = 'Services',
@@ -302,7 +301,6 @@ Widget buildServiceHeader({
           ),
         ],
       ),
-
       InkWell(
         borderRadius: BorderRadius.circular(30),
         onTap: onTap,

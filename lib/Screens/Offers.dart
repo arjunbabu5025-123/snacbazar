@@ -10,7 +10,6 @@ import '../StateManagement/UpdateFlowChartProvider.dart';
 import '../UserRepository.dart';
 import 'AccountSetting/BackEnd/AccountProvider.dart';
 
-
 class UserOffer extends StatefulWidget {
   const UserOffer({Key? key}) : super(key: key);
   @override
@@ -23,33 +22,29 @@ class _UserOfferState extends State<UserOffer> {
   @override
   void initState() {
     super.initState();
-    Provider.of<UserProvider>(context, listen: false)
-        .fetchAllBusinessList();
-    futureProducts=SrankBazaar.fetchProducts();
+    Provider.of<UserProvider>(context, listen: false).fetchAllBusinessList();
+    futureProducts = SrankBazaar.fetchProducts();
   }
 
-
   Future<void> _refreshData() async {
-    futureProducts=SrankBazaar.fetchProducts();
+    futureProducts = SrankBazaar.fetchProducts();
   }
 
   @override
   Widget build(BuildContext context) {
-
-
     final theme = Theme.of(context);
 
     return Container(
       decoration: BoxDecoration(
-        gradient:appMainVerticalGradient,
+        gradient: appMainVerticalGradient,
       ),
-      child:SafeArea(
+      child: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             // Top bar
             Padding(
-              padding: const EdgeInsets.only(left: 20,bottom: 5,top: 5),
+              padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
               child: Text(
                 'Offers',
                 style: theme.textTheme.headlineMedium?.copyWith(
@@ -80,7 +75,8 @@ class _UserOfferState extends State<UserOffer> {
                     } else {
                       final products = snapshot.data!;
                       return GridView.builder(
-                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                           crossAxisSpacing: 12.0,
                           mainAxisSpacing: 12.0,
@@ -94,19 +90,32 @@ class _UserOfferState extends State<UserOffer> {
                                 Get.toNamed('/login');
                                 return;
                               }
-                              SrankBazaar.championUpdate(businessId:product.businessId,clickedSrankId: UserRepository.getSUID());
-                              final scrollProvider = Provider.of<ScrollStateProvider>(context, listen: false);
-                              scrollProvider.reviewModelMessFun(product.businessId);
+                              SrankBazaar.championUpdate(
+                                  businessId: product.businessId,
+                                  clickedSrankId: UserRepository.getSUID());
+                              final scrollProvider =
+                                  Provider.of<ScrollStateProvider>(context,
+                                      listen: false);
+                              scrollProvider
+                                  .reviewModelMessFun(product.businessId);
                               scrollProvider.reviewCountFun(product.businessId);
-                              Provider.of<CustomProvider>(context, listen: false).resetAll();
-                              Provider.of<TabProvider>(context, listen: false).resetIndex();
-                             final item = await Provider.of<UserProvider>(context, listen: false)
+                              Provider.of<CustomProvider>(context,
+                                      listen: false)
+                                  .resetAll();
+                              Provider.of<TabProvider>(context, listen: false)
+                                  .resetIndex();
+                              final item = await Provider.of<UserProvider>(
+                                      context,
+                                      listen: false)
                                   .fetchBusinessProfile(product.businessId);
 
                               final results = await Future.wait([
-                                SrankBazaar.businessShowImage(product.businessId),
-                                SrankBazaar.businessViewService(product.businessId),
-                                SrankBazaar.businessViewProduct(product.businessId),
+                                SrankBazaar.businessShowImage(
+                                    product.businessId),
+                                SrankBazaar.businessViewService(
+                                    product.businessId),
+                                SrankBazaar.businessViewProduct(
+                                    product.businessId),
                               ]);
 
                               Get.toNamed(
@@ -124,7 +133,8 @@ class _UserOfferState extends State<UserOffer> {
                                 Padding(
                                   padding: const EdgeInsets.all(15.0),
                                   child: FadeInImage(
-                                    placeholder: const AssetImage('assets/images/logo1.jpeg'),
+                                    placeholder: const AssetImage(
+                                        'assets/images/logo1.jpeg'),
                                     image: NetworkImage(product.productImage),
                                     fit: BoxFit.scaleDown,
                                     width: double.infinity,
@@ -138,7 +148,8 @@ class _UserOfferState extends State<UserOffer> {
                                   child: ClipPath(
                                     clipper: PriceTagClipper(),
                                     child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 14, vertical: 6),
                                       decoration: BoxDecoration(
                                         color: Colors.orangeAccent.shade700,
                                         boxShadow: [
@@ -175,10 +186,8 @@ class _UserOfferState extends State<UserOffer> {
       ),
     );
   }
-
-
-
 }
+
 class PriceTagClipper extends CustomClipper<Path> {
   @override
   Path getClip(Size size) {

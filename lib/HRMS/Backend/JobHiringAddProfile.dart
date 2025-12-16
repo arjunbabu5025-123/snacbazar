@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../../SrankBazaar.dart';
 import 'Model/JobHiringModel.dart';
+
 class JobProfileProvider with ChangeNotifier {
   // === Controllers ===
   final TextEditingController jobTitleController = TextEditingController();
@@ -12,17 +13,22 @@ class JobProfileProvider with ChangeNotifier {
   final TextEditingController emailController = TextEditingController();
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController whatsappController = TextEditingController();
-  final TextEditingController facebookController = TextEditingController(); // Optional
-  final TextEditingController instagramController = TextEditingController(); // Optional
-  final TextEditingController linkedinController = TextEditingController(); // Optional
-  final TextEditingController twitterController = TextEditingController(); // Optional
-  final TextEditingController youtubeController = TextEditingController(); // Optional
+  final TextEditingController facebookController =
+      TextEditingController(); // Optional
+  final TextEditingController instagramController =
+      TextEditingController(); // Optional
+  final TextEditingController linkedinController =
+      TextEditingController(); // Optional
+  final TextEditingController twitterController =
+      TextEditingController(); // Optional
+  final TextEditingController youtubeController =
+      TextEditingController(); // Optional
   final TextEditingController otherLanguageController = TextEditingController();
-
 
   final TextEditingController officeAddressController = TextEditingController();
   final TextEditingController experienceController = TextEditingController();
-  final TextEditingController OpeningApplicationController = TextEditingController();
+  final TextEditingController OpeningApplicationController =
+      TextEditingController();
   final TextEditingController jobDescController = TextEditingController();
   final TextEditingController workingTimeController = TextEditingController();
   final TextEditingController interviewTimeController = TextEditingController();
@@ -32,14 +38,12 @@ class JobProfileProvider with ChangeNotifier {
 
   final TextEditingController officeNameController = TextEditingController();
   final TextEditingController contactPersonController = TextEditingController();
-  final TextEditingController companyAddressController = TextEditingController();
+  final TextEditingController companyAddressController =
+      TextEditingController();
   final TextEditingController companyUrlController = TextEditingController();
-
-
 
   List<JobModelHire> _jobModelHire = [];
   List<JobModelHire> get jobModelHire => _jobModelHire;
-
 
   Future<void> fetchJobHire() async {
     try {
@@ -49,7 +53,8 @@ class JobProfileProvider with ChangeNotifier {
 
         if (decoded['status'] == true && decoded['data'] is List) {
           final List<dynamic> dataList = decoded['data'];
-          _jobModelHire = dataList.map((item) => JobModelHire.fromJson(item)).toList();
+          _jobModelHire =
+              dataList.map((item) => JobModelHire.fromJson(item)).toList();
         }
 
         notifyListeners();
@@ -60,11 +65,6 @@ class JobProfileProvider with ChangeNotifier {
       debugPrint("Error making the request: $e");
     }
   }
-
-
-
-
-
 
   List<String> _jobCategory = [];
   List<String> get jobCategory => _jobCategory;
@@ -99,12 +99,7 @@ class JobProfileProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
-
-
-
-
-  void clearTextField(){
+  void clearTextField() {
     jobTitleController.clear();
     minSalaryController.clear();
     maxSalaryController.clear();
@@ -117,9 +112,8 @@ class JobProfileProvider with ChangeNotifier {
     instagramController.clear(); // Optional
     linkedinController.clear(); // Optional
     twitterController.clear(); // Optional
-    youtubeController .clear();// Optional
+    youtubeController.clear(); // Optional
     otherLanguageController.clear();
-
 
     officeAddressController.clear();
     experienceController.clear();
@@ -150,7 +144,6 @@ class JobProfileProvider with ChangeNotifier {
     clearApplicationDeadline();
   }
 
-
   // === Error Fields ===
   String? jobTitleError;
   String? minSalaryError;
@@ -160,8 +153,6 @@ class JobProfileProvider with ChangeNotifier {
   String? phoneError;
   String? whatsappError;
   String? otherLanguageError;
-
-
 
   String? officeAddressError;
   bool _validateofficeAddressError = false;
@@ -184,21 +175,17 @@ class JobProfileProvider with ChangeNotifier {
   String? companyAddressError;
   bool _validatecompanyAddressError = false;
 
-
-
-  bool _validateJobCategory=false;
+  bool _validateJobCategory = false;
   bool get validateJobCategory => _validateJobCategory;
 
   void validateJobCategoryFun() {
-if(selectedJobCategory != null){
-  _validateJobCategory=false;
-}else{
-  _validateJobCategory=true;
-}
+    if (selectedJobCategory != null) {
+      _validateJobCategory = false;
+    } else {
+      _validateJobCategory = true;
+    }
     notifyListeners();
   }
-
-
 
   String? get companyAddressErrorMess => companyAddressError;
   bool get validatecompanyAddressError => _validatecompanyAddressError;
@@ -236,7 +223,6 @@ if(selectedJobCategory != null){
     notifyListeners();
   }
 
-
   String? get interViewTimeErrorMess => interViewTimeError;
   bool get validateInterViewTimeError => _validateInterViewTimeError;
   void _interViewTimeErrorFun() {
@@ -245,7 +231,6 @@ if(selectedJobCategory != null){
         : null;
     notifyListeners();
   }
-
 
   String? get compoanyNameErrorMess => compoanyNameError;
   bool get validateCompoanyNameError => _validateCompoanyNameError;
@@ -265,7 +250,6 @@ if(selectedJobCategory != null){
     notifyListeners();
   }
 
-
   // === Job Title Validation ===
   void _onJobTitleChanged() {
     jobTitleError = jobTitleController.text.trim().isEmpty
@@ -274,7 +258,6 @@ if(selectedJobCategory != null){
     notifyListeners();
   }
 
-
   // === Email Validation ===
   void _validateEmail() {
     final email = emailController.text.trim();
@@ -282,8 +265,8 @@ if(selectedJobCategory != null){
     emailError = email.isEmpty
         ? "Email is required"
         : !emailRegex.hasMatch(email)
-        ? "Enter a valid email"
-        : null;
+            ? "Enter a valid email"
+            : null;
   }
 
   // === Phone Validation ===
@@ -292,8 +275,8 @@ if(selectedJobCategory != null){
     phoneError = phone.isEmpty
         ? "Phone number is required"
         : phone.length != 10
-        ? "Enter 10-digit phone number"
-        : null;
+            ? "Enter 10-digit phone number"
+            : null;
   }
 
   // === WhatsApp Validation ===
@@ -302,8 +285,8 @@ if(selectedJobCategory != null){
     whatsappError = whatsapp.isEmpty
         ? "WhatsApp number is required"
         : whatsapp.length != 10
-        ? "Enter 10-digit WhatsApp number"
-        : null;
+            ? "Enter 10-digit WhatsApp number"
+            : null;
   }
 
   // === Salary Validation ===
@@ -312,7 +295,8 @@ if(selectedJobCategory != null){
     maxSalaryError = null;
     incentiveError = null;
 
-    if (_selectedPayType == "Fixed Only" || _selectedPayType == "Fixed + Incentive") {
+    if (_selectedPayType == "Fixed Only" ||
+        _selectedPayType == "Fixed + Incentive") {
       if (minSalaryController.text.trim().isEmpty) {
         minSalaryError = "Enter minimum salary";
       }
@@ -321,7 +305,8 @@ if(selectedJobCategory != null){
       }
     }
 
-    if (_selectedPayType == "Incentive" || _selectedPayType == "Fixed + Incentive") {
+    if (_selectedPayType == "Incentive" ||
+        _selectedPayType == "Fixed + Incentive") {
       if (incentiveController.text.trim().isEmpty) {
         incentiveError = "Enter incentive amount";
       }
@@ -364,27 +349,24 @@ if(selectedJobCategory != null){
     _validateDeadline = true;
     triggerLanguageValidation();
     _onOfficeAddressChanged();
-    _validateofficeAddressError=true;
+    _validateofficeAddressError = true;
     _jobDescErrorMessFun();
-    _validatejobDscError=true;
+    _validatejobDscError = true;
     _workTimeErrorFun();
-    _validateworkTimeError=true;
+    _validateworkTimeError = true;
     _interViewTimeErrorFun();
-    _validateInterViewTimeError=true;
+    _validateInterViewTimeError = true;
     _companyNameErrorFun();
-    _validateCompoanyNameError=true;
+    _validateCompoanyNameError = true;
     _contactPersonErrorFun();
-    _validateContactPersonError=true;
+    _validateContactPersonError = true;
     _validatecompanyAddressFun();
-    _validateContactPersonError=true;
+    _validateContactPersonError = true;
     validateJobCategoryFun();
-
 
     notifyListeners();
 
-
-    return
-        jobTitleError == null &&
+    return jobTitleError == null &&
         emailError == null &&
         phoneError == null &&
         whatsappError == null &&
@@ -401,14 +383,14 @@ if(selectedJobCategory != null){
         otherLanguageError == null &&
         _selectedContactTypes.isNotEmpty &&
         _applicationDeadline != null &&
-        officeAddressError ==null &&
-        jobDescError ==null &&
-        workTimeError ==null &&
-        interViewTimeError ==null &&
-        compoanyNameError ==null &&
-        contactPersonError ==null &&
-            companyAddressError==null &&
-            _selectedJobCategory != null;
+        officeAddressError == null &&
+        jobDescError == null &&
+        workTimeError == null &&
+        interViewTimeError == null &&
+        compoanyNameError == null &&
+        contactPersonError == null &&
+        companyAddressError == null &&
+        _selectedJobCategory != null;
   }
 
   // === Dispose Controllers ===
@@ -466,6 +448,7 @@ if(selectedJobCategory != null){
     _validateDeadline = true;
     notifyListeners();
   }
+
   void clearApplicationDeadline() {
     _applicationDeadline = null;
     _validateDeadline = false; // also clear validation flag
@@ -514,7 +497,6 @@ if(selectedJobCategory != null){
     _validateContact = true;
     notifyListeners();
   }
-
 
   // === Skills ===
 
@@ -647,7 +629,6 @@ if(selectedJobCategory != null){
     notifyListeners();
   }
 
-
   // === Qualification ===
   String? _selectedQualification;
   bool _validateQualification = false;
@@ -657,7 +638,8 @@ if(selectedJobCategory != null){
 
 // ✅ Toggle selection (UI use case)
   void toggleQualification(String qualification) {
-    _selectedQualification = _selectedQualification == qualification ? null : qualification;
+    _selectedQualification =
+        _selectedQualification == qualification ? null : qualification;
     notifyListeners();
   }
 
@@ -699,17 +681,17 @@ if(selectedJobCategory != null){
         : _selectedShiftTypes.add(type);
     notifyListeners();
   }
+
   void setShiftTypes(List<String> types) {
     _selectedShiftTypes = types;
     notifyListeners();
   }
+
   void resetShiftTypes() {
     _selectedShiftTypes.clear();
     _validateShift = false;
     notifyListeners();
   }
-
-
 
   String? get shiftTypeError {
     if (_validateShift && _selectedShiftTypes.isEmpty) {
@@ -735,14 +717,13 @@ if(selectedJobCategory != null){
     notifyListeners();
   }
 
-
   void setPayType(String? type) {
     _selectedPayType = type;
     notifyListeners();
   }
 
   void clearPayType() {
-    _validatePayType=false;
+    _validatePayType = false;
     _selectedPayType = null;
     notifyListeners();
   }
@@ -770,6 +751,7 @@ if(selectedJobCategory != null){
     _selectedJobType = _selectedJobType == type ? null : type;
     notifyListeners();
   }
+
   void setJobType(String? type) {
     _selectedJobType = type;
     notifyListeners();
@@ -780,7 +762,6 @@ if(selectedJobCategory != null){
     _validateJobType = false;
     notifyListeners();
   }
-
 
   String? get jobTypeError {
     if (_validateJobType && _selectedJobType == null) {
@@ -825,9 +806,6 @@ if(selectedJobCategory != null){
     return null;
   }
 
-
-
-
   // === Experience Type ===
   String? _selectedExperienceType;
   bool _validateExperience = false;
@@ -860,7 +838,6 @@ if(selectedJobCategory != null){
     }
     return null;
   }
-
 
   // === Perks ===
   List<String> _selectedPerks = [];

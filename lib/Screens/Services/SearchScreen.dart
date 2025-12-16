@@ -32,15 +32,14 @@ class _SearchScreenState extends State<SearchScreen> {
     });
   }
 
-
-  SingleChildRenderObjectWidget _recomended(BuildContext  context) {
+  SingleChildRenderObjectWidget _recomended(BuildContext context) {
     final recomended =
         Provider.of<RecomendedServices>(context).recomendedServices;
     if (recomended.isEmpty) {
       return Center(child: Container());
     }
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4,vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       child: Column(
         children: [
           Padding(
@@ -49,10 +48,10 @@ class _SearchScreenState extends State<SearchScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SranKText(
-                  TxtName:
-                  'recommendedForYou'.tr,
+                  TxtName: 'recommendedForYou'.tr,
                   Txtsize: 14,
-                  Txtfontweight: FontWeight.bold,textlength: 100,
+                  Txtfontweight: FontWeight.bold,
+                  textlength: 100,
                 ),
                 // View All Button
                 Center(
@@ -61,19 +60,20 @@ class _SearchScreenState extends State<SearchScreen> {
                     width: 100, // Button width
                     decoration: BoxDecoration(
                       borderRadius:
-                      BorderRadius.circular(20), // Rounded corners
+                          BorderRadius.circular(20), // Rounded corners
                     ),
                     child: TextButton(
                       onPressed: () {
                         Get.toNamed('/viewAll', arguments: {
                           'category':
-                          recomended, // Assuming category is a list of Category objects
-                          'message': 'recommendedForYou'.tr, // Your string message
+                              recomended, // Assuming category is a list of Category objects
+                          'message':
+                              'recommendedForYou'.tr, // Your string message
                         });
                       },
                       child: Row(
                         mainAxisAlignment:
-                        MainAxisAlignment.end, // Center content
+                            MainAxisAlignment.end, // Center content
                         children: [
                           Text(
                             'viewAll'.tr,
@@ -83,7 +83,6 @@ class _SearchScreenState extends State<SearchScreen> {
                               fontWeight: FontWeight.bold,
                             ),
                           ),
-
                         ],
                       ),
                     ),
@@ -94,10 +93,9 @@ class _SearchScreenState extends State<SearchScreen> {
           ),
           GridView.builder(
             padding: EdgeInsets.all(4),
-            itemCount: recomended.length >= 4?4:recomended.length,
+            itemCount: recomended.length >= 4 ? 4 : recomended.length,
             shrinkWrap: true, // Ensures GridView doesn't take up all space
-            physics:
-            NeverScrollableScrollPhysics(),
+            physics: NeverScrollableScrollPhysics(),
             // scrollDirection: A,// Prevent scroll in GridView
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 4, // Number of columns
@@ -108,13 +106,12 @@ class _SearchScreenState extends State<SearchScreen> {
             itemBuilder: (context, index) {
               return InkWell(
                 onTap: () {
-                  var list =
-                  Provider.of<SubCategory>(context, listen: false)
+                  var list = Provider.of<SubCategory>(context, listen: false)
                       .subCategoryFilterFun(recomended[index].id);
                   if (list.isNotEmpty) {
                     Get.toNamed('/subViewAll', arguments: {
                       'category':
-                      list, // Assuming category is a list of Category objects
+                          list, // Assuming category is a list of Category objects
                       'data': recomended[index], // Your string message
                     });
                   } else {
@@ -139,10 +136,10 @@ class _SearchScreenState extends State<SearchScreen> {
 
     // Full list of items
     final allItems = [
-      ...allCategories.map((c) =>
-      {"type": "category", "title": c.categoryName, "data": c}),
+      ...allCategories
+          .map((c) => {"type": "category", "title": c.categoryName, "data": c}),
       ...allBusinesses.map((b) =>
-      {"type": "business", "title": b.businessName ?? "", "data": b}),
+          {"type": "business", "title": b.businessName ?? "", "data": b}),
     ];
 
     return SearchAppBarPage<Map<String, dynamic>>(
@@ -154,10 +151,9 @@ class _SearchScreenState extends State<SearchScreen> {
       obxListBuilder: (context, list, isModSearch) {
         // Show nothing if user hasn't typed
         if (!isModSearch) {
-          return SafeArea(child: Column(
-            children: [
-              _recomended(context)
-            ],
+          return SafeArea(
+              child: Column(
+            children: [_recomended(context)],
           ));
         }
 
@@ -186,8 +182,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 return InkWell(
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
-                    var subList = Provider.of<SubCategory>(context, listen: false)
-                        .subCategoryFilterFun(category.id);
+                    var subList =
+                        Provider.of<SubCategory>(context, listen: false)
+                            .subCategoryFilterFun(category.id);
 
                     if (subList.isNotEmpty) {
                       Get.toNamed('/viewAll', arguments: {
@@ -206,14 +203,14 @@ class _SearchScreenState extends State<SearchScreen> {
                         backgroundColor: Colors.white,
                         child: ClipOval(
                           child: (category.categoryImage != null &&
-                              category.categoryImage!.isNotEmpty)
+                                  category.categoryImage!.isNotEmpty)
                               ? CachedImage(
-                            imageUrl: category.categoryImage!,
-                            width: 48,
-                            height: 48,
-                          )
+                                  imageUrl: category.categoryImage!,
+                                  width: 48,
+                                  height: 48,
+                                )
                               : Icon(Icons.category,
-                              size: 24, color: Colors.grey),
+                                  size: 24, color: Colors.grey),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -229,7 +226,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             const Text(
                               "Category",
                               style:
-                              TextStyle(fontSize: 12, color: Colors.grey),
+                                  TextStyle(fontSize: 12, color: Colors.grey),
                             ),
                           ],
                         ),
@@ -278,14 +275,14 @@ class _SearchScreenState extends State<SearchScreen> {
                         backgroundColor: Colors.green.shade100,
                         child: ClipOval(
                           child: (business.businessImage != null &&
-                              business.businessImage!.isNotEmpty)
+                                  business.businessImage!.isNotEmpty)
                               ? CachedImage(
-                            imageUrl: business.businessImage!,
-                            width: 48,
-                            height: 48,
-                          )
+                                  imageUrl: business.businessImage!,
+                                  width: 48,
+                                  height: 48,
+                                )
                               : Icon(Icons.business,
-                              size: 24, color: Colors.grey),
+                                  size: 24, color: Colors.grey),
                         ),
                       ),
                       const SizedBox(width: 16),
@@ -301,7 +298,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             const Text(
                               "Business",
                               style:
-                              TextStyle(fontSize: 12, color: Colors.grey),
+                                  TextStyle(fontSize: 12, color: Colors.grey),
                             ),
                           ],
                         ),

@@ -87,7 +87,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ No Voluntary Cancellation : ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -101,7 +101,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Automatic Cancellation Upon Expiry : ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -115,7 +115,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Renewal Options :',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -140,7 +140,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Violation of Terms of Service :',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -187,7 +187,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Immediate Effect:',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -201,7 +201,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Notification of Cancellation: ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -238,7 +238,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Non-Refundable Policy: ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -279,7 +279,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ No Partial Refunds: ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -305,7 +305,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Eligibility for Refund :',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -319,7 +319,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Definition of Service Interruption: ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -360,7 +360,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
             Text(
               '➢ Documentation Requirements: ',
               style: TextStyle(
-                color: Colors.blue,  // Highlight in blue
+                color: Colors.blue, // Highlight in blue
                 fontSize: 16,
               ),
             ),
@@ -406,8 +406,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
               style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: Colors.green
-              ),
+                  color: Colors.green),
             ),
             const SizedBox(height: 8),
             const Text(
@@ -484,7 +483,8 @@ class CancellationRefundPolicyPage extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  InkWell( //Clickable email 1
+                  InkWell(
+                    //Clickable email 1
                     onTap: () => _launchURL('mailto:support@srankbazaar.com'),
                     child: const Text(
                       '➢ Email: support@srankbazaar.com',
@@ -495,8 +495,10 @@ class CancellationRefundPolicyPage extends StatelessWidget {
                       ),
                     ),
                   ),
-                  InkWell( // Clickable email 2
-                    onTap: () => _launchURL('mailto:srankbazaarindia@gmail.com'),
+                  InkWell(
+                    // Clickable email 2
+                    onTap: () =>
+                        _launchURL('mailto:srankbazaarindia@gmail.com'),
                     child: const Text(
                       '➢ Email: srankbazaarindia@gmail.com',
                       style: TextStyle(
@@ -507,12 +509,14 @@ class CancellationRefundPolicyPage extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 5),
-                  const Text( //Address - not clickable
+                  const Text(
+                    //Address - not clickable
                     '➢ Address: B-7, sector -2, Next to Sector 15 Metro Station, Noida – 201301 (UP), India',
                     style: TextStyle(fontSize: 16, color: Colors.blue),
                   ),
                   const SizedBox(height: 5),
-                  InkWell( // Clickable support URL
+                  InkWell(
+                    // Clickable support URL
                     onTap: () => _launchURL('https://srankbazaar.com/support'),
                     child: const Text(
                       '➢ Customer Support: https://srankbazaar.com/support',

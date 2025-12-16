@@ -13,7 +13,8 @@ class InternetService extends ChangeNotifier {
   }
 
   void _initialize() {
-    _subscription = InternetConnectionChecker.instance.onStatusChange.listen((status) {
+    _subscription =
+        InternetConnectionChecker.instance.onStatusChange.listen((status) {
       bool hasInternet = status == InternetConnectionStatus.connected;
       if (_isConnected != hasInternet) {
         _isConnected = hasInternet;

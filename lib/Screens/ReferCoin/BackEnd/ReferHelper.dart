@@ -7,7 +7,6 @@ import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ReferHelper {
-
   static const Map<String, int> _pointRequirementsBanner = {
     '1_Month_Banner': 500,
     '3_Month_Banner': 1200,
@@ -24,7 +23,7 @@ class ReferHelper {
     try {
       // पहले matching key निकालना
       final match = _pointRequirementsBanner.entries.firstWhere(
-            (entry) => entry.value == coin,
+        (entry) => entry.value == coin,
       );
       return match.key;
     } catch (e) {
@@ -33,10 +32,10 @@ class ReferHelper {
     }
   }
 
-   static String purposeUser(int coin) {
+  static String purposeUser(int coin) {
     try {
       final match = _pointRequirementsUser.entries.firstWhere(
-            (entry) => entry.value == coin,
+        (entry) => entry.value == coin,
       );
       return match.key;
     } catch (e) {
@@ -45,15 +44,14 @@ class ReferHelper {
     }
   }
 
-
-  static Future<void> shareRefer(BuildContext context, String type, String referCode) async {
-     String textToShare = """
+  static Future<void> shareRefer(
+      BuildContext context, String type, String referCode) async {
+    String textToShare = """
 🚀 SrankBazaar से जुड़ें और अपने बिज़नेस को नए ग्राहकों तक पहुँचाएँ!  
 ✨ Special Offer: अभी Sign up करें और ₹500 का bonus पाएं!  
 
 👉 यहाँ से Join करें: https://srankbazaar.com/registration?refer_code=$referCode
 """;
-
 
     // 🔹 Load image from assets
     final byteData = await rootBundle.load('assets/images/dollar.png');
@@ -93,7 +91,7 @@ class ReferHelper {
         break;
 
       case "instagram":
-      // Instagram पर direct text share नहीं होता, केवल image जा सकता है
+        // Instagram पर direct text share नहीं होता, केवल image जा सकता है
         await Share.shareXFiles([XFile(file.path)], text: textToShare);
         break;
 
@@ -113,20 +111,24 @@ class ReferHelper {
         break;
 
       case 'share':
-        await Share.shareXFiles([XFile(file.path)], text: textToShare, sharePositionOrigin: const Rect.fromLTWH(0,0,120,120));
+        await Share.shareXFiles([XFile(file.path)],
+            text: textToShare,
+            sharePositionOrigin: const Rect.fromLTWH(0, 0, 120, 120));
         break;
 
       default:
-        await Share.shareXFiles([XFile(file.path)], text: textToShare, sharePositionOrigin: const Rect.fromLTWH(0,0,120,120));
+        await Share.shareXFiles([XFile(file.path)],
+            text: textToShare,
+            sharePositionOrigin: const Rect.fromLTWH(0, 0, 120, 120));
         break;
     }
   }
 
   static Future<void> sharePoster(
-      String mess,
-      BuildContext context,
-      ScreenshotController controller,
-      ) async {
+    String mess,
+    BuildContext context,
+    ScreenshotController controller,
+  ) async {
     try {
       final bytes = await controller.capture();
       if (bytes == null) {
@@ -136,9 +138,10 @@ class ReferHelper {
 
       // SAVE FILE
       final dir = await getTemporaryDirectory();
-      final path = "${dir.path}/visiting_${DateTime.now().millisecondsSinceEpoch}.png";
+      final path =
+          "${dir.path}/visiting_${DateTime.now().millisecondsSinceEpoch}.png";
       final file = File(path);
-      await file.writeAsBytes(bytes);  // <--- MOST IMPORTANT
+      await file.writeAsBytes(bytes); // <--- MOST IMPORTANT
 
       RenderBox? box;
       final renderObj = context.findRenderObject();
@@ -157,8 +160,4 @@ class ReferHelper {
       print("SHARE ERROR: $e");
     }
   }
-
-
-
-
 }

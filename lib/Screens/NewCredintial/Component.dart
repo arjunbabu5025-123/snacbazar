@@ -24,14 +24,13 @@ Widget logo(double height_, double width_) {
         SizedBox(
           height: 40,
           child: SkipButton(
-            onTap: () =>Get.toNamed(Routes.home),
+            onTap: () => Get.toNamed(Routes.home),
           ),
         ),
       ],
     ),
   );
 }
-
 
 Widget aboutApp(double height) {
   final double boxHeight =
@@ -73,27 +72,31 @@ Widget aboutApp(double height) {
         );
       },
       options: CarouselOptions(
-        autoPlay: true,
-        enlargeCenterPage: true,
-        viewportFraction: 1,
-        height: boxHeight
-      ),
+          autoPlay: true,
+          enlargeCenterPage: true,
+          viewportFraction: 1,
+          height: boxHeight),
     ),
   );
 }
 
-Widget signInButton({required VoidCallback onTap,required String text,required bool isEnabled,}) {
+Widget signInButton({
+  required VoidCallback onTap,
+  required String text,
+  required bool isEnabled,
+}) {
   return SizedBox(
     width: double.infinity,
     height: 50, // ✅ fixed height
     child: ElevatedButton(
       style: ElevatedButton.styleFrom(
-        backgroundColor:isEnabled?CustomColor.hometopBars: CustomColor.topBars,
+        backgroundColor:
+            isEnabled ? CustomColor.hometopBars : CustomColor.topBars,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15.0),
         ),
       ),
-      onPressed:onTap,
+      onPressed: onTap,
       child: Text(
         text,
         style: GoogleFonts.inter(
@@ -105,7 +108,6 @@ Widget signInButton({required VoidCallback onTap,required String text,required b
     ),
   );
 }
-
 
 Widget buildFooter(String accountType, String mess, {VoidCallback? onTap}) {
   return Center(
@@ -123,12 +125,12 @@ Widget buildFooter(String accountType, String mess, {VoidCallback? onTap}) {
           TextSpan(
             text: mess,
             style: TextStyle(
-              color: Colors.green.shade700, // ✅ CustomColor.primaryColor.shade600
+              color:
+                  Colors.green.shade700, // ✅ CustomColor.primaryColor.shade600
               fontWeight: FontWeight.w600,
               fontSize: 16,
             ),
-            recognizer: TapGestureRecognizer()
-              ..onTap = onTap, // 👈 Tap handler
+            recognizer: TapGestureRecognizer()..onTap = onTap, // 👈 Tap handler
           ),
         ],
       ),
@@ -136,7 +138,6 @@ Widget buildFooter(String accountType, String mess, {VoidCallback? onTap}) {
     ),
   );
 }
-
 
 Widget richText({required String mess}) {
   return Text(

@@ -92,17 +92,22 @@ class GenericRewardCard extends StatelessWidget {
             onPressed: () {
               final userPoints = int.tryParse(user.referPoints) ?? 0;
               if (userPoints <= coins) {
-                SrankBazaar.redeemPoints(user.srankId, ReferHelper.purposeUser(coins)).then((response){
+                SrankBazaar.redeemPoints(
+                        user.srankId, ReferHelper.purposeUser(coins))
+                    .then((response) {
                   if (response!.statusCode == 200) {
                     final data = jsonDecode(response.body);
-                    if(data['status']){
+                    if (data['status']) {
                       showConfirmationDialog(
                         context: context,
                         title: '🎉${data['message']}',
-                        message: 'You have successfully redeemed $coins coins for $title.',
+                        message:
+                            'You have successfully redeemed $coins coins for $title.',
                       );
-                      context.read<UserProvider>().fetchUserData(localUpdate: true);
-                    }else{
+                      context
+                          .read<UserProvider>()
+                          .fetchUserData(localUpdate: true);
+                    } else {
                       showConfirmationDialog(
                         context: context,
                         title: '⚠️ ${data['message']}',
@@ -118,7 +123,6 @@ class GenericRewardCard extends StatelessWidget {
                   message: 'You need $coins coins to redeem $title.',
                 );
               }
-
             },
             child: const Text("Redeem"),
           ),

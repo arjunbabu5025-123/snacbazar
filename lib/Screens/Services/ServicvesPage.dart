@@ -22,6 +22,7 @@ class ServicesPage extends StatefulWidget {
   @override
   State<ServicesPage> createState() => _ServicesPageState();
 }
+
 class _ServicesPageState extends State<ServicesPage> {
   late Category categories;
   late Future<List<BusinessProfile>> _futureBusinessList;
@@ -31,8 +32,9 @@ class _ServicesPageState extends State<ServicesPage> {
     super.initState();
     final Map arguments = Get.arguments ?? {};
     categories = arguments['category'];
-    _futureBusinessList = Provider.of<BusinessProfileProvider>(context, listen: false)
-        .fetchCategory(
+    _futureBusinessList =
+        Provider.of<BusinessProfileProvider>(context, listen: false)
+            .fetchCategory(
       categories.id,
       Provider.of<AddressProvider>(context, listen: false).position!,
     );
@@ -59,13 +61,15 @@ class _ServicesPageState extends State<ServicesPage> {
                 return provider.showSubCategoryBanners(categories.id, context);
               },
             ),
-              SizedBox(height: 8,),
+            SizedBox(
+              height: 8,
+            ),
             _buildFilters(),
             FutureBuilder<List<BusinessProfile>>(
               future: _futureBusinessList,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return  Center(child: Container());
+                  return Center(child: Container());
                 } else if (snapshot.hasError) {
                   return const Center(child: Text("Something went wrong!"));
                 } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
@@ -80,8 +84,9 @@ class _ServicesPageState extends State<ServicesPage> {
                   );
                 } else {
                   WidgetsBinding.instance.addPostFrameCallback((_) {
-                    Provider.of<FilteredBusinessProvider>(context, listen: false)
-                        .setAllItems(snapshot.data!,context);
+                    Provider.of<FilteredBusinessProvider>(context,
+                            listen: false)
+                        .setAllItems(snapshot.data!, context);
                   });
 
                   return Consumer<FilteredBusinessProvider>(
@@ -99,17 +104,27 @@ class _ServicesPageState extends State<ServicesPage> {
                                 Get.toNamed('/login');
                                 return;
                               }
-                              SrankBazaar.championUpdate(businessId:item.businessId!,clickedSrankId: UserRepository.getSUID());
-                              final scrollProvider = Provider.of<ScrollStateProvider>(context, listen: false);
-                              scrollProvider.reviewModelMessFun(item.businessId!);
+                              SrankBazaar.championUpdate(
+                                  businessId: item.businessId!,
+                                  clickedSrankId: UserRepository.getSUID());
+                              final scrollProvider =
+                                  Provider.of<ScrollStateProvider>(context,
+                                      listen: false);
+                              scrollProvider
+                                  .reviewModelMessFun(item.businessId!);
                               scrollProvider.reviewCountFun(item.businessId!);
-                              Provider.of<CustomProvider>(context, listen: false).resetAll();
-                              Provider.of<TabProvider>(context, listen: false).resetIndex();
+                              Provider.of<CustomProvider>(context,
+                                      listen: false)
+                                  .resetAll();
+                              Provider.of<TabProvider>(context, listen: false)
+                                  .resetIndex();
 
                               final results = await Future.wait([
                                 SrankBazaar.businessShowImage(item.businessId!),
-                                SrankBazaar.businessViewService(item.businessId!),
-                                SrankBazaar.businessViewProduct(item.businessId!),
+                                SrankBazaar.businessViewService(
+                                    item.businessId!),
+                                SrankBazaar.businessViewProduct(
+                                    item.businessId!),
                               ]);
 
                               Get.toNamed(
@@ -130,7 +145,6 @@ class _ServicesPageState extends State<ServicesPage> {
                       );
                     },
                   );
-
                 }
               },
             ),
@@ -203,7 +217,8 @@ class _ServicesPageState extends State<ServicesPage> {
                     value: value,
                     isExpanded: true,
                     menuMaxHeight: 350,
-                    icon: const Icon(Icons.keyboard_arrow_down_rounded, color: Colors.green),
+                    icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                        color: Colors.green),
                     dropdownColor: Colors.white,
                     borderRadius: BorderRadius.circular(10),
                     style: const TextStyle(
@@ -264,6 +279,4 @@ class _ServicesPageState extends State<ServicesPage> {
       },
     );
   }
-
 }
-

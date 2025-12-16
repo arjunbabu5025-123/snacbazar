@@ -37,7 +37,7 @@ class DigitVisitingCard extends StatelessWidget {
 
   // One ScreenshotController per card
   final List<ScreenshotController> controllers =
-  List.generate(10, (_) => ScreenshotController());
+      List.generate(10, (_) => ScreenshotController());
 
   @override
   Widget build(BuildContext context) {
@@ -70,8 +70,8 @@ class DigitVisitingCard extends StatelessWidget {
   }
 
   /// Action buttons under each card
-  Widget _cardActions(BuildContext context, int index,
-      ScreenshotController controller) {
+  Widget _cardActions(
+      BuildContext context, int index, ScreenshotController controller) {
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 16),
       width: double.infinity,
@@ -103,7 +103,8 @@ class DigitVisitingCard extends StatelessWidget {
             children: [
               // Share button
               InkWell(
-                onTap: () => ReferHelper.sharePoster("My visiting card",context, controller),
+                onTap: () => ReferHelper.sharePoster(
+                    "My visiting card", context, controller),
                 child: _actionButton(Icons.share),
               ),
               const SizedBox(width: 8),
@@ -130,5 +131,4 @@ class DigitVisitingCard extends StatelessWidget {
       child: Icon(icon, color: Colors.white, size: 16),
     );
   }
-
 }

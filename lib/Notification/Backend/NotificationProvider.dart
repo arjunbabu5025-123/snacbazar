@@ -8,13 +8,9 @@ import '../Model/EnquiryNotification.dart';
 import '../Model/NotificationPrivateModel.dart';
 import '../Model/NotificationPublicModel.dart';
 
-
 enum NotificationType { public, private, enquiry }
 
 class NotificationProvider extends ChangeNotifier {
-
-
-
   bool _isLoading = false;
   String? _errorMessage;
   SrankBazaarStats? _stats;
@@ -50,10 +46,7 @@ class NotificationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
-
   List<AppNotification> _notifications = [];
-
 
   List<AppNotification> get notifications => _notifications;
 
@@ -76,7 +69,6 @@ class NotificationProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-
   List<EnquiryNotificationModel> _enquiries = [];
   List<EnquiryNotificationModel> get enquiries => _enquiries;
 
@@ -97,15 +89,4 @@ class NotificationProvider extends ChangeNotifier {
     }
     notifyListeners();
   }
-
-
-
-
-
-
-
-
-
-
-
 }

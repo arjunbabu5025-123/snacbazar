@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:srankbazaar/UserRepository.dart';
 
 class JobSeekerProfileProvider with ChangeNotifier {
-
-
   String? _jobAbout;
 
   /// Getter for jobAbout
@@ -21,7 +19,6 @@ class JobSeekerProfileProvider with ChangeNotifier {
     _jobAbout = step;
     notifyListeners();
   }
-
 
   String? _imagePath;
 
@@ -63,14 +60,12 @@ class JobSeekerProfileProvider with ChangeNotifier {
     'Under Graduate',
     'Post Graduate',
   ];
- String? educationStatus ;
+  String? educationStatus;
 
   void seteducationStatusStatus(String? value) {
     educationStatus = value;
     notifyListeners();
   }
-
-
 
   List<String> _selectedSkills = [];
 
@@ -99,8 +94,6 @@ class JobSeekerProfileProvider with ChangeNotifier {
     _selectedSkills.clear();
     notifyListeners();
   }
-
-
 
   final List<String> expertOptions = ['Yes', 'No'];
   String? expertStatus = 'No';
@@ -169,7 +162,8 @@ class JobSeekerProfileProvider with ChangeNotifier {
       }
     }
 
-    void checkEmail(TextEditingController controller, String key, String message) {
+    void checkEmail(
+        TextEditingController controller, String key, String message) {
       final email = controller.text.trim();
       final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
       if (email.isEmpty || !emailRegex.hasMatch(email)) {
@@ -180,7 +174,8 @@ class JobSeekerProfileProvider with ChangeNotifier {
       }
     }
 
-    void checkMobile(TextEditingController controller, String key, String message) {
+    void checkMobile(
+        TextEditingController controller, String key, String message) {
       final text = controller.text.trim();
       if (text.isEmpty || text.length != 10) {
         fieldErrors[key] = message;

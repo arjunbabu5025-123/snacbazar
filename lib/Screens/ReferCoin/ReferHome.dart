@@ -18,8 +18,6 @@ import 'widgets/lottery_info_card.dart';
 class RewardsPage extends StatelessWidget {
   const RewardsPage({super.key});
 
-
-
   @override
   Widget build(BuildContext context) {
     final Map arguments = Get.arguments ?? {};
@@ -38,7 +36,8 @@ class RewardsPage extends StatelessWidget {
             fontSize: 20,
             color: Colors.white,
             shadows: [
-              Shadow(color: Colors.black54, blurRadius: 6, offset: Offset(1, 2)),
+              Shadow(
+                  color: Colors.black54, blurRadius: 6, offset: Offset(1, 2)),
             ],
           ),
         ),
@@ -73,7 +72,8 @@ class RewardsPage extends StatelessWidget {
                 return LayoutBuilder(
                   builder: (context, constraints) {
                     return SingleChildScrollView(
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 12),
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
                           minHeight: constraints.maxHeight,
@@ -83,15 +83,14 @@ class RewardsPage extends StatelessWidget {
                           children: [
                             const ReferralHighlightBanner(),
                             const SizedBox(height: 20),
-
                             CoinsBalanceCard(coins: user.referPoints),
                             const SizedBox(height: 20),
-
                             const TabsNav(),
                             const SizedBox(height: 20),
-
-                            if (hasBusiness) ..._buildAdBanners(user) else ..._buildRewards(user),
-
+                            if (hasBusiness)
+                              ..._buildAdBanners(user)
+                            else
+                              ..._buildRewards(user),
                             const SizedBox(height: 40),
                             Center(
                               child: Text(
@@ -104,7 +103,6 @@ class RewardsPage extends StatelessWidget {
                                 textAlign: TextAlign.center,
                               ),
                             ),
-
                             const SizedBox(height: 30),
                           ],
                         ),
@@ -120,14 +118,22 @@ class RewardsPage extends StatelessWidget {
     );
   }
 
-
   List<Widget> _buildAdBanners(User user) {
     return [
       _buildSectionTitle("📢 Ad Banner Placements"),
       const SizedBox(height: 12),
-      AdBannerCard(coins: 500, description: "Eligible for 1-month free Ad Banner placement.", user: user),
-      AdBannerCard(coins: 1200, description: "Eligible for 3-months free Ad Banner placement.", user: user),
-      AdBannerCard(coins: 2200, description: "Eligible for 6-months free Ad Banner placement.", user: user),
+      AdBannerCard(
+          coins: 500,
+          description: "Eligible for 1-month free Ad Banner placement.",
+          user: user),
+      AdBannerCard(
+          coins: 1200,
+          description: "Eligible for 3-months free Ad Banner placement.",
+          user: user),
+      AdBannerCard(
+          coins: 2200,
+          description: "Eligible for 6-months free Ad Banner placement.",
+          user: user),
     ];
   }
 
@@ -139,7 +145,8 @@ class RewardsPage extends StatelessWidget {
       GenericRewardCard(
         title: "Claim Referral Bonanza",
         coins: 10,
-        description: "Claim Smart Watch, Earbuds etc. Requires 10 successful referrals and 10 Coins.",
+        description:
+            "Claim Smart Watch, Earbuds etc. Requires 10 successful referrals and 10 Coins.",
         icon: "🏆",
         user: user,
       ),
@@ -153,7 +160,6 @@ class RewardsPage extends StatelessWidget {
       const LotteryInfoCard(),
     ];
   }
-
 
   /// 🔹 Section Title Widget
   Widget _buildSectionTitle(String text) {

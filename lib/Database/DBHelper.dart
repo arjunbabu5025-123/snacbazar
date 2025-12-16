@@ -86,8 +86,7 @@ class DBHelper {
         if (oldVersion < dbVersion) {
           try {
             await db.execute(
-                "ALTER TABLE $_tableUserDetails ADD COLUMN email_verified_at TEXT;"
-            );
+                "ALTER TABLE $_tableUserDetails ADD COLUMN email_verified_at TEXT;");
             print("✅ email_verified_at column added successfully");
           } catch (e) {
             print("⚠️ Column might already exist or failed to add: $e");
@@ -119,6 +118,7 @@ class DBHelper {
 
     return rowsInserted > 0;
   }
+
   Future<List<Category>> getCategoryList() async {
     final db = await getDB();
     final List<Map<String, dynamic>> maps = await db.query(
@@ -221,7 +221,6 @@ class DBHelper {
     );
   }
 
-
   Future<void> clearDatabaseOnLogout() async {
     try {
       final Directory dir = await getApplicationDocumentsDirectory();
@@ -239,7 +238,6 @@ class DBHelper {
       print("❌ Error deleting database: $e");
     }
   }
-
 
 //   User Details Table
 
@@ -359,12 +357,9 @@ class DBHelper {
     return null;
   }
 
-
   /// Clear user table
   Future<void> clearUserDetails() async {
     final db = await getDB();
     await db.delete(_tableUserDetails);
   }
-
-
 }

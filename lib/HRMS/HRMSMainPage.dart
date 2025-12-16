@@ -20,7 +20,6 @@ class HumanResourceMainPage extends StatefulWidget {
 }
 
 class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -50,10 +49,10 @@ class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
       body: Scaffold(
         body: IndexedStack(
           index: navProvider.selectedIndex,
-          children:  <Widget>[
-         const HrmsHomePage(),
-         const HrmsAllJobsPage(),
-          const HrmsMyActivityPage(),
+          children: <Widget>[
+            const HrmsHomePage(),
+            const HrmsAllJobsPage(),
+            const HrmsMyActivityPage(),
             HrmsProfilePage(),
           ],
         ),
@@ -62,21 +61,29 @@ class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
           type: BottomNavigationBarType.fixed,
           currentIndex: navProvider.selectedIndex,
           onTap: (index) => navProvider.setIndex(index),
-          unselectedLabelStyle: const TextStyle(fontWeight: FontWeight.w300, fontSize: 11),
-          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.w400, fontSize: 14),
+          unselectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w300, fontSize: 11),
+          selectedLabelStyle:
+              const TextStyle(fontWeight: FontWeight.w400, fontSize: 14),
           selectedItemColor: CustomColor.backgroundBar,
           unselectedItemColor: Colors.grey.shade200,
           items: [
             BottomNavigationBarItem(
-              icon: Icon(navProvider.selectedIndex == 0 ? Iconsax.home5 : Iconsax.home_1),
+              icon: Icon(navProvider.selectedIndex == 0
+                  ? Iconsax.home5
+                  : Iconsax.home_1),
               label: 'Home',
             ),
             BottomNavigationBarItem(
-              icon: Icon(navProvider.selectedIndex == 1 ? Icons.work : Icons.work_outline),
+              icon: Icon(navProvider.selectedIndex == 1
+                  ? Icons.work
+                  : Icons.work_outline),
               label: 'All Jobs',
             ),
             BottomNavigationBarItem(
-              icon: Icon(navProvider.selectedIndex == 2 ? Iconsax.activity5 : Iconsax.activity),
+              icon: Icon(navProvider.selectedIndex == 2
+                  ? Iconsax.activity5
+                  : Iconsax.activity),
               label: 'My Activity',
             ),
             BottomNavigationBarItem(
@@ -84,15 +91,14 @@ class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
               activeIcon: _buildProfileAvatar(jobSeekerProfile, isActive: true),
               label: 'Profile',
             ),
-
-
           ],
         ),
       ),
     );
   }
 
-  Widget _buildProfileAvatar(JobSeekerProfile? profile, {required bool isActive}) {
+  Widget _buildProfileAvatar(JobSeekerProfile? profile,
+      {required bool isActive}) {
     final hasImage = profile?.profilePicture?.isNotEmpty == true;
     return SizedBox(
       width: 30,
@@ -101,19 +107,19 @@ class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
         padding: const EdgeInsets.all(2),
         decoration: isActive
             ? BoxDecoration(
-          shape: BoxShape.circle,
-          color: Colors.white, // Border for active
-        )
+                shape: BoxShape.circle,
+                color: Colors.white, // Border for active
+              )
             : null,
         child: CircleAvatar(
           radius: 18,
           backgroundColor: Colors.grey.shade200,
-          backgroundImage: hasImage ? NetworkImage(profile!.profilePicture!) : null,
-          child: !hasImage ? const Icon(Icons.person, color: Colors.grey) : null,
+          backgroundImage:
+              hasImage ? NetworkImage(profile!.profilePicture!) : null,
+          child:
+              !hasImage ? const Icon(Icons.person, color: Colors.grey) : null,
         ),
       ),
     );
   }
 }
-
-

@@ -122,14 +122,13 @@ class _UserMessageState extends State<UserMessage> {
 
         return data;
       } else {
-        throw Exception('Failed to send data. Status code: ${response.statusCode}');
+        throw Exception(
+            'Failed to send data. Status code: ${response.statusCode}');
       }
     } catch (e) {
       throw Exception('Error: $e');
     }
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +142,8 @@ class _UserMessageState extends State<UserMessage> {
         onRefresh: _refreshData,
         child: Column(
           children: [
-            Expanded(  // Wrap the ListView with Expanded to prevent overflow
+            Expanded(
+              // Wrap the ListView with Expanded to prevent overflow
               child: StreamBuilder<List<dynamic>>(
                 stream: _messageStreamController.stream,
                 builder: (context, snapshot) {
@@ -176,11 +176,9 @@ class _UserMessageState extends State<UserMessage> {
                         return InkWell(
                           onTap: () {
                             if (isSender) {
-                              setState(() {
-                              });
+                              setState(() {});
                             } else {
-                              setState(() {
-                              });
+                              setState(() {});
                             }
                           },
                           child: Card(
@@ -197,7 +195,7 @@ class _UserMessageState extends State<UserMessage> {
                               title: Row(
                                 children: [
                                   Padding(
-                                    padding: const EdgeInsets.only(top:10),
+                                    padding: const EdgeInsets.only(top: 10),
                                     child: CircleAvatar(
                                       backgroundColor: Colors.black,
                                       child: Text(

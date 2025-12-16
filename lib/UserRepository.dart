@@ -8,7 +8,6 @@ class UserRepository {
     prefs = await SharedPreferences.getInstance();
   }
 
-
   // 🔒 FCM
   static String? getFCM() => prefs.getString(FCM);
   static Future<void> setFCM(String fcm) => prefs.setString(FCM, fcm);
@@ -31,31 +30,38 @@ class UserRepository {
 
   // 🌐 Language
   static String? getLanguage() => prefs.getString(PREF_LANGUAGE);
-  static Future<void> setLanguage(String lang) => prefs.setString(PREF_LANGUAGE, lang);
+  static Future<void> setLanguage(String lang) =>
+      prefs.setString(PREF_LANGUAGE, lang);
 
   // 📧 Email
   static String? getEmail() => prefs.getString(PREF_EMAIL);
-  static Future<void> setEmail(String email) => prefs.setString(PREF_EMAIL, email);
+  static Future<void> setEmail(String email) =>
+      prefs.setString(PREF_EMAIL, email);
 
   // 🔗 Server URL
   static String? getServerUrl() => prefs.getString(PREF_URL);
-  static Future<void> setServerUrl(String url) => prefs.setString(PREF_URL, url);
+  static Future<void> setServerUrl(String url) =>
+      prefs.setString(PREF_URL, url);
 
   // 🔐 Password
   static String? getPassword() => prefs.getString(PREF_PASSWORD);
-  static Future<void> setPassword(String password) => prefs.setString(PREF_PASSWORD, password);
+  static Future<void> setPassword(String password) =>
+      prefs.setString(PREF_PASSWORD, password);
 
   // 🏢 Business ID for Add flow
   static String? getBusinessIdAdd() => prefs.getString(GETADDBUSINESS);
-  static Future<void> setBusinessIdAdd(String businessId) => prefs.setString(GETADDBUSINESS, businessId);
+  static Future<void> setBusinessIdAdd(String businessId) =>
+      prefs.setString(GETADDBUSINESS, businessId);
   static Future<void> clearBusinessIdAdd() => prefs.remove(GETADDBUSINESS);
 
   // 🧑‍💼 Job About Step
   static String? getJobAbout() => prefs.getString(GETJOBABOUT);
-  static Future<void> setJobAbout(String step) => prefs.setString(GETJOBABOUT, step);
+  static Future<void> setJobAbout(String step) =>
+      prefs.setString(GETJOBABOUT, step);
   // 🧑‍💼 Job About Step
   static String? getYouTubeID() => prefs.getString(YOUTUBE);
-  static Future<void> setYouTubeID(String step) => prefs.setString(YOUTUBE, step);
+  static Future<void> setYouTubeID(String step) =>
+      prefs.setString(YOUTUBE, step);
 
   // 🚪 Logout
   static Future<void> doLogout() async => await prefs.clear();

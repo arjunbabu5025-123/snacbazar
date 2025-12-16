@@ -7,9 +7,6 @@ import '../Screens/Services/ServicesProvider/LikeProvider.dart';
 import '../Screens/Services/ServicesProvider/SaveProvider.dart';
 import '../UserRepository.dart';
 
-
-
-
 class BusinessCardWidget extends StatelessWidget {
   final BusinessProfile list;
 
@@ -21,19 +18,19 @@ class BusinessCardWidget extends StatelessWidget {
     final saveProvider = Provider.of<SaveProvider>(context, listen: false);
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-        saveProvider.fetchSave(list.businessId!);
+      saveProvider.fetchSave(list.businessId!);
       if (!likeProvider.likes.containsKey(list.businessId)) {
         likeProvider.fetchLike(list.businessId!);
       }
     });
-
 
     return Stack(
       children: [
         Card(
           color: Colors.white,
           elevation: 5,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
@@ -102,7 +99,7 @@ class BusinessCardWidget extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 2, vertical: 2),
                                 margin:
-                                const EdgeInsets.symmetric(horizontal: 4),
+                                    const EdgeInsets.symmetric(horizontal: 4),
                                 decoration: BoxDecoration(
                                   color: Colors.yellow[700],
                                   borderRadius: BorderRadius.circular(4),
@@ -133,32 +130,34 @@ class BusinessCardWidget extends StatelessWidget {
                         Get.toNamed('/login');
                         return;
                       }
-                      SrankBazaar.championUpdate(businessId:list.businessId!,clickedSrankId: UserRepository.getSUID());
+                      SrankBazaar.championUpdate(
+                          businessId: list.businessId!,
+                          clickedSrankId: UserRepository.getSUID());
                       UrlHelper.call(context, list.mobileNumber!);
                     }),
-                    _button('Enquiry', Colors.white, Colors.green,
-                        border: true, onTap: () {
-                          if (UserRepository.getSUID() == null) {
-                            Get.toNamed('/login');
-                            return;
-                          }
-                          onSheetShowContents(
-                            context,
-                            enquiryBusiness(context, list),
-                          );
-                        }),
+                    _button('Enquiry', Colors.white, Colors.green, border: true,
+                        onTap: () {
+                      if (UserRepository.getSUID() == null) {
+                        Get.toNamed('/login');
+                        return;
+                      }
+                      onSheetShowContents(
+                        context,
+                        enquiryBusiness(context, list),
+                      );
+                    }),
                     _button('Website', Colors.white, Colors.black,
                         border: true,
-                        onTap: () =>
-                            UrlHelper.openUrl(context, list.website.toString())),
+                        onTap: () => UrlHelper.openUrl(
+                            context, list.website.toString())),
                     _button('WhatsApp', Colors.white, Colors.green,
                         border: true, onTap: () {
-                          if (UserRepository.getSUID() == null) {
-                            Get.toNamed('/login');
-                            return;
-                          }
-                          UrlHelper.whatsapp(context, list.whatsappNumber!);
-                        }),
+                      if (UserRepository.getSUID() == null) {
+                        Get.toNamed('/login');
+                        return;
+                      }
+                      UrlHelper.whatsapp(context, list.whatsappNumber!);
+                    }),
                   ],
                 ),
               ],
@@ -172,23 +171,23 @@ class BusinessCardWidget extends StatelessWidget {
           left: -65,
           child: list.status != 'pending'
               ? SizedBox(
-            height: 20,
-                child: Image.asset(
-                            'assets/verified_2x.gif',
-                            width: 200,
-                            height: 200,
-                            fit: BoxFit.contain,
-                          ),
-              )
+                  height: 20,
+                  child: Image.asset(
+                    'assets/verified_2x.gif',
+                    width: 200,
+                    height: 200,
+                    fit: BoxFit.contain,
+                  ),
+                )
               : Row(
-            children: const [
-              Icon(Icons.check_circle, size: 18, color: Colors.orange),
-              SizedBox(width: 4),
-              Text("Pending",
-                  style: TextStyle(
-                      fontSize: 14, fontWeight: FontWeight.w600)),
-            ],
-          ),
+                  children: const [
+                    Icon(Icons.check_circle, size: 18, color: Colors.orange),
+                    SizedBox(width: 4),
+                    Text("Pending",
+                        style: TextStyle(
+                            fontSize: 14, fontWeight: FontWeight.w600)),
+                  ],
+                ),
         ),
         Positioned(
           top: 35,
@@ -207,7 +206,9 @@ class BusinessCardWidget extends StatelessWidget {
                 },
                 icon: Icons.save,
                 iconSize: 23,
-                color: saved ? Colors.green.shade500 : Colors.grey, // saved तो green, नहीं तो grey
+                color: saved
+                    ? Colors.green.shade500
+                    : Colors.grey, // saved तो green, नहीं तो grey
               );
             },
           ),
@@ -225,11 +226,13 @@ class BusinessCardWidget extends StatelessWidget {
                   Text("$count"),
                   SrankIcon(
                     onPressed: () {
-                     SrankBazaar.likeFetchBusiness(list.businessId!,mode: false).then((response){
-                       if(response!.statusCode==200){
-                         provider.fetchLike(list.businessId!);
-                       }
-                     });
+                      SrankBazaar.likeFetchBusiness(list.businessId!,
+                              mode: false)
+                          .then((response) {
+                        if (response!.statusCode == 200) {
+                          provider.fetchLike(list.businessId!);
+                        }
+                      });
                     },
                     icon: Icons.favorite,
                     iconSize: 23,
@@ -252,8 +255,7 @@ class BusinessCardWidget extends StatelessWidget {
         style: OutlinedButton.styleFrom(
           side: border ? BorderSide(color: textColor) : BorderSide.none,
           backgroundColor: bgColor,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(8)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
           padding: const EdgeInsets.symmetric(horizontal: 12),
         ),
         onPressed: onTap,

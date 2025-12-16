@@ -24,7 +24,7 @@ class _DigitalPosterState extends State<DigitalPoster> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final userProvider = Provider.of<UserProvider>(context, listen: false);
       final user = userProvider.user;
-       userProvider.fetchDigitalPoster(user);
+      userProvider.fetchDigitalPoster(user);
 
       if (user == null ||
           user.profilePicture ==
@@ -51,71 +51,70 @@ class _DigitalPosterState extends State<DigitalPoster> {
       body: (posterList.isEmpty)
           ? Center(child: PlatformProgress())
           : SafeArea(
-            child: Column(
-                    children: [
-            const SizedBox(height: 10),
-            const SranKText(TxtName: 'Select Poster Category'),
-            Expanded(
-              child: ListView.builder(
-                padding: EdgeInsets.zero,
-                itemCount: posterList.length,
-                itemBuilder: (context, index) {
-                  final poster = posterList[index];
-            
-                  return GestureDetector(
-                    onTap: () async {
-                      final user =
-                          context.read<UserProvider>().user;
-                      if (user == null) {
-                        showTopSnackBar(
-                            context, "⚠️ Please log in first.");
-                        return;
-                      }
-            
-                      final posterResponse =
-                      await SrankBazaar.fetchDigitalPosterList(
-                          user, poster.id);
-            
-                      if (posterResponse != null &&
-                          // ignore: unnecessary_null_comparison
-                          posterResponse.data != null) {
-                        final posters = posterResponse.data;
-                        if (posters.isNotEmpty) {
-                          Get.toNamed('/digitalPosterList',
-                              arguments: {
-                                "/posterList": posters,
-                                "/businessId": poster.id,
-                                "/path": ""
-                              });
-                        } else {
-                          showTopSnackBar(
-                              context, "😔 Coming Soon");
-                        }
-                      } else {
-                        showTopSnackBar(
-                            context, "❌ Failed to load posters");
-                      }
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 8),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: CachedImage(imageUrl:   poster.image,
-                          height: 100,),
-                      ),
+              child: Column(
+                children: [
+                  const SizedBox(height: 10),
+                  const SranKText(TxtName: 'Select Poster Category'),
+                  Expanded(
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: posterList.length,
+                      itemBuilder: (context, index) {
+                        final poster = posterList[index];
+
+                        return GestureDetector(
+                          onTap: () async {
+                            final user = context.read<UserProvider>().user;
+                            if (user == null) {
+                              showTopSnackBar(
+                                  context, "⚠️ Please log in first.");
+                              return;
+                            }
+
+                            final posterResponse =
+                                await SrankBazaar.fetchDigitalPosterList(
+                                    user, poster.id);
+
+                            if (posterResponse != null &&
+                                // ignore: unnecessary_null_comparison
+                                posterResponse.data != null) {
+                              final posters = posterResponse.data;
+                              if (posters.isNotEmpty) {
+                                Get.toNamed('/digitalPosterList', arguments: {
+                                  "/posterList": posters,
+                                  "/businessId": poster.id,
+                                  "/path": ""
+                                });
+                              } else {
+                                showTopSnackBar(context, "😔 Coming Soon");
+                              }
+                            } else {
+                              showTopSnackBar(
+                                  context, "❌ Failed to load posters");
+                            }
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 8),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(10),
+                              child: CachedImage(
+                                imageUrl: poster.image,
+                                height: 100,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
+                  ),
+                ],
               ),
             ),
-                    ],
-                  ),
-          ),
     );
   }
 }

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -66,9 +65,9 @@ class _ShowBusinessDetailsState extends State<ShowBusinessDetails> {
             flexibleSpace: FlexibleSpaceBar(
               title: scrollProvider.showTitle
                   ? Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
                           capitalizeFirstLetter(
                               str: businessProfile.businessName ?? "Business"),
                           style: const TextStyle(
@@ -77,8 +76,8 @@ class _ShowBusinessDetailsState extends State<ShowBusinessDetails> {
                             fontWeight: FontWeight.bold,
                           ),
                         ),
-                    ],
-                  )
+                      ],
+                    )
                   : Container(),
               titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
               background: _bannerTopShow(context, businessImage),
@@ -803,7 +802,7 @@ Widget review(BuildContext context) {
               const SizedBox(width: 10),
               Container(
                 padding:
-                const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   color: Colors.green.shade50,
                   borderRadius: BorderRadius.circular(20),
@@ -863,7 +862,7 @@ Widget review(BuildContext context) {
                       RatingBarIndicator(
                         rating: review.rating,
                         itemBuilder: (context, _) =>
-                        const Icon(Icons.star, color: Colors.amber),
+                            const Icon(Icons.star, color: Colors.amber),
                         itemCount: 5,
                         itemSize: 20.0,
                         direction: Axis.horizontal,
@@ -940,8 +939,8 @@ Widget review(BuildContext context) {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          SranKText(TxtName:
-                            reviewState.showAllReviews
+                          SranKText(
+                            TxtName: reviewState.showAllReviews
                                 ? "View Less"
                                 : "View More",
                             Txtsize: 12,
@@ -984,12 +983,13 @@ int _getRatingCount(int star, RatingCounts ratings) {
   }
 }
 
-
 void handleButtonTap(
     BuildContext context, String path, BusinessProfile profile) {
   switch (path) {
     case '/callnow':
-      SrankBazaar.championUpdate(businessId:profile.businessId!,clickedSrankId: UserRepository.getSUID());
+      SrankBazaar.championUpdate(
+          businessId: profile.businessId!,
+          clickedSrankId: UserRepository.getSUID());
       UrlHelper.call(context, profile.mobileNumber!);
       break;
     case '/enquiry':

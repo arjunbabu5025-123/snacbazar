@@ -19,8 +19,6 @@ class AdsetProvider with ChangeNotifier {
   final TextEditingController businessNameController = TextEditingController();
   final TextEditingController gstNumberController = TextEditingController();
 
-
-
   final TextEditingController emailOtpController = TextEditingController();
 
   bool _emailVerificationVisible = false;
@@ -31,7 +29,6 @@ class AdsetProvider with ChangeNotifier {
   bool get emailVerified => _emailVerified;
   bool get emailTextVisible => _emailTextFieldVisible;
   String? _generatedOtp;
-
 
   void showEmailVerificationField() {
     final email = emailController.text.trim();
@@ -56,10 +53,10 @@ class AdsetProvider with ChangeNotifier {
   }
 
   // ignore: non_constant_identifier_names
-  void ClearVerification(){
+  void ClearVerification() {
     _emailVerificationVisible = false;
     _emailTextFieldVisible = true;
-    _emailVerified=false;
+    _emailVerified = false;
     emailOtpController.clear();
     notifyListeners();
   }
@@ -75,14 +72,12 @@ class AdsetProvider with ChangeNotifier {
       if (otp == _generatedOtp) {
         _emailVerified = true;
         _emailVerificationVisible = false;
-      }  else {
+      } else {
         fieldErrors['otp'] = 'Enter Valid Otp';
       }
     }
     notifyListeners();
   }
-
-
 
   // Validation Errors
   Map<String, String?> fieldErrors = {};
@@ -96,9 +91,7 @@ class AdsetProvider with ChangeNotifier {
     final numberRegex = RegExp(r'^[0-9]{10}$');
     final pincodeRegex = RegExp(r'^[0-9]{6}$');
 
-    if (nameController.text
-        .trim()
-        .isEmpty) {
+    if (nameController.text.trim().isEmpty) {
       fieldErrors['name'] = "Enter full name";
       isValid = false;
     }
@@ -111,16 +104,13 @@ class AdsetProvider with ChangeNotifier {
     if (!emailRegex.hasMatch(emailController.text.trim())) {
       fieldErrors['email'] = "Enter valid email";
       isValid = false;
-    }else if(!_emailVerified){
+    } else if (!_emailVerified) {
       fieldErrors['email'] = 'Enter Email Not Verified';
       verifyEmailOtp(emailOtpController.text.trim());
       isValid = false;
     }
 
-
-    if (addressController.text
-        .trim()
-        .isEmpty) {
+    if (addressController.text.trim().isEmpty) {
       fieldErrors['address'] = "Enter address";
       isValid = false;
     }
@@ -128,14 +118,13 @@ class AdsetProvider with ChangeNotifier {
     if (!pincodeRegex.hasMatch(pincodeController.text.trim())) {
       fieldErrors['pincode'] = "Enter valid 6-digit pin code";
       isValid = false;
-    }else if(stateController.text.isEmpty && districtController.text.isEmpty ){
+    } else if (stateController.text.isEmpty &&
+        districtController.text.isEmpty) {
       fieldErrors['pincode'] = "Enter valid 6-digit pin code";
       isValid = false;
     }
 
-    if (businessNameController.text
-        .trim()
-        .isEmpty) {
+    if (businessNameController.text.trim().isEmpty) {
       fieldErrors['businessName'] = "Enter business/company name";
       isValid = false;
     }
@@ -151,18 +140,17 @@ class AdsetProvider with ChangeNotifier {
       }
     }
 
-
     if (_adsetSelectPlan == null) {
       fieldErrors['plans'] = "Please Select Plan";
       isValid = false;
     }
 
     if (_selectedSection != 'Dashboard') {
-    if (_selectedCategory == null) {
-      fieldErrors['category'] = "Please Select Category";
-      isValid = false;
+      if (_selectedCategory == null) {
+        fieldErrors['category'] = "Please Select Category";
+        isValid = false;
+      }
     }
-  }
     notifyListeners();
     return isValid;
   }
@@ -188,10 +176,10 @@ class AdsetProvider with ChangeNotifier {
     _businessType = null;
     _adsetSelectPlan = null;
     _selectedCategory = null;
-    _priceAdSet="0";
+    _priceAdSet = "0";
     clearImage();
-    _selectedCategory=null;
-    _selectedSubCategory=null;
+    _selectedCategory = null;
+    _selectedSubCategory = null;
     ClearVerification();
     notifyListeners();
   }
@@ -218,7 +206,7 @@ class AdsetProvider with ChangeNotifier {
     _businessType = null;
     _adsetSelectPlan = null;
     _selectedCategory = null;
-    _priceAdSet="0";
+    _priceAdSet = "0";
     notifyListeners();
   }
 
@@ -227,7 +215,8 @@ class AdsetProvider with ChangeNotifier {
   File? get selectedImage => _selectedImage;
 
   Future<void> pickImage() async {
-    final pickedFile = await ImagePicker().pickImage(source: ImageSource.gallery);
+    final pickedFile =
+        await ImagePicker().pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       _selectedImage = File(pickedFile.path);
       notifyListeners();
@@ -244,7 +233,7 @@ class AdsetProvider with ChangeNotifier {
   String? _businessType;
   String? get businessType => _businessType;
 
-  void setBusinessType(BuildContext context,String? newValue) {
+  void setBusinessType(BuildContext context, String? newValue) {
     _businessType = newValue;
     setpriceAdSet(context);
     clearError('banner');
@@ -252,16 +241,16 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-    {"title": "Top Banner", "value": "Top Banner"},
-    {"title": "Middle Banner", "value": "Middle Banner"},
-    {"title": "Bottom Banner", "value": "Bottom Banner"},
-  ];
+        {"title": "Top Banner", "value": "Top Banner"},
+        {"title": "Middle Banner", "value": "Middle Banner"},
+        {"title": "Bottom Banner", "value": "Bottom Banner"},
+      ];
 
   // Plan Dropdown
   String? _adsetSelectPlan;
   String? get adsetSelectPlan => _adsetSelectPlan;
 
-  void setSelectPlan(BuildContext context,String? newValue) {
+  void setSelectPlan(BuildContext context, String? newValue) {
     _adsetSelectPlan = newValue;
     setpriceAdSet(context);
     clearError('plans');
@@ -269,16 +258,15 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get adsetSelectList => [
-    {"title": "1 Month", "value": "1 Month"},
-    {"title": "3 Months", "value": "3 Months"},
-  ];
+        {"title": "1 Month", "value": "1 Month"},
+        {"title": "3 Months", "value": "3 Months"},
+      ];
 
   // Category Dropdown
   Category? _selectedCategory;
   Category? get selectedCategory => _selectedCategory;
 
   void setSelectedCategory(Category? category) {
-
     _selectedCategory = category;
     validateFields();
     clearError('category');
@@ -300,21 +288,17 @@ class AdsetProvider with ChangeNotifier {
   void setpriceAdSet(BuildContext context) {
     if (adsetSelectPlan == null || selectedSection.isEmpty) return;
 
-    final String target = selectedSection == "Dashboard"
-        ? (businessType ?? "")
-        : "Category";
+    final String target =
+        selectedSection == "Dashboard" ? (businessType ?? "") : "Category";
 
     if (target.isEmpty) return;
 
     _priceAdSet = context.read<Adsetproviderhome>().getPrice(
-      adsetSelectPlan!,
-      "For $selectedSection",
-      target,
-    );
+          adsetSelectPlan!,
+          "For $selectedSection",
+          target,
+        );
 
     notifyListeners();
   }
-
-
-
 }

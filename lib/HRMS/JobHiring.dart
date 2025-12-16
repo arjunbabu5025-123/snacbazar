@@ -23,7 +23,6 @@ class Jobhiring extends StatefulWidget {
 }
 
 class _JobhiringState extends State<Jobhiring> {
-
   @override
   void initState() {
     // TODO: implement initState
@@ -38,7 +37,8 @@ class _JobhiringState extends State<Jobhiring> {
 
   @override
   Widget build(BuildContext context) {
-    final jobHiringProvider = Provider.of<JobProfileProvider?>(context, listen: true);
+    final jobHiringProvider =
+        Provider.of<JobProfileProvider?>(context, listen: true);
     final profileProvider = jobHiringProvider?.jobModelHire;
 
     return Scaffold(
@@ -67,66 +67,69 @@ class _JobhiringState extends State<Jobhiring> {
       ),
       body: profileProvider != null
           ? SingleChildScrollView(
-          child: Column(
-            children: [
-              ...profileProvider.asMap().entries.map((entry) {
-                final job = entry.value;
-                return Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: GestureDetector(
-                    onTap: () async {
-                      final List<JobApplicationModel> applications = await SrankBazaar.jobHiringJobApplied(
-                        srank_id: UserRepository.getSUID()!,
-                        jobId: job.jobId,
-                      );
-                      if (applications.isNotEmpty) {
-                        Get.toNamed('/jobhiringappliedstatus', arguments: {
-                          'jobApplications': applications,
-                        });
-                      } else {
-                        Get.snackbar("No Applications", "No applicants found for this job.");
-                      }
-                    },
-                    child: JobCardWidget(
-                      jobId: '${job.jobId}',
-                      jobTitle: '${job.jobTitle}',
-                      companyName: job.companyName,
-                      salary: '${job.monthlySalaryFrom} - ${job.monthlySalaryTo}',
-                      location: job.fullAddress,
-                      experience: 'Edit',
-                      vacancy: "View",
-                      like: false,
-                      experienceClick: () => _editPost(job),
-                      vacencyClick: () => _view(job),
-                    ),
-                  ),
-                );
-              }).toList(),
-             if(profileProvider.length==0)
-                SizedBox(
-                    height: 330,
-                    child: Lottie.asset('assets/lottie/Animation - 1748340266077.json')),
-              const SupportPolicyCard(),
-
-            ],
-          ),
-                  )
+              child: Column(
+                children: [
+                  ...profileProvider.asMap().entries.map((entry) {
+                    final job = entry.value;
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: GestureDetector(
+                        onTap: () async {
+                          final List<JobApplicationModel> applications =
+                              await SrankBazaar.jobHiringJobApplied(
+                            srank_id: UserRepository.getSUID()!,
+                            jobId: job.jobId,
+                          );
+                          if (applications.isNotEmpty) {
+                            Get.toNamed('/jobhiringappliedstatus', arguments: {
+                              'jobApplications': applications,
+                            });
+                          } else {
+                            Get.snackbar("No Applications",
+                                "No applicants found for this job.");
+                          }
+                        },
+                        child: JobCardWidget(
+                          jobId: '${job.jobId}',
+                          jobTitle: '${job.jobTitle}',
+                          companyName: job.companyName,
+                          salary:
+                              '${job.monthlySalaryFrom} - ${job.monthlySalaryTo}',
+                          location: job.fullAddress,
+                          experience: 'Edit',
+                          vacancy: "View",
+                          like: false,
+                          experienceClick: () => _editPost(job),
+                          vacencyClick: () => _view(job),
+                        ),
+                      ),
+                    );
+                  }).toList(),
+                  if (profileProvider.length == 0)
+                    SizedBox(
+                        height: 330,
+                        child: Lottie.asset(
+                            'assets/lottie/Animation - 1748340266077.json')),
+                  const SupportPolicyCard(),
+                ],
+              ),
+            )
           : SingleChildScrollView(
-        child: Column(
-          children: [
-
-            Lottie.asset('assets/lottie/Animation - 1748340266077.json'),
-            const SupportPolicyCard(),
-            const SizedBox(height: 80),
-          ],
-        ),
-      ),
+              child: Column(
+                children: [
+                  Lottie.asset('assets/lottie/Animation - 1748340266077.json'),
+                  const SupportPolicyCard(),
+                  const SizedBox(height: 80),
+                ],
+              ),
+            ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Get.toNamed('/jobhiringadd',arguments: {
-          '/title':'Create Job',
+        onPressed: () => Get.toNamed('/jobhiringadd', arguments: {
+          '/title': 'Create Job',
         }),
         icon: const Icon(FontAwesomeIcons.add, color: Colors.white),
-        label: const Text("Create Job", style: TextStyle(color: Colors.white, fontSize: 16)),
+        label: const Text("Create Job",
+            style: TextStyle(color: Colors.white, fontSize: 16)),
         backgroundColor: const Color(0xFF0052CC),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(30),
@@ -136,15 +139,13 @@ class _JobhiringState extends State<Jobhiring> {
   }
 
   void _view(JobModelHire jobHire) {
-    Get.toNamed('/jobHiringDetails',arguments: {
-      "/data":jobHire
-    });
+    Get.toNamed('/jobHiringDetails', arguments: {"/data": jobHire});
   }
 
- void _editPost(JobModelHire jobHire) {
-    Get.toNamed('/jobhiringadd',arguments: {
-      '/data':jobHire,
-      '/title':'Update Job',
+  void _editPost(JobModelHire jobHire) {
+    Get.toNamed('/jobhiringadd', arguments: {
+      '/data': jobHire,
+      '/title': 'Update Job',
     });
   }
 }

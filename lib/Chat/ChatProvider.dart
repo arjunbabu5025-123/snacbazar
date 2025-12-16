@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import 'Model/ChatMessage.dart';
+
 class ChatProvider extends ChangeNotifier {
   final TextEditingController messageController = TextEditingController();
 
@@ -15,11 +16,13 @@ class ChatProvider extends ChangeNotifier {
 
   bool isLoading = false;
 
-  Future<void> chatMessage(String senderId, String receiverId, String businessId) async {
+  Future<void> chatMessage(
+      String senderId, String receiverId, String businessId) async {
     try {
       isLoading = true;
       notifyListeners();
-      final response = await SrankBazaar.chatMessageApi(senderId, receiverId, businessId);
+      final response =
+          await SrankBazaar.chatMessageApi(senderId, receiverId, businessId);
       final data = jsonDecode(response!.body);
       final List messagesJson = data['messages'];
       _messages = messagesJson.map((e) => ChatMessage.fromJson(e)).toList();
@@ -34,14 +37,16 @@ class ChatProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> chatMessageUpdate(String senderId, String receiverId, String businessId) async {
+  Future<void> chatMessageUpdate(
+      String senderId, String receiverId, String businessId) async {
     try {
-
-      final response = await SrankBazaar.chatMessageApi(senderId, receiverId, businessId);
+      final response =
+          await SrankBazaar.chatMessageApi(senderId, receiverId, businessId);
       final data = jsonDecode(response!.body);
       final List messagesJson = data['messages'];
       final previousLength = _messages.length;
-      final newMessages = messagesJson.map((e) => ChatMessage.fromJson(e)).toList();
+      final newMessages =
+          messagesJson.map((e) => ChatMessage.fromJson(e)).toList();
       if (newMessages.length != previousLength) {
         _messages = newMessages;
         notifyListeners();
@@ -52,9 +57,6 @@ class ChatProvider extends ChangeNotifier {
       }
     }
   }
-
-
-
 
   final ScrollController scrollController = ScrollController();
 
@@ -69,7 +71,4 @@ class ChatProvider extends ChangeNotifier {
       }
     });
   }
-
 }
-
-

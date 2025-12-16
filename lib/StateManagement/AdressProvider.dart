@@ -47,7 +47,6 @@ class AddressProvider with ChangeNotifier {
       }
 
       _weather = WeatherModel.fromJson(jsonData);
-
     } catch (e, stackTrace) {
       _error = 'Failed to fetch weather: $e';
       if (kDebugMode) {
@@ -58,8 +57,6 @@ class AddressProvider with ChangeNotifier {
       _isLoading = false;
     }
   }
-
-
 
   Placemark? _placemark;
   Position? _position;
@@ -89,8 +86,7 @@ class AddressProvider with ChangeNotifier {
         desiredAccuracy: LocationAccuracy.high,
       );
       // fetchWeather(_position!.latitude, _position!.longitude);
-      fetchWeather(  _position!.latitude,
-          _position!.longitude);
+      fetchWeather(_position!.latitude, _position!.longitude);
       // Fetch address from coordinates (if needed)
       //
       List<Placemark> placemarks = await placemarkFromCoordinates(

@@ -68,9 +68,10 @@ class _YoutubeshortsState extends State<Youtubeshort> {
                               height: double.infinity,
                             ),
                           ),
-
                           Positioned(
-                            left: 0, right: 0, bottom: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
                             child: Container(
                               height: 80,
                               decoration: BoxDecoration(
@@ -89,9 +90,10 @@ class _YoutubeshortsState extends State<Youtubeshort> {
                               ),
                             ),
                           ),
-
                           Positioned(
-                            left: 8, right: 8, bottom: 8,
+                            left: 8,
+                            right: 8,
+                            bottom: 8,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -126,12 +128,6 @@ class _YoutubeshortsState extends State<Youtubeshort> {
             ),
           ],
         );
-
-
-
-
-
-
       },
     );
   }

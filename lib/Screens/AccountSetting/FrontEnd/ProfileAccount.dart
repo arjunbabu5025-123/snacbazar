@@ -296,11 +296,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
         ],
       ).onTap(() {
         showEmailOtpBottomSheet(
-          context: context,
-          user: user,
-          idOtp: idOtp,
-          showMess: true
-        );
+            context: context, user: user, idOtp: idOtp, showMess: true);
       });
     }
 
@@ -369,7 +365,6 @@ class _ProfileAccountState extends State<ProfileAccount> {
     );
   }
 
-
   void showEmailOtpBottomSheet({
     required BuildContext context,
     required User user,
@@ -389,7 +384,11 @@ class _ProfileAccountState extends State<ProfileAccount> {
           mainAxisSize: MainAxisSize.min,
           children: [
             SranKText(
-              TxtName: idOtp ?showMess? 'Verify Your Email':"Update Email" : 'Enter OTP',
+              TxtName: idOtp
+                  ? showMess
+                      ? 'Verify Your Email'
+                      : "Update Email"
+                  : 'Enter OTP',
               Txtsize: 18,
               TxtColor: Colors.green.shade600,
             ),
@@ -397,37 +396,38 @@ class _ProfileAccountState extends State<ProfileAccount> {
 
             SranKText(
               textlength: 80,
-              TxtName: idOtp? "Click the pen icon to edit your email.":"An OTP has been sent to this email\n     ${emailController.text}",
+              TxtName: idOtp
+                  ? "Click the pen icon to edit your email."
+                  : "An OTP has been sent to this email\n     ${emailController.text}",
               Txtsize: 14,
               TxtColor: Colors.blue.shade800,
               Txtfontweight: FontWeight.w600,
             ),
             const SizedBox(height: 8),
             if (idOtp)
-
-            Row(
-              children: [
-                Expanded(
-                  child: FromTextField(
-                    prefixIcon: Icons.email,
-                    controller: emailController,
-                    hintText: "Enter your email",
-                    errorText: errorText,
-                    enabled: fieldEnable,
-                  ),
-                ),
-                if(!fieldEnable)
-                  GestureDetector(
-                    onTap: () {
-                      setState(() => fieldEnable = true);
-                    },
-                    child: const Padding(
-                      padding: EdgeInsets.only(left: 8.0),
-                      child: SrankIcon(icon: Icons.edit),
+              Row(
+                children: [
+                  Expanded(
+                    child: FromTextField(
+                      prefixIcon: Icons.email,
+                      controller: emailController,
+                      hintText: "Enter your email",
+                      errorText: errorText,
+                      enabled: fieldEnable,
                     ),
                   ),
-              ],
-            ),
+                  if (!fieldEnable)
+                    GestureDetector(
+                      onTap: () {
+                        setState(() => fieldEnable = true);
+                      },
+                      child: const Padding(
+                        padding: EdgeInsets.only(left: 8.0),
+                        child: SrankIcon(icon: Icons.edit),
+                      ),
+                    ),
+                ],
+              ),
             // 🔹 OTP Field
             if (!idOtp)
               Directionality(
@@ -477,7 +477,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
             // 🔹 Send OTP button
             if (idOtp)
               SrankButton1(
-                text: showMess? 'Send Email OTP':"Update Email",
+                text: showMess ? 'Send Email OTP' : "Update Email",
                 onPressed: () async {
                   final mail = emailController.text.trim();
 
@@ -486,9 +486,10 @@ class _ProfileAccountState extends State<ProfileAccount> {
                   } else if (!isValidEmail(mail)) {
                     setState(() => errorText = 'Enter a valid Email ID');
                   } else {
-                    if(user.emailVerifiedAt.isNotEmpty && user.email == mail){
+                    if (user.emailVerifiedAt.isNotEmpty && user.email == mail) {
                       Navigator.pop(context);
-                      showCustomSnackBar('✅ Verified', 'Email already verified');
+                      showCustomSnackBar(
+                          '✅ Verified', 'Email already verified');
                       return;
                     }
                     setState(() => errorText = null);
@@ -507,8 +508,6 @@ class _ProfileAccountState extends State<ProfileAccount> {
       }),
     );
   }
-
-
 }
 
 Widget checkVerified(String value, {VoidCallback? onTap}) {

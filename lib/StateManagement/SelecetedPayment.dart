@@ -1,14 +1,11 @@
 import 'package:flutter/foundation.dart';
 
 class PaymentModeProvider with ChangeNotifier {
-
   void setSelectedModesFromString(String modeString) {
     _selectedModes.clear();
 
-    final inputModes = modeString
-        .split(',')
-        .map((m) => m.trim().toLowerCase())
-        .toSet();
+    final inputModes =
+        modeString.split(',').map((m) => m.trim().toLowerCase()).toSet();
 
     final allModes = [...cash, ...upi, ...online];
 
@@ -24,9 +21,14 @@ class PaymentModeProvider with ChangeNotifier {
   // ✅ Pre-select COD by default
   final Set<String> _selectedModes = {'COD'};
 
-  final List<String> cash    = ['COD'];
-  final List<String> upi     = ['Google Pay', 'BHIM UPI', 'Phone Pe', 'Paytm'];
-  final List<String> online  = ['EMI', 'NET Banking', 'Debit Card', 'Credit Card'];
+  final List<String> cash = ['COD'];
+  final List<String> upi = ['Google Pay', 'BHIM UPI', 'Phone Pe', 'Paytm'];
+  final List<String> online = [
+    'EMI',
+    'NET Banking',
+    'Debit Card',
+    'Credit Card'
+  ];
 
   Set<String> get selectedModes => _selectedModes;
 

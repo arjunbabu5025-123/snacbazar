@@ -9,7 +9,7 @@ class TermsCondition extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  Column(
+    return Column(
       children: <Widget>[
         Center(
           child: Padding(
@@ -26,7 +26,7 @@ class TermsCondition extends StatelessWidget {
                   ),
                   TextSpan(
                     text: 'Terms & Conditions',
-                    style:  TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.normal,
                       color: color[600],
                       decoration: TextDecoration.underline,
@@ -35,7 +35,7 @@ class TermsCondition extends StatelessWidget {
                       ..onTap = () {
                         Get.toNamed('/policy', arguments: {
                           '/url':
-                          "https://srankbazaar.com/terms&conditions?hide=true"
+                              "https://srankbazaar.com/terms&conditions?hide=true"
                         });
                       },
                   ),
@@ -57,7 +57,7 @@ class TermsCondition extends StatelessWidget {
                       ..onTap = () {
                         Get.toNamed('/policy', arguments: {
                           '/url':
-                          "https://srankbazaar.com/privacyPolicy?hide=true"
+                              "https://srankbazaar.com/privacyPolicy?hide=true"
                         });
                       },
                   ),

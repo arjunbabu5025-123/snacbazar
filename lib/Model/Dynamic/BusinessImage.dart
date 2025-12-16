@@ -34,8 +34,8 @@ class BusinessService {
   String id;
   String businessId;
   String serviceId;
-  String serviceName;    // 🔓 editable
-  String servicePrice;   // 🔓 editable
+  String serviceName; // 🔓 editable
+  String servicePrice; // 🔓 editable
   DateTime created;
 
   BusinessService({
@@ -69,8 +69,6 @@ class BusinessService {
     };
   }
 }
-
-
 
 class BusinessProduct {
   final String id;
@@ -139,6 +137,7 @@ class BusinessProduct {
     }
   }
 }
+
 class RatingCounts {
   final int zero;
   final int one;

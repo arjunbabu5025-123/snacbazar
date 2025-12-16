@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
-
 import 'dart:io' show Platform;
 import 'package:flutter/cupertino.dart';
-
-
 
 void showConfirmationDialog({
   required BuildContext context,
@@ -35,14 +32,16 @@ void showConfirmationDialog({
           child: Text(message),
         ),
         actions: [
-          if (onCancel != null || cancelButtonText != null) // ✅ Cancel tab hi dikhega
+          if (onCancel != null ||
+              cancelButtonText != null) // ✅ Cancel tab hi dikhega
             CupertinoDialogAction(
               onPressed: onCancel ?? () => Navigator.of(context).pop(),
               isDestructiveAction: true,
               child: Text(cancelButtonText ?? "Cancel"),
             ),
           CupertinoDialogAction(
-            onPressed: onConfirm ?? () => Navigator.of(context).pop(), // ✅ default pop
+            onPressed:
+                onConfirm ?? () => Navigator.of(context).pop(), // ✅ default pop
             isDefaultAction: true,
             child: Text(confirmButtonText ?? "OK"), // ✅ default OK
           ),
@@ -62,7 +61,8 @@ void showConfirmationDialog({
             Expanded(
               child: Text(
                 title,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                style:
+                    const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -75,29 +75,39 @@ void showConfirmationDialog({
         actions: [
           Row(
             children: [
-              if (onCancel != null || cancelButtonText != null) // ✅ Cancel tab hi dikhega
+              if (onCancel != null ||
+                  cancelButtonText != null) // ✅ Cancel tab hi dikhega
                 Expanded(
                   child: ElevatedButton.icon(
                     onPressed: onCancel ?? () => Navigator.of(context).pop(),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.redAccent.shade200,
                       padding: const EdgeInsets.symmetric(vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                     ),
-                    label: Text(cancelButtonText ?? "Cancel",style: TextStyle(color: Colors.black),),
+                    label: Text(
+                      cancelButtonText ?? "Cancel",
+                      style: TextStyle(color: Colors.black),
+                    ),
                   ),
                 ),
               if (onCancel != null || cancelButtonText != null)
                 const SizedBox(width: 10), // space sirf jab cancel ho
               Expanded(
                 child: ElevatedButton.icon(
-                  onPressed: onConfirm ?? () => Navigator.of(context).pop(), // ✅ default pop
+                  onPressed: onConfirm ??
+                      () => Navigator.of(context).pop(), // ✅ default pop
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.green,
                     padding: const EdgeInsets.symmetric(vertical: 12),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
-                  label: Text(confirmButtonText ?? "OK",style: TextStyle(color: Colors.white),), // ✅ default OK
+                  label: Text(
+                    confirmButtonText ?? "OK",
+                    style: TextStyle(color: Colors.white),
+                  ), // ✅ default OK
                 ),
               ),
             ],
@@ -107,4 +117,3 @@ void showConfirmationDialog({
     );
   }
 }
-

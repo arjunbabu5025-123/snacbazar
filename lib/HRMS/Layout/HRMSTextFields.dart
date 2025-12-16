@@ -157,7 +157,6 @@ import 'package:flutter/services.dart';
 //   }
 // }
 
-
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'dart:io' show Platform;
@@ -243,25 +242,24 @@ class _FromTextFieldState extends State<Hrmstextfields> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
               prefix: widget.prefixIcon != null
                   ? Padding(
-                padding: const EdgeInsets.only(left: 8),
-                child: Icon(widget.prefixIcon,
-                    color: CupertinoColors.secondaryLabel),
-              )
+                      padding: const EdgeInsets.only(left: 8),
+                      child: Icon(widget.prefixIcon,
+                          color: CupertinoColors.secondaryLabel),
+                    )
                   : null,
               suffix: widget.isPassword
                   ? GestureDetector(
-                onTap: () =>
-                    setState(() => _obscureText = !_obscureText),
-                child: Padding(
-                  padding: const EdgeInsets.only(right: 12),
-                  child: Icon(
-                    _obscureText
-                        ? CupertinoIcons.eye_slash
-                        : CupertinoIcons.eye,
-                    color: CupertinoColors.systemGrey,
-                  ),
-                ),
-              )
+                      onTap: () => setState(() => _obscureText = !_obscureText),
+                      child: Padding(
+                        padding: const EdgeInsets.only(right: 12),
+                        child: Icon(
+                          _obscureText
+                              ? CupertinoIcons.eye_slash
+                              : CupertinoIcons.eye,
+                          color: CupertinoColors.systemGrey,
+                        ),
+                      ),
+                    )
                   : null,
               decoration: BoxDecoration(
                 color: CupertinoColors.white,
@@ -291,7 +289,7 @@ class _FromTextFieldState extends State<Hrmstextfields> {
 
   Widget _buildMaterialField(Color fillColor) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8,top: 5),
+      padding: const EdgeInsets.only(bottom: 8, top: 5),
       child: TextFormField(
         autofocus: widget.autofocus,
         controller: widget.controller,
@@ -308,15 +306,16 @@ class _FromTextFieldState extends State<Hrmstextfields> {
           prefixIcon: widget.prefixIcon != null
               ? Icon(widget.prefixIcon, color: Colors.black, size: 20)
               : null,
-          prefixIconConstraints: const BoxConstraints(minWidth: 40, minHeight: 20),
+          prefixIconConstraints:
+              const BoxConstraints(minWidth: 40, minHeight: 20),
           hintText: widget.hintText,
-          hintStyle: AppFonts.firaSans(size: 15,weight: FontWeight.w300),
+          hintStyle: AppFonts.firaSans(size: 15, weight: FontWeight.w300),
           filled: true,
           fillColor: Colors.white,
-          errorText: (widget.errorText != null &&
-              widget.errorText!.trim().isNotEmpty)
-              ? widget.errorText
-              : null,
+          errorText:
+              (widget.errorText != null && widget.errorText!.trim().isNotEmpty)
+                  ? widget.errorText
+                  : null,
           contentPadding: const EdgeInsets.symmetric(
             vertical: 10.0,
             horizontal: 12.0,
@@ -351,7 +350,7 @@ class _FromTextFieldState extends State<Hrmstextfields> {
           ),
           focusedErrorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.0),
-            borderSide:  BorderSide(
+            borderSide: BorderSide(
               color: Colors.blue.shade600,
               width: 1.5,
             ),
@@ -361,4 +360,3 @@ class _FromTextFieldState extends State<Hrmstextfields> {
     );
   }
 }
-

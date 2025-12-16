@@ -10,6 +10,7 @@ import '../Layout/AppbarLayout.dart';
 import '../Layout/CustomLayout.dart';
 import '../Layout/HRMSTextFields.dart';
 import 'package:http/http.dart' as http;
+
 class Jobhiringadd extends StatefulWidget {
   const Jobhiringadd({super.key});
 
@@ -808,52 +809,82 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                         srankId: UserRepository.getSUID()!,
                         companyName: profileProvider.officeNameController.text,
                         jobCategory: profileProvider.selectedJobCategory!,
-                        nightShift: profileProvider.selectedShiftTypes.contains('Night') ? "Yes" : "No",
-                        dayShift: profileProvider.selectedShiftTypes.contains('Day') ? "Yes" : "No",
+                        nightShift:
+                            profileProvider.selectedShiftTypes.contains('Night')
+                                ? "Yes"
+                                : "No",
+                        dayShift:
+                            profileProvider.selectedShiftTypes.contains('Day')
+                                ? "Yes"
+                                : "No",
                         workLocationType: profileProvider.selectedWorkType!,
                         paymentType: profileProvider.selectedPayType!,
-                        incentiveValue: profileProvider.incentiveController.text,
-                        additionalPerks: skillsToString(profileProvider.selectedPerks),
+                        incentiveValue:
+                            profileProvider.incentiveController.text,
+                        additionalPerks:
+                            skillsToString(profileProvider.selectedPerks),
                         otherPerks: profileProvider.otherPerkController.text,
                         qualification: profileProvider.selectedQualification!,
                         gender: profileProvider.selectedGender!,
-                        language: skillsToString(profileProvider.selectedLanguages),
-                        otherLanguage: profileProvider.otherLanguageController.text,
-                        chargeFees: profileProvider.consuyancyFee ? 'Yes' : 'No',
-                        chargeFeeAmount: profileProvider.chargesFeeController.text,
-                        candidateWayToContact: skillsToString(profileProvider.selectedContactTypes),
+                        language:
+                            skillsToString(profileProvider.selectedLanguages),
+                        otherLanguage:
+                            profileProvider.otherLanguageController.text,
+                        chargeFees:
+                            profileProvider.consuyancyFee ? 'Yes' : 'No',
+                        chargeFeeAmount:
+                            profileProvider.chargesFeeController.text,
+                        candidateWayToContact: skillsToString(
+                            profileProvider.selectedContactTypes),
                         companyEmail: profileProvider.emailController.text,
-                        companyWhatsappNumber: profileProvider.whatsappController.text,
-                        companyWebsite: profileProvider.companyUrlController.text,
-                        companyFacebook: profileProvider.facebookController.text,
+                        companyWhatsappNumber:
+                            profileProvider.whatsappController.text,
+                        companyWebsite:
+                            profileProvider.companyUrlController.text,
+                        companyFacebook:
+                            profileProvider.facebookController.text,
                         companyTwitter: profileProvider.twitterController.text,
-                        companyLinkedin: profileProvider.linkedinController.text,
-                        companyInstagram: profileProvider.instagramController.text,
+                        companyLinkedin:
+                            profileProvider.linkedinController.text,
+                        companyInstagram:
+                            profileProvider.instagramController.text,
                         companyYoutube: profileProvider.youtubeController.text,
                         jobTitle: profileProvider.jobTitleController.text,
                         description: profileProvider.jobDescController.text,
                         location: profileProvider.officeAddressController.text,
                         state: stateProvider.selectedState!,
                         district: stateProvider.selectedDistrict!,
-                        totalExperience: profileProvider.selectedExperienceType!,
-                        yearsOfExperience: int.tryParse(profileProvider.experienceController.text) ?? 0,
-                        monthlySalaryFrom: profileProvider.minSalaryController.text,
-                        monthlySalaryTo: profileProvider.maxSalaryController.text,
+                        totalExperience:
+                            profileProvider.selectedExperienceType!,
+                        yearsOfExperience: int.tryParse(
+                                profileProvider.experienceController.text) ??
+                            0,
+                        monthlySalaryFrom:
+                            profileProvider.minSalaryController.text,
+                        monthlySalaryTo:
+                            profileProvider.maxSalaryController.text,
                         skills: skillsToString(profileProvider.selectedSkills),
                         workingTime: profileProvider.workingTimeController.text,
                         jobType: profileProvider.selectedJobType!,
                         jobTime: profileProvider.workingTimeController.text,
-                        interviewTime: profileProvider.interviewTimeController.text,
+                        interviewTime:
+                            profileProvider.interviewTimeController.text,
                         postedAt: DateTime.now().toIso8601String(),
                         applicationDeadline:
-                        "${profileProvider.applicationDeadline!.year}-${profileProvider.applicationDeadline!.month}-${profileProvider.applicationDeadline!.day}",
-                        totalApplications:
-                        int.tryParse(profileProvider.OpeningApplicationController.text) ?? 0,
-                        contactPersonName: profileProvider.contactPersonController.text,
-                        fullAddress: profileProvider.companyAddressController.text,
-                        phoneNumber: int.tryParse(profileProvider.phoneController.text) ?? 0,
-                        noOfOpening:
-                        int.tryParse(profileProvider.OpeningApplicationController.text) ?? 0,
+                            "${profileProvider.applicationDeadline!.year}-${profileProvider.applicationDeadline!.month}-${profileProvider.applicationDeadline!.day}",
+                        totalApplications: int.tryParse(profileProvider
+                                .OpeningApplicationController.text) ??
+                            0,
+                        contactPersonName:
+                            profileProvider.contactPersonController.text,
+                        fullAddress:
+                            profileProvider.companyAddressController.text,
+                        phoneNumber: int.tryParse(
+                                profileProvider.phoneController.text) ??
+                            0,
+                        noOfOpening: int.tryParse(profileProvider
+                                .OpeningApplicationController.text) ??
+                            0,
                         createdAt: DateTime.now().toIso8601String(),
                       );
 
@@ -881,8 +912,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                       print(response.statusCode);
                       final responseData = json.decode(response.body);
 
-                      final bool success =
-                          response.statusCode == 200 || responseData['status'] == true;
+                      final bool success = response.statusCode == 200 ||
+                          responseData['status'] == true;
 
                       if (success) {
                         progress.hide();
@@ -910,7 +941,6 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                         color: Colors.red.shade700,
                       );
                     }
-
                   },
                   text: stateProvider.pageTitle ?? 'Job Post',
                 ),

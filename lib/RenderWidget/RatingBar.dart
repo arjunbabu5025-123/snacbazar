@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -21,7 +20,6 @@ class RatingController extends GetxController {
     rating.value = value;
   }
 }
-
 
 class RatingWidgetBar extends StatelessWidget {
   final String businessId; // <- FIXED: now required in constructor
@@ -94,7 +92,8 @@ class RatingWidgetBar extends StatelessWidget {
             ),
             GestureDetector(
               onTap: () => Navigator.pop(context),
-              child: SrankIcon(icon: Icons.clear, color: CustomColor.primaryColor),
+              child:
+                  SrankIcon(icon: Icons.clear, color: CustomColor.primaryColor),
             ),
           ],
         ),
@@ -120,8 +119,8 @@ class RatingWidgetBar extends StatelessWidget {
           TxtColor: Colors.grey[800],
         ),
         const SizedBox(height: 8),
-          FromTextField(
-            autofocus: true,
+        FromTextField(
+          autofocus: true,
           maxLines: 2,
           controller: dscCont,
           hintText: 'writeSomething'.tr,
@@ -138,7 +137,8 @@ class RatingWidgetBar extends StatelessWidget {
                 context: context,
                 user: user,
               );
-              final provider = Provider.of<ScrollStateProvider>(context, listen: false);
+              final provider =
+                  Provider.of<ScrollStateProvider>(context, listen: false);
               await provider.reviewModelMessFun(businessId);
               await provider.reviewCountFun(businessId);
               if (context.mounted) {
@@ -159,7 +159,6 @@ class RatingWidgetBar extends StatelessWidget {
             ),
           ),
         ),
-
       ],
     );
   }

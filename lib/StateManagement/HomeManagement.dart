@@ -1,11 +1,6 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:srankbazaar/bittudev.dart';
-
-
-
 
 class LanguageProvider with ChangeNotifier {
   Locale? _locale;
@@ -55,6 +50,3 @@ class LanguageProvider with ChangeNotifier {
     notifyListeners();
   }
 }
-
-
-

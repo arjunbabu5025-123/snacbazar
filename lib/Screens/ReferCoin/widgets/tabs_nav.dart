@@ -15,28 +15,31 @@ class TabsNav extends StatelessWidget {
       children: [
         _buildTab(
           context,
-          title:context.watch<UserProvider>().hasBusiness? "Ad Banner Rewards":"Lottery & More",
+          title: context.watch<UserProvider>().hasBusiness
+              ? "Ad Banner Rewards"
+              : "Lottery & More",
           isSelected: provider.selectedTab == 0,
           onTap: () {},
         ),
-
       ],
     );
   }
 
   Widget _buildTab(
-      BuildContext context, {
-        required String title,
-        required bool isSelected,
-        required VoidCallback onTap,
-      }) {
+    BuildContext context, {
+    required String title,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
     return GestureDetector(
       onTap: onTap,
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected ? Colors.green.withOpacity(0.2) : Colors.white.withOpacity(0.1),
+          color: isSelected
+              ? Colors.green.withOpacity(0.2)
+              : Colors.white.withOpacity(0.1),
           borderRadius: BorderRadius.circular(20),
           border: Border.all(
             color: isSelected ? Colors.green : Colors.grey.shade300,
@@ -50,13 +53,13 @@ class TabsNav extends StatelessWidget {
             ),
           ],
         ),
-
         child: Text(
           title,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.bold,
-            color: isSelected ? Colors.white : Colors.grey, // ✅ modern text color
+            color:
+                isSelected ? Colors.white : Colors.grey, // ✅ modern text color
           ),
         ),
       ),

@@ -17,7 +17,7 @@ class _ActionButtonItem {
 class ActionButtonsGrid extends StatelessWidget {
   final void Function(String path) onPresses;
 
-   ActionButtonsGrid({
+  ActionButtonsGrid({
     Key? key,
     required this.onPresses,
   }) : super(key: key);
@@ -26,10 +26,16 @@ class ActionButtonsGrid extends StatelessWidget {
     _ActionButtonItem(icon: Icons.call, label: 'callNow'.tr, path: '/callnow'),
     _ActionButtonItem(icon: Icons.info, label: 'enquiry'.tr, path: '/enquiry'),
     _ActionButtonItem(icon: Icons.web, label: 'website'.tr, path: '/website'),
-    _ActionButtonItem(icon: FontAwesomeIcons.whatsapp, label: 'whatApp'.tr, path: '/whatApp'),
-    _ActionButtonItem(icon: Icons.navigation_outlined, label: 'navigate'.tr, path: '/navigate'),
-    _ActionButtonItem(icon: Icons.arrow_circle_down, label: 'Brochure'.tr, path: '/download'),
-    _ActionButtonItem(icon: Icons.business, label: 'businessCard'.tr, path: '/business-card'),
+    _ActionButtonItem(
+        icon: FontAwesomeIcons.whatsapp, label: 'whatApp'.tr, path: '/whatApp'),
+    _ActionButtonItem(
+        icon: Icons.navigation_outlined,
+        label: 'navigate'.tr,
+        path: '/navigate'),
+    _ActionButtonItem(
+        icon: Icons.arrow_circle_down, label: 'Brochure'.tr, path: '/download'),
+    _ActionButtonItem(
+        icon: Icons.business, label: 'businessCard'.tr, path: '/business-card'),
     _ActionButtonItem(icon: Icons.share, label: 'share'.tr, path: '/share'),
   ];
 

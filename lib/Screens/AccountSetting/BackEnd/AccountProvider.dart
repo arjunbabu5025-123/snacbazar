@@ -44,14 +44,11 @@ class UserProvider with ChangeNotifier {
     try {
       final response = await SrankBazaar.AllBusiness();
       if (response != null && response.statusCode == 200) {
-
         final List<dynamic> categoryList = jsonDecode(response.body);
-        _allBusines = categoryList
-            .map((json) => BusinessProfile.fromJson(json))
-            .toSet();
+        _allBusines =
+            categoryList.map((json) => BusinessProfile.fromJson(json)).toSet();
 
         notifyListeners();
-
       } else {
         _allBusines = {};
         notifyListeners();
@@ -62,19 +59,15 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-
-
   Future<BusinessProfile?> fetchBusinessProfile(String businessId) async {
     try {
       return _allBusines.firstWhere(
         (b) => b.businessId == businessId,
       );
-      
     } catch (e) {
       return null; // business not found
     }
   }
-
 
   List<BusinessModel> _businessList = [];
   List<BusinessModel> _businessListAprroved = [];
@@ -98,10 +91,8 @@ class UserProvider with ChangeNotifier {
 
         updateHasBusiness(_businessListAprroved);
         notifyListeners();
-      } else {
-      }
-    } catch (e) {
-    }
+      } else {}
+    } catch (e) {}
   }
 
   bool _hasBusiness = false;
@@ -111,7 +102,7 @@ class UserProvider with ChangeNotifier {
   // call this once after you update businessListApproved
   void updateHasBusiness(List<BusinessModel> businessListApproved) {
     _hasBusiness = businessListApproved.any(
-          (element) => (element.status ?? '').toLowerCase() == 'approved',
+      (element) => (element.status ?? '').toLowerCase() == 'approved',
     );
     notifyListeners();
   }
@@ -119,11 +110,11 @@ class UserProvider with ChangeNotifier {
   User? _user;
   User? get user => _user;
 
-  Future<void> fetchUserData({bool localUpdate=true}) async {
+  Future<void> fetchUserData({bool localUpdate = true}) async {
     try {
       final savedUser = await DBHelper.getInstance.getUserDetails();
 
-      if(localUpdate){
+      if (localUpdate) {
         final response = await SrankBazaar.userDetails();
 
         if (response != null && response.statusCode == 200) {
@@ -169,15 +160,6 @@ class UserProvider with ChangeNotifier {
       debugPrint("❌ Error making the request: $e");
     }
   }
-
-
-
-
-
-
-
-
-
 
   final FirebaseMessaging _fcm = FirebaseMessaging.instance;
 
@@ -276,7 +258,6 @@ class UserProvider with ChangeNotifier {
         } else {
           _jobSeekerLatest = [];
         }
-
       } else {
         debugPrint("Failed to load job data: ${response?.statusCode}");
         _jobSeekerLatest = [];
@@ -326,10 +307,6 @@ class UserProvider with ChangeNotifier {
     initializeSearchList(); // Also populate jobSearch initially
   }
 
-
-
-
-
   List<DefaultBanner> _defaultBanners = [];
   final List<String> _defaultTopBanners = [];
   final List<String> _defaultMiddleBanners = [];
@@ -376,7 +353,8 @@ class UserProvider with ChangeNotifier {
             }
           }
         }
-        fetchPurchaseBanners(UserRepository.getDistrict()!,UserRepository.getState()!);
+        fetchPurchaseBanners(
+            UserRepository.getDistrict()!, UserRepository.getState()!);
         notifyListeners();
       } else {
         ("Failed to load banners: ${response!.statusCode}");
@@ -411,7 +389,6 @@ class UserProvider with ChangeNotifier {
 
     return bannerSubCategoryShow(showBanner);
   }
-
 
   // Purchachese Banner
 
@@ -479,11 +456,10 @@ class UserProvider with ChangeNotifier {
   //   }
   // }
 
-
   Future<void> fetchPurchaseBanners(String city, String state) async {
     try {
       final response = await SrankBazaar.purchaseBanner(city, state);
-       if (response != null && response.statusCode == 200) {
+      if (response != null && response.statusCode == 200) {
         final List<dynamic> bannerList = jsonDecode(response.body);
 
         // Clear old data
@@ -493,12 +469,11 @@ class UserProvider with ChangeNotifier {
         _purchaseServicesTopBanner.clear();
 
         // Parse banners
-        _purchaseBanners = bannerList
-            .map((json) => DefaultBanner.fromJson(json))
-            .toList();
+        _purchaseBanners =
+            bannerList.map((json) => DefaultBanner.fromJson(json)).toList();
 
         for (var item in _purchaseBanners) {
-            if (item.adsettype == 'For Category') {
+          if (item.adsettype == 'For Category') {
             if (item.bcategory == '147') {
               _purchaseServicesTopBanner.add(item.link ?? '');
             }
@@ -535,7 +510,6 @@ class UserProvider with ChangeNotifier {
 
         notifyListeners();
       } else {
-
         /// In case API fails, directly use default banners
         _purchaseTopBanners = List.from(_defaultTopBanners);
         _purchaseMiddleBanners = List.from(_defaultMiddleBanners);
@@ -545,7 +519,6 @@ class UserProvider with ChangeNotifier {
         notifyListeners();
       }
     } catch (e) {
-
       /// On error → fallback to default
       _purchaseTopBanners = List.from(_defaultTopBanners);
       _purchaseMiddleBanners = List.from(_defaultMiddleBanners);
@@ -556,8 +529,6 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-
-
   void useFallbackBanners() {
     _purchaseTopBanners = List.from(_defaultTopBanners);
     _purchaseMiddleBanners = List.from(_defaultMiddleBanners);
@@ -565,14 +536,6 @@ class UserProvider with ChangeNotifier {
     _purchaseServicesTopBanner = List.from(_serviceTopBanner);
     notifyListeners();
   }
-
-
-
-
-
-
-
-
 
   List<Category> _category = [];
   List<Category> get category => _category;
@@ -589,12 +552,9 @@ class UserProvider with ChangeNotifier {
         _category.sort((a, b) => a.categoryName.compareTo(b.categoryName));
 
         notifyListeners();
-      } else {
-      }
-    } catch (e) {
-    }
+      } else {}
+    } catch (e) {}
   }
-
 
   Category? getCategoryById(String id) {
     try {
@@ -615,7 +575,8 @@ class UserProvider with ChangeNotifier {
         final List<dynamic> professional = jsonDecode(response.body);
         _professionalSkills =
             professional.map((json) => Category.fromJson(json)).toList();
-        _professionalSkills.sort((a,b)=>a.categoryName.compareTo(b.categoryName));
+        _professionalSkills
+            .sort((a, b) => a.categoryName.compareTo(b.categoryName));
         notifyListeners();
       } else {
         ("Failed to load categories: ${response!.statusCode}");

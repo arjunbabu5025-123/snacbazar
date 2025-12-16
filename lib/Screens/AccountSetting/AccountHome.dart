@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:get/get.dart';
@@ -29,159 +28,172 @@ class Account extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      decoration: BoxDecoration(
-        gradient: appMainVerticalGradient,
-      ),
-      child: SafeArea(child: user == null
-          ? const Center(child: PlatformProgress(size: 30),)
-          : SafeArea(child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // ✅ Fixed Top bar
-          Padding(
-            padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
-            child: Text(
-              'Account',
-              style: theme.textTheme.headlineMedium?.copyWith(
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-          Expanded(
-            child: ListView(
-              padding: EdgeInsets.zero,
-              children: [
-                // Profile card
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: ProfileAccount(user: user),
-                ),
-
-                // Menu grid
-                Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: MenuGridSection(
-                    items: menuItems,
-                    user: user,
-                    onTap: (int value) {
-                      switch (value) {
-                        case 0:
-                          Get.toNamed(Routes.business);
-                          break;
-                        case 1:
-                          if (UserRepository.getSUID() == null) {
-                            Get.toNamed(Routes.login);
-                            return;
-                          }
-                          if (userProvider.hasBusiness) {
-                            Get.toNamed(Routes.jobHiring);
-                          } else {
-                            Get.toNamed(Routes.humanResource);
-                          }
-                          break;
-                        case 2:
-                          if (user.profilePicture ==
-                              'https://srankbazaar.com//images/User%20defult%20logo.jpg' ||
-                              user.address == '') {
-                            onSheetShowContents(context, digitalInformation(context, user));
-                          } else {
-                            Get.toNamed(Routes.digitalPoster);
-                          }
-                          break;
-                        case 3:
-                          Get.toNamed(Routes.digitVisitingCard);
-                          break;
-                        case 4:
-                          Get.toNamed(Routes.adsetHome);
-                          break;
-                        case 5:
-                          Get.toNamed(Routes.refer, arguments: {
-                            '/user': user,
-                          });
-                          break;
-                        default:
-                          debugPrint("Item at index $value tapped!");
-                          break;
-                      }
-                    },
-                  ),
-                ),
-
-                // Expandable sections
-                ExpandableSection(
-                  title: "Help & Support",
-                  icon: Icons.help_outline,
-                  items: [
-                    SubItem("Help Center", Icons.help,
-                        onTap: () => Get.toNamed(Routes.supportCenter)),
-                    SubItem("Report a Problem", Icons.report,onTap:()=>Get.toNamed(Routes.reportProblem) ),
-                  ],
-                ),
-                ExpandableSection(
-                  title: "Settings & Privacy",
-                  icon: Icons.settings,
-                  items: [
-                    SubItem("App Settings", Icons.language,
-                        onTap: () => Get.toNamed(Routes.appSettings)),
-                    SubItem("termsCondition".tr, Icons.lock_outline,
-                        onTap: () {
-                          Get.toNamed(Routes.policy, arguments: {
-                            '/url':
-                            "https://srankbazaar.com/terms&conditions?hide=true"
-                          });
-                        }),
-                    SubItem("privacyPolicy".tr,
-                        Icons.devices_other_outlined, onTap: () {
-                          Get.toNamed(Routes.policy, arguments: {
-                            '/url':
-                            "https://srankbazaar.com/privacyPolicy?hide=true"
-                          });
-                        }),
-                    SubItem("refundPolicy".tr,
-                        Icons.devices_other_outlined, onTap: () {
-                          Get.toNamed(Routes.policy, arguments: {
-                            '/url':
-                            "https://srankbazaar.com/cancellation&refund?hide=true"
-                          });
-                        }),
-                    SubItem("deleteAccount".tr, Icons.delete, onTap: () {
-                      _accountDelete(context);
-                    }),
-                  ],
-                ),
-
-                Padding(
-                  padding: const EdgeInsets.symmetric(
-                      horizontal: 10, vertical: 12),
-                  child: Container(
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      color: Colors.grey.shade300,
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: TextButton(
-                      onPressed: () {
-                        _logout(context);
-                      },
-                      child: const Text(
-                        "Log out",
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black,
+        decoration: BoxDecoration(
+          gradient: appMainVerticalGradient,
+        ),
+        child: SafeArea(
+          child: user == null
+              ? const Center(
+                  child: PlatformProgress(size: 30),
+                )
+              : SafeArea(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // ✅ Fixed Top bar
+                      Padding(
+                        padding:
+                            const EdgeInsets.only(left: 20, bottom: 5, top: 5),
+                        child: Text(
+                          'Account',
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            fontWeight: FontWeight.w500,
+                          ),
                         ),
                       ),
-                    ),
+                      Expanded(
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          children: [
+                            // Profile card
+                            Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 8),
+                              child: ProfileAccount(user: user),
+                            ),
+
+                            // Menu grid
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: MenuGridSection(
+                                items: menuItems,
+                                user: user,
+                                onTap: (int value) {
+                                  switch (value) {
+                                    case 0:
+                                      Get.toNamed(Routes.business);
+                                      break;
+                                    case 1:
+                                      if (UserRepository.getSUID() == null) {
+                                        Get.toNamed(Routes.login);
+                                        return;
+                                      }
+                                      if (userProvider.hasBusiness) {
+                                        Get.toNamed(Routes.jobHiring);
+                                      } else {
+                                        Get.toNamed(Routes.humanResource);
+                                      }
+                                      break;
+                                    case 2:
+                                      if (user.profilePicture ==
+                                              'https://srankbazaar.com//images/User%20defult%20logo.jpg' ||
+                                          user.address == '') {
+                                        onSheetShowContents(context,
+                                            digitalInformation(context, user));
+                                      } else {
+                                        Get.toNamed(Routes.digitalPoster);
+                                      }
+                                      break;
+                                    case 3:
+                                      Get.toNamed(Routes.digitVisitingCard);
+                                      break;
+                                    case 4:
+                                      Get.toNamed(Routes.adsetHome);
+                                      break;
+                                    case 5:
+                                      Get.toNamed(Routes.refer, arguments: {
+                                        '/user': user,
+                                      });
+                                      break;
+                                    default:
+                                      debugPrint(
+                                          "Item at index $value tapped!");
+                                      break;
+                                  }
+                                },
+                              ),
+                            ),
+
+                            // Expandable sections
+                            ExpandableSection(
+                              title: "Help & Support",
+                              icon: Icons.help_outline,
+                              items: [
+                                SubItem("Help Center", Icons.help,
+                                    onTap: () =>
+                                        Get.toNamed(Routes.supportCenter)),
+                                SubItem("Report a Problem", Icons.report,
+                                    onTap: () =>
+                                        Get.toNamed(Routes.reportProblem)),
+                              ],
+                            ),
+                            ExpandableSection(
+                              title: "Settings & Privacy",
+                              icon: Icons.settings,
+                              items: [
+                                SubItem("App Settings", Icons.language,
+                                    onTap: () =>
+                                        Get.toNamed(Routes.appSettings)),
+                                SubItem("termsCondition".tr, Icons.lock_outline,
+                                    onTap: () {
+                                  Get.toNamed(Routes.policy, arguments: {
+                                    '/url':
+                                        "https://srankbazaar.com/terms&conditions?hide=true"
+                                  });
+                                }),
+                                SubItem("privacyPolicy".tr,
+                                    Icons.devices_other_outlined, onTap: () {
+                                  Get.toNamed(Routes.policy, arguments: {
+                                    '/url':
+                                        "https://srankbazaar.com/privacyPolicy?hide=true"
+                                  });
+                                }),
+                                SubItem("refundPolicy".tr,
+                                    Icons.devices_other_outlined, onTap: () {
+                                  Get.toNamed(Routes.policy, arguments: {
+                                    '/url':
+                                        "https://srankbazaar.com/cancellation&refund?hide=true"
+                                  });
+                                }),
+                                SubItem("deleteAccount".tr, Icons.delete,
+                                    onTap: () {
+                                  _accountDelete(context);
+                                }),
+                              ],
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 12),
+                              child: Container(
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  color: Colors.grey.shade300,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: TextButton(
+                                  onPressed: () {
+                                    _logout(context);
+                                  },
+                                  child: const Text(
+                                    "Log out",
+                                    style: TextStyle(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
-              ],
-            ),
-          ),
-        ],
-      ),),)
-    );
+        ));
   }
-
 
   void _accountDelete(context) {
     showConfirmationDialog(
@@ -253,7 +265,8 @@ Widget digitalInformation(BuildContext context, user) {
           text: const TextSpan(
             style: TextStyle(color: Colors.black, fontSize: 16),
             children: [
-              TextSpan(text: 'If you already edited your profile, then click on '),
+              TextSpan(
+                  text: 'If you already edited your profile, then click on '),
               TextSpan(
                 text: 'Make Design',
                 style: TextStyle(
@@ -320,4 +333,3 @@ Widget digitalInformation(BuildContext context, user) {
     ),
   );
 }
-

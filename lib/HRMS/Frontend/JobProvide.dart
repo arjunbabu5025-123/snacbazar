@@ -6,7 +6,9 @@ class JobProvide extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('Job Business'),),
+      appBar: AppBar(
+        title: Text('Job Business'),
+      ),
     );
   }
 }

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
@@ -11,7 +10,7 @@ class PdfViewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title:  Text(Name)),
+      appBar: AppBar(title: Text(Name)),
       body: SfPdfViewer.network(pdfUrl),
     );
   }

@@ -17,7 +17,6 @@ class HrmsMyActivityPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       backgroundColor: CustomColor.backgroundBar,
       appBar: buildCustomAppBar(
@@ -32,14 +31,16 @@ class HrmsMyActivityPage extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             buildJobStatusCard(
-              count: '${Provider.of<JobMyActivityProvider>(context).jobSeekerStatus.length}',
+              count:
+                  '${Provider.of<JobMyActivityProvider>(context).jobSeekerStatus.length}',
               label: 'Applied Jobs',
               iconColor: CustomColor.jobtopBars,
               textColor: Colors.blue.shade900,
               circleColor: Colors.blue.shade100,
             ),
             buildJobStatusCard(
-              count: '${Provider.of<JobMyActivityProvider>(context).savedJobs.length}',
+              count:
+                  '${Provider.of<JobMyActivityProvider>(context).savedJobs.length}',
               label: 'Saved Jobs',
               iconColor: Colors.orange,
               textColor: Colors.orange.shade900,
@@ -48,12 +49,10 @@ class HrmsMyActivityPage extends StatelessWidget {
           ],
         ),
       ),
-      body: SafeArea(child: JobSwipePage()
-      ),
+      body: SafeArea(child: JobSwipePage()),
     );
   }
 }
-
 
 class ShortListJob extends StatelessWidget {
   const ShortListJob({super.key});
@@ -86,7 +85,8 @@ class ShortListJob extends StatelessWidget {
                 ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} Per/M'
                 : 'Not disclosed',
             location: '${data.district} | ${data.state}',
-            experience: '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+            experience:
+                '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
             vacancy: data.status,
             jobId: data.jobId.toString(),
           ),
@@ -95,6 +95,7 @@ class ShortListJob extends StatelessWidget {
     );
   }
 }
+
 class AppliedJobsTab extends StatelessWidget {
   const AppliedJobsTab({super.key});
 
@@ -126,7 +127,8 @@ class AppliedJobsTab extends StatelessWidget {
                 ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
                 : 'Not disclosed',
             location: '${data.district} | ${data.state}',
-            experience: '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+            experience:
+                '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
             vacancy: data.status,
             jobId: data.jobId.toString(),
           ),
@@ -135,6 +137,7 @@ class AppliedJobsTab extends StatelessWidget {
     );
   }
 }
+
 class SavedJobsTab extends StatelessWidget {
   const SavedJobsTab({super.key});
 
@@ -173,34 +176,31 @@ class SavedJobsTab extends StatelessWidget {
             },
             child: job != null
                 ? JobCardWidget(
-              jobTitle: data.jobTitle,
-              companyName: data.jobCompany,
-              salary: data.jobSalary,
-              location: data.jobAddress,
-              experience: data.jobExperience,
-              vacancy: data.jobVacancy,
-              jobId: data.jobId.toString(),
-            )
+                    jobTitle: data.jobTitle,
+                    companyName: data.jobCompany,
+                    salary: data.jobSalary,
+                    location: data.jobAddress,
+                    experience: data.jobExperience,
+                    vacancy: data.jobVacancy,
+                    jobId: data.jobId.toString(),
+                  )
                 : JobCardWidget(
-              like: false,
-              color: Colors.grey.shade400,
-              jobTitle: data.jobTitle,
-              companyName: data.jobCompany,
-              salary: data.jobSalary,
-              location: data.jobAddress,
-              experience: data.jobExperience,
-              vacancy: data.jobVacancy,
-              jobId: data.jobId.toString(),
-            ),
+                    like: false,
+                    color: Colors.grey.shade400,
+                    jobTitle: data.jobTitle,
+                    companyName: data.jobCompany,
+                    salary: data.jobSalary,
+                    location: data.jobAddress,
+                    experience: data.jobExperience,
+                    vacancy: data.jobVacancy,
+                    jobId: data.jobId.toString(),
+                  ),
           ),
         );
       },
     );
   }
 }
-
-
-
 
 // class ExpiredJobsTab extends StatelessWidget {
 //   const ExpiredJobsTab({super.key});

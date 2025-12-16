@@ -29,7 +29,8 @@ class Category {
       parentCategory: json['parent_category'] ?? '0', // Default to '0' if null
       haveChild: json['have_child'] ?? '0', // Default to '0' if null
       searchText: json['search_text'] ?? '', // Use empty string if null
-      metaDescription: json['Meta_Description'] ?? '', // Use empty string if null
+      metaDescription:
+          json['Meta_Description'] ?? '', // Use empty string if null
       title: json['Title'] ?? '', // Use empty string if null
       alt: json['alt'] ?? '', // Use empty string if null
     );
@@ -48,8 +49,4 @@ class Category {
       alt: map['alt'] ?? '',
     );
   }
-
-
-
 }
-

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 
 import '../Constant/ConstantColor.dart';
 
-
 class ModernButton extends StatelessWidget {
   final String text;
   final Color? color;
@@ -40,16 +39,16 @@ class ModernButton extends StatelessWidget {
       ),
       icon: isLoading
           ? const SizedBox(
-        height: 20,
-        width: 20,
-        child: CircularProgressIndicator(
-          strokeWidth: 2,
-          color: Colors.white,
-        ),
-      )
+              height: 20,
+              width: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: Colors.white,
+              ),
+            )
           : icon != null
-          ? Icon(icon, size: 20)
-          : const SizedBox(width: 0),
+              ? Icon(icon, size: 20)
+              : const SizedBox(width: 0),
       label: Text(isLoading ? 'Please wait...' : text),
       onPressed: isLoading ? null : onPressed,
     );
@@ -95,13 +94,13 @@ Widget editButton({
     ),
     label: Text(
       'Edit',
-      style: TextStyle(color: CustomColor.jobtopBars,fontSize: 16),
+      style: TextStyle(color: CustomColor.jobtopBars, fontSize: 16),
     ),
   );
 }
 
-Widget modernConatiner({required Widget widget}){
-  return  Container(
+Widget modernConatiner({required Widget widget}) {
+  return Container(
     padding: const EdgeInsets.all(4),
     margin: const EdgeInsets.symmetric(horizontal: 2),
     decoration: BoxDecoration(

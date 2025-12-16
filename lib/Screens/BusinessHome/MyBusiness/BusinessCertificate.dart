@@ -7,14 +7,13 @@ import '../../../CustomFunction.dart';
 import '../../../CustomWidget/SrankIconsButton.dart';
 import '../../../CustomWidget/SrankText.dart';
 
-
-
 class BusinessCertificate extends StatelessWidget {
   const BusinessCertificate({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final businessList = Provider.of<UserProvider>(context).businessListAprroved;
+    final businessList =
+        Provider.of<UserProvider>(context).businessListAprroved;
     if (businessList.isEmpty) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -58,12 +57,11 @@ class BusinessCertificate extends StatelessWidget {
               itemBuilder: (context, index) {
                 final business = businessList[index];
                 return GestureDetector(
-                  onTap: (){
-                    Get.toNamed('/pdfView',arguments: {
-                      "/businessId":business.businessId
-                    });
+                  onTap: () {
+                    Get.toNamed('/pdfView',
+                        arguments: {"/businessId": business.businessId});
                   },
-                  child: showBusinessList(context,business),
+                  child: showBusinessList(context, business),
                 );
               },
             ),
@@ -73,11 +71,3 @@ class BusinessCertificate extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-

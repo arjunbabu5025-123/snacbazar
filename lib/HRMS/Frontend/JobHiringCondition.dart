@@ -50,7 +50,6 @@ class SupportPolicyCard extends StatelessWidget {
                 title: "Terms & Conditions",
                 url: "https://srankbazaar.com/jobtermandcondition?hide=true",
               ),
-
             ],
           )
         ],
@@ -62,15 +61,17 @@ class SupportPolicyCard extends StatelessWidget {
       {required IconData icon, required String title, required String url}) {
     return InkWell(
       onTap: () {
-        if(title =='Help and Support'){
+        if (title == 'Help and Support') {
           Get.toNamed('/supportCenter');
-        }else  if(title=='Privacy Policy'){
-          Get.toNamed('/policy', arguments: {'/url': "https://srankbazaar.com/jobprivacypolicy?hide=true"});
-        }else{
-          Get.toNamed('/policy', arguments: {'/url': "https://srankbazaar.com/jobtermandcondition?hide=true"});
-
+        } else if (title == 'Privacy Policy') {
+          Get.toNamed('/policy', arguments: {
+            '/url': "https://srankbazaar.com/jobprivacypolicy?hide=true"
+          });
+        } else {
+          Get.toNamed('/policy', arguments: {
+            '/url': "https://srankbazaar.com/jobtermandcondition?hide=true"
+          });
         }
-
       },
       borderRadius: BorderRadius.circular(12),
       child: Container(
