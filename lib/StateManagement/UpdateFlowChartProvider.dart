@@ -577,7 +577,7 @@ class UpdateFlowProvider with ChangeNotifier {
         "openingHour".tr,
         "profilePhoto".tr,
         "services1".tr,
-        // "product1".tr,
+        "submit".tr
       ];
 
   void nextStep() {

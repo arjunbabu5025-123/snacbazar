@@ -274,6 +274,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
           ),
           persistentFooterButtons: [
             backNextButtons(
+              nextText: provider.steps[provider.step+1],
+              backText:provider.step == 0? "":provider.steps[provider.step-1],
               backShow: provider.step != 0,
               onBack: () {
                 provider.previousStep();

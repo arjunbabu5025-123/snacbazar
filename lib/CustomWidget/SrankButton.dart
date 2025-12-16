@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class SrankButton extends StatelessWidget {
@@ -205,55 +206,61 @@ Widget backNextButtons({
   bool backShow = true,
   bool nextShow = true,
   Color primaryColor = Colors.green,
-  double fontSize = 16,
+  double fontSize = 14,
 }) {
   return Row(
     mainAxisAlignment: MainAxisAlignment.spaceBetween,
     children: [
-      backShow?
-      OutlinedButton.icon(
-        icon: Icon(Icons.arrow_back, size: 18, color: primaryColor),
+      // Back Button (iOS style arrow)
+      backShow
+          ? OutlinedButton.icon(
+        icon: Icon(CupertinoIcons.back, size: 18, color: primaryColor),
         label: Text(
           backText,
           style: TextStyle(
             color: primaryColor,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
             fontSize: fontSize,
           ),
         ),
         style: OutlinedButton.styleFrom(
-          backgroundColor: Colors.white,
+          backgroundColor: Colors.transparent,
           side: BorderSide(color: primaryColor),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(6),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          elevation: 0,
         ),
         onPressed: onBack,
-      ):
-      SizedBox(),
+      )
+          : const SizedBox(width: 0),
 
-      // Next Button
-      nextShow?
-      ElevatedButton.icon(
+
+
+      // Next Button (iOS style arrow)
+      nextShow
+          ? ElevatedButton.icon(
         icon: Text(
           nextText,
-          style: const TextStyle(
+          style: TextStyle(
             color: Colors.white,
-            fontWeight: FontWeight.w500,
+            fontWeight: FontWeight.w600,
+            fontSize: fontSize,
           ),
         ),
-        label: const Icon(Icons.arrow_forward, size: 18, color: Colors.white),
+        label: const Icon(CupertinoIcons.forward, size: 18, color: Colors.white),
         style: ElevatedButton.styleFrom(
           backgroundColor: primaryColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(6),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           elevation: 2,
         ),
         onPressed: onNext,
-      ):SizedBox(),
+      )
+          : const SizedBox(width: 0),
     ],
   );
 }
