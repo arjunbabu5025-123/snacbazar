@@ -1375,9 +1375,28 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         subtitle: service.servicePrice.isNotEmpty == true
                             ? Text('₹${service.servicePrice}')
                             : const Text('No Fee'),
-                        trailing: IconButton(
-                            icon: const Icon(Icons.close, color: Colors.red),
-                            onPressed: () {}),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min, // Important to wrap icons tightly
+                          children: [
+                            // Edit Button
+                            IconButton(
+                              icon: const Icon(Icons.edit, color: Colors.green, size: 20),
+                              onPressed: () {
+
+                              },
+                              tooltip: 'Edit',
+                            ),
+                            // Delete Button
+                            IconButton(
+                              icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                              onPressed: () {
+
+                              },
+                              tooltip: 'Delete',
+                            ),
+                          ],
+                        ),
+
                       ),
                     );
                   },
@@ -1449,9 +1468,26 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           '₹${product.productMrp}  •  ${product.productDesc}% off',
                           style: const TextStyle(fontSize: 12),
                         ),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.close, color: Colors.red),
-                          onPressed: () => provider.removeProduct(index),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min, // Important to wrap icons tightly
+                          children: [
+                            // Edit Button
+                            IconButton(
+                              icon: const Icon(Icons.edit, color: Colors.green, size: 20),
+                              onPressed: () {
+
+                              },
+                              tooltip: 'Edit',
+                            ),
+                            // Delete Button
+                            IconButton(
+                              icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                              onPressed: () {
+
+                              },
+                              tooltip: 'Delete',
+                            ),
+                          ],
                         ),
                       ),
                     );
