@@ -530,17 +530,9 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
+              button: false,
               title: 'Business Products'.tr,
               onEdit: () {
-                Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
-                  "/business": business,
-                  "/businessHour": businessHour,
-                  "/businessImg": businessImg,
-                  "/businessServ": businessServ,
-                  "/businessPro": businessPro,
-                  "/goto": 4,
-                });
               },
             ),
             CustomDivider(),
@@ -800,6 +792,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
   Widget sectionHeader({
+    bool button = true,
     required String title,
     required VoidCallback onEdit,
   }) {
@@ -815,6 +808,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 Txtsize: 16,
                 Txtfontweight: FontWeight.bold,
               ),
+              if(button)
               Row(
                 children: [
                   const Icon(Icons.edit, size: 18, color: Colors.black87),
