@@ -1354,10 +1354,35 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 onTap: () => _openServiceSheet(context, provider),
               ),
 
-              const SizedBox(height: 12),
-
               if (provider.selectedServices.isNotEmpty)
                 _buildServiceList(provider),
+              const SizedBox(height: 12),
+              // Server fetch
+              if(businessServ!.isNotEmpty)
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: businessServ!.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final service = businessServ![index];
+                    return Container(
+                      decoration: serviceItemDecoration,
+                      child:  ListTile(
+                        leading: const Icon(Icons.work, color: Colors.green),
+                        title: Text(service.serviceName ?? '',
+                            style: const TextStyle(fontWeight: FontWeight.w600)),
+                        subtitle: service.servicePrice.isNotEmpty == true
+                            ? Text('₹${service.servicePrice}')
+                            : const Text('No Fee'),
+                        trailing: IconButton(
+                            icon: const Icon(Icons.close, color: Colors.red),
+                            onPressed: () {}),
+                      ),
+                    );
+                  },
+                ),
+
 
               const SizedBox(height: 30),
               const Divider(thickness: 1),
@@ -1375,9 +1400,64 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 onTap: () => _openProductSheet(context, provider),
               ),
 
-              const SizedBox(height: 12),
+             
 
-              if (provider.products.isNotEmpty) _buildProductList(provider),
+              if (provider.products.isNotEmpty)
+                _buildProductList(provider),
+
+              const SizedBox(height: 12),
+              // Server fetch
+              if(businessPro!.isNotEmpty)
+                ListView.separated(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: businessPro!.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 8),
+                  itemBuilder: (context, index) {
+                    final product = businessPro![index];
+                    return Container(
+                      decoration: serviceItemDecoration,
+                      child: ListTile(
+                        leading: ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: product.productImage.startsWith('http')
+                              ? Image.network(
+                            product.productImage,
+                            width: 45,
+                            height: 45,
+                            fit: BoxFit.cover,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Container(
+                                width: 45,
+                                height: 45,
+                                color: Colors.grey.shade200,
+                                child: const Icon(Icons.broken_image, color: Colors.grey),
+                              );
+                            },
+                          )
+                              : Image.file(
+                            File(product.productImage),
+                            width: 45,
+                            height: 45,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+
+                        title: Text(product.productName?? '',
+                            style: const TextStyle(fontWeight: FontWeight.w600)),
+                        subtitle: Text(
+                          '₹${product.productMrp}  •  ${product.productDesc}% off',
+                          style: const TextStyle(fontSize: 12),
+                        ),
+                        trailing: IconButton(
+                          icon: const Icon(Icons.close, color: Colors.red),
+                          onPressed: () => provider.removeProduct(index),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              
 
               const SizedBox(height: 40),
             ],
