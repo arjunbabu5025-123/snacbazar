@@ -1734,52 +1734,52 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                     child: SrankButton(
                                                       text: 'Update',
                                                       onPressed: () async {
-                                                        // bool success =
-                                                        // await SrankBazaar.editBusinessProduct(
-                                                        //   productId: product.productId,
-                                                        //   productName: productName.text.trim(),
-                                                        //   productDesc: productDesc.text.trim(),
-                                                        //   productMrp:
-                                                        //   double.tryParse(productMrp.text.trim()) ?? 0,
-                                                        //   productDiscount:
-                                                        //   double.tryParse(productDiscount.text.trim()) ??
-                                                        //       0,
-                                                        //   productDprice: ((double.tryParse(
-                                                        //       productMrp.text.trim()) ??
-                                                        //       0) *
-                                                        //       (1 -
-                                                        //           ((double.tryParse(
-                                                        //               productDiscount.text.trim()) ??
-                                                        //               0) /
-                                                        //               100))),
-                                                        //   productQuantity: product.productQuantity,
-                                                        //   productImage: selectedImageFile,
-                                                        //   imageUpdate: selectedImageFile != null ? 1 : 0,
-                                                        // );
-                                                        //
-                                                        // if (success) {
-                                                        //   // Update local product object
-                                                        //   product.productName = productName.text.trim();
-                                                        //   product.productDesc = productDesc.text.trim();
-                                                        //   product.productMrp = productMrp.text.trim();
-                                                        //   product.productDiscount = productDiscount.text.trim();
-                                                        //   if (selectedImageFile != null) {
-                                                        //     // Optional: Update URL or placeholder
-                                                        //     product.productImage =
-                                                        //         selectedImageFile!.path; // temp local
-                                                        //   }
-                                                        //
-                                                        //   setState(() {});
-                                                        //   Get.back(result: businessProducts);
+                                                        bool success =
+                                                        await SrankBazaar.editBusinessProduct(
+                                                          productId: product.productId,
+                                                          productName: productName.text.trim(),
+                                                          productDesc: productDesc.text.trim(),
+                                                          productMrp:
+                                                          double.tryParse(productMrp.text.trim()) ?? 0,
+                                                          productDiscount:
+                                                          double.tryParse(productDiscount.text.trim()) ??
+                                                              0,
+                                                          productDprice: ((double.tryParse(
+                                                              productMrp.text.trim()) ??
+                                                              0) *
+                                                              (1 -
+                                                                  ((double.tryParse(
+                                                                      productDiscount.text.trim()) ??
+                                                                      0) /
+                                                                      100))),
+                                                          productQuantity: int.parse(product.productQuantity.trim()),
+                                                          productImage: selectedImageFile,
+                                                          imageUpdate: selectedImageFile != null ? 1 : 0,
+                                                        );
 
-                                                        //   showCustomSnackBar(
-                                                        //       'Success',
-                                                        //       'Product updated successfully',
-                                                        //       color: Colors.green);
-                                                        // } else {
-                                                        //   showCustomSnackBar('Error', 'Failed to update product',
-                                                        //       color: Colors.red);
-                                                        // }
+                                                        if (success) {
+                                                          // // Update local product object
+                                                          // businessPro = productName.text.trim();
+                                                          // businessPro.productDesc = productDesc.text.trim();
+                                                          // businessPro.productMrp = productMrp.text.trim();
+                                                          // businessPro.productDiscount = productDiscount.text.trim();
+                                                          // if (selectedImageFile != null) {
+                                                          //   // Optional: Update URL or placeholder
+                                                          //   businessPro.productImage =
+                                                          //       selectedImageFile!.path; // temp local
+                                                          // }
+                                                          //
+                                                          // setState(() {});
+                                                          // Get.back(result: businessProducts);
+
+                                                          showCustomSnackBar(
+                                                              'Success',
+                                                              'Product updated successfully',
+                                                              color: Colors.green);
+                                                        } else {
+                                                          showCustomSnackBar('Error', 'Failed to update product',
+                                                              color: Colors.red);
+                                                        }
                                                       },
                                                     ),
                                                   ),
