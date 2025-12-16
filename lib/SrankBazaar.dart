@@ -1486,6 +1486,38 @@ class SrankBazaar {
     }
   }
 
+ static Future<bool> deleteService(String serviceId) async {
+    const String url = '${serverURL}DeleteService.php';
+
+    try {
+      final response = await http.delete(
+        Uri.parse(url),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'serviceID': serviceId}),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.body.toString();
+        print('Response: $data');
+
+        // ✅ Agar response me "Delete Successfully" hai
+        if (data.contains("Delete Successfully")) {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        print('Failed to delete service: ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      print('Error deleting service: $e');
+      return false;
+    }
+  }
+
+
+
   static Future<http.Response?> addBusinessProduct(
       UpdateFlowProvider file) async {
     try {

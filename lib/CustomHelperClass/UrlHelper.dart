@@ -6,7 +6,7 @@ import '../CustomWidget/AlertDialog.dart';
 
 class UrlHelper {
   /// Generic confirm wrapper
-  static void _confirmAndRun({
+  static void confirmAndRun({
     required BuildContext context,
     required Future<void> Function() action,
     required String title,
@@ -27,7 +27,7 @@ class UrlHelper {
 
   /// 🌐 Open Website
   static void openUrl(BuildContext context, String url) {
-    _confirmAndRun(
+    confirmAndRun(
       context: context,
       title: "Open Url",
       message: url,
@@ -51,7 +51,7 @@ class UrlHelper {
 
   /// 📞 Phone Call
   static void call(BuildContext context, String phoneNumber) {
-    _confirmAndRun(
+    confirmAndRun(
       context: context,
       title: "Make a Call",
       message: "Do you want to call ?",
@@ -67,7 +67,7 @@ class UrlHelper {
 
   /// 💬 WhatsApp Message with Phone Number
   static void whatsapp(BuildContext context, String phoneNumber, {String message = ""}) {
-    _confirmAndRun(
+    confirmAndRun(
       context: context,
       title: "Send WhatsApp",
       message: "Do you want to open WhatsApp?",
@@ -98,7 +98,7 @@ class UrlHelper {
   }
   /// 📧 Email
   static void email(BuildContext context, String emailAddress, {String subject = "", String body = ""}) {
-    _confirmAndRun(
+    confirmAndRun(
       context: context,
       title: "Send Email",
       message: "Do you want to send email to ?",
@@ -118,7 +118,7 @@ class UrlHelper {
 
   /// 📍 Open Location with Lat/Long
   static void mapWithLatLong(BuildContext context, String latitude, String longitude) {
-    _confirmAndRun(
+    confirmAndRun(
       context: context,
       title: "Open Location",
       message: "Do you want to open map ?",
@@ -138,7 +138,7 @@ class UrlHelper {
 
   /// 📍 Open Location with Query
   static void map(BuildContext context, String query) {
-    _confirmAndRun(
+    confirmAndRun(
       context: context,
       title: "Open Map",
       message: "Do you want to search in Maps?",

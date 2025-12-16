@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:srankbazaar/Comptech.dart';
+import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import '../../../CustomHelperClass/CustomWidget.dart';
 import '../../../CustomHelperClass/DecorationFuntion.dart';
@@ -1467,7 +1468,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                         Get.back(result: businessServ);
                                                       });
                                                       // 🔥 UPDATED LIST RETURN
-                                                 
+
 
 
                                                       showCustomSnackBar(
@@ -1494,7 +1495,30 @@ class _AddBusinessListState extends State<AddBusinessList> {
                               icon: const Icon(Icons.delete,
                                   size: 20, color: Colors.red),
                               onPressed: () {
-                                // TODO: delete API
+                                UrlHelper.confirmAndRun(
+                                  context: context,
+                                  action: () async {
+                                    bool success = await SrankBazaar.deleteService(service.serviceId);
+                                    if (success) {
+                                      setState(() {
+                                        businessServ!.removeAt(index); // remove from list
+                                      });
+                                      showCustomSnackBar(
+                                        'Success',
+                                        'Service deleted successfully',
+                                        color: Colors.green,
+                                      );
+                                    } else {
+                                      showCustomSnackBar(
+                                        'Error',
+                                        'Failed to delete service',
+                                        color: Colors.red,
+                                      );
+                                    }
+                                  },
+                                  title: "Delete Service",                     // Dialog title
+                                  message: "Are you sure you want to delete this service?", // Dialog message
+                                );
                               },
                             ),
                           ],
