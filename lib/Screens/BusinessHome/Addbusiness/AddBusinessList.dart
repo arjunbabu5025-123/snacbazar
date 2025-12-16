@@ -1451,33 +1451,33 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                             Expanded(
                                               child: SrankButton(
                                                 text: 'Update',
-                                                onPressed: () async {
-                                                  bool success =
-                                                  await SrankBazaar
-                                                      .editBusinessService(
-                                                    serviceId:
-                                                    service.serviceId ?? '',
-                                                    serviceName:
-                                                    nameCtrl.text.trim(),
-                                                    servicePrice:
-                                                    feeCtrl.text.trim(),
-                                                  );
+                                                  onPressed: () async {
+                                                    bool success = await SrankBazaar.editBusinessService(
+                                                      serviceId: service.serviceId,
+                                                      serviceName: nameCtrl.text.trim(),
+                                                      servicePrice: feeCtrl.text.trim(),
+                                                    );
 
-                                                  if (success) {
-                                                    showCustomSnackBar(
-                                                      'Success',
-                                                      'Service updated successfully',
-                                                      color: Colors.green,
-                                                    );
-                                                    Navigator.pop(context);
-                                                  } else {
-                                                    showCustomSnackBar(
-                                                      'Failed',
-                                                      'Something went wrong',
-                                                      color: Colors.red,
-                                                    );
+                                                    if (success) {
+
+                                                      // 🔥 LIST UPDATE
+                                                      businessServ![index].serviceName = nameCtrl.text.trim();
+                                                      businessServ![index].servicePrice = feeCtrl.text.trim();
+                                                      setState(() {
+                                                        Get.back(result: businessServ);
+                                                      });
+                                                      // 🔥 UPDATED LIST RETURN
+                                                 
+
+
+                                                      showCustomSnackBar(
+                                                        'Success',
+                                                        'Service updated successfully',
+                                                        color: Colors.green,
+                                                      );
+                                                    }
                                                   }
-                                                },
+
                                               ),
                                             ),
                                           ],

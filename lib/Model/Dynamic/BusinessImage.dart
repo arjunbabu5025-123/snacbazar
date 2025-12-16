@@ -29,13 +29,14 @@ class BusinessImage {
     };
   }
 }
+
 class BusinessService {
-  final String id;
-  final String businessId;
-  final String serviceId;
-  final String serviceName;
-  final String servicePrice;
-  final DateTime created;
+  String id;
+  String businessId;
+  String serviceId;
+  String serviceName;    // 🔓 editable
+  String servicePrice;   // 🔓 editable
+  DateTime created;
 
   BusinessService({
     required this.id,
@@ -68,6 +69,7 @@ class BusinessService {
     };
   }
 }
+
 
 
 class BusinessProduct {

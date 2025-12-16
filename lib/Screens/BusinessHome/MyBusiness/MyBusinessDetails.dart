@@ -34,7 +34,7 @@ class MyBusinessDetails extends StatefulWidget {
   State<MyBusinessDetails> createState() => _MyBusinessDetailsState();
 }
 
-class _MyBusinessDetailsState extends State<MyBusinessDetails> {
+class _MyBusinessDetailsState extends State<MyBusinessDetails> with WidgetsBindingObserver{
   late final BusinessModel business;
   BusinessTiming? businessHour;
   List<BusinessImage> businessImg = [];
@@ -42,9 +42,26 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   List<BusinessProduct> businessPro = [];
   // late final RatingCounts businessRat;
   int selectedSegment = 0;
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      debugPrint('PAGE RESUMED → setState called');
+
+      if (mounted) {
+        setState(() {});
+      }
+    }
+  }
+
+
   @override
   void initState() {
     super.initState();
+    setState(() {
+
+    });
+    WidgetsBinding.instance.addObserver(this);
     _pageController = PageController(initialPage: selectedSegment);
     final Map arguments = Get.arguments ?? {};
     business = arguments['/myBusinessInfo'];
@@ -53,6 +70,12 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     businessServ = arguments['/myBusinessServices'] ?? [];
     businessPro = arguments['/myBusinessProduct'] ?? [];
     // businessRat = arguments['/myBusinessRating'];
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
 
@@ -73,11 +96,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   late PageController _pageController;
 
-  @override
-  void dispose() {
-    _pageController.dispose();
-    super.dispose();
-  }
 
 
   @override
