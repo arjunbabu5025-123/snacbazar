@@ -1601,7 +1601,33 @@ class _AddBusinessListState extends State<AddBusinessList> {
                             IconButton(
                               icon: const Icon(Icons.delete,
                                   color: Colors.red, size: 20),
-                              onPressed: () {},
+                              onPressed: () {
+                                UrlHelper.confirmAndRun(
+                                  context: context,
+                                  action: () async {
+                                    bool success = await SrankBazaar.deleteProduct(product.productId);
+                                    if (success) {
+                                      setState(() {
+                                        businessPro!.removeAt(index); // remove from list
+                                      });
+                                      showCustomSnackBar(
+                                        'Success',
+                                        'Product deleted successfully',
+                                        color: Colors.green,
+                                      );
+                                    } else {
+                                      showCustomSnackBar(
+                                        'Error',
+                                        'Failed to delete Product',
+                                        color: Colors.red,
+                                      );
+                                    }
+                                  },
+                                  title: "Delete Product",                     // Dialog title
+                                  message: "Are you sure you want to delete this Product?", // Dialog message
+                                );
+
+                              },
                             ),
                           ],
                         ),

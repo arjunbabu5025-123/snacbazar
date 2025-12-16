@@ -1516,8 +1516,6 @@ class SrankBazaar {
     }
   }
 
-
-
   static Future<http.Response?> addBusinessProduct(
       UpdateFlowProvider file) async {
     try {
@@ -1565,6 +1563,45 @@ class SrankBazaar {
       return null;
     }
   }
+
+  // static Future<void> editBusinessProduct({
+  //   required String serviceId,
+  //   required String serviceName,
+  //   required String servicePrice,
+  // }){}
+  //
+
+
+  static Future<bool> deleteProduct(String productId) async {
+    const String url = '${serverURL}DeleteProduct.php';
+
+    try {
+      final response = await http.delete(
+        Uri.parse(url),
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode({'product_id': productId}),
+      );
+
+      if (response.statusCode == 200) {
+        final data = response.body.toString();
+        print('Response: $data');
+
+        // ✅ Agar response me "Delete Successfully" hai
+        if (data.contains("Delete Successfully")) {
+          return true;
+        } else {
+          return false;
+        }
+      } else {
+        print('Failed to delete service: ${response.statusCode}');
+        return false;
+      }
+    } catch (e) {
+      print('Error deleting service: $e');
+      return false;
+    }
+  }
+
 
   static String discountPrice(String mrp, String dis) {
     try {
