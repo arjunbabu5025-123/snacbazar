@@ -214,7 +214,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         mainAxisSize: MainAxisSize
                             .min, // Ensures the row doesn't take full width
                         crossAxisAlignment: CrossAxisAlignment.center,
-                        children: List.generate(provider.steps.length, (index) {
+                        children: List.generate(provider.steps.length-1, (index) {
                           final color = index == provider.step
                               ? Colors.green.shade500
                               : (index < provider.step
