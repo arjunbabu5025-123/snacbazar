@@ -9,6 +9,7 @@ import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/CustomWidget/BottomSheets.dart';
 import 'package:srankbazaar/CustomWidget/SrankPage.dart';
 import '../../../Chat/Model/chatModel.dart';
+import '../../../CustomHelperClass/CustomWidget.dart';
 import '../../../CustomWidget/CachedImage.dart';
 import '../../../CustomWidget/CustomDivider.dart';
 import '../../../Model/Dynamic/BusinessImage.dart';
@@ -715,7 +716,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                     const CustomDivider(),
                   ],
                 );
-              }).toList(),
+              }),
             ],
           ),
         );
@@ -848,8 +849,9 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
   Widget _titleValue(String title, String? value) {
-    if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na')
+    if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
       return const SizedBox();
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -879,8 +881,9 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
   Widget _titleValue1(String title, String? value) {
-    if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na')
+    if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
       return const SizedBox();
+    }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -933,7 +936,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               ],
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -1028,7 +1031,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               ],
             ),
           );
-        }).toList(),
+        }),
       ],
     );
   }
@@ -1103,10 +1106,21 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
-                child: CachedImage(
-                  imageUrl: product.productImage,
-                  width: 80,
-                  height: 80,
+                child: Container(
+                  width: 100,
+                  height: 100,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.green),
+                    image: DecorationImage(
+                      image: getImageProviderFromString(
+                        product.productImage,
+                      ),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                  child: (product.productImage == null && product.productImage.isEmpty)
+                      ? const Icon(Icons.add_a_photo, color: Colors.green, size: 30)
+                      : null,
                 ),
               ),
               const SizedBox(width: 12),
@@ -1234,14 +1248,13 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               };
               final userProvider =
                   Provider.of<UserProvider>(context, listen: false);
-              final response = await SrankBazaar.addBusinessList(
+              await SrankBazaar.addBusinessList(
                 context.read<UpdateFlowProvider>(),
                 business.businessId!,
                 businessData,
                 Provider.of<AddressProvider>(context, listen: false),
                 userProvider.user!,
               );
-              print(response!.body);
               Navigator.pop(context);
             },
           ),

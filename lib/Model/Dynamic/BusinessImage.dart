@@ -71,17 +71,17 @@ class BusinessService {
 }
 
 class BusinessProduct {
-  final String id;
-  final String businessId;
-  final String productId;
-  final String productName;
-  final String productDesc;
-  final String productMrp;
-  final String productDiscount;
-  final double productDiscountPrice;
-  final String productQuantity;
-  final String productImage;
-  final DateTime createdAt;
+  String id;
+  String businessId;
+  String productId;
+  String productName;
+  String productDesc;
+  String productMrp;
+  String productDiscount;
+  double productDiscountPrice;
+  String productQuantity;
+  String productImage;
+  DateTime createdAt;
 
   BusinessProduct({
     required this.id,
@@ -133,10 +133,11 @@ class BusinessProduct {
     try {
       return double.parse(value.toString());
     } catch (_) {
-      return 0.0; // fallback for NaN or invalid values
+      return 0.0;
     }
   }
 }
+
 
 class RatingCounts {
   final int zero;

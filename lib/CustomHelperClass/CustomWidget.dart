@@ -1,7 +1,10 @@
 import 'dart:convert';
+import 'dart:io';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
+import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import 'package:youtube_details/youtube_details.dart';
 import 'package:youtube_details/src/Model/channel_details_model.dart';
 import '../Comptech.dart';
@@ -334,4 +337,16 @@ Widget buildServiceHeader({
       ),
     ],
   );
+}
+
+
+
+ImageProvider getImageProviderFromString(String? img) {
+  if (img == null || img.isEmpty) {
+    return const AssetImage('assets/placeholder.png');
+  }
+  if (img.startsWith('http') || img.startsWith('https')) {
+    return CachedNetworkImageProvider(img);
+  }
+  return FileImage(File(img));
 }
