@@ -1515,7 +1515,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                   size: 20, color: Colors.red),
                               onPressed: () {
                                 UrlHelper.confirmAndRun(
-                                  customAsset: 'assets/warning.png',
+                                  customAsset: 'assets/warning-pop-up.webp',
                                   context: context,
                                   action: () async {
                                     bool success =
