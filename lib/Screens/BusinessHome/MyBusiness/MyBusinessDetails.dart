@@ -392,7 +392,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             _titleValue("Tagline", business.tagLine),
             _titleValue("Description", business.description),
             _titleValue("Rating", business.rating),
-            _titleValue("Total User Rating", business.totalUserRating),
             _titleValue("Established", business.yearOfEstablishment),
             _titleValue("Facebook", business.facebookLink),
             _titleValue("Instagram", business.instagramLink),
@@ -401,7 +400,12 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             _titleValue("Payment Mode", business.modePayment),
             _titleValue("GSTIN", business.gstin),
             _titleValue("Created At", business.createAt),
-            _titleValue("Website", business.website),
+            GestureDetector(
+                onTap: (){
+                  UrlHelper.openUrl(
+                      context, business.website ?? 'https://www.srankbazaar.com/');
+                },
+                child: _titleValue("Website", business.website,valueColor: Colors.green.shade500)),
             SizedBox(
               height: 25,
             ),
@@ -848,10 +852,15 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     );
   }
 
-  Widget _titleValue(String title, String? value) {
+  Widget _titleValue(
+      String title,
+      String? value, {
+        Color? valueColor,
+      }) {
     if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
       return const SizedBox();
     }
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
@@ -872,13 +881,14 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               TxtName: value,
               type: SranKTextType.about,
               Txtsize: 14,
-              TxtColor: Colors.black87,
+              TxtColor: valueColor ?? Colors.black87, // 👈 optional color
             ),
           ),
         ],
       ),
     );
   }
+
 
   Widget _titleValue1(String title, String? value) {
     if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
