@@ -1309,6 +1309,7 @@ class SrankBazaar {
       Map<String, String> data,
       AddressProvider addressProvider,
       User user) async {
+    print(data['website']);
     final placemark = addressProvider.placemark;
     final address = [
       placemark?.subLocality,
@@ -1339,6 +1340,7 @@ class SrankBazaar {
         "fullAddress": data['address']!,
         "tagLine": data['tagLine']!,
         "Description": data['description']!,
+        "website": data['website']!,
         "deviceId": getCurrentPlatform(),
         "yearofeastablished": data['establish']!,
         "gpslatitude": "${addressProvider.position!.latitude}",
@@ -1367,7 +1369,6 @@ class SrankBazaar {
       }
 
       http.StreamedResponse response = await request.send();
-
       if (response.statusCode == 200) {
         return await http.Response.fromStream(response);
       } else {}

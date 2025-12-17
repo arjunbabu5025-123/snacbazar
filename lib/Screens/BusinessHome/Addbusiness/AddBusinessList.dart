@@ -343,7 +343,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
       "description": provider.descController.text,
       "establish": provider.estdController.text,
       "payments": formatModes(pay),
-      "website":"Hello.com"
+      "website":provider.webNameController.text
     };
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final categoryProvid =
