@@ -828,18 +828,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 Txtfontweight: FontWeight.bold,
               ),
               if (button)
-                Row(
-                  children: [
-                    const Icon(Icons.edit, size: 18, color: Colors.black87),
-                    const SizedBox(width: 4),
-                    SranKText(
-                      TxtName: "Edit",
-                      Txtsize: 14,
-                      Txtfontweight: FontWeight.w600,
-                      TxtColor: Colors.black87,
-                    ),
-                  ],
-                ).onTap(() {
+                buildEditButton().onTap(() {
                   onEdit();
                 })
             ],

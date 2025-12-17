@@ -339,8 +339,6 @@ Widget buildServiceHeader({
   );
 }
 
-
-
 ImageProvider getImageProviderFromString(String? img) {
   if (img == null || img.isEmpty) {
     return const AssetImage('assets/placeholder.png');
@@ -349,4 +347,24 @@ ImageProvider getImageProviderFromString(String? img) {
     return CachedNetworkImageProvider(img);
   }
   return FileImage(File(img));
+}
+
+//========================================
+// EDIT BUTTON
+//========================================
+Widget buildEditButton() {
+  return Container(
+    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+    decoration: BoxDecoration(
+      color: Colors.black.withOpacity(0.08),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Row(
+      children:  [
+        Icon(Icons.edit, size: 18, color: Colors.black87),
+        SizedBox(width: 4),
+        SranKText(TxtName: 'edit'.tr,Txtsize: 14,Txtfontweight: FontWeight.w600,)
+      ],
+    ),
+  );
 }

@@ -241,24 +241,5 @@ class _BusinessListCardState extends State<BusinessListCard> {
     );
   }
 
-  //========================================
-  // EDIT BUTTON
-  //========================================
-  Widget buildEditButton() {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-      decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Row(
-        children: const [
-          Icon(Icons.edit, size: 18, color: Colors.black87),
-          SizedBox(width: 4),
-          Text("Edit",
-              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-        ],
-      ),
-    );
-  }
+
 }
