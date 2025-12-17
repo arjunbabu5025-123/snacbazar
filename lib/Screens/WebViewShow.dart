@@ -53,7 +53,7 @@ class _WebviewshowState extends State<Webviewshow> {
                         children: [
                           WebViewWidget(controller: provider.controller!),
                           if (provider.isLoading)
-                            const Center(child: CupertinoActivityIndicator()),
+                            const Center(child: PlatformProgress()),
                         ],
                       ),
               ),
