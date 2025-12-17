@@ -1844,7 +1844,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                         );
 
                                                         if (success) {
-                                                          // // Update local product object
+
                                                           // businessPro = productName.text.trim();
                                                           // businessPro.productDesc = productDesc.text.trim();
                                                           // businessPro.productMrp = productMrp.text.trim();
