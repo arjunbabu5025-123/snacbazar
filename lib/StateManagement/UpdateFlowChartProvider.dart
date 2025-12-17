@@ -84,6 +84,7 @@ class UpdateFlowProvider with ChangeNotifier {
   final estdController = TextEditingController();
   final tagLineController = TextEditingController();
   final descController = TextEditingController();
+  final webNameController = TextEditingController();
   final businessServicesController = TextEditingController();
   final businessFeeController = TextEditingController();
   final businessProductNameController = TextEditingController();

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
+import '../CustomWidget/ProgressBarCustom.dart';
 import '../StateManagement/WebViewProvider.dart';
 
 class Webviewshow extends StatefulWidget {
@@ -47,7 +48,7 @@ class _WebviewshowState extends State<Webviewshow> {
             children: [
               Expanded(
                 child: provider.controller == null
-                    ? const Center(child: CupertinoActivityIndicator())
+                    ?  Center(child: PlatformProgress())
                     : Stack(
                         children: [
                           WebViewWidget(controller: provider.controller!),

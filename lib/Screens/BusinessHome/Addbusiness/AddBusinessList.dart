@@ -105,6 +105,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
         provider.estdController.text = business!.yearOfEstablishment ?? '';
         provider.tagLineController.text = business!.tagLine ?? '';
         provider.descController.text = business!.description ?? '';
+        provider.webNameController.text = business!.website ?? '';
 
         final rawIds = business!.businessCategoryId!
             .split(',')
@@ -341,7 +342,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
       "tagLine": provider.tagLineController.text,
       "description": provider.descController.text,
       "establish": provider.estdController.text,
-      "payments": formatModes(pay)
+      "payments": formatModes(pay),
+      "website":"Hello.com"
     };
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final categoryProvid =
@@ -931,6 +933,17 @@ class _AddBusinessListState extends State<AddBusinessList> {
               prefixIcon: FontAwesomeIcons.fileAlt,
               errorText: provider.fieldErrors['description'],
               maxLines: provider.decSize,
+            ),
+            SranKText(
+              TxtName: 'have you website Link (optional)',
+              Txtsize: textSize,
+            ),
+            FromTextField(
+              controller: provider.webNameController,
+              hintText: "website Link (Domain ya SubDomain name)",
+              prefixIcon: Icons.web,
+              errorText: provider.fieldErrors['website'],
+              maxLines: 1,
             ),
             SranKText(
               TxtName: 'Payment Mode Accepted By Your Business*',

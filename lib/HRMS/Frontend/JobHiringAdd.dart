@@ -433,7 +433,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
 
             buildMultiSelectChips(
               label: '💰Gender*',
-              options: ['Male', 'Female', 'Transgender'],
+              options: ['Male', 'Female', 'Other'],
               selectedList: profileProvider.selectedGender == null
                   ? []
                   : [profileProvider.selectedGender!], // Single selection
