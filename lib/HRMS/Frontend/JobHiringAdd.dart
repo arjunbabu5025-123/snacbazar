@@ -760,7 +760,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                           Hrmstextfields(
                             prefixIcon: FontAwesomeIcons.linkedinIn,
                             controller: profileProvider.linkedinController,
-                            hintText: 'LinkDin profile Link',
+                            hintText: 'LinkedIn profile Link',
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
