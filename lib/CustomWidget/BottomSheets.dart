@@ -31,7 +31,7 @@ void onSheetShowContents(BuildContext context, Widget widget) {
           bottom: MediaQuery.of(context).viewInsets.bottom,
         ),
         child: Material(
-          color: Colors.white,
+          color: Colors.green.shade50,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20),
             topRight: Radius.circular(20),
@@ -61,7 +61,7 @@ Widget bottomSheetContent(Widget widget) {
         ),
         const SizedBox(height: 10),
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(8),
           child: widget,
         ),
       ],

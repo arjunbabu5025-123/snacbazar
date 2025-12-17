@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:quickalert/models/quickalert_type.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
@@ -1514,6 +1515,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                   size: 20, color: Colors.red),
                               onPressed: () {
                                 UrlHelper.confirmAndRun(
+                                  customAsset: 'assets/warning.png',
                                   context: context,
                                   action: () async {
                                     bool success =
@@ -1814,6 +1816,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                   color: Colors.red, size: 20),
                               onPressed: () {
                                 UrlHelper.confirmAndRun(
+                                  customAsset: 'assets/warning.png',
                                   context: context,
                                   action: () async {
                                     bool success =

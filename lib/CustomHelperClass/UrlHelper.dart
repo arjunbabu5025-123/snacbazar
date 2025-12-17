@@ -11,8 +11,10 @@ class UrlHelper {
     required Future<void> Function() action,
     required String title,
     required String message,
+    String? customAsset,
   }) {
     showConfirmationDialog(
+      customAsset:customAsset ,
       context: context,
       title: title,
       message: message,
