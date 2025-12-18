@@ -130,6 +130,7 @@ class UrlHelper {
   static void mapWithLatLong(
       BuildContext context, String latitude, String longitude) {
     confirmAndRun(
+      customAsset:  Platform.isIOS? "assets/apple_maps.png":"assets/android_maps.png",
       context: context,
       title: "Open Location",
       message: "Do you want to open map ?",
@@ -150,6 +151,7 @@ class UrlHelper {
   /// 📍 Open Location with Query
   static void map(BuildContext context, String query) {
     confirmAndRun(
+      customAsset:  Platform.isIOS? "assets/apple_maps.png":"assets/android_maps.png",
       context: context,
       title: "Open Map",
       message: "Do you want to search in Maps?",

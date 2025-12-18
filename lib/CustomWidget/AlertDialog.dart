@@ -53,7 +53,7 @@ void showConfirmationDialog({
 
     QuickAlert.show(
       customAsset: customAsset,
-      autoCloseDuration: Duration(seconds: 5),
+      autoCloseDuration: Duration(seconds: 10),
       context: context,
       type:  onConfirm != null
           ? QuickAlertType.confirm : QuickAlertType.info ,
