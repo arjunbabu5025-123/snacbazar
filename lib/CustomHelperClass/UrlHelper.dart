@@ -54,6 +54,7 @@ class UrlHelper {
   /// 📞 Phone Call
   static void call(BuildContext context, String phoneNumber) {
     confirmAndRun(
+      customAsset: 'assets/questions.gif',
       context: context,
       title: "Make a Call",
       message: "Do you want to call ?",
