@@ -15,7 +15,7 @@ void showConfirmationDialog({
   VoidCallback? onCancel,
   String? customAsset,
 }) {
-  if (!Platform.isIOS) {
+  if (Platform.isIOS) {
     showCupertinoDialog(
       context: context,
       builder: (_) => CupertinoAlertDialog(
