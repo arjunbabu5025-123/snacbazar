@@ -71,6 +71,7 @@ class UrlHelper {
   static void whatsapp(BuildContext context, String phoneNumber,
       {String message = ""}) {
     confirmAndRun(
+      customAsset: 'assets/Whatsapp.gif',
       context: context,
       title: "Send WhatsApp",
       message: "Do you want to open WhatsApp?",
@@ -107,6 +108,7 @@ class UrlHelper {
   static void email(BuildContext context, String emailAddress,
       {String subject = "", String body = ""}) {
     confirmAndRun(
+      customAsset: 'assets/Gmail Button.gif',
       context: context,
       title: "Send Email",
       message: "Do you want to send email to ?",
