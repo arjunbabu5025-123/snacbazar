@@ -15,7 +15,7 @@ void showConfirmationDialog({
   VoidCallback? onCancel,
   String? customAsset,
 }) {
-  if (Platform.isIOS) {
+  if (!Platform.isIOS) {
     showCupertinoDialog(
       context: context,
       builder: (_) => CupertinoAlertDialog(
@@ -34,8 +34,7 @@ void showConfirmationDialog({
           child: Text(message),
         ),
         actions: [
-          if (onCancel != null ||
-              cancelButtonText != null) // ✅ Cancel tab hi dikhega
+          if (onCancel != null || cancelButtonText != null) // ✅ Cancel tab hi dikhega
             CupertinoDialogAction(
               onPressed: onCancel ?? () => Navigator.of(context).pop(),
               isDestructiveAction: true,
@@ -57,7 +56,7 @@ void showConfirmationDialog({
       autoCloseDuration: Duration(seconds: 5),
       context: context,
       type:  onConfirm != null
-          ? QuickAlertType.confirm : QuickAlertType.custom ,
+          ? QuickAlertType.confirm : QuickAlertType.info ,
       title: title,
       text: message,
       onConfirmBtnTap: onConfirm ??

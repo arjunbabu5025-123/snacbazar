@@ -5,6 +5,7 @@ import 'package:srankbazaar/CustomWidget/SrankText.dart';
 import 'package:srankbazaar/SrankBazaar.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import '../../CustomFunction.dart';
+import '../../CustomWidget/ProgressBarCustom.dart';
 import '../../Model/Dynamic/BusinessProfile.dart';
 import '../../Model/Dynamic/Category.dart';
 import '../../RenderWidget/BusibnessCardWidget.dart';
@@ -69,7 +70,7 @@ class _ServicesPageState extends State<ServicesPage> {
               future: _futureBusinessList,
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: Container());
+                  return Center(child:PlatformProgress());
                 } else if (snapshot.hasError) {
                   return const Center(child: Text("Something went wrong!"));
                 } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
