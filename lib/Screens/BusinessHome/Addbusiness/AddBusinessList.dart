@@ -1819,9 +1819,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                   customAsset: 'assets/warning-pop-up.webp',
                                   context: context,
                                   action: () async {
-                                    bool success =
-                                        await SrankBazaar.deleteProduct(
-                                            product.productId);
+                                    bool success = await SrankBazaar.deleteProduct(product.productId);
                                     if (success) {
                                       setState(() {
                                         businessPro!.removeAt(

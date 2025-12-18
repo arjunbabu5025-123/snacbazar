@@ -30,6 +30,7 @@ class UrlHelper {
   /// 🌐 Open Website
   static void openUrl(BuildContext context, String url) {
     confirmAndRun(
+      customAsset: 'assets/seoe.gif',
       context: context,
       title: "Open Url",
       message: url,
