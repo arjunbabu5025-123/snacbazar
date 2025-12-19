@@ -11,6 +11,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:srankbazaar/SrankBazaar.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import '../../../CustomWidget/Modern.dart';
+import '../../Comptech.dart';
 import '../../CustomWidget/BottomSheets.dart';
 import '../../CustomWidget/DropDownSelection.dart';
 import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
@@ -769,6 +770,12 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                       Txtsize: textSize,
                                                       textlength: 50),
                                                   Hrmstextfields(
+                                                    inputFormatters: [
+                                                      LengthLimitingTextInputFormatter(
+                                                          2),
+                                                      FilteringTextInputFormatter
+                                                          .digitsOnly,
+                                                    ],
                                                     keyboardType:
                                                         TextInputType.number,
                                                     hintText:
@@ -964,11 +971,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 InfoItem(
-                                  label: 'Current Salary',
-                                  value: jobSeekerProfile.monthlySalary == 0
-                                      ? '${jobSeekerProfile.monthlySalary} /month'
-                                      : 'Not specified',
-                                ),
+                                    label: 'Current Salary',
+                                    value: '${jobSeekerProfile.monthlySalary}'),
                                 InfoItem(
                                   label: 'Current Working',
                                   value: jobSeekerProfile
@@ -1488,55 +1492,55 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                 ],
               ),
             ),
-            SizedBox(
-              height: 10,
-            ),
-            modernConatiner(
-              widget: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  /// Top Row: Resume Label & Edit Icon
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Row(
-                        children: [
-                          SrankIcon(
-                            icon: FontAwesomeIcons.filePdf,
-                            iconSize: 25,
-                            color: CustomColor.jobtopBars,
-                          ),
-                          const SizedBox(width: 8),
-                          SranKText(
-                            TxtName: "Create Resume",
-                            Txtsize: 16,
-                            Txtfontweight: FontWeight.w600,
-                          ),
-                        ],
-                      ),
-                      editButton(
-                        iconData: FontAwesomeIcons.add,
-                        onTap: () {
-                          final jobSeeker =
-                              Provider.of<UserProvider>(context, listen: false);
-                          final jobSeekerProfile = jobSeeker.jobSeekerProfile;
-                          if (jobSeekerProfile != null) {
-                            buildResumePdfPreview(context, jobSeekerProfile);
-                          } else {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content: Text("⚠️ Profile data not found")),
-                            );
-                          }
-                        },
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 10),
-                ],
-              ),
-            ),
+            // SizedBox(
+            //   height: 10,
+            // ),
+            // modernConatiner(
+            //   widget: Column(
+            //     crossAxisAlignment: CrossAxisAlignment.start,
+            //     children: [
+            //       /// Top Row: Resume Label & Edit Icon
+            //       Row(
+            //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //         children: [
+            //           Row(
+            //             children: [
+            //               SrankIcon(
+            //                 icon: FontAwesomeIcons.filePdf,
+            //                 iconSize: 25,
+            //                 color: CustomColor.jobtopBars,
+            //               ),
+            //               const SizedBox(width: 8),
+            //               SranKText(
+            //                 TxtName: "Create Resume",
+            //                 Txtsize: 16,
+            //                 Txtfontweight: FontWeight.w600,
+            //               ),
+            //             ],
+            //           ),
+            //           editButton(
+            //             iconData: FontAwesomeIcons.add,
+            //             onTap: () {
+            //               final jobSeeker =
+            //                   Provider.of<UserProvider>(context, listen: false);
+            //               final jobSeekerProfile = jobSeeker.jobSeekerProfile;
+            //               if (jobSeekerProfile != null) {
+            //                 buildResumePdfPreview(context, jobSeekerProfile);
+            //               } else {
+            //                 ScaffoldMessenger.of(context).showSnackBar(
+            //                   const SnackBar(
+            //                       content: Text("⚠️ Profile data not found")),
+            //                 );
+            //               }
+            //             },
+            //           ),
+            //         ],
+            //       ),
+            //
+            //       const SizedBox(height: 10),
+            //     ],
+            //   ),
+            // ),
             SizedBox(
               height: 15,
             )

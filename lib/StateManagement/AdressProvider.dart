@@ -81,10 +81,20 @@ class AddressProvider with ChangeNotifier {
         desiredAccuracy: LocationAccuracy.high,
       );
 
-      await _processLocation(
-        lat: _position!.latitude,
-        lng: _position!.longitude,
-      );
+      double lat;
+      double lng;
+
+      if (kDebugMode) {
+        // Debug / dev mode me fixed coordinates
+        lat = 28.5222018;
+        lng = 77.4004522;
+      } else {
+        // Release mode me actual GPS coordinates
+        lat = _position!.latitude;
+        lng = _position!.longitude;
+      }
+
+      await _processLocation(lat: lat, lng: lng);
     } catch (e) {
       if (kDebugMode) print("Location error: $e");
       _useDefaultLocation();

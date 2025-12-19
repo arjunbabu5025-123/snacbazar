@@ -125,11 +125,17 @@ class _BusinessListCardState extends State<BusinessListCard> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      Text("${business.businessName}",
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              fontSize: 18, fontWeight: FontWeight.bold)),
+
+                      Padding(
+                        padding: const EdgeInsets.only(right: 80),
+                        child: SranKText(
+                          maxLines:1,
+                          TxtName: capitalizeFirstLetter(str: "${business.businessName}"),
+                          textlength: 20,
+                          Txtsize: 14,
+                          textAlign: TextAlign.start,
+                        ),
+                      ),
                       Text("Type: ${business.businessType}"),
                       Text("Name: ${business.contactPersonName}"),
                       Text("Phone: ${business.mobileNumber}"),

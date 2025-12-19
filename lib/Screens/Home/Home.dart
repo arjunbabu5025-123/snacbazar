@@ -836,14 +836,16 @@ class _HomeState extends State<Home> {
     );
   }
 
+
+
+
+
   SingleChildRenderObjectWidget _category(BuildContext context) {
     final category = Provider.of<UserProvider>(context).category;
+
     if (category.isEmpty) {
       return const Center(child: CategorySkleton());
     }
-
-    final screenWidth = MediaQuery.of(context).size.width;
-    final itemWidth = (screenWidth - 100) / 3; // 4 items per screen width
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -852,90 +854,19 @@ class _HomeState extends State<Home> {
         decoration: serviceItemDecoration,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8, right: 8, left: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SranKText(
-                    TxtName:
-                        "${'businessCategory'.tr} ${category.length.toString()}",
-                    Txtsize: 14,
-                    Txtfontweight: FontWeight.bold,
-                  ),
-                  // View All Button
-                  Center(
-                    child: Container(
-                      height: 30,
-                      width: 100,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: TextButton(
-                        onPressed: () {
-                          Get.toNamed('/viewAll', arguments: {
-                            'category': category,
-                            'message': 'businessCategory'.tr,
-                          });
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              'viewAll'.tr,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.blue[900],
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            _sectionHeader(
+              title:
+              "${'businessCategory'.tr} ${category.length}",
+              onViewAll: () {
+                Get.toNamed('/viewAll', arguments: {
+                  'category': category,
+                  'message': 'businessCategory'.tr,
+                });
+              },
             ),
-            SizedBox(
-              height: itemWidth, // box height
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: 12,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(top: 6),
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    width: itemWidth,
-                    child: InkWell(
-                      onTap: () {
-                        final recomended = Provider.of<RecomendedServices>(
-                            context,
-                            listen: false);
-                        final subCategory =
-                            Provider.of<SubCategory>(context, listen: false);
-
-                        recomended.RecomendedListCheck(category[index]);
-                        var list = subCategory
-                            .subCategoryFilterFun(category[index].id);
-
-                        if (list.isNotEmpty) {
-                          Get.toNamed(Routes.subViewAll, arguments: {
-                            'category': list,
-                            'data': category[index],
-                            'message': category[index].categoryName,
-                          });
-                        } else {
-                          Get.toNamed(Routes.servicesPage, arguments: {
-                            'category': category[index],
-                          });
-                        }
-                      },
-                      child: homeShowContainer(category[index]),
-                    ),
-                  );
-                },
-              ),
+            _horizontalCategoryList(
+              context: context,
+              list: category,
             ),
           ],
         ),
@@ -946,12 +877,10 @@ class _HomeState extends State<Home> {
   SingleChildRenderObjectWidget _homeServices(BuildContext context) {
     final professionalSkills =
         Provider.of<UserProvider>(context).professionalSkills;
-    if (professionalSkills.isEmpty) {
-      return Center(child: CategorySkleton());
-    }
 
-    final screenWidth = MediaQuery.of(context).size.width;
-    final itemWidth = (screenWidth - 100) / 3; // 4 items per screen width
+    if (professionalSkills.isEmpty) {
+      return const Center(child: CategorySkleton());
+    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -960,100 +889,115 @@ class _HomeState extends State<Home> {
         decoration: serviceItemDecoration,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8, right: 8, left: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SranKText(
-                    TxtName:
-                        "${'homeServices'.tr} ${professionalSkills.length.toString()}",
-                    Txtsize: 14,
-                    Txtfontweight: FontWeight.bold,
-                  ),
-                  // View All Button
-                  Center(
-                    child: Container(
-                      height: 30,
-                      width: 100,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: TextButton(
-                        onPressed: () {
-                          Get.toNamed('/viewAll', arguments: {
-                            'category': professionalSkills,
-                            'message': 'homeServices'.tr,
-                          });
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              'viewAll'.tr,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.blue[900],
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            _sectionHeader(
+              title:
+              "${'homeServices'.tr} ${professionalSkills.length}",
+              onViewAll: () {
+                Get.toNamed('/viewAll', arguments: {
+                  'category': professionalSkills,
+                  'message': 'homeServices'.tr,
+                });
+              },
             ),
-
-            // ✅ Horizontally scrollable category row
-            SizedBox(
-              height: itemWidth, // box height
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: 12,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(top: 6),
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    width: itemWidth,
-                    child: InkWell(
-                      onTap: () {
-                        final recomended = Provider.of<RecomendedServices>(
-                            context,
-                            listen: false);
-                        final subCategory =
-                            Provider.of<SubCategory>(context, listen: false);
-
-                        recomended.RecomendedListCheck(
-                            professionalSkills[index]);
-                        var list = subCategory
-                            .subCategoryFilterFun(professionalSkills[index].id);
-
-                        if (list.isNotEmpty) {
-                          Get.toNamed(Routes.subViewAll, arguments: {
-                            'category': list,
-                            'data': professionalSkills[index],
-                            'message':
-                                professionalSkills[index].categoryName,
-                          });
-                        } else {
-                          Get.toNamed(Routes.servicesPage, arguments: {
-                            'category': professionalSkills[index],
-                          });
-                        }
-                      },
-                      child: homeShowContainer(professionalSkills[index]),
-                    ),
-                  );
-                },
-              ),
+            _horizontalCategoryList(
+              context: context,
+              list: professionalSkills,
             ),
           ],
         ),
       ),
     );
   }
+
+
+
+  Widget _horizontalCategoryList({
+    required BuildContext context,
+    required List<Category> list,
+  }) {
+    final itemWidth = MediaQuery.of(context).size.width * 0.28;
+    const itemHeight = 115.0;
+
+    return SizedBox(
+      height: itemHeight,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        itemCount: list.length > 12 ? 12 : list.length,
+        physics: const BouncingScrollPhysics(),
+        padding: const EdgeInsets.only(top: 6),
+        itemBuilder: (context, index) {
+          return SizedBox(
+            width: itemWidth,
+            child: InkWell(
+              borderRadius: BorderRadius.circular(10),
+              onTap: () => _onCategoryTap(context, list[index]),
+              child: homeShowContainer(list[index]),
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+
+
+  Widget _sectionHeader({
+    required String title,
+    required VoidCallback onViewAll,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 8, right: 8, left: 8),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SranKText(
+            TxtName: title,
+            Txtsize: 14,
+            Txtfontweight: FontWeight.bold,
+          ),
+          TextButton(
+            onPressed: onViewAll,
+            child: Text(
+              'viewAll'.tr,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.blue[900],
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _onCategoryTap(BuildContext context, Category category) {
+    final recomended =
+    Provider.of<RecomendedServices>(context, listen: false);
+    final subCategory =
+    Provider.of<SubCategory>(context, listen: false);
+
+    recomended.RecomendedListCheck(category);
+    final list = subCategory.subCategoryFilterFun(category.id);
+
+    if (list.isNotEmpty) {
+      Get.toNamed(
+        Routes.subViewAll,
+        arguments: {
+          'category': list,
+          'data': category,
+          'message': category.categoryName,
+        },
+      );
+    } else {
+      Get.toNamed(
+        Routes.servicesPage,
+        arguments: {'category': category},
+      );
+    }
+  }
+
+
 
   Column _ourServices(BuildContext context, UserProvider userProvider) {
     return Column(
@@ -1184,13 +1128,12 @@ class _HomeState extends State<Home> {
   }
 
   SingleChildRenderObjectWidget _dailyNeeds(BuildContext context) {
-    List<Category> categories = convertPopularItemsToCategories(popularItem);
-    if (categories.isEmpty) {
-      return Center(child: CategorySkleton());
-    }
+    final List<Category> categories =
+    convertPopularItemsToCategories(popularItem);
 
-    final screenWidth = MediaQuery.of(context).size.width;
-    final itemWidth = (screenWidth - 100) / 3; // 4 items per screen width
+    if (categories.isEmpty) {
+      return const Center(child: CategorySkleton());
+    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -1199,98 +1142,27 @@ class _HomeState extends State<Home> {
         decoration: serviceItemDecoration,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8, right: 8, left: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SranKText(
-                    TxtName:
-                        "${'dailyNeeds'.tr} ${categories.length.toString()}",
-                    Txtsize: 14,
-                    Txtfontweight: FontWeight.bold,
-                  ),
-                  // View All Button
-                  Center(
-                    child: Container(
-                      height: 30,
-                      width: 100,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: TextButton(
-                        onPressed: () {
-                          Get.toNamed('/viewAll', arguments: {
-                            'category': categories,
-                            'message': 'dailyNeeds'.tr,
-                          });
-                        },
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              'viewAll'.tr,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.blue[900],
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+            _sectionHeader(
+              title: "${'dailyNeeds'.tr} ${categories.length}",
+              onViewAll: () {
+                Get.toNamed('/viewAll', arguments: {
+                  'category': categories,
+                  'message': 'dailyNeeds'.tr,
+                });
+              },
             ),
 
-            // ✅ Horizontally scrollable category row
-            SizedBox(
-              height: itemWidth, // box height
-              child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                itemCount: 8,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(top: 6),
-                itemBuilder: (context, index) {
-                  return SizedBox(
-                    width: itemWidth,
-                    child: InkWell(
-                      onTap: () {
-                        final recomended = Provider.of<RecomendedServices>(
-                            context,
-                            listen: false);
-                        final subCategory =
-                            Provider.of<SubCategory>(context, listen: false);
-
-                        recomended.RecomendedListCheck(categories[index]);
-                        var list = subCategory
-                            .subCategoryFilterFun(categories[index].id);
-
-                        if (list.isNotEmpty) {
-                          Get.toNamed('/subViewAll', arguments: {
-                            'category': list,
-                            'data': categories[index],
-                            'message': categories[index].categoryName,
-                          });
-                        } else {
-                          Get.toNamed('/servicesPage', arguments: {
-                            'category': categories[index],
-                          });
-                        }
-                      },
-                      child: homeShowContainer(categories[index]),
-                    ),
-                  );
-                },
-              ),
+            // ✅ Responsive horizontal list
+            _horizontalCategoryList(
+              context: context,
+              list: categories,
             ),
           ],
         ),
       ),
     );
   }
+
 
   Widget _bannerTopShow(BuildContext context) {
     final imageUrls = Provider.of<UserProvider>(context).purchaseTopBanners;
@@ -1405,97 +1277,35 @@ class _HomeState extends State<Home> {
   SingleChildRenderObjectWidget _recomended(BuildContext context) {
     final recomended =
         Provider.of<RecomendedServices>(context).recomendedServices;
+
     if (recomended.isEmpty) {
-      return Center(child: Container());
+      return const SizedBox.shrink();
     }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       child: Container(
-        margin: EdgeInsets.only(top: 6),
+        margin: const EdgeInsets.only(top: 6),
         decoration: serviceItemDecoration,
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.only(top: 8, right: 8, left: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  SranKText(
-                    TxtName: 'recentVisit'.tr,
-                    Txtsize: 14,
-                    Txtfontweight: FontWeight.bold,
-                    textlength: 100,
-                  ),
-                  // View All Button
-                  Center(
-                    child: Container(
-                      height: 30, // Button height
-                      width: 100, // Button width
-                      decoration: BoxDecoration(
-                        borderRadius:
-                            BorderRadius.circular(20), // Rounded corners
-                      ),
-                      child: TextButton(
-                        onPressed: () {
-                          Get.toNamed(Routes.viewAll, arguments: {
-                            'category':
-                                recomended, // Assuming category is a list of Category objects
-                            'message': 'recentVisit'.tr, // Your string message
-                          });
-                        },
-                        child: Row(
-                          mainAxisAlignment:
-                              MainAxisAlignment.end, // Center content
-                          children: [
-                            Text(
-                              'viewAll'.tr,
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Colors.blue[900],
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            GridView.builder(
-              padding: EdgeInsets.all(4),
-              itemCount: recomended.length >= 4 ? 4 : recomended.length,
-              shrinkWrap: true, // Ensures GridView doesn't take up all space
-              physics: NeverScrollableScrollPhysics(),
-              // scrollDirection: A,// Prevent scroll in GridView
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 4, // Number of columns
-                crossAxisSpacing: 5.0, // Spacing between items
-                mainAxisSpacing: 5.0, // Spacing between items vertically
-                childAspectRatio: 1.0, // Aspect ratio of each item
-              ),
-              itemBuilder: (context, index) {
-                return InkWell(
-                  onTap: () {
-                    var list = Provider.of<SubCategory>(context, listen: false)
-                        .subCategoryFilterFun(recomended[index].id);
-                    if (list.isNotEmpty) {
-                      Get.toNamed(Routes.subViewAll, arguments: {
-                        'category':
-                            list, // Assuming category is a list of Category objects
-                        'data': recomended[index], // Your string message
-                      });
-                    } else {
-                      Get.toNamed(Routes.servicesPage, arguments: {
-                        'category': recomended[index],
-                      });
-                    }
+            _sectionHeader(
+              title: 'recentVisit'.tr,
+              onViewAll: () {
+                Get.toNamed(
+                  Routes.viewAll,
+                  arguments: {
+                    'category': recomended,
+                    'message': 'recentVisit'.tr,
                   },
-                  child: Container(child: homeShowContainer(recomended[index])),
                 );
               },
+            ),
+
+            /// ✅ SAME horizontal pattern (like category, homeServices, dailyNeeds)
+            _horizontalCategoryList(
+              context: context,
+              list: recomended,
             ),
           ],
         ),

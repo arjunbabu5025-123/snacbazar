@@ -321,6 +321,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 children: [
                   Expanded(
                     child: Hrmstextfields(
+                      keyboardType: TextInputType.number,
                       prefixIcon: FontAwesomeIcons.indianRupeeSign,
                       controller: profileProvider.minSalaryController,
                       hintText: 'Minimum Salary',
@@ -330,6 +331,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                   SizedBox(width: 12),
                   Expanded(
                     child: Hrmstextfields(
+                      keyboardType: TextInputType.number,
                       prefixIcon: FontAwesomeIcons.indianRupeeSign,
                       controller: profileProvider.maxSalaryController,
                       hintText: 'Maximum Salary',
@@ -341,6 +343,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             if (profileProvider.selectedPayType == "Incentive" ||
                 profileProvider.selectedPayType == "Fixed + Incentive")
               Hrmstextfields(
+                keyboardType: TextInputType.number,
                 prefixIcon: FontAwesomeIcons.indianRupeeSign,
                 controller: profileProvider.incentiveController,
                 hintText: 'Incentive',

@@ -9,37 +9,42 @@ import 'package:srankbazaar/CustomWidget/SrankText.dart';
 import '../CustomFunction.dart';
 import '../Model/Dynamic/Category.dart';
 
+
 Widget homeShowContainer(Category category) {
-  return Column(
-    mainAxisAlignment: MainAxisAlignment.center,
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      ClipRRect(
-        borderRadius: BorderRadius.circular(8),
-        child: SizedBox(
-          height: 35,
-          width: 35,
-          child: checkUrlFormat(category.categoryImage)
-              ? CachedImage(imageUrl: category.categoryImage)
-              : Image.asset(
-                  category.categoryImage,
-                  fit: BoxFit.cover,
-                ),
+  return Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 6),
+    child: Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: SizedBox(
+            height: 38,
+            width: 38,
+            child: checkUrlFormat(category.categoryImage)
+                ? CachedImage(imageUrl: category.categoryImage)
+                : Image.asset(
+              category.categoryImage,
+              fit: BoxFit.cover,
+            ),
+          ),
         ),
-      ),
-      const SizedBox(height: 10),
-      Flexible(
-        child: SranKText(
+        const SizedBox(height: 8),
+        Text(
+          capitalizeFirstLetter(str: category.categoryName.tr),
           textAlign: TextAlign.center,
-          TxtName: capitalizeFirstLetter(str: category.categoryName.tr),
-          textStyle: AppFonts.poppins(size: 11, color: Colors.black87),
           maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: AppFonts.poppins(
+            size: 11,
+            color: Colors.black87,
+          ),
         ),
-      ),
-      const SizedBox(height: 8),
-    ],
+      ],
+    ),
   );
 }
+
 
 Widget profileItem({
   required int index,

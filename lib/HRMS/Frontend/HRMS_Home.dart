@@ -71,7 +71,7 @@ class HrmsHomePage extends StatelessWidget {
       body: jobSeeker.jobSeekerProgress
           ? Center(child: PlatformProgress())
           : jobSeekerLatest.isEmpty
-              ? Center(child: Text('No jobs'))
+              ? Center(child:ProfileRequiredPage())
               : Padding(
                   padding: const EdgeInsets.all(14.0),
                   child: SafeArea(
@@ -200,6 +200,106 @@ class HrmsHomePage extends StatelessWidget {
                     ),
                   ),
                 ),
+    );
+  }
+}
+class ProfileRequiredPage extends StatelessWidget {
+  const ProfileRequiredPage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF8F9FB),
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              // Icon / Illustration
+              Container(
+                height: 120,
+                width: 120,
+                decoration: BoxDecoration(
+                  color:CustomColor.jobtopBars.withOpacity(0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(
+                  Icons.person_outline_rounded,
+                  size: 60,
+                  color: CustomColor.jobtopBars,
+                ),
+              ),
+
+              const SizedBox(height: 24),
+
+              // Title
+              const Text(
+                'Create Your Profile',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: Colors.black87,
+                ),
+              ),
+
+              const SizedBox(height: 8),
+
+              // Subtitle
+              const Text(
+                'You need to complete your profile to access this feature.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: Colors.black54,
+                ),
+              ),
+
+              const SizedBox(height: 32),
+
+              // CTA Button
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: CustomColor.jobtopBars,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    elevation: 0,
+                  ),
+                  onPressed: () {
+                    Provider.of<HrmsBottomNavBarProvider>(context,listen: false).setIndex(3);
+                  },
+                  child: const Text(
+                    'Create Profile',
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ),
+
+              const SizedBox(height: 12),
+
+              // Secondary action
+              TextButton(
+                onPressed: () {
+                  Get.back();
+                },
+                child: const Text(
+                  'Maybe later',
+                  style: TextStyle(color: Colors.black45),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

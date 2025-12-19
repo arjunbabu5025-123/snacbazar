@@ -82,6 +82,7 @@ dependencies:
 
 
 
+
   webview_flutter_wkwebview: any
   path: any
   latlong2: any
@@ -105,3 +106,7 @@ flutter:
     - assets/lottie/Animation - 1744886132062.json
     - assets/lottie/
     - assets/states-and-districts.json
+
+linter:
+  rules:
+    avoid_print: false

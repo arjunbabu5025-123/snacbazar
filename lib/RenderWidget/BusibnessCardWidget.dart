@@ -29,14 +29,15 @@ class BusinessCardWidget extends StatelessWidget {
         Card(
           color: Colors.white,
           elevation: 5,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // ----- Business Row -----
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(12),
@@ -50,17 +51,18 @@ class BusinessCardWidget extends StatelessWidget {
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Row(
-                            children: [
-                              SranKText(
-                                TxtName: capitalizeFirstLetter(
-                                    str: "${list.businessName}"),
-                                textlength: 30,
-                                Txtsize: 14,
-                                textAlign: TextAlign.start,
-                              ),
-                            ],
+                          // Business Name
+                          Padding(
+                            padding: const EdgeInsets.only(right: 50),
+                            child: SranKText(
+                              maxLines:1,
+                              TxtName: capitalizeFirstLetter(str: "${list.businessName}"),
+                              textlength: 20,
+                              Txtsize: 14,
+                              textAlign: TextAlign.start,
+                            ),
                           ),
                           const SizedBox(height: 4),
                           Text(
@@ -77,10 +79,11 @@ class BusinessCardWidget extends StatelessWidget {
                             style: const TextStyle(fontSize: 10),
                           ),
                           const SizedBox(height: 4),
+                          // Location row
                           Row(
                             children: [
-                              const Icon(Icons.location_on,
-                                  color: Colors.green, size: 16),
+                              const Icon(Icons.location_on, color: Colors.green, size: 16),
+                              const SizedBox(width: 4),
                               Expanded(
                                 child: Text(
                                   '${list.area ?? ''}, ${list.district ?? ''}',
@@ -91,26 +94,25 @@ class BusinessCardWidget extends StatelessWidget {
                             ],
                           ),
                           const SizedBox(height: 4),
+                          // Delivery row
                           Row(
                             children: [
-                              const Icon(Icons.delivery_dining,
-                                  color: Colors.green, size: 12),
+                              const Icon(Icons.delivery_dining, color: Colors.green, size: 12),
                               Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 2, vertical: 2),
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 4),
+                                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 2),
+                                margin: const EdgeInsets.symmetric(horizontal: 4),
                                 decoration: BoxDecoration(
                                   color: Colors.yellow[700],
                                   borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: const Text('FREE',
-                                    style: TextStyle(
-                                        fontSize: 6, color: Colors.white)),
+                                child: const Text('FREE', style: TextStyle(fontSize: 6, color: Colors.white)),
                               ),
-                              Text(
-                                '${list.logistryRange ?? "0"} Km Delivery',
-                                style: const TextStyle(fontSize: 10),
+                              Expanded(
+                                child: Text(
+                                  '${list.logistryRange ?? "0"} Km Delivery',
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(fontSize: 10),
+                                ),
                               ),
                             ],
                           ),
@@ -135,8 +137,7 @@ class BusinessCardWidget extends StatelessWidget {
                           clickedSrankId: UserRepository.getSUID());
                       UrlHelper.call(context, list.mobileNumber!);
                     }),
-                    _button('Enquiry', Colors.white, Colors.green, border: true,
-                        onTap: () {
+                    _button('Enquiry', Colors.white, Colors.green, border: true, onTap: () {
                       if (UserRepository.getSUID() == null) {
                         Get.toNamed('/login');
                         return;
@@ -146,12 +147,9 @@ class BusinessCardWidget extends StatelessWidget {
                         enquiryBusiness(context, list),
                       );
                     }),
-                    _button('Website', Colors.white, Colors.black,
-                        border: true,
-                        onTap: () => UrlHelper.openUrl(
-                            context, list.website.toString())),
-                    _button('WhatsApp', Colors.white, Colors.green,
-                        border: true, onTap: () {
+                    _button('Website', Colors.white, Colors.black, border: true,
+                        onTap: () => UrlHelper.openUrl(context, list.website.toString())),
+                    _button('WhatsApp', Colors.white, Colors.green, border: true, onTap: () {
                       if (UserRepository.getSUID() == null) {
                         Get.toNamed('/login');
                         return;
@@ -171,23 +169,22 @@ class BusinessCardWidget extends StatelessWidget {
           left: -65,
           child: list.status != 'pending'
               ? SizedBox(
-                  height: 20,
-                  child: Image.asset(
-                    'assets/verified_2x.gif',
-                    width: 200,
-                    height: 200,
-                    fit: BoxFit.contain,
-                  ),
-                )
+            height: 20,
+            child: Image.asset(
+              'assets/verified_2x.gif',
+              width: 200,
+              height: 200,
+              fit: BoxFit.contain,
+            ),
+          )
               : Row(
-                  children: const [
-                    Icon(Icons.check_circle, size: 18, color: Colors.orange),
-                    SizedBox(width: 4),
-                    Text("Pending",
-                        style: TextStyle(
-                            fontSize: 14, fontWeight: FontWeight.w600)),
-                  ],
-                ),
+            children: const [
+              Icon(Icons.check_circle, size: 18, color: Colors.orange),
+              SizedBox(width: 4),
+              Text("Pending",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+            ],
+          ),
         ),
         Positioned(
           top: 35,
@@ -206,13 +203,12 @@ class BusinessCardWidget extends StatelessWidget {
                 },
                 icon: Icons.save,
                 iconSize: 23,
-                color: saved
-                    ? Colors.green.shade500
-                    : Colors.grey, // saved तो green, नहीं तो grey
+                color: saved ? Colors.green.shade500 : Colors.grey,
               );
             },
           ),
         ),
+
         // ----- Like & Save Buttons -----
         Positioned(
           top: 0,
@@ -226,8 +222,7 @@ class BusinessCardWidget extends StatelessWidget {
                   Text("$count"),
                   SrankIcon(
                     onPressed: () {
-                      SrankBazaar.likeFetchBusiness(list.businessId!,
-                              mode: false)
+                      SrankBazaar.likeFetchBusiness(list.businessId!, mode: false)
                           .then((response) {
                         if (response!.statusCode == 200) {
                           provider.fetchLike(list.businessId!);
@@ -267,3 +262,4 @@ class BusinessCardWidget extends StatelessWidget {
     );
   }
 }
+
