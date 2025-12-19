@@ -249,6 +249,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           Txtsize: textSize,
                                         ),
                                         Hrmstextfields(
+                                          errorText: profileProvider.fieldErrors['email'],
                                           hintText: 'Email',
                                           controller: profileProvider
                                               .userEmailController,
@@ -281,58 +282,39 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 child: ModernButton(
                                                     text: 'Update',
                                                     onPressed: () async {
-                                                      final profile =
-                                                          JobSeekerProfile(
-                                                        srankId: UserRepository
-                                                                .getSUID()
-                                                            .toString(),
-                                                        email: profileProvider
-                                                            .userEmailController
-                                                            .text,
-                                                        gender: profileProvider
-                                                            .genderController
-                                                            .text,
-                                                        dob: profileProvider
-                                                            .dobController.text,
+                                                      final isValid = profileProvider.validateEmailField();
+
+                                                      if (!isValid) {
+                                                        return; // ❌ stop here
+                                                      }
+
+                                                      final profile = JobSeekerProfile(
+                                                        srankId: UserRepository.getSUID().toString(),
+                                                        email: profileProvider.userEmailController.text.trim(),
+                                                        gender: profileProvider.genderController.text,
+                                                        dob: profileProvider.dobController.text,
                                                       );
 
-                                                      final response =
-                                                          await SrankBazaar
-                                                              .hrmsUserDetailsUpdate(
-                                                        jobSeekerProfile:
-                                                            profile,
+                                                      final response = await SrankBazaar.hrmsUserDetailsUpdate(
+                                                        jobSeekerProfile: profile,
                                                       );
 
-                                                      if (response != null &&
-                                                          response.statusCode ==
-                                                              200) {
-                                                        final body =
-                                                            await response
-                                                                .stream
-                                                                .bytesToString();
-                                                        final data =
-                                                            jsonDecode(body);
-                                                        if (data['status'] ==
-                                                            true) {
-                                                          showUpdateSnackBar(
-                                                            context,
-                                                            "🎊 Information Updated 🎊",
-                                                          );
-                                                          jobSeeker
-                                                              .fetchSeekerUserData();
-                                                          Navigator.pop(
-                                                              context);
+                                                      if (response != null && response.statusCode == 200) {
+                                                        final body = await response.stream.bytesToString();
+                                                        final data = jsonDecode(body);
+
+                                                        if (data['status'] == true) {
+                                                          showUpdateSnackBar(context, "🎊 Information Updated 🎊");
+                                                          jobSeeker.fetchSeekerUserData();
+                                                          Navigator.pop(context);
                                                         }
                                                       } else {
-                                                        ScaffoldMessenger.of(
-                                                                context)
-                                                            .showSnackBar(
-                                                          const SnackBar(
-                                                              content: Text(
-                                                                  '❌ Failed to update profile')),
+                                                        ScaffoldMessenger.of(context).showSnackBar(
+                                                          const SnackBar(content: Text('❌ Failed to update profile')),
                                                         );
                                                       }
-                                                    })),
+                                                    }
+                                                )),
                                           ],
                                         )
                                       ],

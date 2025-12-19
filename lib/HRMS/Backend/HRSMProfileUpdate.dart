@@ -2,6 +2,30 @@ import 'package:flutter/material.dart';
 import 'package:srankbazaar/UserRepository.dart';
 
 class JobSeekerProfileProvider with ChangeNotifier {
+  bool validateEmailField() {
+    final email = userEmailController.text.trim();
+
+    if (email.isEmpty) {
+      fieldErrors['email'] = 'Email is required';
+      notifyListeners();
+      return false;
+    }
+
+    final emailRegex = RegExp(
+      r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+    );
+
+    if (!emailRegex.hasMatch(email)) {
+      fieldErrors['email'] = 'Enter a valid email address';
+      notifyListeners();
+      return false;
+    }
+
+    fieldErrors.remove('email');
+    notifyListeners();
+    return true;
+  }
+
   String? _jobAbout;
 
   /// Getter for jobAbout
