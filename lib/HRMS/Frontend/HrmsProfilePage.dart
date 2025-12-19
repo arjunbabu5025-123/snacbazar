@@ -12,6 +12,7 @@ import 'package:srankbazaar/SrankBazaar.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import '../../../CustomWidget/Modern.dart';
 import '../../Comptech.dart';
+import '../../CustomHelperClass/UserNumberFormatterDOB.dart';
 import '../../CustomWidget/BottomSheets.dart';
 import '../../CustomWidget/DropDownSelection.dart';
 import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
@@ -30,13 +31,17 @@ class HrmsProfilePage extends StatefulWidget {
 }
 
 class _HrmsProfilePageState extends State<HrmsProfilePage> {
+
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-    final jobSeeker = Provider.of<UserProvider>(context, listen: false);
-    jobSeeker.fetchAllSkills();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final jobSeeker = Provider.of<UserProvider>(context, listen: false);
+      jobSeeker.fetchAllSkills();
+    });
   }
+
 
   @override
   Widget build(BuildContext context) {
@@ -205,118 +210,126 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       editButton(
                         iconData: Iconsax.user_edit4,
                         onTap: () {
+                          WidgetsBinding.instance.addPostFrameCallback((_) {
+                            final jobSeeker = Provider.of<UserProvider>(context, listen: false);
+                            jobSeeker.fetchAllSkills();
+                            final provider =
+                            Provider.of<JobSeekerProfileProvider>(context, listen: false);
+                            provider.setInitialData(
+                              email: jobSeekerProfile.email,
+                              gender: jobSeekerProfile.gender,
+                              dob: jobSeekerProfile.dob,
+                            );
+                          });
                           onSheetShowContents(
                             context,
                             Consumer<JobSeekerProfileProvider>(
                               builder: (context, profileProvider, _) {
-                                profileProvider.userEmailController.text =
-                                    jobSeekerProfile.email!;
-                                profileProvider.genderController.text =
-                                    (jobSeekerProfile.gender
-                                                ?.trim()
-                                                .isNotEmpty ??
-                                            false)
-                                        ? jobSeekerProfile.gender!
-                                        : "N/A";
-
-                                profileProvider.dobController.text =
-                                    jobSeekerProfile.dob!;
                                 return Padding(
                                   padding: const EdgeInsets.all(8.0),
                                   child: SingleChildScrollView(
                                     child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
+
+                                        // Header
                                         Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
-                                            SranKText(
-                                                TxtName: "Update Information"),
+                                            SranKText(TxtName: "Update Information"),
                                             GestureDetector(
-                                              onTap: () =>
-                                                  Navigator.pop(context),
+                                              onTap: () => Navigator.pop(context),
                                               child: SrankIcon(
-                                                  icon: Icons.clear,
-                                                  color:
-                                                      CustomColor.jobtopBars),
+                                                icon: Icons.clear,
+                                                color: CustomColor.jobtopBars,
+                                              ),
                                             ),
                                           ],
                                         ),
-                                        SranKText(
-                                          TxtName: 'Email',
-                                          Txtsize: textSize,
-                                        ),
+
+                                        // Email
+                                        SranKText(TxtName: 'Email', Txtsize: textSize),
                                         Hrmstextfields(
                                           errorText: profileProvider.fieldErrors['email'],
                                           hintText: 'Email',
-                                          controller: profileProvider
-                                              .userEmailController,
+                                          controller: profileProvider.userEmailController,
                                         ),
-                                        SranKText(
-                                          TxtName: 'Gender',
-                                          Txtsize: textSize,
+
+                                        // Gender
+                                        Material(
+                                          color: Colors.transparent,
+                                          child: buildMultiSelectChips(
+                                            label: '💰 Gender*',
+                                            options: ['Male', 'Female', 'Other'],
+                                            selectedList: profileProvider.selectedGender == null
+                                                ? []
+                                                : [profileProvider.selectedGender!],
+                                            onToggle: profileProvider.toggleGender, // ✅ user action only
+                                            errorText: profileProvider.errorMessGender,
+                                          ),
                                         ),
+
+                                        // DOB
+                                        SranKText(TxtName: 'Birthday', Txtsize: textSize),
                                         Hrmstextfields(
-                                          hintText: 'Gender',
-                                          controller:
-                                              profileProvider.genderController,
-                                        ),
-                                        SranKText(
-                                          TxtName: 'Birthday',
-                                          Txtsize: textSize,
-                                        ),
-                                        Hrmstextfields(
-                                          hintText: 'Birthday',
-                                          controller:
-                                              profileProvider.dobController,
-                                        ),
-                                        Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            SizedBox(
-                                                height: 40,
-                                                width: 100,
-                                                child: ModernButton(
-                                                    text: 'Update',
-                                                    onPressed: () async {
-                                                      final isValid = profileProvider.validateEmailField();
-
-                                                      if (!isValid) {
-                                                        return; // ❌ stop here
-                                                      }
-
-                                                      final profile = JobSeekerProfile(
-                                                        srankId: UserRepository.getSUID().toString(),
-                                                        email: profileProvider.userEmailController.text.trim(),
-                                                        gender: profileProvider.genderController.text,
-                                                        dob: profileProvider.dobController.text,
-                                                      );
-
-                                                      final response = await SrankBazaar.hrmsUserDetailsUpdate(
-                                                        jobSeekerProfile: profile,
-                                                      );
-
-                                                      if (response != null && response.statusCode == 200) {
-                                                        final body = await response.stream.bytesToString();
-                                                        final data = jsonDecode(body);
-
-                                                        if (data['status'] == true) {
-                                                          showUpdateSnackBar(context, "🎊 Information Updated 🎊");
-                                                          jobSeeker.fetchSeekerUserData();
-                                                          Navigator.pop(context);
-                                                        }
-                                                      } else {
-                                                        ScaffoldMessenger.of(context).showSnackBar(
-                                                          const SnackBar(content: Text('❌ Failed to update profile')),
-                                                        );
-                                                      }
-                                                    }
-                                                )),
+                                          inputFormatters: [
+                                            UserNumberFormatter(),
                                           ],
-                                        )
+                                          keyboardType: TextInputType.number,
+                                          hintText: 'YYYY-MM-DD',
+                                          controller: profileProvider.dobController,
+                                          errorText: profileProvider.errorMessDOB,
+                                        ),
+
+
+                                        const SizedBox(height: 16),
+
+                                        // Submit
+                                        Center(
+                                          child: SizedBox(
+                                            height: 40,
+                                            width: 100,
+                                            child: ModernButton(
+                                              text: 'Update',
+                                              onPressed: () async {
+                                                final emailValid = profileProvider.validateEmailField();
+                                                final genderValid = profileProvider.validateGenderField();
+                                                final dobValid = profileProvider.validateDOBField();
+
+                                                if (!emailValid || !genderValid || !dobValid) {
+                                                  return; // ❌ Stop submit
+                                                }
+
+                                                final profile = JobSeekerProfile(
+                                                  srankId: UserRepository.getSUID().toString(),
+                                                  email: profileProvider.userEmailController.text.trim(),
+                                                  gender: profileProvider.selectedGender,
+                                                  dob: profileProvider.dobController.text,
+                                                );
+
+                                                final response =
+                                                await SrankBazaar.hrmsUserDetailsUpdate(
+                                                  jobSeekerProfile: profile,
+                                                );
+
+                                                if (response != null &&
+                                                    response.statusCode == 200) {
+                                                  showUpdateSnackBar(
+                                                      context, "🎊 Information Updated 🎊");
+                                                  jobSeeker.fetchSeekerUserData();
+                                                  Navigator.pop(context);
+                                                } else {
+                                                  ScaffoldMessenger.of(context).showSnackBar(
+                                                    const SnackBar(
+                                                      content:
+                                                      Text('❌ Failed to update profile'),
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                            ),
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),

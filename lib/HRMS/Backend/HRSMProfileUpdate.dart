@@ -26,6 +26,84 @@ class JobSeekerProfileProvider with ChangeNotifier {
     return true;
   }
 
+  String? _selectedGender;
+  String? _errorMessGender;
+  bool _validateGender = false;
+
+  String? get selectedGender => _selectedGender;
+  String? get errorMessGender => _errorMessGender;
+  bool get validateGender => _validateGender;
+
+  // Initial set (API)
+  void setInitialGender(String gender) {
+    _selectedGender = gender;
+    notifyListeners();
+  }
+
+  // User interaction
+  void toggleGender(String gender) {
+    _selectedGender = gender;
+    _errorMessGender = null;
+    _validateGender = false;
+    notifyListeners();
+  }
+
+
+  bool validateGenderField() {
+    if (dobController.text == null) {
+      _errorMessGender = 'Please select your gender';
+      _validateGender = true;
+      notifyListeners();
+      return false;
+    }
+    return true;
+  }
+
+  String? _errorMessDOB;
+  bool _validateDOB = false;
+
+  String? get errorMessDOB => _errorMessDOB;
+  bool get validateDOB => _validateDOB;
+
+  bool validateDOBField() {
+    if (dobController.text.trim().isEmpty) {
+      _errorMessDOB = 'Please enter date of birth';
+      notifyListeners();
+      return false;
+    }
+
+    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$')
+        .hasMatch(dobController.text)) {
+      _errorMessDOB = 'DOB must be in YYYY-MM-DD format';
+      notifyListeners();
+      return false;
+    }
+
+    _errorMessDOB = null;
+    notifyListeners();
+    return true;
+  }
+
+
+  void setInitialData({
+    String? email,
+    String? gender,
+    String? dob,
+  }) {
+    if (email != null) {
+      userEmailController.text = email;
+    }
+    if (dob != null) {
+      dobController.text = dob;
+    }
+    if (gender != null && _selectedGender == null) {
+      _selectedGender = gender;
+    }
+    notifyListeners();
+  }
+
+
+
   String? _jobAbout;
 
   /// Getter for jobAbout
@@ -139,7 +217,6 @@ class JobSeekerProfileProvider with ChangeNotifier {
   final nameController = TextEditingController();
   final mobileController = TextEditingController();
   final userEmailController = TextEditingController();
-  final genderController = TextEditingController();
   final dobController = TextEditingController();
   final languageController = TextEditingController();
   final otherLanguageController = TextEditingController();
@@ -198,22 +275,10 @@ class JobSeekerProfileProvider with ChangeNotifier {
       }
     }
 
-    void checkMobile(
-        TextEditingController controller, String key, String message) {
-      final text = controller.text.trim();
-      if (text.isEmpty || text.length != 10) {
-        fieldErrors[key] = message;
-        isValid = false;
-      } else {
-        fieldErrors.remove(key);
-      }
-    }
-
     if (checked) {
       check(nameController, 'businessName', 'Business name is required');
       checkEmail(userEmailController, 'email', 'Enter a valid email');
-      checkMobile(genderController, 'phone', 'Enter valid 10-digit number');
-      check(dobController, 'whatapp', 'WhatsApp number is required');
+      check(dobController, 'dob', 'Date Of Birth is required');
       check(languageController, 'pincode', 'Pincode is required');
       check(otherLanguageController, 'state', 'State is required');
       check(aboutController, 'city', 'City is required');
@@ -234,7 +299,6 @@ class JobSeekerProfileProvider with ChangeNotifier {
   void _setupListeners() {
     _addClearListener(nameController, 'businessName');
     _addClearListener(userEmailController, 'email');
-    _addClearListener(genderController, 'phone');
     _addClearListener(languageController, 'pincode');
     _addClearListener(otherLanguageController, 'state');
     _addClearListener(aboutController, 'city');
