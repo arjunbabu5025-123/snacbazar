@@ -8,6 +8,8 @@ import 'SelectedCategory.dart';
 import 'UpdateFlowChartProvider.dart'; // Provider for selected categories
 
 class SelectedSubCategory extends StatelessWidget {
+  const SelectedSubCategory({super.key});
+
   @override
   Widget build(BuildContext context) {
     final selectedCategories =
@@ -68,7 +70,7 @@ class SelectedSubCategory extends StatelessWidget {
                               labelStyle:
                                   const TextStyle(fontWeight: FontWeight.bold),
                             );
-                          }).toList(),
+                          }),
                           ActionChip(
                             backgroundColor: Colors.green.shade200,
                             avatar: const Icon(Icons.add,
@@ -185,8 +187,9 @@ class SelectedSubCategory extends StatelessWidget {
                               List<Category> subCategories = subCategoryProvider
                                   .subCategoryFilterFun(selectedCategoryId);
 
-                              if (subCategories.isEmpty)
+                              if (subCategories.isEmpty) {
                                 return const SizedBox();
+                              }
 
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,7 +256,7 @@ class SelectedSubCategory extends StatelessWidget {
                                   const SizedBox(height: 20),
                                 ],
                               );
-                            }).toList(),
+                            }),
                           ],
                         );
                       },

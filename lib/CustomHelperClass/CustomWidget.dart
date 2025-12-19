@@ -4,7 +4,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
-import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import 'package:youtube_details/youtube_details.dart';
 import 'package:youtube_details/src/Model/channel_details_model.dart';
 import '../Comptech.dart';
@@ -12,7 +11,7 @@ import '../Constant/AppFonts.dart';
 import '../CustomWidget/BottomSheets.dart';
 import '../HRMS/Layout/CustomLayout.dart';
 
-goToSite(BuildContext context) {
+GestureDetector goToSite(BuildContext context) {
   return GestureDetector(
     onTap: () => UrlHelper.openUrl(
         context, 'https://www.srankbazaar.com'), // Open the link on tap

@@ -92,7 +92,7 @@ class CoinsBalanceCard extends StatelessWidget {
                     ],
                   ),
                   child: Text(
-                    "$coins",
+                    coins,
                     style: const TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,

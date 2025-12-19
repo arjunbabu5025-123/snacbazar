@@ -1,5 +1,3 @@
-import 'package:flutter/material.dart';
-import 'package:srankbazaar/SrankBazaar.dart';
 
 import '../Comptech.dart';
 import '../CustomHelperClass/DecorationFuntion.dart';
@@ -11,7 +9,7 @@ import '../UserRepository.dart';
 import 'AccountSetting/BackEnd/AccountProvider.dart';
 
 class UserOffer extends StatefulWidget {
-  const UserOffer({Key? key}) : super(key: key);
+  const UserOffer({super.key});
   @override
   _UserOfferState createState() => _UserOfferState();
 }

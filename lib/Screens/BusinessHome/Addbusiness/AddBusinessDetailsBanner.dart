@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
@@ -15,6 +14,8 @@ import '../../../StateManagement/UpdateFlowChartProvider.dart';
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 
 class AddBusinessDetails extends StatelessWidget {
+  const AddBusinessDetails({super.key});
+
   @override
   Widget build(BuildContext context) {
     final businessList = Provider.of<UserProvider>(context).businessList;
@@ -368,7 +369,7 @@ class AddBusinessDetails extends StatelessWidget {
   //   );
   // }
 
-  _AddList(BuildContext context) {
+  Row _AddList(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -410,7 +411,7 @@ class AddBusinessDetails extends StatelessWidget {
     );
   }
 
-  _readMe(BuildContext context) {
+  AnimatedCrossFade _readMe(BuildContext context) {
     return AnimatedCrossFade(
       firstChild: Container(),
       secondChild: Padding(

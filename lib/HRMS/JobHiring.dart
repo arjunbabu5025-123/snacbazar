@@ -91,7 +91,7 @@ class _JobhiringState extends State<Jobhiring> {
                         },
                         child: JobCardWidget(
                           jobId: '${job.jobId}',
-                          jobTitle: '${job.jobTitle}',
+                          jobTitle: job.jobTitle,
                           companyName: job.companyName,
                           salary:
                               '${job.monthlySalaryFrom} - ${job.monthlySalaryTo}',
@@ -104,8 +104,8 @@ class _JobhiringState extends State<Jobhiring> {
                         ),
                       ),
                     );
-                  }).toList(),
-                  if (profileProvider.length == 0)
+                  }),
+                  if (profileProvider.isEmpty)
                     SizedBox(
                         height: 330,
                         child: Lottie.asset(

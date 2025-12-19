@@ -19,10 +19,10 @@ class OtpVerify extends StatefulWidget {
   final Map<String, dynamic> data;
   final String callFuncton;
   const OtpVerify({
-    Key? key,
+    super.key,
     required this.callFuncton,
     required this.data,
-  }) : super(key: key);
+  });
 
   @override
   State<OtpVerify> createState() => _OtpVerifyState();
@@ -247,7 +247,7 @@ class _OtpVerifyState extends State<OtpVerify> {
     );
   }
 
-  _verifyLogin(BuildContext context, String pin) {
+  void _verifyLogin(BuildContext context, String pin) {
     SrankBazaar.verifyOTP(widget.data['number'], pin).then((response) async {
       if (response == null) {
         progress.hide();
@@ -258,9 +258,9 @@ class _OtpVerifyState extends State<OtpVerify> {
       if (response.statusCode == 200) {
         var data = jsonDecode(response.body);
         if (data['status'] == true) {
-          String _token = data['data']['srank_id'].toString();
-          await UserRepository.setSUID(_token);
-          debugPrint("Token: $_token");
+          String token = data['data']['srank_id'].toString();
+          await UserRepository.setSUID(token);
+          debugPrint("Token: $token");
           progress.hide();
           Get.offAllNamed('/home');
           if (context.mounted) {
@@ -302,7 +302,7 @@ class _OtpVerifyState extends State<OtpVerify> {
                   widget.data['name'],
                   widget.data['email'],
                   widget.data['number'],
-                  '${'${home!.name}, ${home.subLocality}, ${home.locality}, ${home.administrativeArea}, ${home.country}, ${home.postalCode}'}',
+                  '${home!.name}, ${home.subLocality}, ${home.locality}, ${home.administrativeArea}, ${home.country}, ${home.postalCode}',
                   widget.data['refer'])
               .then((response) async {
             if (response?.statusCode == 200) {

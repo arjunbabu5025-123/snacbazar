@@ -52,7 +52,7 @@ class HrmsAllJobsPage extends StatelessWidget {
                     : 'Not disclosed',
                 location: '${data.district} | ${data.state}',
                 experience:
-                    '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+                    data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',
                 vacancy: '${data.noOfOpening} vacancy',
                 jobId: data.jobId.toString(),
               ),

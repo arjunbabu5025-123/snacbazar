@@ -178,7 +178,7 @@ class Hrmstextfields extends StatefulWidget {
   final List<String>? autofillHints; // ✅ Added Autofill support
   final bool autofocus;
   const Hrmstextfields({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hintText,
     this.prefixIcon,
@@ -191,7 +191,7 @@ class Hrmstextfields extends StatefulWidget {
     this.enabled = true,
     this.autofillHints,
     this.autofocus = false,
-  }) : super(key: key);
+  });
 
   @override
   State<Hrmstextfields> createState() => _FromTextFieldState();

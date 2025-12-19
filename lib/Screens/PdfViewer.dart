@@ -10,7 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'dart:io';
 
 class PdfViewerScreen extends StatelessWidget {
-  const PdfViewerScreen({Key? key}) : super(key: key);
+  const PdfViewerScreen({super.key});
 
   Future<String?> _downloadPdf(String url, {bool toDownloads = false}) async {
     try {

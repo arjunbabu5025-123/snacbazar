@@ -1,12 +1,9 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:srankbazaar/Comptech.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:latlong2/latlong.dart' as fm; // 👈 flutter_map LatLng alias
 import 'package:apple_maps_flutter/apple_maps_flutter.dart' as am;
 
@@ -16,11 +13,11 @@ class SelectLocationMap extends StatefulWidget {
   final Function(dynamic)? onLocationSelected;
 
   const SelectLocationMap({
-    Key? key,
+    super.key,
     this.initialLat,
     this.initialLng,
     this.onLocationSelected,
-  }) : super(key: key);
+  });
 
   @override
   _SelectLocationMapState createState() => _SelectLocationMapState();

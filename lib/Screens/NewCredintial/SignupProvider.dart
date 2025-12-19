@@ -2,14 +2,11 @@
 import 'dart:convert';
 
 import 'package:facebook_app_events/facebook_app_events.dart';
-import 'package:flutter/material.dart';
 
 import '../../Comptech.dart';
 import '../../RenderWidget/CustomRender.dart';
-import '../../SrankBazaar.dart';
 import 'Otp.dart';
 import 'dart:async';
-import 'package:get/get.dart';
 
 class Signupprovider with ChangeNotifier {
   final TextEditingController nameController = TextEditingController();

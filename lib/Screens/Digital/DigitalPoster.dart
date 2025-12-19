@@ -1,11 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:provider/provider.dart';
 import 'package:srankbazaar/Comptech.dart';
-import 'package:srankbazaar/Constant/ConstantColor.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
-import 'package:srankbazaar/CustomWidget/SrankText.dart';
-import 'package:srankbazaar/SrankBazaar.dart';
 import '../../RenderWidget/CustomRender.dart';
 import '../AccountSetting/BackEnd/AccountProvider.dart';
 

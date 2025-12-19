@@ -29,7 +29,6 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'StateManagement/AdressProvider.dart';
 import 'StateManagement/UpdateFlowChartProvider.dart';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
@@ -750,7 +749,7 @@ class SrankBazaar {
     try {
       Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
-        Uri.parse('http://www.postalpincode.in/api/pincode/${pinCode}'),
+        Uri.parse('http://www.postalpincode.in/api/pincode/$pinCode'),
         headers: header,
       );
 
@@ -2163,11 +2162,11 @@ class SrankBazaar {
   }
 
   static Future<http.Response?> chatMessageApi(
-      String sender_id, String reciver_id, String business_id) async {
+      String senderId, String reciverId, String businessId) async {
     Map<String, dynamic> data = {
-      "sender_id": sender_id,
-      "receiver_id": reciver_id,
-      "business_id": business_id
+      "sender_id": senderId,
+      "receiver_id": reciverId,
+      "business_id": businessId
     };
     try {
       final response = await http.post(
@@ -2237,7 +2236,7 @@ class SrankBazaar {
   static Future<String?> SrankAi(String question) async {
     try {
       final response = await http.get(
-        Uri.parse('http://192.168.113.83:5000/ask?prompt=${question}'),
+        Uri.parse('http://192.168.113.83:5000/ask?prompt=$question'),
         headers: {'Content-Type': 'application/json'},
       );
       if (response.statusCode == 200) {

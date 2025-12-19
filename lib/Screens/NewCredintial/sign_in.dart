@@ -1,16 +1,13 @@
 import 'dart:io';
 
 import 'package:animate_do/animate_do.dart';
-import 'package:flutter/material.dart';
 import 'package:srankbazaar/Comptech.dart';
-import '../../Constant/ConstantColor.dart';
-import '../../CustomWidget/TextFieldaddBusiness.dart';
 import '../../RenderWidget/TermsCondition.dart';
 import 'Component.dart';
 import 'SignupProvider.dart';
 
 class SignIn extends StatelessWidget {
-  SignIn({Key? key}) : super(key: key);
+  const SignIn({super.key});
 
   @override
   Widget build(BuildContext context) {

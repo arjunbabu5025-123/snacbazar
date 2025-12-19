@@ -836,7 +836,7 @@ class _HomeState extends State<Home> {
     );
   }
 
-  _category(BuildContext context) {
+  SingleChildRenderObjectWidget _category(BuildContext context) {
     final category = Provider.of<UserProvider>(context).category;
     if (category.isEmpty) {
       return const Center(child: CategorySkleton());
@@ -905,7 +905,7 @@ class _HomeState extends State<Home> {
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.only(top: 6),
                 itemBuilder: (context, index) {
-                  return Container(
+                  return SizedBox(
                     width: itemWidth,
                     child: InkWell(
                       onTap: () {
@@ -923,7 +923,7 @@ class _HomeState extends State<Home> {
                           Get.toNamed(Routes.subViewAll, arguments: {
                             'category': list,
                             'data': category[index],
-                            'message': '${category[index].categoryName}',
+                            'message': category[index].categoryName,
                           });
                         } else {
                           Get.toNamed(Routes.servicesPage, arguments: {
@@ -943,7 +943,7 @@ class _HomeState extends State<Home> {
     );
   }
 
-  _homeServices(BuildContext context) {
+  SingleChildRenderObjectWidget _homeServices(BuildContext context) {
     final professionalSkills =
         Provider.of<UserProvider>(context).professionalSkills;
     if (professionalSkills.isEmpty) {
@@ -1015,7 +1015,7 @@ class _HomeState extends State<Home> {
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.only(top: 6),
                 itemBuilder: (context, index) {
-                  return Container(
+                  return SizedBox(
                     width: itemWidth,
                     child: InkWell(
                       onTap: () {
@@ -1035,7 +1035,7 @@ class _HomeState extends State<Home> {
                             'category': list,
                             'data': professionalSkills[index],
                             'message':
-                                '${professionalSkills[index].categoryName}',
+                                professionalSkills[index].categoryName,
                           });
                         } else {
                           Get.toNamed(Routes.servicesPage, arguments: {
@@ -1254,7 +1254,7 @@ class _HomeState extends State<Home> {
                 physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.only(top: 6),
                 itemBuilder: (context, index) {
-                  return Container(
+                  return SizedBox(
                     width: itemWidth,
                     child: InkWell(
                       onTap: () {
@@ -1272,7 +1272,7 @@ class _HomeState extends State<Home> {
                           Get.toNamed('/subViewAll', arguments: {
                             'category': list,
                             'data': categories[index],
-                            'message': '${categories[index].categoryName}',
+                            'message': categories[index].categoryName,
                           });
                         } else {
                           Get.toNamed('/servicesPage', arguments: {

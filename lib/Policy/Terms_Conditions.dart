@@ -7,7 +7,7 @@ class Terms_Conditions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Future<void> _launchURL(String url) async {
+    Future<void> launchURL(String url) async {
       try {
         await launchUrlString(url);
       } catch (e) {
@@ -53,7 +53,7 @@ class Terms_Conditions extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () => _launchURL('https://srankbazaar.com'),
+                onTap: () => launchURL('https://srankbazaar.com'),
                 child: const Text(
                   'https://srankbazaar.com',
                   style: TextStyle(
@@ -71,7 +71,7 @@ class Terms_Conditions extends StatelessWidget {
               ),
               InkWell(
                 // Play Store link
-                onTap: () => _launchURL(
+                onTap: () => launchURL(
                     'https://play.google.com/store/apps/details?id=com.SrankBazaar.BusinessListing'),
                 child: const Text(
                   'https://play.google.com/store/apps/details?id=com.SrankBazaar.BusinessListing',
@@ -1080,7 +1080,7 @@ class Terms_Conditions extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () => _launchURL('mailto:support@srankbazaar.com'),
+                onTap: () => launchURL('mailto:support@srankbazaar.com'),
                 child: const Text(
                   '➢ Email: support@srankbazaar.com',
                   style: TextStyle(
@@ -1091,7 +1091,7 @@ class Terms_Conditions extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () => _launchURL('mailto:srankbazaarindia@gmail.com'),
+                onTap: () => launchURL('mailto:srankbazaarindia@gmail.com'),
                 child: const Text(
                   '➢ Email: srankbazaarindia@gmail.com',
                   style: TextStyle(
@@ -1109,7 +1109,7 @@ class Terms_Conditions extends StatelessWidget {
                 ),
               ),
               InkWell(
-                onTap: () => _launchURL('https://srankbazaar.com/support'),
+                onTap: () => launchURL('https://srankbazaar.com/support'),
                 child: const Text(
                   '➢ Customer Support: https://srankbazaar.com/support',
                   style: TextStyle(

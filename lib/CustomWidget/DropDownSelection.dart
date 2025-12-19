@@ -9,12 +9,12 @@ class CustomDropdown extends StatelessWidget {
   final String placeholder;
 
   const CustomDropdown({
-    Key? key,
+    super.key,
     required this.value,
     required this.options,
     required this.onChanged,
     this.placeholder = "Select Option",
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -76,7 +76,7 @@ class CustomDropdown extends StatelessWidget {
     } else {
       // ✅ Android Material Dropdown
       return DropdownButtonFormField<String>(
-        value: value,
+        initialValue: value,
         decoration: InputDecoration(
           filled: true,
           fillColor: Colors.blue[50],

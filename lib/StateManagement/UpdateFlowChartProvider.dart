@@ -60,7 +60,7 @@ class UpdateFlowProvider with ChangeNotifier {
   Future<void> setBusinessId(String id) async {
     _businessId = id;
     await UserRepository.setBusinessIdAdd(id);
-    _businessId = await UserRepository.getBusinessIdAdd();
+    _businessId = UserRepository.getBusinessIdAdd();
     notifyListeners();
   }
 
@@ -536,8 +536,9 @@ class UpdateFlowProvider with ChangeNotifier {
   }
 
   TimeOfDay? _parseTime(String? time) {
-    if (time == null || time.isEmpty)
+    if (time == null || time.isEmpty) {
       return null; // Return null if time is empty or null
+    }
     try {
       final parts = time.split(":");
       final hour = int.tryParse(parts[0]) ?? 0;

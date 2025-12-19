@@ -173,7 +173,7 @@ class JobProfileProvider with ChangeNotifier {
   bool _validateContactPersonError = false;
 
   String? companyAddressError;
-  bool _validatecompanyAddressError = false;
+  final bool _validatecompanyAddressError = false;
 
   bool _validateJobCategory = false;
   bool get validateJobCategory => _validateJobCategory;

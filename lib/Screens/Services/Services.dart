@@ -76,7 +76,7 @@ class Services extends StatelessWidget {
                         }
                       },
                     );
-                  }).toList(),
+                  }),
                 ],
               ),
             ))

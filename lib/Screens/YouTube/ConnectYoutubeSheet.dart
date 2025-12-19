@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:youtube_details/src/Model/channel_details_model.dart';
 import 'package:youtube_details/youtube_details.dart';
 import '../../CustomHelperClass/CustomWidget.dart';
 import '../../CustomWidget/ProgressBarCustom.dart';

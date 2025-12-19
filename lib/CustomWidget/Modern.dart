@@ -10,13 +10,13 @@ class ModernButton extends StatelessWidget {
   final bool isLoading;
 
   const ModernButton({
-    Key? key,
+    super.key,
     required this.text,
     required this.onPressed,
     this.icon,
     this.color,
     this.isLoading = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

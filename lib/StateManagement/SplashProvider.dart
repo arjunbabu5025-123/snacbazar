@@ -8,7 +8,7 @@ class SplashScreenState with ChangeNotifier {
     return UserRepository.getSUID() != null;
   }
 
-  _details() async {
+  Future<void> _details() async {
     await [
       Permission.location,
       Permission.notification,

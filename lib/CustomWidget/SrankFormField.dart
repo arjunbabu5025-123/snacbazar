@@ -13,13 +13,13 @@ class SrankFormFiledEmail extends StatelessWidget {
   final FocusNode? focusNode; // Focus node for managing focus state
 
   const SrankFormFiledEmail({
-    Key? key,
+    super.key,
     this.labelText, // Default label text
     this.icon = const Icon(Icons.email, size: 24.0), // Default icon with size
     required this.textEditingController, // Required text editing controller
     this.keyboardType = TextInputType.text, // Default keyboard type
     this.focusNode, // Optional focus node
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -63,14 +63,14 @@ class SrankFormTextFiled extends StatelessWidget {
   final bool valid; // Focus node for managing focus state
 
   const SrankFormTextFiled({
-    Key? key,
+    super.key,
     this.labelText, // Default label text
     this.icon = const Icon(Icons.email, size: 24.0), // Default icon with size
     required this.textEditingController, // Required text editing controller
     this.keyboardType = TextInputType.text, // Default keyboard type
     this.focusNode, // Optional focus node
     this.valid = false, // Optional focus node
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

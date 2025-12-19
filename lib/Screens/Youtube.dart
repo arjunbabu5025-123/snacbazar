@@ -67,7 +67,7 @@ import 'package:http/http.dart' as http;
 import 'package:srankbazaar/UserRepository.dart';
 
 class UserMessage extends StatefulWidget {
-  const UserMessage({Key? key}) : super(key: key);
+  const UserMessage({super.key});
 
   @override
   State<UserMessage> createState() => _UserMessageState();

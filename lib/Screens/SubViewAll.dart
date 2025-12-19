@@ -6,6 +6,8 @@ import '../Model/Dynamic/Category.dart';
 import 'AccountSetting/BackEnd/AccountProvider.dart';
 
 class SubViewAll extends StatelessWidget {
+  const SubViewAll({super.key});
+
   @override
   Widget build(BuildContext context) {
     final Map arguments = Get.arguments ?? {};

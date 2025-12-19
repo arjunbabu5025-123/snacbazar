@@ -5,6 +5,8 @@ import '../../../Model/Dynamic/Category.dart';
 import '../../../StateManagement/BusinessSubCategory.dart'; // Assuming Category is a model class
 
 class BusinessCategory extends StatelessWidget {
+  const BusinessCategory({super.key});
+
   @override
   Widget build(BuildContext context) {
     final Map arguments = Get.arguments ??
@@ -65,7 +67,7 @@ class BusinessCategory extends StatelessWidget {
                   Get.toNamed('/viewAll', arguments: {
                     'category': list, // Passing filtered subcategory list
                     'message':
-                        '${currentCategory.categoryName}', // Passing category name
+                        currentCategory.categoryName, // Passing category name
                   });
                 },
               ),

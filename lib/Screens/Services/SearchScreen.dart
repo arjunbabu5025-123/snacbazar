@@ -1,11 +1,7 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:provider/provider.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import 'package:srankbazaar/CustomWidget/CustomDivider.dart';
 import '../../RenderWidget/CustomRender.dart';
-import '../../SrankBazaar.dart';
 import '../../StateManagement/BusinessSubCategory.dart';
 import '../../StateManagement/CustomProvider.dart';
 import '../../StateManagement/CustomScrollProvider.dart';
@@ -16,6 +12,8 @@ import 'package:search_app_bar_page/search_app_bar_page.dart';
 import '../AccountSetting/BackEnd/AccountProvider.dart';
 
 class SearchScreen extends StatefulWidget {
+  const SearchScreen({super.key});
+
   @override
   State<SearchScreen> createState() => _SearchScreenState();
 }

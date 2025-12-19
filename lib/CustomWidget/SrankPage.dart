@@ -20,7 +20,7 @@ class AdaptivePage extends StatelessWidget {
     this.padding,
     this.previousPageTitle = 'Back',
     this.bottomNavigationBar = const PreferredSize(
-      preferredSize: const Size.fromHeight(0),
+      preferredSize: Size.fromHeight(0),
       child: SizedBox(),
     ),
   });

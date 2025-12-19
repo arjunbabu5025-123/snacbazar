@@ -46,12 +46,12 @@ class _SrankToggleState extends State<SrankToggle> {
         Platform.isIOS
             ? CupertinoSwitch(
                 value: isSwitched,
-                activeColor: widget.backColor,
+                activeTrackColor: widget.backColor,
                 onChanged: _handleToggle,
               )
             : Switch(
                 value: isSwitched,
-                activeColor: widget.backColor,
+                activeThumbColor: widget.backColor,
                 onChanged: _handleToggle,
               ),
       ],

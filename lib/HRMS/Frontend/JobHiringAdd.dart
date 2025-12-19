@@ -917,12 +917,10 @@ class _JobhiringaddState extends State<Jobhiringadd> {
 
                       if (success) {
                         progress.hide();
-
                         showUpdateSnackBar(
                           context,
                           "🎊 ${responseData['message']} 🎊",
                         );
-
                         await context.read<JobProfileProvider>().fetchJobHire();
                         Navigator.of(context).pop();
                       } else {

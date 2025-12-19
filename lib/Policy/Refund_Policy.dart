@@ -6,7 +6,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Future<void> _launchURL(String url) async {
+    Future<void> launchURL(String url) async {
       try {
         await launchUrlString(url);
       } catch (e) {
@@ -485,7 +485,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
                 children: [
                   InkWell(
                     //Clickable email 1
-                    onTap: () => _launchURL('mailto:support@srankbazaar.com'),
+                    onTap: () => launchURL('mailto:support@srankbazaar.com'),
                     child: const Text(
                       '➢ Email: support@srankbazaar.com',
                       style: TextStyle(
@@ -498,7 +498,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
                   InkWell(
                     // Clickable email 2
                     onTap: () =>
-                        _launchURL('mailto:srankbazaarindia@gmail.com'),
+                        launchURL('mailto:srankbazaarindia@gmail.com'),
                     child: const Text(
                       '➢ Email: srankbazaarindia@gmail.com',
                       style: TextStyle(
@@ -517,7 +517,7 @@ class CancellationRefundPolicyPage extends StatelessWidget {
                   const SizedBox(height: 5),
                   InkWell(
                     // Clickable support URL
-                    onTap: () => _launchURL('https://srankbazaar.com/support'),
+                    onTap: () => launchURL('https://srankbazaar.com/support'),
                     child: const Text(
                       '➢ Customer Support: https://srankbazaar.com/support',
                       style: TextStyle(

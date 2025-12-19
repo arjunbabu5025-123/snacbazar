@@ -18,9 +18,9 @@ class ActionButtonsGrid extends StatelessWidget {
   final void Function(String path) onPresses;
 
   ActionButtonsGrid({
-    Key? key,
+    super.key,
     required this.onPresses,
-  }) : super(key: key);
+  });
 
   final List<_ActionButtonItem> actionItems = [
     _ActionButtonItem(icon: Icons.call, label: 'callNow'.tr, path: '/callnow'),

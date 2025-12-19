@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -7,7 +6,7 @@ import '../CustomWidget/ProgressBarCustom.dart';
 import '../StateManagement/WebViewProvider.dart';
 
 class Webviewshow extends StatefulWidget {
-  const Webviewshow({Key? key}) : super(key: key);
+  const Webviewshow({super.key});
 
   @override
   State<Webviewshow> createState() => _WebviewshowState();

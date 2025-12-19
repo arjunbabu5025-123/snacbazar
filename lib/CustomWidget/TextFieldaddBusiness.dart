@@ -21,7 +21,7 @@ class FromTextField extends StatefulWidget {
   final bool autofocus;
 
   const FromTextField({
-    Key? key,
+    super.key,
     required this.controller,
     required this.hintText,
     this.prefixIcon,
@@ -36,7 +36,7 @@ class FromTextField extends StatefulWidget {
     this.autofillHints,
     this.autofocus = false,
     this.onSuffixTap,
-  }) : super(key: key);
+  });
 
   @override
   State<FromTextField> createState() => _FromTextFieldState();

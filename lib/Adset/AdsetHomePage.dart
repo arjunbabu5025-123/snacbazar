@@ -229,7 +229,7 @@ class Adsethomepage extends StatelessWidget {
     );
   }
 
-  _AddList(BuildContext context) {
+  SafeArea _AddList(BuildContext context) {
     return SafeArea(
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -639,7 +639,7 @@ class Adsethomepage extends StatelessWidget {
           ),
         ),
         Text(
-          "₹ ${price}",
+          "₹ $price",
           style: const TextStyle(fontSize: 15, color: Colors.black),
         ),
       ],

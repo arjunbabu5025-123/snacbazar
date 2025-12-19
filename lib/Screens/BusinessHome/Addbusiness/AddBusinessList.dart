@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:quickalert/models/quickalert_type.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
@@ -391,7 +390,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
     ];
 
     // helper to format in HH:mm
-    String _to24h(TimeOfDay t) =>
+    String to24h(TimeOfDay t) =>
         '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
     final flags = <String>[];
@@ -408,8 +407,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
         openStrs.add('');
         closeStrs.add('');
       } else {
-        openStrs.add(ot != null ? _to24h(ot) : '');
-        closeStrs.add(ct != null ? _to24h(ct) : '');
+        openStrs.add(ot != null ? to24h(ot) : '');
+        closeStrs.add(ct != null ? to24h(ct) : '');
       }
     }
 
@@ -776,7 +775,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
+                SizedBox(
                   width: MediaQuery.of(context).size.width / 1.8,
                   child: Column(
                     children: [
@@ -811,7 +810,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 SizedBox(
                   width: 8,
                 ),
-                Container(
+                SizedBox(
                   width: MediaQuery.of(context).size.width / 2 - 65,
                   height: 45,
                   child: useMyLocationButton(onPressed: () {
@@ -864,7 +863,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 SizedBox(
                   width: 8,
                 ),
-                Container(
+                SizedBox(
                   width: MediaQuery.of(context).size.width / 2 - 25,
                   child: Column(
                     children: [
@@ -1075,7 +1074,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
       "Sunday"
     ];
 
-    String _formatTime(TimeOfDay? time) {
+    String formatTime(TimeOfDay? time) {
       if (time == null) return '--:--';
       return time.format(context); // Format time as `HH:mm`
     }
@@ -1189,7 +1188,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     Border.all(color: Colors.green.shade400),
                               ),
                               child: Text(
-                                "Open: ${_formatTime(openingTime)}",
+                                "Open: ${formatTime(openingTime)}",
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
@@ -1215,7 +1214,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     Border.all(color: Colors.green.shade400),
                               ),
                               child: Text(
-                                "Close: ${_formatTime(closingTime)}",
+                                "Close: ${formatTime(closingTime)}",
                                 style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w600,
@@ -1591,7 +1590,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           borderRadius: BorderRadius.circular(8),
                           child: (product.productImage ?? '').startsWith('http')
                               ? Image.network(
-                                  product.productImage!,
+                                  product.productImage,
                                   width: 45,
                                   height: 45,
                                   fit: BoxFit.cover,
@@ -2242,7 +2241,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   : null,
               onTap: () => provider.toggleMode(mode),
             );
-          }).toList(),
+          }),
           const CustomDivider(),
         ],
       );

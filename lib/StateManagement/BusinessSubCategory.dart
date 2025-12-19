@@ -25,7 +25,7 @@ class SubCategory with ChangeNotifier {
     }
   }
 
-  List<Category> _subCategoryFilter = [];
+  final List<Category> _subCategoryFilter = [];
   List<Category> get subCategoryFilter => _subCategoryFilter;
 
   List<Category> subCategoryFilterFun(String id) {

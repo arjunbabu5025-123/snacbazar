@@ -1,21 +1,15 @@
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:get/get.dart';
 import 'package:srankbazaar/Comptech.dart';
-import 'package:srankbazaar/extensionCode.dart';
 import '../../../CustomWidget/BottomSheets.dart';
 import '../../../CustomWidget/CustomDivider.dart';
-import '../../../CustomWidget/TextFieldaddBusiness.dart';
 import '../../../Model/Dynamic/User.dart';
 import '../../../Model/Dynamic/UserProfile.dart';
 import '../../../RenderWidget/BadgeCount.dart';
 import '../../../RenderWidget/CustomRender.dart';
-import '../../UpdateProfile.dart';
 import '../BackEnd/AccountProvider.dart';
 
 class ProfileAccount extends StatefulWidget {
   final User user;
-  const ProfileAccount({Key? key, required this.user}) : super(key: key);
+  const ProfileAccount({super.key, required this.user});
 
   @override
   State<ProfileAccount> createState() => _ProfileAccountState();

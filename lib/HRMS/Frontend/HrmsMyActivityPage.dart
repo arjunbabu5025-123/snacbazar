@@ -86,7 +86,7 @@ class ShortListJob extends StatelessWidget {
                 : 'Not disclosed',
             location: '${data.district} | ${data.state}',
             experience:
-                '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+                data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',
             vacancy: data.status,
             jobId: data.jobId.toString(),
           ),
@@ -128,7 +128,7 @@ class AppliedJobsTab extends StatelessWidget {
                 : 'Not disclosed',
             location: '${data.district} | ${data.state}',
             experience:
-                '${data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher'}',
+                data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',
             vacancy: data.status,
             jobId: data.jobId.toString(),
           ),

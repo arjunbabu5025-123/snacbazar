@@ -1,9 +1,10 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../AccountSetting/BackEnd/AccountProvider.dart';
 
 class VisitingCardClassicGradient extends StatelessWidget {
+  const VisitingCardClassicGradient({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -131,6 +132,8 @@ class VisitingCardClassicGradient extends StatelessWidget {
 }
 
 class VisitingCardModernGradient extends StatelessWidget {
+  const VisitingCardModernGradient({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -231,6 +234,8 @@ class VisitingCardModernGradient extends StatelessWidget {
 }
 
 class VisitingCardImageOverlay extends StatelessWidget {
+  const VisitingCardImageOverlay({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -363,7 +368,7 @@ class ContactRow extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const ContactRow({required this.icon, required this.text});
+  const ContactRow({super.key, required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -384,6 +389,8 @@ class ContactRow extends StatelessWidget {
 }
 
 class VisitingCardCenteredGradient extends StatelessWidget {
+  const VisitingCardCenteredGradient({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -520,7 +527,7 @@ class ContactRow1 extends StatelessWidget {
   final String text;
   final Color textColor;
 
-  const ContactRow1({
+  const ContactRow1({super.key, 
     required this.icon,
     required this.text,
     this.textColor = Colors.black,
@@ -546,6 +553,8 @@ class ContactRow1 extends StatelessWidget {
 
 // 5. Vertical Split Card (Image Left, Info Right)
 class VisitingCardDiagonalGradient extends StatelessWidget {
+  const VisitingCardDiagonalGradient({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -726,6 +735,8 @@ class VisitingCardDiagonalGradient extends StatelessWidget {
 }
 
 class VisitingCardColorBlocks extends StatelessWidget {
+  const VisitingCardColorBlocks({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -848,6 +859,8 @@ class VisitingCardColorBlocks extends StatelessWidget {
 }
 
 class VisitingCardSunsetBottom extends StatelessWidget {
+  const VisitingCardSunsetBottom({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -962,6 +975,8 @@ class VisitingCardSunsetBottom extends StatelessWidget {
 }
 
 class VisitingCardModernBlue extends StatelessWidget {
+  const VisitingCardModernBlue({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -1081,6 +1096,8 @@ class VisitingCardModernBlue extends StatelessWidget {
 }
 
 class VisitingCardMinimalGradient extends StatelessWidget {
+  const VisitingCardMinimalGradient({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;
@@ -1205,6 +1222,8 @@ class VisitingCardMinimalGradient extends StatelessWidget {
 }
 
 class VisitingCardDiagonalGradient10 extends StatelessWidget {
+  const VisitingCardDiagonalGradient10({super.key});
+
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).user;

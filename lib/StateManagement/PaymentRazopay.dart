@@ -13,7 +13,7 @@ class RazorpayPaymentPage extends StatefulWidget {
   final void Function(ExternalWalletResponse)? onExternalWallet;
 
   const RazorpayPaymentPage({
-    Key? key,
+    super.key,
     required this.amount,
     required this.username,
     required this.email,
@@ -21,7 +21,7 @@ class RazorpayPaymentPage extends StatefulWidget {
     this.onSuccess,
     this.onFailure,
     this.onExternalWallet,
-  }) : super(key: key);
+  });
 
   @override
   State<RazorpayPaymentPage> createState() => _RazorpayPaymentPageState();

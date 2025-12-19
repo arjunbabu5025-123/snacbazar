@@ -15,7 +15,7 @@ import '../../../Model/Dynamic/BusinessProfile.dart';
 import '../../../RenderWidget/CustomRender.dart';
 
 class BusinessCardScreen extends StatelessWidget {
-  BusinessCardScreen({Key? key}) : super(key: key);
+  BusinessCardScreen({super.key});
 
   final ScreenshotController screenshotController = ScreenshotController();
 

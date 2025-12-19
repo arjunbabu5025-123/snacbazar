@@ -1,10 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:provider/provider.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/bittudev.dart';
 import '../CustomHelperClass/DecorationFuntion.dart';
-import '../Screens/AccountSetting/BackEnd/AccountProvider.dart';
 import 'Model/chatModel.dart';
 
 class Chatlistpage extends StatefulWidget {
@@ -29,9 +25,9 @@ class _ChatlistpageState extends State<Chatlistpage> {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<UserProvider>(context);
-    final List<MessageModel>? chatList = provider.chatList;
+    final List<MessageModel> chatList = provider.chatList;
 
-    if (chatList != null && chatList.isNotEmpty) {
+    if (chatList.isNotEmpty) {
       chatList.sort((a, b) {
         final aDate = DateTime.tryParse(a.timestamp ?? "") ?? DateTime(1970);
         final bDate = DateTime.tryParse(b.timestamp ?? "") ?? DateTime(1970);
@@ -62,7 +58,7 @@ class _ChatlistpageState extends State<Chatlistpage> {
 
             // Chat list
             Expanded(
-              child: (chatList == null || chatList.isEmpty)
+              child: (chatList.isEmpty)
                   ? const Center(child: Text('No Chats Found'))
                   : ListView.builder(
                       itemCount: chatList.length,

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class BadgeCount extends StatelessWidget {
   final int count;
-  const BadgeCount({required this.count});
+  const BadgeCount({super.key, required this.count});
 
   @override
   Widget build(BuildContext context) {

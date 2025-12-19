@@ -13,7 +13,7 @@ import 'Frontend/HrmsMyActivityPage.dart';
 import 'Frontend/HrmsProfilePage.dart';
 
 class HumanResourceMainPage extends StatefulWidget {
-  const HumanResourceMainPage({Key? key}) : super(key: key);
+  const HumanResourceMainPage({super.key});
 
   @override
   State<HumanResourceMainPage> createState() => _HumanResourceMainPageState();

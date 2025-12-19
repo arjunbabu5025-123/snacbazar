@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:provider/provider.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'BackEnd/redeem_provider.dart';
 
@@ -89,7 +87,7 @@ class _RedeemHistoryPageState extends State<RedeemHistoryPage> {
                                     fontWeight: FontWeight.bold, fontSize: 16),
                               ),
                               subtitle: Text(
-                                "${history.date}",
+                                history.date,
                               ),
                               trailing: Text(
                                 "-${history.pointsRedeemed} Coins",

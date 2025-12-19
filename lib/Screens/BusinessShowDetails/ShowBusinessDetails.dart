@@ -19,10 +19,6 @@ import '../../CustomWidget/SrankText.dart';
 import '../../RenderWidget/ActionButtonGrid.dart';
 import '../../RenderWidget/RatingBar.dart';
 import '../../SrankBazaar.dart';
-import '../../StateManagement/AdressProvider.dart';
-import '../../StateManagement/CustomProvider.dart';
-import '../../StateManagement/CustomScrollProvider.dart';
-import '../../StateManagement/UpdateFlowChartProvider.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
 class ShowBusinessDetails extends StatefulWidget {
@@ -298,7 +294,7 @@ Widget _button(BuildContext context, BusinessProfile profile) {
   ));
 }
 
-_About(BuildContext context, BusinessProfile profile) {
+Padding _About(BuildContext context, BusinessProfile profile) {
   double size = 14;
   return Padding(
     padding: const EdgeInsets.all(8.0),
@@ -317,7 +313,7 @@ _About(BuildContext context, BusinessProfile profile) {
         ),
         SranKText(
           TxtName:
-              '${capitalizeFirstLetter(str: profile.contactPersonName!)}'.tr,
+              capitalizeFirstLetter(str: profile.contactPersonName!).tr,
           TxtColor: Colors.black,
           Txtsize: 14,
           Txtfontweight: FontWeight.normal,
@@ -462,7 +458,7 @@ _About(BuildContext context, BusinessProfile profile) {
                                         size: 16, color: Colors.green),
                                     const SizedBox(width: 6),
                                     SranKText(
-                                      TxtName: '${paymentModes[0]}',
+                                      TxtName: paymentModes[0],
                                       Txtsize: 14,
                                       TxtColor: Colors.black,
                                       Txtfontweight: FontWeight.w500,
@@ -1036,10 +1032,10 @@ class FullScreenImageViewer extends StatefulWidget {
   final int initialIndex;
 
   const FullScreenImageViewer({
-    Key? key,
+    super.key,
     required this.images,
     required this.initialIndex,
-  }) : super(key: key);
+  });
 
   @override
   _FullScreenImageViewerState createState() => _FullScreenImageViewerState();

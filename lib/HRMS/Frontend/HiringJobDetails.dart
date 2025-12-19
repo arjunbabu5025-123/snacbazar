@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import '../Backend/Model/JobHiringModel.dart';
 
 class JobDetailPage extends StatelessWidget {
+  const JobDetailPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     final Map arguments = Get.arguments ?? {};

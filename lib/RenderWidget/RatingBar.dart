@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:provider/provider.dart';
 import 'package:srankbazaar/CustomWidget/SrankText.dart';
 import 'package:srankbazaar/SrankBazaar.dart';
@@ -25,7 +24,7 @@ class RatingWidgetBar extends StatelessWidget {
   final String businessId; // <- FIXED: now required in constructor
   final RatingController controller = Get.put(RatingController());
 
-  RatingWidgetBar({Key? key, required this.businessId}) : super(key: key);
+  RatingWidgetBar({super.key, required this.businessId});
 
   Widget _ratingBar(BuildContext context) {
     return RatingBar.builder(

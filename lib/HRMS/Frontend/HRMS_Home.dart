@@ -5,8 +5,6 @@ import 'package:srankbazaar/CustomWidget/ProgressBarCustom.dart';
 import 'package:srankbazaar/bittudev.dart';
 import '../../../Constant/ConstantColor.dart';
 import '../../../CustomWidget/SrankText.dart';
-import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
-import '../../../StateManagement/AdressProvider.dart';
 import '../Backend/ToggelProvider.dart';
 import '../Layout/AppbarLayout.dart';
 import '../Layout/JobList.dart';
@@ -84,7 +82,7 @@ class HrmsHomePage extends StatelessWidget {
                           SranKText(TxtName: 'Quick Search'),
                           jobFeatureCardRow(),
                           SranKText(TxtName: 'Latest Job'),
-                          if (jobSeekerLatest.length >= 1)
+                          if (jobSeekerLatest.isNotEmpty)
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [

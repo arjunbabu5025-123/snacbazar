@@ -11,14 +11,14 @@ class JobCard extends StatelessWidget {
   final VoidCallback onClick; // <-- Add this
 
   const JobCard({
-    Key? key,
+    super.key,
     required this.title,
     required this.company,
     required this.location,
     required this.salary,
     required this.type,
     required this.onClick, // <-- And this
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

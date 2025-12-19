@@ -33,6 +33,8 @@ class TextCarouselProvider extends ChangeNotifier {
 }
 
 class VerticalCarouselText extends StatelessWidget {
+  const VerticalCarouselText({super.key});
+
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<TextCarouselProvider>(context);

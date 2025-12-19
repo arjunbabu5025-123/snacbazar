@@ -6,7 +6,6 @@ import '../../../CustomWidget/BottomSheets.dart';
 import '../../../Model/Dynamic/BusinessModel.dart';
 import '../../../UserRepository.dart';
 import '../../YouTube/ConnectYoutubeSheet.dart';
-import 'package:youtube_details/src/Model/channel_details_model.dart';
 
 class BusinessListCard extends StatefulWidget {
   final BusinessModel business;

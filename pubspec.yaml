@@ -82,6 +82,10 @@ dependencies:
 
 
 
+  webview_flutter_wkwebview: any
+  path: any
+  latlong2: any
+  http_parser: any
 dev_dependencies:
   flutter_test:
     sdk: flutter

@@ -7,6 +7,8 @@ import 'package:http/http.dart' as http;
 import 'package:permission_handler/permission_handler.dart';
 
 class FirstPage extends StatefulWidget {
+  const FirstPage({super.key});
+
   @override
   State<FirstPage> createState() => _FirstPageState();
 }
@@ -61,7 +63,7 @@ class _FirstPageState extends State<FirstPage> {
 class FaceRecognitionScreen extends StatefulWidget {
   final String text;
 
-  const FaceRecognitionScreen({Key? key, required this.text}) : super(key: key);
+  const FaceRecognitionScreen({super.key, required this.text});
   @override
   _FaceRecognitionScreenState createState() => _FaceRecognitionScreenState();
 }

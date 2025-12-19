@@ -1,6 +1,5 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import '../../Constant/ConstantColor.dart';
@@ -12,7 +11,7 @@ import 'Component.dart';
 import 'SignupProvider.dart';
 
 class SignUp extends StatefulWidget {
-  const SignUp({Key? key}) : super(key: key);
+  const SignUp({super.key});
 
   @override
   State<SignUp> createState() => _SignUpState();
@@ -106,6 +105,8 @@ class _SignUpState extends State<SignUp> {
 
 class SignUpForm extends StatelessWidget {
   final double textSize = 14;
+
+  const SignUpForm({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -107,5 +107,5 @@ const String message = '''
 • 🎨 Design Stunning Digital Posters  
 • 💼 Create Smart Digital Visiting Cards  
 • 👔 Post & Apply for Jobs via HRMS
-${appLink}
+$appLink
 ''';

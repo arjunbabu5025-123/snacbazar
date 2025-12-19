@@ -5,11 +5,8 @@ import '../Screens/NewCredintial/sign_in.dart';
 import '../Screens/NewCredintial/sign_up.dart';
 import '../Screens/ReferCoin/RedeemHistory.dart';
 import '../Screens/ReportProblemPage.dart';
-import '../Screens/Splash.dart';
 import '../Screens/YouTube/YoutubeHome.dart';
 import '../Utils.dart';
-import 'RoutesNames.dart';
-import 'package:get/get.dart';
 import '../Comptech.dart';
 
 class AppRoutes {
