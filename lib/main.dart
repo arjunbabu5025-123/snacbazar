@@ -54,7 +54,8 @@ import 'StateManagement/UpdateFlowChartProvider.dart';
 import 'StateManagement/WebViewProvider.dart';
 import 'firebase_options.dart';
 import 'locale/translation_service.dart';
-
+final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
+GlobalKey<ScaffoldMessengerState>();
 void main() async {
   GoogleFonts.config.allowRuntimeFetching = false;
   WidgetsFlutterBinding.ensureInitialized();
@@ -169,7 +170,6 @@ class _MyAppState extends State<MyApp> {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<InternetProvider>().startListening(context);
     });
   }
 
