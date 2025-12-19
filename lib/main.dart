@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:showcaseview/showcaseview.dart';
 import 'package:srankbazaar/UserRepository.dart';
+import 'package:srankbazaar/service/internet_service.dart';
 import 'Adset/AdsetProvider/AdsetProvider.dart';
 import 'Adset/AdsetProvider/AdsetProviderHome.dart';
 import 'Chat/ChatProvider.dart';
@@ -107,6 +108,7 @@ void main() async {
               create: (_) => TextCarouselProvider()..startAutoScroll()),
 
           ChangeNotifierProvider(create: (_) => SplashScreenState()),
+          ChangeNotifierProvider(create: (_) => InternetProvider()),
           ChangeNotifierProvider(create: (_) => Signupprovider()),
           ChangeNotifierProvider(create: (_) => SignInProvider()),
           ChangeNotifierProvider(create: (_) => LoginState()),
@@ -154,8 +156,22 @@ void main() async {
   );
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      context.read<InternetProvider>().startListening(context);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

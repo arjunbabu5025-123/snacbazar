@@ -24,7 +24,7 @@ Widget logo(double height_, double width_) {
         SizedBox(
           height: 40,
           child: SkipButton(
-            onTap: () => Get.toNamed(Routes.home),
+            onTap: () => Get.offNamed(Routes.home),
           ),
         ),
       ],

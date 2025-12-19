@@ -1,151 +1,175 @@
 import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:intl/intl.dart';
-import 'package:srankbazaar/SrankBazaar.dart';
 
-import '../Comptech.dart';
 import '../Model/Dynamic/Weather.dart';
 import '../UserRepository.dart';
+import '../SrankBazaar.dart';
 
 class AddressProvider with ChangeNotifier {
+  /// ===============================
+  /// DEFAULT FALLBACK LOCATION
+  /// ===============================
+  static const double defaultLat = 28.6139; // Delhi
+  static const double defaultLng = 77.2090;
+
   WeatherModel? _weather;
+  Placemark? _placemark;
+  Position? _position;
+
   bool _isLoading = false;
   String? _error;
 
   WeatherModel? get weather => _weather;
+  Placemark? get placemark => _placemark;
+  Position? get position => _position;
   bool get isLoading => _isLoading;
   String? get hasError => _error;
 
-  Future<void> fetchWeather(double lat, double lon) async {
-    _isLoading = true;
-    _error = null;
-
+  /// ===============================
+  /// WEATHER FETCH
+  /// ===============================
+  Future<void> fetchWeather(double lat, double lng) async {
     try {
       final res = await SrankBazaar.weather(
         lat: lat.toString(),
-        lon: lon.toString(),
+        lon: lng.toString(),
       );
 
-      if (res == null) {
-        _error = 'No response from server';
-        return;
-      }
+      if (res == null || res.statusCode != 200) return;
 
-      if (res.statusCode != 200) {
-        _error = 'Server error: ${res.statusCode}';
-        return;
+      final data = json.decode(res.body);
+      if (data.containsKey('current_weather')) {
+        _weather = WeatherModel.fromJson(data);
       }
-
-      final Map<String, dynamic> jsonData = json.decode(res.body);
-      if (!jsonData.containsKey('current_weather')) {
-        _error = 'Missing "current_weather" in response';
-        return;
-      }
-
-      _weather = WeatherModel.fromJson(jsonData);
-    } catch (e, stackTrace) {
-      _error = 'Failed to fetch weather: $e';
-      if (kDebugMode) {
-        print('❌ Error fetching weather: $e');
-        print(stackTrace);
-      }
-    } finally {
-      _isLoading = false;
+    } catch (e) {
+      if (kDebugMode) print('Weather error: $e');
     }
   }
 
-  Placemark? _placemark;
-  Position? _position;
-
-  Placemark? get placemark => _placemark;
-  Position? get position => _position;
-
+  /// ===============================
+  /// MAIN LOCATION METHOD
+  /// ===============================
   Future<void> updateLocationData(BuildContext context) async {
+    _isLoading = true;
+    notifyListeners();
+
     try {
+      /// 1️⃣ Permission check
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        await Geolocator.openLocationSettings();
+        _useDefaultLocation();
         return;
       }
 
       LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever) {
         permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied) {
-          await Geolocator.openAppSettings();
+        if (permission == LocationPermission.denied ||
+            permission == LocationPermission.deniedForever) {
+          _useDefaultLocation();
           return;
         }
       }
 
-      // Get current position
+      /// 2️⃣ Try to get user position
       _position = await Geolocator.getCurrentPosition(
         desiredAccuracy: LocationAccuracy.high,
       );
-      // fetchWeather(_position!.latitude, _position!.longitude);
-      fetchWeather(_position!.latitude, _position!.longitude);
-      // Fetch address from coordinates (if needed)
-      //
-      List<Placemark> placemarks = await placemarkFromCoordinates(
-        _position!.latitude,
-        _position!.longitude,
+
+      await _processLocation(
+        lat: _position!.latitude,
+        lng: _position!.longitude,
       );
-      //   List<Placemark> placemarks = await placemarkFromCoordinates(
-      // 28.58439,
-      // 77.3187265,
-      //   );
-      //   List<Placemark> placemarks = await placemarkFromCoordinates(
-      //     25.6080144,85.0606412
-      //   );
-      if (placemarks.isNotEmpty) {
-        _placemark = placemarks.first;
-        SrankBazaar.getDistrict(pinCode: placemarks.first.postalCode!)
-            .then((response) {
-          var jsonResponse = jsonDecode(response!.body);
-          if (jsonResponse['PostOffice'] != null) {
-            var postOffices = jsonResponse['PostOffice'];
-            UserRepository.setDistrict(postOffices[0]['District']);
-            UserRepository.setState(postOffices[0]['State']);
-          } else {
-            UserRepository.setDistrict('');
-            UserRepository.setState('');
-          }
-        });
-      }
-      notifyListeners();
     } catch (e) {
-      print("Error fetching location: $e");
+      if (kDebugMode) print("Location error: $e");
+      _useDefaultLocation();
+    } finally {
+      _isLoading = false;
+      notifyListeners();
     }
   }
 
+  /// ===============================
+  /// PROCESS LOCATION (CORE LOGIC)
+  /// ===============================
+  Future<void> _processLocation({
+    required double lat,
+    required double lng,
+  }) async {
+    await fetchWeather(lat, lng);
+
+    try {
+      List<Placemark> placemarks =
+      await placemarkFromCoordinates(lat, lng);
+
+      if (placemarks.isNotEmpty) {
+        _placemark = placemarks.first;
+
+        String? pin = _placemark?.postalCode;
+        String city =
+            _placemark?.locality ??
+                _placemark?.subAdministrativeArea ??
+                '';
+
+        /// 3️⃣ Try PIN → District API
+        if (pin != null && pin.isNotEmpty) {
+          final res = await SrankBazaar.getDistrict(pinCode: pin);
+          final jsonRes = jsonDecode(res!.body);
+
+          if (jsonRes['PostOffice'] != null) {
+            UserRepository.setDistrict(
+                jsonRes['PostOffice'][0]['District']);
+            UserRepository.setState(
+                jsonRes['PostOffice'][0]['State']);
+            return;
+          }
+        }
+
+        /// 4️⃣ Fallback to placemark city
+        if (city.isNotEmpty) {
+          UserRepository.setDistrict(city);
+          UserRepository.setState(
+              _placemark?.administrativeArea ?? '');
+          return;
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) print("Placemark error: $e");
+    }
+
+    /// 5️⃣ FINAL FALLBACK
+    _useDefaultLocation();
+  }
+
+  /// ===============================
+  /// DEFAULT LOCATION HANDLER
+  /// ===============================
+  void _useDefaultLocation() {
+    if (kDebugMode) {
+      print("⚠️ Using default location");
+    }
+
+    fetchWeather(defaultLat, defaultLng);
+
+    UserRepository.setDistrict("New Delhi");
+    UserRepository.setState("Delhi");
+  }
+
+  /// ===============================
+  /// DATE
+  /// ===============================
   DateTime _currentDate = DateTime.now();
 
-  DateTime get currentDate => _currentDate;
-
-  String get formattedDate {
-    return DateFormat('E').format(_currentDate);
-  }
+  String get formattedDate =>
+      DateFormat('E').format(_currentDate);
 
   void refreshDate() {
     _currentDate = DateTime.now();
     notifyListeners();
   }
 }
-
-// class HomeManagement extends ChangeNotifier {
-//   Placemark? _placemark;
-//
-//   Placemark? get placemark => _placemark;
-//
-//   Future<void >  addressLocation(BuildContext context)async {
-//     getCurrentAddress(context).then((placemark)  {
-//       _placemark=placemark;
-//       SrankBazaar.getDistrict(pinCode: _placemark!.postalCode.toString());
-//       notifyListeners();
-//     });
-//
-//   }
-// }

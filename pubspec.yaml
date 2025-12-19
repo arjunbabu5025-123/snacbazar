@@ -78,6 +78,8 @@ dependencies:
   cross_file: ^0.3.4
   sms_autofill: ^2.4.1
   quickalert: ^1.1.0
+  connectivity_plus: ^6.0.3
+
 
 
 dev_dependencies:
