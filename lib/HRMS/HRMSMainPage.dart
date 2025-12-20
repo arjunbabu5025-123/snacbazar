@@ -35,7 +35,6 @@ class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
           myjobactivity.loadSavedJobs(),
         ]);
       } catch (e) {
-        print("Error fetching initial data: $e");
       }
     });
   }

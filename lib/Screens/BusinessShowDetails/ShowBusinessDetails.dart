@@ -53,33 +53,49 @@ class _ShowBusinessDetailsState extends State<ShowBusinessDetails> {
       body: CustomScrollView(
         controller: scrollProvider.scrollController,
         slivers: <Widget>[
-          SliverAppBar(
-            backgroundColor: Colors.green,
-            expandedHeight: 230,
-            pinned: true,
-            centerTitle: true, // ✅ This centers the title
-            flexibleSpace: FlexibleSpaceBar(
-              title: scrollProvider.showTitle
-                  ? Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          capitalizeFirstLetter(
-                              str: businessProfile.businessName ?? "Business"),
-                          style: const TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    )
-                  : Container(),
-              titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
-              background: _bannerTopShow(context, businessImage),
-            ),
+      SliverAppBar(
+      backgroundColor: Colors.green,
+
+        expandedHeight: businessImage.isNotEmpty ? 230.0 : kToolbarHeight,
+        pinned: true,
+        centerTitle: true,
+
+        // ✅ HEADER TITLE (always visible)
+        title: businessImage.isEmpty
+            ? Text(
+          capitalizeFirstLetter(
+            str: businessProfile.businessName ?? "Business",
           ),
-          SliverToBoxAdapter(
+          style: const TextStyle(
+            color: Colors.white,
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+          ),
+        )
+            : null,
+
+        // ✅ Banner only when image exists
+        flexibleSpace: businessImage.isNotEmpty
+            ? FlexibleSpaceBar(
+          title: scrollProvider.showTitle
+              ? Text(
+            capitalizeFirstLetter(
+              str: businessProfile.businessName ?? "Business",
+            ),
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          )
+              : null,
+          titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
+          background: _bannerTopShow(context, businessImage),
+        )
+            : null,
+      ),
+
+      SliverToBoxAdapter(
             child: Container(
               decoration: BoxDecoration(
                 color: Colors.white,
