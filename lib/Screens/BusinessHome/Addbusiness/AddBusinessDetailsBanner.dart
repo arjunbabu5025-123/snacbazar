@@ -382,7 +382,7 @@ class AddBusinessDetails extends StatelessWidget {
             buttonText: "Add Business",
             buttonIcon: FontAwesomeIcons.briefcase,
             description:
-                "For Retailers, Traders, Manufacturers & Service Providers",
+                "For Shop, Retailer, Traders, Manufacturing, Factory and Office based service providers, etc",
             onPressed: () {
               Provider.of<UpdateFlowProvider>(context, listen: false)
                   .removeBusinessId;
@@ -399,7 +399,7 @@ class AddBusinessDetails extends StatelessWidget {
             buttonText: "Add Service",
             buttonIcon: FontAwesomeIcons.cogs,
             description:
-                "For Plumbers, Drivers, Electricians, Beauticians, etc.",
+                "For Driver, Electrican, Painter, Plumber, House Keeper, Maison, Home Appliances Service & Individual Home Service.",
             onPressed: () {
               Provider.of<UpdateFlowProvider>(context, listen: false)
                   .removeBusinessId;

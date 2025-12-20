@@ -1195,7 +1195,7 @@ Widget showBusinessList(BuildContext context, BusinessModel business) {
 
 Widget addBusinessList(BusinessModel business) {
   return Container(
-    height: 90,
+    // ❌ height: 100,  // REMOVE THIS
     margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
     decoration: BoxDecoration(
       color: Colors.green.shade50,
@@ -1211,11 +1211,12 @@ Widget addBusinessList(BusinessModel business) {
     child: Stack(
       children: [
         Row(
+          crossAxisAlignment: CrossAxisAlignment.start, // ✅ important
           children: [
-            // Left-side Image
+            // Left Image
             Container(
               width: 100,
-              height: double.infinity,
+              height: 100, // image fixed rahe
               decoration: BoxDecoration(
                 borderRadius: const BorderRadius.only(
                   topLeft: Radius.circular(16),
@@ -1224,7 +1225,7 @@ Widget addBusinessList(BusinessModel business) {
                 image: DecorationImage(
                   image: NetworkImage(
                     business.businessImage != null &&
-                            business.businessImage!.isNotEmpty
+                        business.businessImage!.isNotEmpty
                         ? business.businessImage!
                         : 'https://via.placeholder.com/120',
                   ),
@@ -1233,40 +1234,53 @@ Widget addBusinessList(BusinessModel business) {
               ),
             ),
 
-            // Business Details
+            // Business Details (AUTO EXPAND)
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.all(12),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  mainAxisSize: MainAxisSize.min, // ✅ auto height
                   children: [
-                    Text('${business.businessName}',
-                        style: const TextStyle(
-                            fontSize: 18, fontWeight: FontWeight.bold)),
-                    Text('Type: ${business.businessType}',
-                        style: const TextStyle(fontSize: 13)),
-                    Text('Phone: ${business.mobileNumber}',
-                        style: const TextStyle(fontSize: 11)),
+                    SranKText(
+                      TxtName: business.businessName!,
+                      Txtsize: 14,
+                      maxLines: 2, // now expands
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Type: ${business.businessType}',
+                      style: const TextStyle(fontSize: 13),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Phone: ${business.mobileNumber}',
+                      style: const TextStyle(fontSize: 11),
+                    ),
                   ],
                 ),
               ),
             ),
           ],
         ),
+
+        /// STATUS BADGE
         Positioned(
           top: 4,
           left: 8,
           child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
-              decoration: BoxDecoration(
-                color: business.status != 'pending'
-                    ? Colors.green.withOpacity(0.2)
-                    : Colors.orange.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: buildStatusBadge(business.status!)),
+            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+            decoration: BoxDecoration(
+              color: business.status != 'pending'
+                  ? Colors.green.withOpacity(0.2)
+                  : Colors.orange.withOpacity(0.2),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: buildStatusBadge(business.status!),
+          ),
         ),
+
+        /// EDIT BUTTON
         Positioned(
           top: 4,
           right: 8,
@@ -1280,9 +1294,10 @@ Widget addBusinessList(BusinessModel business) {
               children: const [
                 Icon(Icons.edit, size: 18, color: Colors.black87),
                 SizedBox(width: 4),
-                Text("Edit",
-                    style:
-                        TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
+                Text(
+                  "Edit",
+                  style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                ),
               ],
             ),
           ),
@@ -1291,6 +1306,7 @@ Widget addBusinessList(BusinessModel business) {
     ),
   );
 }
+
 
 Widget buildStatusBadge(String status) {
   Color iconColor;

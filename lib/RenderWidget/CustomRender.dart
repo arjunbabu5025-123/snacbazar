@@ -121,8 +121,8 @@ Widget buildCard(
   required VoidCallback onPressed,
 }) {
   return Container(
-    width: 170,
-    height: 175,
+    width: 180,
+    height: 180,
     margin: const EdgeInsets.all(8),
     decoration: BoxDecoration(
       color: Colors.white,
@@ -174,7 +174,7 @@ Widget buildCard(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             description,
-            style: const TextStyle(fontSize: 10.5, color: Colors.black87),
+            style: const TextStyle(fontSize: 9.5, color: Colors.black87),
             textAlign: TextAlign.center,
             maxLines: 3,
             overflow: TextOverflow.ellipsis,
