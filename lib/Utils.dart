@@ -14,9 +14,8 @@ class ServerMaintenancePage extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                // Maintenance Illustration or Icon
                 Icon(
-                  Icons.construction, // ya Icons.warning_amber_rounded
+                  Icons.construction,
                   size: 120,
                   color: Colors.orange,
                 ),
