@@ -1396,10 +1396,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       child: ListTile(
                         leading: const Icon(Icons.work, color: Colors.green),
                         title: Text(
-                          service.serviceName ?? '',
+                          service.serviceName,
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                        subtitle: (service.servicePrice ?? '').isNotEmpty
+                        subtitle: (service.servicePrice).isNotEmpty
                             ? Text('₹${service.servicePrice}')
                             : const Text('No Fee'),
                         trailing: Row(
@@ -1588,7 +1588,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       child: ListTile(
                         leading: ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: (product.productImage ?? '').startsWith('http')
+                          child: (product.productImage).startsWith('http')
                               ? Image.network(
                                   product.productImage,
                                   width: 45,
@@ -1598,14 +1598,14 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                       _imagePlaceholder(),
                                 )
                               : Image.file(
-                                  File(product.productImage ?? ''),
+                                  File(product.productImage),
                                   width: 45,
                                   height: 45,
                                   fit: BoxFit.cover,
                                 ),
                         ),
                         title: Text(
-                          product.productName ?? '',
+                          product.productName,
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
                         subtitle: Text(

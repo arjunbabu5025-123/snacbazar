@@ -46,7 +46,7 @@ class _SearchScreenState extends State<SearchScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SranKText(
-                  TxtName: 'recommendedForYou'.tr,
+                  TxtName: 'recentVisit'.tr,
                   Txtsize: 14,
                   Txtfontweight: FontWeight.bold,
                   textlength: 100,
