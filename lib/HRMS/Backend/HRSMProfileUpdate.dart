@@ -50,17 +50,11 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
 
   bool validateGenderField() {
-    if (dobController.text == null) {
-      _errorMessGender = 'Please select your gender';
-      _validateGender = true;
-      notifyListeners();
-      return false;
-    }
     return true;
   }
 
   String? _errorMessDOB;
-  bool _validateDOB = false;
+  final bool _validateDOB = false;
 
   String? get errorMessDOB => _errorMessDOB;
   bool get validateDOB => _validateDOB;
@@ -383,4 +377,53 @@ class JobSeekerProfileProvider with ChangeNotifier {
     notifyListeners();
     return isValid;
   }
+
+
+  // ❌ Error messages
+  String? experienceError;
+  String? companyNameError;
+  String? jobTitleError;
+  String? salaryError;
+
+  bool validateExperienceSection() {
+    bool isValid = true;
+
+    // Total Experience
+    if (experienceController.text.trim().isEmpty) {
+      experienceError = 'Enter experience';
+      isValid = false;
+    } else {
+      experienceError = null;
+    }
+
+    // Company Name
+    if (companyNameController.text.trim().isEmpty) {
+      companyNameError = 'Enter company name';
+      isValid = false;
+    } else {
+      companyNameError = null;
+    }
+
+    // Job Title
+    if (jobTitleController.text.trim().isEmpty) {
+      jobTitleError = 'Enter job title';
+      isValid = false;
+    } else {
+      jobTitleError = null;
+    }
+
+    // Salary (optional but numeric)
+    if (salaryController.text.isNotEmpty &&
+        int.tryParse(salaryController.text) == null) {
+      salaryError = 'Enter valid salary';
+      isValid = false;
+    } else {
+      salaryError = null;
+    }
+
+    notifyListeners();
+    return isValid;
+  }
+
+
 }

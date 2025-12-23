@@ -31,7 +31,6 @@ class HrmsProfilePage extends StatefulWidget {
 }
 
 class _HrmsProfilePageState extends State<HrmsProfilePage> {
-
   @override
   void initState() {
     super.initState();
@@ -41,7 +40,6 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
       jobSeeker.fetchAllSkills();
     });
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -211,10 +209,12 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         iconData: Iconsax.user_edit4,
                         onTap: () {
                           WidgetsBinding.instance.addPostFrameCallback((_) {
-                            final jobSeeker = Provider.of<UserProvider>(context, listen: false);
+                            final jobSeeker = Provider.of<UserProvider>(context,
+                                listen: false);
                             jobSeeker.fetchAllSkills();
                             final provider =
-                            Provider.of<JobSeekerProfileProvider>(context, listen: false);
+                                Provider.of<JobSeekerProfileProvider>(context,
+                                    listen: false);
                             provider.setInitialData(
                               email: jobSeekerProfile.email,
                               gender: jobSeekerProfile.gender,
@@ -229,16 +229,19 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                   padding: const EdgeInsets.all(8.0),
                                   child: SingleChildScrollView(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-
                                         // Header
                                         Row(
-                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
                                           children: [
-                                            SranKText(TxtName: "Update Information"),
+                                            SranKText(
+                                                TxtName: "Update Information"),
                                             GestureDetector(
-                                              onTap: () => Navigator.pop(context),
+                                              onTap: () =>
+                                                  Navigator.pop(context),
                                               child: SrankIcon(
                                                 icon: Icons.clear,
                                                 color: CustomColor.jobtopBars,
@@ -248,11 +251,15 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                         ),
 
                                         // Email
-                                        SranKText(TxtName: 'Email', Txtsize: textSize),
+                                        SranKText(
+                                            TxtName: 'Email',
+                                            Txtsize: textSize),
                                         Hrmstextfields(
-                                          errorText: profileProvider.fieldErrors['email'],
+                                          errorText: profileProvider
+                                              .fieldErrors['email'],
                                           hintText: 'Email',
-                                          controller: profileProvider.userEmailController,
+                                          controller: profileProvider
+                                              .userEmailController,
                                         ),
 
                                         // Gender
@@ -260,27 +267,41 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           color: Colors.transparent,
                                           child: buildMultiSelectChips(
                                             label: '💰 Gender*',
-                                            options: ['Male', 'Female', 'Other'],
-                                            selectedList: profileProvider.selectedGender == null
+                                            options: [
+                                              'Male',
+                                              'Female',
+                                              'Other'
+                                            ],
+                                            selectedList: profileProvider
+                                                        .selectedGender ==
+                                                    null
                                                 ? []
-                                                : [profileProvider.selectedGender!],
-                                            onToggle: profileProvider.toggleGender, // ✅ user action only
-                                            errorText: profileProvider.errorMessGender,
+                                                : [
+                                                    profileProvider
+                                                        .selectedGender!
+                                                  ],
+                                            onToggle: profileProvider
+                                                .toggleGender, // ✅ user action only
+                                            errorText:
+                                                profileProvider.errorMessGender,
                                           ),
                                         ),
 
                                         // DOB
-                                        SranKText(TxtName: 'Birthday', Txtsize: textSize),
+                                        SranKText(
+                                            TxtName: 'Birthday',
+                                            Txtsize: textSize),
                                         Hrmstextfields(
                                           inputFormatters: [
                                             UserNumberFormatter(),
                                           ],
                                           keyboardType: TextInputType.number,
                                           hintText: 'YYYY-MM-DD',
-                                          controller: profileProvider.dobController,
-                                          errorText: profileProvider.errorMessDOB,
+                                          controller:
+                                              profileProvider.dobController,
+                                          errorText:
+                                              profileProvider.errorMessDOB,
                                         ),
-
 
                                         const SizedBox(height: 16),
 
@@ -292,37 +313,55 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                             child: ModernButton(
                                               text: 'Update',
                                               onPressed: () async {
-                                                final emailValid = profileProvider.validateEmailField();
-                                                final genderValid = profileProvider.validateGenderField();
-                                                final dobValid = profileProvider.validateDOBField();
+                                                final emailValid =
+                                                    profileProvider
+                                                        .validateEmailField();
+                                                final genderValid =
+                                                    profileProvider
+                                                        .validateGenderField();
+                                                final dobValid = profileProvider
+                                                    .validateDOBField();
 
-                                                if (!emailValid || !genderValid || !dobValid) {
+                                                if (!emailValid ||
+                                                    !genderValid ||
+                                                    !dobValid) {
                                                   return; // ❌ Stop submit
                                                 }
 
-                                                final profile = JobSeekerProfile(
-                                                  srankId: UserRepository.getSUID().toString(),
-                                                  email: profileProvider.userEmailController.text.trim(),
-                                                  gender: profileProvider.selectedGender,
-                                                  dob: profileProvider.dobController.text,
+                                                final profile =
+                                                    JobSeekerProfile(
+                                                  srankId:
+                                                      UserRepository.getSUID()
+                                                          .toString(),
+                                                  email: profileProvider
+                                                      .userEmailController.text
+                                                      .trim(),
+                                                  gender: profileProvider
+                                                      .selectedGender,
+                                                  dob: profileProvider
+                                                      .dobController.text,
                                                 );
 
                                                 final response =
-                                                await SrankBazaar.hrmsUserDetailsUpdate(
+                                                    await SrankBazaar
+                                                        .hrmsUserDetailsUpdate(
                                                   jobSeekerProfile: profile,
                                                 );
 
                                                 if (response != null &&
-                                                    response.statusCode == 200) {
-                                                  showUpdateSnackBar(
-                                                      context, "🎊 Information Updated 🎊");
-                                                  jobSeeker.fetchSeekerUserData();
+                                                    response.statusCode ==
+                                                        200) {
+                                                  showUpdateSnackBar(context,
+                                                      "🎊 Information Updated 🎊");
+                                                  jobSeeker
+                                                      .fetchSeekerUserData();
                                                   Navigator.pop(context);
                                                 } else {
-                                                  ScaffoldMessenger.of(context).showSnackBar(
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
                                                     const SnackBar(
-                                                      content:
-                                                      Text('❌ Failed to update profile'),
+                                                      content: Text(
+                                                          '❌ Failed to update profile'),
                                                     ),
                                                   );
                                                 }
@@ -422,7 +461,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           hintText: 'Eg: Hindi,English',
                                           controller: profileProvider
                                               .languageController,
-                                          errorText: profileProvider.languageError,
+                                          errorText:
+                                              profileProvider.languageError,
                                         ),
                                         SranKText(
                                           TxtName: 'Other Language',
@@ -432,7 +472,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           hintText: 'Eg: Hindi,English',
                                           controller: profileProvider
                                               .otherLanguageController,
-                                          errorText: profileProvider.otherLanguageError,
+                                          errorText: profileProvider
+                                              .otherLanguageError,
                                         ),
                                         Row(
                                           mainAxisAlignment:
@@ -445,41 +486,63 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   text: 'Update',
                                                   onPressed: () async {
                                                     // ✅ Validate first
-                                                    if (!profileProvider.validateLanguageField()) return;
+                                                    if (!profileProvider
+                                                        .validateLanguageField())
+                                                      return;
 
-                                                    final profile = JobSeekerProfile(
-                                                      srankId: UserRepository.getSUID().toString(),
+                                                    final profile =
+                                                        JobSeekerProfile(
+                                                      srankId: UserRepository
+                                                              .getSUID()
+                                                          .toString(),
                                                       languagesKnown:
-                                                      profileProvider.languageController.text.trim(),
+                                                          profileProvider
+                                                              .languageController
+                                                              .text
+                                                              .trim(),
                                                       otherLanguages:
-                                                      profileProvider.otherLanguageController.text.trim(),
+                                                          profileProvider
+                                                              .otherLanguageController
+                                                              .text
+                                                              .trim(),
                                                     );
 
-                                                    final response = await SrankBazaar.hrmsUserDetailsUpdate(
+                                                    final response =
+                                                        await SrankBazaar
+                                                            .hrmsUserDetailsUpdate(
                                                       jobSeekerProfile: profile,
                                                     );
 
-                                                    if (response != null && response.statusCode == 200) {
-                                                      final body = await response.stream.bytesToString();
-                                                      final data = jsonDecode(body);
+                                                    if (response != null &&
+                                                        response.statusCode ==
+                                                            200) {
+                                                      final body =
+                                                          await response.stream
+                                                              .bytesToString();
+                                                      final data =
+                                                          jsonDecode(body);
 
-                                                      if (data['status'] == true) {
+                                                      if (data['status'] ==
+                                                          true) {
                                                         showUpdateSnackBar(
                                                           context,
                                                           "🎊 Language Updated 🎊",
                                                         );
-                                                        jobSeeker.fetchSeekerUserData();
+                                                        jobSeeker
+                                                            .fetchSeekerUserData();
                                                         Navigator.pop(context);
                                                       }
                                                     } else {
-                                                      ScaffoldMessenger.of(context).showSnackBar(
+                                                      ScaffoldMessenger.of(
+                                                              context)
+                                                          .showSnackBar(
                                                         const SnackBar(
-                                                          content: Text('❌ Failed to update profile'),
+                                                          content: Text(
+                                                              '❌ Failed to update profile'),
                                                         ),
                                                       );
                                                     }
                                                   },
-
                                                 )),
                                           ],
                                         )
@@ -583,7 +646,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   'Write something about yourself...',
                                               controller: profileProvider
                                                   .aboutController,
-                                              errorText: profileProvider.aboutError,
+                                              errorText:
+                                                  profileProvider.aboutError,
                                             ),
 
                                             SizedBox(height: 16),
@@ -598,7 +662,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   child: ModernButton(
                                                     text: 'Update',
                                                     onPressed: () async {
-                                                      if (!profileProvider.aboutLanguageField()) return;
+                                                      if (!profileProvider
+                                                          .aboutLanguageField())
+                                                        return;
 
                                                       final newAbout =
                                                           profileProvider
@@ -769,6 +835,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                         'Total Work Experience Year',
                                                     controller: profileProvider
                                                         .experienceController,
+                                                    errorText: profileProvider
+                                                        .experienceError,
                                                   ),
                                                   SranKText(
                                                       TxtName: 'Company Name',
@@ -778,6 +846,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     hintText: 'Company Name',
                                                     controller: profileProvider
                                                         .companyNameController,
+                                                    errorText: profileProvider
+                                                        .companyNameError,
                                                   ),
                                                   SranKText(
                                                       TxtName: 'Job Title',
@@ -787,6 +857,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     hintText: 'Job Title',
                                                     controller: profileProvider
                                                         .jobTitleController,
+                                                    errorText: profileProvider
+                                                        .jobTitleError,
                                                   ),
                                                   SranKText(
                                                       TxtName: 'Current Salary',
@@ -798,6 +870,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     hintText: 'Current Salary',
                                                     controller: profileProvider
                                                         .salaryController,
+                                                    errorText: profileProvider
+                                                        .salaryError,
                                                   ),
                                                   SranKText(
                                                       TxtName:
@@ -832,6 +906,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               child: ModernButton(
                                                 text: 'Update',
                                                 onPressed: () async {
+                                                  if (!profileProvider
+                                                      .validateExperienceSection())
+                                                    return;
                                                   final isExperienced =
                                                       profileProvider
                                                               .expertStatus
@@ -1701,21 +1778,10 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                             Row(
                               children: [
                                 Expanded(
-                                  child: TextField(
-                                    controller: searchController,
-                                    onChanged: filterSkills,
-                                    decoration: InputDecoration(
-                                      hintText: "Enter skills...",
-                                      prefixIcon: const Icon(Icons.search),
-                                      filled: true,
-                                      fillColor: Colors.grey.shade100,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.circular(16),
-                                        borderSide: BorderSide.none,
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                                    child: Hrmstextfields(
+                                      onChanged: filterSkills,
+                                        controller: searchController,
+                                        hintText: "Enter skills...")),
                                 const SizedBox(width: 8),
                                 SizedBox(
                                   width: 100,
