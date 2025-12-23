@@ -21,7 +21,7 @@ class ProfileCompletionWidget extends StatelessWidget {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min, // 👈 height control
+              mainAxisSize: MainAxisSize.min,
               children: [
                 const Text(
                   "Profile Completion",

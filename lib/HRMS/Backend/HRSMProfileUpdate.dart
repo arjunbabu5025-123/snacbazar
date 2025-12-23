@@ -2,6 +2,106 @@ import 'package:flutter/material.dart';
 import 'package:srankbazaar/UserRepository.dart';
 
 class JobSeekerProfileProvider with ChangeNotifier {
+
+// Image
+  String? imagePath;
+
+  // Error messages
+  String? nameError;
+  String? mobileError;
+  String? stateError;
+  String? districtError;
+
+  void setImagePath(String path) {
+    imagePath = path;
+    notifyListeners();
+  }
+
+  /// ---------------- VALIDATIONS ----------------
+
+  bool validateName() {
+    if (nameController.text.trim().isEmpty) {
+      nameError = 'Full name is required';
+      notifyListeners();
+      return false;
+    }
+    nameError = null;
+    notifyListeners();
+    return true;
+  }
+
+  bool validateMobile() {
+    final mobile = mobileController.text.trim();
+    if (mobile.isEmpty) {
+      mobileError = 'Mobile number is required';
+      notifyListeners();
+      return false;
+    }
+    if (!RegExp(r'^[6-9]\d{9}$').hasMatch(mobile)) {
+      mobileError = 'Enter valid 10 digit mobile number';
+      notifyListeners();
+      return false;
+    }
+    mobileError = null;
+    notifyListeners();
+    return true;
+  }
+
+  bool validateState() {
+    if (preferredStateController.text.trim().isEmpty) {
+      stateError = 'State is required';
+      notifyListeners();
+      return false;
+    }
+    stateError = null;
+    notifyListeners();
+    return true;
+  }
+
+  bool validateDistrict() {
+    if (preferredDistrictController.text.trim().isEmpty) {
+      districtError = 'City is required';
+      notifyListeners();
+      return false;
+    }
+    districtError = null;
+    notifyListeners();
+    return true;
+  }
+
+  /// Validate all at once
+  bool validateAll() {
+    final nameValid = validateName();
+    final mobileValid = validateMobile();
+    final stateValid = validateState();
+    final districtValid = validateDistrict();
+
+    return nameValid && mobileValid && stateValid && districtValid;
+  }
+
+  void profileclear() {
+    nameController.clear();
+    mobileController.clear();
+    preferredStateController.clear();
+    preferredDistrictController.clear();
+    imagePath = null;
+
+    nameError = null;
+    mobileError = null;
+    stateError = null;
+    districtError = null;
+
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    mobileController.dispose();
+    preferredStateController.dispose();
+    preferredDistrictController.dispose();
+    super.dispose();
+  }
   bool validateEmailField() {
     final email = userEmailController.text.trim();
 
@@ -116,19 +216,19 @@ class JobSeekerProfileProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  String? _imagePath;
+  // String? _imagePath;
 
-  String? get imagePath => _imagePath;
+  // String? get imagePath => _imagePath;
+  //
+  // void setImagePath(String? path) {
+  //   _imagePath = path;
+  //   notifyListeners();
+  // }
 
-  void setImagePath(String? path) {
-    _imagePath = path;
-    notifyListeners();
-  }
-
-  void clearImage() {
-    _imagePath = null;
-    notifyListeners();
-  }
+  // void clearImage() {
+  //   _imagePath = null;
+  //   notifyListeners();
+  // }
 
   String? _resumeName;
   String? _resumePath;
@@ -355,12 +455,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  @override
-  void dispose() {
-    languageController.dispose();
-    otherLanguageController.dispose();
-    super.dispose();
-  }
+
 
   String? aboutError;
 

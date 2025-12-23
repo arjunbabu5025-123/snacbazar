@@ -11,6 +11,7 @@ import '../../../CustomWidget/SrankIconsButton.dart';
 import '../../../CustomWidget/SrankText.dart';
 import '../../../SrankBazaar.dart';
 import '../../../UserRepository.dart';
+import '../../Comptech.dart';
 import '../../CustomWidget/BottomSheets.dart';
 import '../../CustomWidget/ProgressBarCustom.dart';
 import '../Layout/CustomLayout.dart';
@@ -32,151 +33,163 @@ void showEditProfileSheet({
       jobSeekerProfile.preferredState ?? '';
   profileProvider.preferredDistrictController.text =
       jobSeekerProfile.preferredDistrict ?? '';
+
   onSheetShowContents(
-      context,
-      SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
-        child: Consumer<JobSeekerProfileProvider>(
-          builder: (context, profileProvider, _) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SranKText(TxtName: "Update Profile"),
-                    GestureDetector(
-                      onTap: () => Navigator.pop(context),
-                      child: SrankIcon(
-                          icon: Icons.clear, color: CustomColor.jobtopBars),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                // Profile Picture
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Stack(
-                      alignment: Alignment.bottomRight,
-                      children: [
-                        CircleAvatar(
-                          radius: 50,
-                          backgroundImage: profileProvider.imagePath != null
-                              ? FileImage(File(profileProvider.imagePath!))
-                              : NetworkImage(
-                                      jobSeekerProfile.profilePicture ?? '')
-                                  as ImageProvider,
-                        ),
-                        Positioned(
-                          bottom: 0,
-                          right: 4,
-                          child: GestureDetector(
-                            onTap: () async {
-                              final imagePath = await pickProfileImage();
-                              if (imagePath != null) {
-                                profileProvider.setImagePath(imagePath);
-                              }
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black26,
-                                    blurRadius: 4,
-                                    offset: Offset(0, 2),
-                                  ),
-                                ],
-                              ),
-                              child: CircleAvatar(
-                                radius: 18,
-                                backgroundColor: Colors.white,
-                                child: Icon(
-                                  Icons.camera_alt_rounded,
-                                  size: 18,
-                                  color: CustomColor.jobtopBars,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 20),
-                // Fields
-                SranKText(TxtName: 'Full Name', Txtsize: 14),
-                Hrmstextfields(
-                    hintText: 'Full Name',
-                    controller: profileProvider.nameController),
-                SranKText(TxtName: 'Mobile No.', Txtsize: 14),
-                Hrmstextfields(
-                    hintText: 'Mobile No.',
-                    controller: profileProvider.mobileController),
-                SranKText(TxtName: 'State', Txtsize: 14),
-                Hrmstextfields(
-                    hintText: 'State',
-                    controller: profileProvider.preferredStateController),
-                SranKText(TxtName: 'City', Txtsize: 14),
-                Hrmstextfields(
-                    hintText: 'City',
-                    controller: profileProvider.preferredDistrictController),
-                const SizedBox(height: 20),
-                Center(
-                  child: SizedBox(
-                    height: 40,
-                    width: 100,
-                    child: ModernButton(
-                      text: 'Update',
-                      onPressed: () async {
-                        progress.show();
-                        final profile = JobSeekerProfile(
-                          srankId: UserRepository.getSUID().toString(),
-                          fullName: profileProvider.nameController.text,
-                          phoneNo: profileProvider.mobileController.text,
-                          preferredState:
-                              profileProvider.preferredStateController.text,
-                          preferredDistrict:
-                              profileProvider.preferredDistrictController.text,
-                        );
-
-                        final response =
-                            await SrankBazaar.hrmsUserDetailsUpdate(
-                          jobSeekerProfile: profile,
-                          profilePicturePath: profileProvider.imagePath,
-                        );
-
-                        if (response != null && response.statusCode == 200) {
-                          final body = await response.stream.bytesToString();
-                          final data = jsonDecode(body);
-                          if (data['status'] == true) {
-                            showUpdateSnackBar(
-                              context,
-                              "🎊 Profile Updated 🎊",
-                            );
-                            onProfileUpdated();
-                            progress.hide();
-                            Navigator.pop(context);
-                          }
-                        } else {
-                          progress.hide();
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text('❌ Failed to update profile')),
-                          );
-                        }
-                      },
+    context,
+    Consumer<JobSeekerProfileProvider>(
+      builder: (context, provider, _) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SranKText(TxtName: "Update Profile"),
+                  GestureDetector(
+                    onTap: () => Navigator.pop(context),
+                    child: SrankIcon(
+                      icon: Icons.clear,
+                      color: CustomColor.jobtopBars,
                     ),
                   ),
+                ],
+              ),
+
+              const SizedBox(height: 20),
+
+              // Profile Image
+              Center(
+                child: Stack(
+                  alignment: Alignment.bottomRight,
+                  children: [
+                    CircleAvatar(
+                      radius: 50,
+                      backgroundImage: provider.imagePath != null
+                          ? FileImage(File(provider.imagePath!))
+                          : NetworkImage(
+                        jobSeekerProfile.profilePicture ?? '',
+                      ) as ImageProvider,
+                    ),
+                    GestureDetector(
+                      onTap: () async {
+                        final image = await pickProfileImage();
+                        if (image != null) {
+                          provider.setImagePath(image);
+                        }
+                      },
+                      child: CircleAvatar(
+                        radius: 18,
+                        backgroundColor: Colors.white,
+                        child: Icon(
+                          Icons.camera_alt,
+                          size: 18,
+                          color: CustomColor.jobtopBars,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            );
-          },
-        ),
-      ));
+              ),
+
+              const SizedBox(height: 20),
+
+              // Full Name
+              SranKText(TxtName: 'Full Name',Txtsize: 16,),
+              Hrmstextfields(
+                hintText: 'Full Name',
+                controller: provider.nameController,
+                errorText: provider.nameError,
+              ),
+
+              // Mobile
+              SranKText(TxtName: 'Mobile No',Txtsize: 16,),
+              Hrmstextfields(
+                inputFormatters: [
+                  LengthLimitingTextInputFormatter(10),
+                  FilteringTextInputFormatter.digitsOnly,
+                ],
+                hintText: 'Mobile Number',
+                keyboardType: TextInputType.phone,
+                controller: provider.mobileController,
+                errorText: provider.mobileError,
+              ),
+
+              // State
+              SranKText(TxtName: 'State',Txtsize: 16,),
+              Hrmstextfields(
+                hintText: 'State',
+                controller: provider.preferredStateController,
+                errorText: provider.stateError,
+              ),
+
+              // City
+              SranKText(TxtName: 'City',Txtsize: 16,),
+              Hrmstextfields(
+                hintText: 'City',
+                controller: provider.preferredDistrictController,
+                errorText: provider.districtError,
+              ),
+
+              const SizedBox(height: 24),
+
+              Center(
+                child: SizedBox(
+                  height: 40,
+                  width: 120,
+                  child: ModernButton(
+                    text: 'Update',
+                    onPressed: () async {
+                      final isValid = provider.validateAll();
+                      if (!isValid) return;
+
+                      progress.show();
+
+                      final profile = JobSeekerProfile(
+                        srankId: UserRepository.getSUID().toString(),
+                        fullName: provider.nameController.text.trim(),
+                        phoneNo: provider.mobileController.text.trim(),
+                        preferredState:
+                        provider.preferredStateController.text.trim(),
+                        preferredDistrict:
+                        provider.preferredDistrictController.text.trim(),
+                      );
+
+                      final response =
+                      await SrankBazaar.hrmsUserDetailsUpdate(
+                        jobSeekerProfile: profile,
+                        profilePicturePath: provider.imagePath,
+                      );
+
+                      progress.hide();
+
+                      if (response != null &&
+                          response.statusCode == 200) {
+                        showUpdateSnackBar(
+                            context, "🎊 Profile Updated 🎊");
+                        onProfileUpdated();
+                        Navigator.pop(context);
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                              content:
+                              Text('❌ Failed to update profile')),
+                        );
+                      }
+                    },
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
 }
+
 
 Future<String?> pickProfileImage() async {
   final picker = ImagePicker();
