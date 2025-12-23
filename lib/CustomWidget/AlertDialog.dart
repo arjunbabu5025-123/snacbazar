@@ -62,7 +62,7 @@ void showConfirmationDialog({
       onConfirmBtnTap: onConfirm ??
               () => Navigator.of(context).pop(),
       onCancelBtnTap: onCancel ?? () => Navigator.of(context).pop(),
-    //     Decoration
+    // Decoration
         confirmBtnColor:Colors.green.shade400,
         cancelBtnTextStyle:TextStyle(color: Colors.green.shade400,fontSize: 20,fontWeight: FontWeight.w500)
     );

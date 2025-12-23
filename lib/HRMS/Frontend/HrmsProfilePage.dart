@@ -422,6 +422,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           hintText: 'Eg: Hindi,English',
                                           controller: profileProvider
                                               .languageController,
+                                          errorText: profileProvider.languageError,
                                         ),
                                         SranKText(
                                           TxtName: 'Other Language',
@@ -431,6 +432,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           hintText: 'Eg: Hindi,English',
                                           controller: profileProvider
                                               .otherLanguageController,
+                                          errorText: profileProvider.otherLanguageError,
                                         ),
                                         Row(
                                           mainAxisAlignment:
@@ -442,55 +444,42 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 child: ModernButton(
                                                   text: 'Update',
                                                   onPressed: () async {
-                                                    final profile =
-                                                        JobSeekerProfile(
-                                                      srankId: UserRepository
-                                                              .getSUID()
-                                                          .toString(),
+                                                    // ✅ Validate first
+                                                    if (!profileProvider.validateLanguageField()) return;
+
+                                                    final profile = JobSeekerProfile(
+                                                      srankId: UserRepository.getSUID().toString(),
                                                       languagesKnown:
-                                                          profileProvider
-                                                              .languageController
-                                                              .text,
+                                                      profileProvider.languageController.text.trim(),
                                                       otherLanguages:
-                                                          profileProvider
-                                                              .otherLanguageController
-                                                              .text,
+                                                      profileProvider.otherLanguageController.text.trim(),
                                                     );
 
-                                                    final response =
-                                                        await SrankBazaar
-                                                            .hrmsUserDetailsUpdate(
+                                                    final response = await SrankBazaar.hrmsUserDetailsUpdate(
                                                       jobSeekerProfile: profile,
                                                     );
 
-                                                    if (response != null &&
-                                                        response.statusCode ==
-                                                            200) {
-                                                      final body =
-                                                          await response.stream
-                                                              .bytesToString();
-                                                      final data =
-                                                          jsonDecode(body);
-                                                      if (data['status'] ==
-                                                          true) {
+                                                    if (response != null && response.statusCode == 200) {
+                                                      final body = await response.stream.bytesToString();
+                                                      final data = jsonDecode(body);
+
+                                                      if (data['status'] == true) {
                                                         showUpdateSnackBar(
                                                           context,
                                                           "🎊 Language Updated 🎊",
                                                         );
-                                                        jobSeeker
-                                                            .fetchSeekerUserData();
+                                                        jobSeeker.fetchSeekerUserData();
                                                         Navigator.pop(context);
                                                       }
                                                     } else {
-                                                      ScaffoldMessenger.of(
-                                                              context)
-                                                          .showSnackBar(
+                                                      ScaffoldMessenger.of(context).showSnackBar(
                                                         const SnackBar(
-                                                            content: Text(
-                                                                '❌ Failed to update profile')),
+                                                          content: Text('❌ Failed to update profile'),
+                                                        ),
                                                       );
                                                     }
                                                   },
+
                                                 )),
                                           ],
                                         )
@@ -594,6 +583,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   'Write something about yourself...',
                                               controller: profileProvider
                                                   .aboutController,
+                                              errorText: profileProvider.aboutError,
                                             ),
 
                                             SizedBox(height: 16),
@@ -608,6 +598,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   child: ModernButton(
                                                     text: 'Update',
                                                     onPressed: () async {
+                                                      if (!profileProvider.aboutLanguageField()) return;
+
                                                       final newAbout =
                                                           profileProvider
                                                               .aboutController

@@ -246,7 +246,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
   final businessProductDiscountController = TextEditingController();
   final businessProductFeeController = TextEditingController();
 
-  // Field error map
+
   Map<String, String?> fieldErrors = {};
 
   // ---------------- VALIDATION ----------------
@@ -322,5 +322,65 @@ class JobSeekerProfileProvider with ChangeNotifier {
       fieldErrors.remove(key);
       notifyListeners();
     }
+  }
+
+
+  String? languageError;
+  String? otherLanguageError;
+
+  /// Validate both fields
+  bool validateLanguageField() {
+    bool isValid = true;
+
+    // Language validation
+    if (languageController.text.trim().isEmpty) {
+      languageError = 'Please enter language';
+      isValid = false;
+    } else {
+      languageError = null;
+    }
+
+    // Other language validation
+    if (otherLanguageController.text.trim().isEmpty) {
+      otherLanguageError = 'Please enter other language';
+      isValid = false;
+    } else {
+      otherLanguageError = null;
+    }
+
+    notifyListeners();
+    return isValid;
+  }
+
+  /// Clear everything (optional)
+  void clear() {
+    languageController.clear();
+    otherLanguageController.clear();
+    languageError = null;
+    otherLanguageError = null;
+    notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    languageController.dispose();
+    otherLanguageController.dispose();
+    super.dispose();
+  }
+
+  String? aboutError;
+
+  bool aboutLanguageField() {
+    bool isValid = true;
+
+    // Language validation
+    if (languageController.text.trim().isEmpty) {
+      aboutError = 'Please enter About';
+      isValid = false;
+    } else {
+      aboutError = null;
+    }
+    notifyListeners();
+    return isValid;
   }
 }
