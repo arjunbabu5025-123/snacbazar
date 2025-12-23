@@ -426,4 +426,25 @@ class JobSeekerProfileProvider with ChangeNotifier {
   }
 
 
+
+  String? resumeError;
+
+  bool validateResume() {
+    if (resumePath == null || resumePath!.isEmpty) {
+      resumeError = 'Please upload your resume';
+      notifyListeners();
+      return false;
+    }
+
+    resumeError = null;
+    notifyListeners();
+    return true;
+  }
+
+  void clearResumeError() {
+    resumeError = null;
+    notifyListeners();
+  }
 }
+
+

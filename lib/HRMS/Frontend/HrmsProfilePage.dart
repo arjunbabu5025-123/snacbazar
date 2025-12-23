@@ -1,14 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
-import 'package:srankbazaar/Constant/ConstantColor.dart';
-import 'package:srankbazaar/CustomFunction.dart';
-import 'package:srankbazaar/CustomWidget/SrankIconsButton.dart';
-import 'package:srankbazaar/CustomWidget/SrankText.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:srankbazaar/SrankBazaar.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import '../../../CustomWidget/Modern.dart';
 import '../../Comptech.dart';
@@ -22,6 +13,7 @@ import '../Backend/Model/JobSeekerProfile.dart';
 import '../Layout/AppbarLayout.dart';
 import '../Layout/CustomLayout.dart';
 import '../Layout/HRMSTextFields.dart';
+import '../Layout/progrssbar.dart';
 
 class HrmsProfilePage extends StatefulWidget {
   const HrmsProfilePage({super.key});
@@ -110,6 +102,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
+            ProfileCompletionWidget(progress: calculateProfileProgress(jobSeekerProfile),),
             buildResumeNote(jobSeekerProfile),
             SizedBox(
               height: 6,
@@ -464,17 +457,17 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           errorText:
                                               profileProvider.languageError,
                                         ),
-                                        SranKText(
-                                          TxtName: 'Other Language',
-                                          Txtsize: textSize,
-                                        ),
-                                        Hrmstextfields(
-                                          hintText: 'Eg: Hindi,English',
-                                          controller: profileProvider
-                                              .otherLanguageController,
-                                          errorText: profileProvider
-                                              .otherLanguageError,
-                                        ),
+                                        // SranKText(
+                                        //   TxtName: 'Other Language',
+                                        //   Txtsize: textSize,
+                                        // ),
+                                        // Hrmstextfields(
+                                        //   hintText: 'Eg: Hindi,English',
+                                        //   controller: profileProvider
+                                        //       .otherLanguageController,
+                                        //   errorText: profileProvider
+                                        //       .otherLanguageError,
+                                        // ),
                                         Row(
                                           mainAxisAlignment:
                                               MainAxisAlignment.center,
@@ -487,8 +480,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   onPressed: () async {
                                                     // ✅ Validate first
                                                     if (!profileProvider
-                                                        .validateLanguageField())
+                                                        .validateLanguageField()) {
                                                       return;
+                                                    }
 
                                                     final profile =
                                                         JobSeekerProfile(
@@ -560,9 +554,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                   InfoItem(
                       label: 'Known Languages',
                       value: '${jobSeekerProfile.languagesKnown}'),
-                  InfoItem(
-                      label: 'Others Languages',
-                      value: '${jobSeekerProfile.otherLanguages}'),
+                  // InfoItem(
+                  //     label: 'Others Languages',
+                  //     value: '${jobSeekerProfile.otherLanguages}'),
                 ],
               ),
             ),
@@ -663,8 +657,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     text: 'Update',
                                                     onPressed: () async {
                                                       if (!profileProvider
-                                                          .aboutLanguageField())
+                                                          .aboutLanguageField()) {
                                                         return;
+                                                      }
 
                                                       final newAbout =
                                                           profileProvider
@@ -1467,6 +1462,17 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                             ),
                                           ),
                                         ),
+                                        if (profileProvider.resumeError != null)
+                                          Padding(
+                                            padding: const EdgeInsets.only(top: 6, left: 4),
+                                            child: Text(
+                                              profileProvider.resumeError!,
+                                              style: const TextStyle(
+                                                color: Colors.red,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ),
 
                                         const SizedBox(height: 20),
 
@@ -1478,6 +1484,11 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                             child: ModernButton(
                                               text: 'Update',
                                               onPressed: () async {
+                                                // ❌ Stop if resume not uploaded
+                                                if (!profileProvider.validateResume()) return;
+
+
+
                                                 final suid =
                                                     UserRepository.getSUID();
                                                 if (suid == null) return;
@@ -1556,55 +1567,55 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                 ],
               ),
             ),
-            // SizedBox(
-            //   height: 10,
-            // ),
-            // modernConatiner(
-            //   widget: Column(
-            //     crossAxisAlignment: CrossAxisAlignment.start,
-            //     children: [
-            //       /// Top Row: Resume Label & Edit Icon
-            //       Row(
-            //         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            //         children: [
-            //           Row(
-            //             children: [
-            //               SrankIcon(
-            //                 icon: FontAwesomeIcons.filePdf,
-            //                 iconSize: 25,
-            //                 color: CustomColor.jobtopBars,
-            //               ),
-            //               const SizedBox(width: 8),
-            //               SranKText(
-            //                 TxtName: "Create Resume",
-            //                 Txtsize: 16,
-            //                 Txtfontweight: FontWeight.w600,
-            //               ),
-            //             ],
-            //           ),
-            //           editButton(
-            //             iconData: FontAwesomeIcons.add,
-            //             onTap: () {
-            //               final jobSeeker =
-            //                   Provider.of<UserProvider>(context, listen: false);
-            //               final jobSeekerProfile = jobSeeker.jobSeekerProfile;
-            //               if (jobSeekerProfile != null) {
-            //                 buildResumePdfPreview(context, jobSeekerProfile);
-            //               } else {
-            //                 ScaffoldMessenger.of(context).showSnackBar(
-            //                   const SnackBar(
-            //                       content: Text("⚠️ Profile data not found")),
-            //                 );
-            //               }
-            //             },
-            //           ),
-            //         ],
-            //       ),
-            //
-            //       const SizedBox(height: 10),
-            //     ],
-            //   ),
-            // ),
+            SizedBox(
+              height: 10,
+            ),
+            modernConatiner(
+              widget: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  /// Top Row: Resume Label & Edit Icon
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Row(
+                        children: [
+                          SrankIcon(
+                            icon: FontAwesomeIcons.filePdf,
+                            iconSize: 25,
+                            color: CustomColor.jobtopBars,
+                          ),
+                          const SizedBox(width: 8),
+                          SranKText(
+                            TxtName: "Create Resume",
+                            Txtsize: 16,
+                            Txtfontweight: FontWeight.w600,
+                          ),
+                        ],
+                      ),
+                      editButton(
+                        iconData: FontAwesomeIcons.add,
+                        onTap: () {
+                          final jobSeeker =
+                              Provider.of<UserProvider>(context, listen: false);
+                          final jobSeekerProfile = jobSeeker.jobSeekerProfile;
+                          if (jobSeekerProfile != null) {
+                            buildResumePdfPreview(context, jobSeekerProfile);
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                  content: Text("⚠️ Profile data not found")),
+                            );
+                          }
+                        },
+                      ),
+                    ],
+                  ),
+
+                  const SizedBox(height: 10),
+                ],
+              ),
+            ),
             SizedBox(
               height: 15,
             )
@@ -1613,6 +1624,53 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
       ),
     );
   }
+
+
+  double calculateProfileProgress(JobSeekerProfile profile) {
+    int filled = 0;
+    int total = 0;
+
+    void check(dynamic value) {
+      total++;
+      if (value != null) {
+        if (value is String && value.trim().isNotEmpty) {
+          filled++;
+        } else if (value is int) {
+          filled++;
+        } else if (value is List && value.isNotEmpty) {
+          filled++;
+        }
+      }
+    }
+
+    // ✅ Important profile fields only
+    check(profile.fullName);
+    check(profile.email);
+    check(profile.phoneNo);
+    check(profile.whatsappNo);
+    check(profile.dob);
+    check(profile.gender);
+    check(profile.education);
+    check(profile.experience);
+    check(profile.yearsExperience);
+    check(profile.currentlyWorking);
+    check(profile.jobTitle);
+    check(profile.companyName);
+    check(profile.monthlySalary);
+    check(profile.candidateSkills);
+    check(profile.preferredState);
+    check(profile.preferredDistrict);
+    check(profile.preferredCity);
+    check(profile.languagesKnown);
+    check(profile.preferredLocation);
+    check(profile.resumeFile);
+    check(profile.profilePicture);
+
+    if (total == 0) return 0.0;
+
+    return (filled / total).clamp(0.0, 1.0);
+  }
+
 
   Future<String?> pickProfileImage() async {
     final picker = ImagePicker();
@@ -1737,7 +1795,6 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                   }
                 });
               }
-
               return DraggableScrollableSheet(
                 controller: scrollController,
                 expand: false,
@@ -1843,7 +1900,6 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                               runSpacing: 10,
                               children: filteredSkills.map((skill) {
                                 final isSelected = tempSelected.contains(skill);
-
                                 return GestureDetector(
                                   onTap: () {
                                     setModalState(() {
