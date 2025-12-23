@@ -563,156 +563,156 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
             SizedBox(
               height: 10,
             ),
-            modernConatiner(
-              widget: Consumer<JobSeekerProfileProvider>(
-                builder: (context, jobAboutProvider, _) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Header Row with Icon and Edit Button
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Row(
-                            children: [
-                              SrankIcon(
-                                icon: FontAwesomeIcons.infoCircle,
-                                iconSize: 25,
-                                color: CustomColor.jobtopBars,
-                              ),
-                              SizedBox(width: 8),
-                              SranKText(
-                                TxtName: "About",
-                                Txtsize: 16,
-                                Txtfontweight: FontWeight.w600,
-                              ),
-                            ],
-                          ),
-                          editButton(
-                            iconData: Icons.edit_note,
-                            onTap: () {
-                              // Show bottom sheet to update About
-                              onSheetShowContents(
-                                context,
-                                Consumer<JobSeekerProfileProvider>(
-                                  builder: (context, profileProvider, _) {
-                                    profileProvider.aboutController.text =
-                                        jobAboutProvider.jobAbout ?? '';
-                                    return Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: SingleChildScrollView(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            // Header Row
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                SranKText(
-                                                    TxtName: "Update About"),
-                                                GestureDetector(
-                                                  onTap: () =>
-                                                      Navigator.pop(context),
-                                                  child: SrankIcon(
-                                                    icon: Icons.clear,
-                                                    color:
-                                                        CustomColor.jobtopBars,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-
-                                            SizedBox(height: 12),
-
-                                            SranKText(
-                                              TxtName:
-                                                  'Write Something About You',
-                                              Txtsize: textSize,
-                                              textlength: 50,
-                                            ),
-
-                                            Hrmstextfields(
-                                              maxLines: 3,
-                                              hintText:
-                                                  'Write something about yourself...',
-                                              controller: profileProvider
-                                                  .aboutController,
-                                              errorText:
-                                                  profileProvider.aboutError,
-                                            ),
-
-                                            SizedBox(height: 16),
-
-                                            Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.center,
-                                              children: [
-                                                SizedBox(
-                                                  height: 40,
-                                                  width: 100,
-                                                  child: ModernButton(
-                                                    text: 'Update',
-                                                    onPressed: () async {
-                                                      if (!profileProvider
-                                                          .aboutLanguageField()) {
-                                                        return;
-                                                      }
-
-                                                      final newAbout =
-                                                          profileProvider
-                                                              .aboutController
-                                                              .text
-                                                              .trim();
-                                                      if (newAbout.isNotEmpty) {
-                                                        await jobAboutProvider
-                                                            .setJobAbout(
-                                                                newAbout);
-                                                        showUpdateSnackBar(
-                                                          context,
-                                                          "🎊 About Updated 🎊",
-                                                        );
-                                                        Navigator.pop(context);
-                                                      } else {}
-                                                    },
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                ),
-                              );
-                            },
-                          ),
-                        ],
-                      ),
-
-                      // About Text Section
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 10, vertical: 8),
-                        child: SranKText(
-                          textlength: 1000,
-                          TxtName: jobAboutProvider.jobAbout ??
-                              'No About Info Added.',
-                          Txtsize: 14,
-                          Txtfontweight: FontWeight.w300,
-                        ),
-                      ),
-                    ],
-                  );
-                },
-              ),
-            ),
-            SizedBox(
-              height: 10,
-            ),
+            // modernConatiner(
+            //   widget: Consumer<JobSeekerProfileProvider>(
+            //     builder: (context, jobAboutProvider, _) {
+            //       return Column(
+            //         crossAxisAlignment: CrossAxisAlignment.start,
+            //         children: [
+            //           // Header Row with Icon and Edit Button
+            //           Row(
+            //             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            //             children: [
+            //               Row(
+            //                 children: [
+            //                   SrankIcon(
+            //                     icon: FontAwesomeIcons.infoCircle,
+            //                     iconSize: 25,
+            //                     color: CustomColor.jobtopBars,
+            //                   ),
+            //                   SizedBox(width: 8),
+            //                   SranKText(
+            //                     TxtName: "About",
+            //                     Txtsize: 16,
+            //                     Txtfontweight: FontWeight.w600,
+            //                   ),
+            //                 ],
+            //               ),
+            //               editButton(
+            //                 iconData: Icons.edit_note,
+            //                 onTap: () {
+            //                   // Show bottom sheet to update About
+            //                   onSheetShowContents(
+            //                     context,
+            //                     Consumer<JobSeekerProfileProvider>(
+            //                       builder: (context, profileProvider, _) {
+            //                         profileProvider.aboutController.text =
+            //                             jobAboutProvider.jobAbout ?? '';
+            //                         return Padding(
+            //                           padding: const EdgeInsets.all(8.0),
+            //                           child: SingleChildScrollView(
+            //                             child: Column(
+            //                               crossAxisAlignment:
+            //                                   CrossAxisAlignment.start,
+            //                               children: [
+            //                                 // Header Row
+            //                                 Row(
+            //                                   mainAxisAlignment:
+            //                                       MainAxisAlignment
+            //                                           .spaceBetween,
+            //                                   children: [
+            //                                     SranKText(
+            //                                         TxtName: "Update About"),
+            //                                     GestureDetector(
+            //                                       onTap: () =>
+            //                                           Navigator.pop(context),
+            //                                       child: SrankIcon(
+            //                                         icon: Icons.clear,
+            //                                         color:
+            //                                             CustomColor.jobtopBars,
+            //                                       ),
+            //                                     ),
+            //                                   ],
+            //                                 ),
+            //
+            //                                 SizedBox(height: 12),
+            //
+            //                                 SranKText(
+            //                                   TxtName:
+            //                                       'Write Something About You',
+            //                                   Txtsize: textSize,
+            //                                   textlength: 50,
+            //                                 ),
+            //
+            //                                 Hrmstextfields(
+            //                                   maxLines: 3,
+            //                                   hintText:
+            //                                       'Write something about yourself...',
+            //                                   controller: profileProvider
+            //                                       .aboutController,
+            //                                   errorText:
+            //                                       profileProvider.aboutError,
+            //                                 ),
+            //
+            //                                 SizedBox(height: 16),
+            //
+            //                                 Row(
+            //                                   mainAxisAlignment:
+            //                                       MainAxisAlignment.center,
+            //                                   children: [
+            //                                     SizedBox(
+            //                                       height: 40,
+            //                                       width: 100,
+            //                                       child: ModernButton(
+            //                                         text: 'Update',
+            //                                         onPressed: () async {
+            //                                           if (!profileProvider
+            //                                               .aboutLanguageField()) {
+            //                                             return;
+            //                                           }
+            //
+            //                                           final newAbout =
+            //                                               profileProvider
+            //                                                   .aboutController
+            //                                                   .text
+            //                                                   .trim();
+            //                                           if (newAbout.isNotEmpty) {
+            //                                             await jobAboutProvider
+            //                                                 .setJobAbout(
+            //                                                     newAbout);
+            //                                             showUpdateSnackBar(
+            //                                               context,
+            //                                               "🎊 About Updated 🎊",
+            //                                             );
+            //                                             Navigator.pop(context);
+            //                                           } else {}
+            //                                         },
+            //                                       ),
+            //                                     ),
+            //                                   ],
+            //                                 ),
+            //                               ],
+            //                             ),
+            //                           ),
+            //                         );
+            //                       },
+            //                     ),
+            //                   );
+            //                 },
+            //               ),
+            //             ],
+            //           ),
+            //
+            //           // About Text Section
+            //           Padding(
+            //             padding: const EdgeInsets.symmetric(
+            //                 horizontal: 10, vertical: 8),
+            //             child: SranKText(
+            //               textlength: 1000,
+            //               TxtName: jobAboutProvider.jobAbout ??
+            //                   'No About Info Added.',
+            //               Txtsize: 14,
+            //               Txtfontweight: FontWeight.w300,
+            //             ),
+            //           ),
+            //         ],
+            //       );
+            //     },
+            //   ),
+            // ),
+            // SizedBox(
+            //   height: 10,
+            // ),
             modernConatiner(
               widget: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

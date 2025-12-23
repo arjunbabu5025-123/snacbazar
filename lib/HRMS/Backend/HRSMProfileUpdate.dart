@@ -368,7 +368,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     bool isValid = true;
 
     // Language validation
-    if (languageController.text.trim().isEmpty) {
+    if (aboutController.text.trim().isEmpty) {
       aboutError = 'Please enter About';
       isValid = false;
     } else {
