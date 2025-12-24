@@ -2,12 +2,16 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:srankbazaar/Constant/ConstantColor.dart';
+import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/SrankBazaar.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../CustomWidget/Modern.dart';
+import '../../CustomHelperClass/CustomWidget.dart';
+import '../../CustomWidget/BottomSheets.dart';
 import '../../RenderWidget/CustomRender.dart';
 import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
 import '../Backend/JobMyActivityProvider.dart';
@@ -20,7 +24,8 @@ class Showjobdetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final navProvider = Provider.of<HrmsBottomNavBarProvider>(context);
-    final user = Provider.of<UserProvider>(context).user;
+    final userProvider = Provider.of<UserProvider>(context);
+    final user = userProvider.user;
     final Map arguments = Get.arguments ?? {};
     final JobModel job = arguments['/job'];
 // ✅ If no job is passed, show fallback UI
@@ -149,10 +154,21 @@ class Showjobdetails extends StatelessWidget {
               Expanded(
                 child: ModernButton(
                     onPressed: () async {
+                      if(calculateProfileProgress(userProvider.jobSeekerProfile!)<0.70){
+                        Future.delayed(Duration(seconds: 3), () {
+                          showCustomSnackBar(
+                            'Ohh No!',
+                            "Please Complete Your Profile Then Apply",
+                            color: Colors.red.shade700,
+                          );
+                          navProvider.setIndex(3);
+                        });
+                      }
                       try {
                         final response = await SrankBazaar.jobApply(
                             user!.srankId.toString(), job.jobId.toString());
                         final responseData = json.decode(response!.body);
+                        print(response.body);
                         if (responseData['status'] == true) {
                           // ✅ Provider से data fetch
                           await context
@@ -198,17 +214,66 @@ class Showjobdetails extends StatelessWidget {
                 child: ModernButton(
                   color: Colors.green,
                   onPressed: () async {
-                    final Uri callUri =
-                        Uri(scheme: 'tel', path: job.phoneNumber.toString());
-                    if (await canLaunchUrl(callUri)) {
-                      await launchUrl(callUri);
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Cannot make a call')),
-                      );
-                    }
+                    onSheetShowContents(context,Material(
+                      color: Colors.transparent,
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 16, 20, 30),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+
+                            /// Drag Handle
+                            Container(
+                              width: 50,
+                              height: 5,
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade300,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            const Text(
+                              "Contact Seller",
+                              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                            ),
+
+                            const SizedBox(height: 20),
+
+                            /// Buttons
+                            Row(
+                              children: [
+
+                                /// Call
+                                Expanded(
+                                  child: _contactButton(
+                                    icon: Icons.call,
+                                    label: "Call",
+                                    color: Colors.blue,
+                                    onTap:()=>UrlHelper.call(context, job.phoneNumber.toString()),
+                                  ),
+                                ),
+
+                                const SizedBox(width: 12),
+
+                                /// WhatsApp
+                                Expanded(
+                                  child: _contactButton(
+                                    icon: Iconsax.message,
+                                    label: "WhatsApp",
+                                    color: const Color(0xff25D366),
+                                    onTap: ()=>UrlHelper.whatsapp(context, job.phoneNumber.toString()),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ));
                   },
-                  text: 'Call Now',
+                  text: 'Contact',
                 ),
               ),
             ],
@@ -234,4 +299,41 @@ class Showjobdetails extends StatelessWidget {
       ),
     );
   }
+
+  Widget _contactButton({
+    required IconData icon,
+    required String label,
+    required Color color,
+    required VoidCallback onTap,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        height: 56,
+        decoration: BoxDecoration(
+          color: color.withOpacity(.1),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: color),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: color),
+            const SizedBox(width: 8),
+            Text(
+              label,
+              style: TextStyle(
+                color: color,
+                fontWeight: FontWeight.bold,
+              ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
 }
+
+
+

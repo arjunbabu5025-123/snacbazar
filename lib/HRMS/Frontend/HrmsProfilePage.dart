@@ -3,6 +3,7 @@ import 'package:iconsax/iconsax.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import '../../../CustomWidget/Modern.dart';
 import '../../Comptech.dart';
+import '../../CustomHelperClass/CustomWidget.dart';
 import '../../CustomHelperClass/UserNumberFormatterDOB.dart';
 import '../../CustomWidget/BottomSheets.dart';
 import '../../CustomWidget/DropDownSelection.dart';
@@ -1631,50 +1632,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
   }
 
 
-  double calculateProfileProgress(JobSeekerProfile profile) {
-    int filled = 0;
-    int total = 0;
 
-    void check(dynamic value) {
-      total++;
-      if (value != null) {
-        if (value is String && value.trim().isNotEmpty) {
-          filled++;
-        } else if (value is int) {
-          filled++;
-        } else if (value is List && value.isNotEmpty) {
-          filled++;
-        }
-      }
-    }
-
-    // ✅ Important profile fields only
-    check(profile.fullName);
-    check(profile.email);
-    check(profile.phoneNo);
-    check(profile.whatsappNo);
-    check(profile.dob);
-    check(profile.gender);
-    check(profile.education);
-    check(profile.experience);
-    check(profile.yearsExperience);
-    check(profile.currentlyWorking);
-    check(profile.jobTitle);
-    check(profile.companyName);
-    check(profile.monthlySalary);
-    check(profile.candidateSkills);
-    check(profile.preferredState);
-    check(profile.preferredDistrict);
-    check(profile.preferredCity);
-    check(profile.languagesKnown);
-    check(profile.preferredLocation);
-    check(profile.resumeFile);
-    check(profile.profilePicture);
-
-    if (total == 0) return 0.0;
-
-    return (filled / total).clamp(0.0, 1.0);
-  }
 
 
   Future<String?> pickProfileImage() async {
