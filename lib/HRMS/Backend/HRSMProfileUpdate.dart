@@ -126,6 +126,9 @@ class JobSeekerProfileProvider with ChangeNotifier {
     return true;
   }
 
+  // =======================
+  // GENDER STATE
+  // =======================
   String? _selectedGender;
   String? _errorMessGender;
   bool _validateGender = false;
@@ -134,13 +137,46 @@ class JobSeekerProfileProvider with ChangeNotifier {
   String? get errorMessGender => _errorMessGender;
   bool get validateGender => _validateGender;
 
-  // Initial set (API)
-  void setInitialGender(String gender) {
-    _selectedGender = gender;
+  // =======================
+  // DOB STATE
+  // =======================
+  String? _errorMessDOB;
+  bool _validateDOB = false;
+
+  String? get errorMessDOB => _errorMessDOB;
+  bool get validateDOB => _validateDOB;
+
+  // =======================
+  // INITIAL DATA FROM API
+  // =======================
+  void setInitialData({
+    String? email,
+    String? gender,
+    String? dob,
+  }) {
+
+    if (email != null) { userEmailController.text = email; }
+
+    // DOB
+    if (dob != null && dob != '0000-00-00') {
+      dobController.text = dob;
+    } else {
+      dobController.text = '';
+    }
+
+    // Gender
+    if (gender != null && gender.isNotEmpty) {
+      _selectedGender = gender;
+    } else {
+      _selectedGender = null;
+    }
+
     notifyListeners();
   }
 
-  // User interaction
+  // =======================
+  // GENDER SELECT
+  // =======================
   void toggleGender(String gender) {
     _selectedGender = gender;
     _errorMessGender = null;
@@ -148,54 +184,92 @@ class JobSeekerProfileProvider with ChangeNotifier {
     notifyListeners();
   }
 
-
+  // =======================
+  // GENDER VALIDATION
+  // =======================
   bool validateGenderField() {
-    return true;
-  }
-
-  String? _errorMessDOB;
-  final bool _validateDOB = false;
-
-  String? get errorMessDOB => _errorMessDOB;
-  bool get validateDOB => _validateDOB;
-
-  bool validateDOBField() {
-    if (dobController.text.trim().isEmpty) {
-      _errorMessDOB = 'Please enter date of birth';
+    if (_selectedGender == null || _selectedGender!.isEmpty) {
+      _errorMessGender = 'Please select gender';
+      _validateGender = true;
       notifyListeners();
       return false;
     }
 
-    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$')
-        .hasMatch(dobController.text)) {
+    _errorMessGender = null;
+    _validateGender = false;
+    notifyListeners();
+    return true;
+  }
+
+  // =======================
+  // DOB VALIDATION
+  // =======================
+  bool validateDOBField() {
+    final dob = dobController.text.trim();
+
+    if (dob.isEmpty) {
+      _errorMessDOB = 'Please enter date of birth';
+      _validateDOB = true;
+      notifyListeners();
+      return false;
+    }
+
+    // Format check
+    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(dob)) {
       _errorMessDOB = 'DOB must be in YYYY-MM-DD format';
+      _validateDOB = true;
+      notifyListeners();
+      return false;
+    }
+
+    // Fake API date
+    if (dob == '0000-00-00') {
+      _errorMessDOB = 'Please enter a valid date of birth';
+      _validateDOB = true;
+      notifyListeners();
+      return false;
+    }
+
+    // Real date check
+    try {
+      DateTime.parse(dob);
+    } catch (e) {
+      _errorMessDOB = 'Invalid date';
+      _validateDOB = true;
       notifyListeners();
       return false;
     }
 
     _errorMessDOB = null;
+    _validateDOB = false;
     notifyListeners();
     return true;
   }
 
+  // =======================
+  // FORM VALIDATION
+  // =======================
+  bool validateProfileForm() {
+    bool genderValid = validateGenderField();
+    bool dobValid = validateDOBField();
 
-  void setInitialData({
-    String? email,
-    String? gender,
-    String? dob,
-  }) {
-    if (email != null) {
-      userEmailController.text = email;
-    }
-    if (dob != null) {
-      dobController.text = dob;
-    }
-    if (gender != null && _selectedGender == null) {
-      _selectedGender = gender;
-    }
-    notifyListeners();
+    return genderValid && dobValid;
   }
 
+  // =======================
+  // CLEAR (optional)
+  // =======================
+  void clearGenderDob() {
+    _selectedGender = null;
+    _errorMessGender = null;
+    _validateGender = false;
+
+    dobController.clear();
+    _errorMessDOB = null;
+    _validateDOB = false;
+
+    notifyListeners();
+  }
 
 
   String? _jobAbout;
@@ -262,6 +336,26 @@ class JobSeekerProfileProvider with ChangeNotifier {
     educationStatus = value;
     notifyListeners();
   }
+
+
+  String? _errorEducation;
+
+  String? get errorEducation => _errorEducation;
+
+  bool validateEducationField() {
+    if (educationStatus == null || educationStatus!.isEmpty) {
+      _errorEducation = "Please select education level";
+      notifyListeners();
+      return false;
+    }
+
+    _errorEducation = null;
+    notifyListeners();
+    return true;
+  }
+
+
+
 
   List<String> _selectedSkills = [];
 

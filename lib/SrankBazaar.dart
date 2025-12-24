@@ -35,7 +35,7 @@ import 'package:flutter/widgets.dart';
 class SrankBazaar {
   final header = {"Content-Type": "application/x-www-form-urlencoded"};
 
-  static Future<Uint8List> getBytesFromUrl(String imageUrl,
+    static Future<Uint8List> getBytesFromUrl(String imageUrl,
       {int width = 100}) async {
     final response = await http.get(Uri.parse(imageUrl));
     if (response.statusCode != 200) {

@@ -1270,7 +1270,11 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               .seteducationStatusStatus(data);
                                         },
                                       ),
-
+                                      if (profileProvider.errorEducation != null)
+                                        Text(
+                                          profileProvider.errorEducation!,
+                                          style: TextStyle(color: Colors.red.shade700, fontSize: 11),
+                                        ),
                                       const SizedBox(height: 20),
 
                                       /// Update Button
@@ -1281,6 +1285,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           child: ModernButton(
                                             text: 'Update',
                                             onPressed: () async {
+                                              if (!profileProvider.validateEducationField()) return;
                                               final suid =
                                                   UserRepository.getSUID();
                                               if (suid == null) return;
