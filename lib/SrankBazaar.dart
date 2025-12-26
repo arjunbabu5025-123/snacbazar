@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:path/path.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
@@ -24,6 +26,7 @@ import 'Model/Dynamic/User.dart';
 import 'Model/Dynamic/UserProfile.dart';
 import 'Model/Dynamic/hoursModel.dart';
 import 'RenderWidget/CustomRender.dart';
+import 'Route/RoutesNames.dart';
 import 'Screens/AccountSetting/BackEnd/AccountProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -32,51 +35,92 @@ import 'StateManagement/UpdateFlowChartProvider.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
-class SrankBazaar {
-  final header = {"Content-Type": "application/x-www-form-urlencoded"};
 
-    static Future<Uint8List> getBytesFromUrl(String imageUrl,
-      {int width = 100}) async {
-    final response = await http.get(Uri.parse(imageUrl));
+class AuthStore {
+  static String? token;   // login ke baad set karo
+}
+
+class SrankBazaar {
+  static Map<String, String> get headers {
+    final h = {
+      "Content-Type": "application/x-www-form-urlencoded",
+    };
+
+    if (AuthStore.token != null && AuthStore.token!.isNotEmpty) {
+      h["Authorization"] = "Bearer ${AuthStore.token}";
+    }
+
+    return h;
+  }
+
+  // ============================
+  // Central 401 Handler
+  // ============================
+  static void _handleResponse(http.Response response) {
+    if (response.statusCode == 401) {
+      AuthStore.token = null;
+      Get.offNamed(Routes.login);   // Auto logout
+    }
+  }
+
+  // ============================
+  // IMAGE API (FIXED)
+  // ============================
+  static Future<Uint8List> getBytesFromUrl(
+      String imageUrl, {
+        int width = 100,
+      }) async {
+
+    final response = await http.get(
+      Uri.parse(imageUrl),
+      headers: headers,   // 🔥 Bearer added
+    );
+
+    _handleResponse(response);
+
     if (response.statusCode != 200) {
       throw Exception('Failed to load image');
     }
 
     final Uint8List bytes = response.bodyBytes;
 
-    final ui.Codec codec = await ui.instantiateImageCodec(
-      bytes,
-      targetWidth: width,
-    );
+    final ui.Codec codec =
+    await ui.instantiateImageCodec(bytes, targetWidth: width);
     final ui.FrameInfo frameInfo = await codec.getNextFrame();
     final ByteData? byteData =
-        await frameInfo.image.toByteData(format: ui.ImageByteFormat.png);
+    await frameInfo.image.toByteData(format: ui.ImageByteFormat.png);
 
     return byteData!.buffer.asUint8List();
   }
 
-  static Future<http.Response?> weather(
-      {required String lat, required String lon}) async {
+  // ============================
+  // WEATHER API (FIXED)
+  // ============================
+  static Future<http.Response?> weather({
+    required String lat,
+    required String lon,
+  }) async {
+
     final url = Uri.parse(
-        'https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&current_weather=true');
+      'https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&current_weather=true',
+    );
 
     try {
-      final response = await http.get(
-        url,
-        headers: {'Content-Type': 'application/json'},
-      );
+      final response = await http.get(url, headers: headers); // 🔥 unified headers
+      _handleResponse(response);
+
       if (response.statusCode == 200) {
         return response;
-      } else {
-        ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
-      return null;
+      debugPrint("Weather API error: $e");
     }
     return null;
   }
 
+  // ============================
+  // CHAMPION UPDATE (FIXED)
+  // ============================
   static Future<http.Response?> championUpdate({
     required String businessId,
     String? clickedSrankId,
@@ -84,10 +128,10 @@ class SrankBazaar {
     String? enquirySrankId,
   }) async {
     try {
-      final headers = {"Content-Type": "application/json"};
+      final Map<String, dynamic> body = {
+        "business_id": businessId,
+      };
 
-      // Build JSON dynamically: only include non-null values
-      final Map<String, dynamic> body = {"business_id": businessId};
       if (clickedSrankId != null) body["clicked_srank_id"] = clickedSrankId;
       if (callSrankId != null) body["call_srank_id"] = callSrankId;
       if (enquirySrankId != null) body["enquiry_srank_id"] = enquirySrankId;
@@ -98,25 +142,22 @@ class SrankBazaar {
         body: jsonEncode(body),
       );
 
+      _handleResponse(response);
+
       if (response.statusCode == 200 && response.body.isNotEmpty) {
         return response;
-      } else {
-        debugPrint("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      debugPrint("Error making the request: $e");
+      debugPrint("Champion update error: $e");
     }
     return null;
   }
-
   // Save Api Api
 
   static Future<http.Response?> saveFetchBusiness(
     String businessId,
   ) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final body = {
         "business_id": businessId,
         "srank_id": UserRepository.getSUID(),
@@ -125,7 +166,7 @@ class SrankBazaar {
       final response = await http.post(
         Uri.parse('${serverURL}save_business_api.php'),
         body: jsonEncode(body),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200 && response.body.isNotEmpty) {
@@ -142,7 +183,6 @@ class SrankBazaar {
   static Future<http.Response?> likeFetchBusiness(String businessId,
       {bool mode = true}) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final body = {
         "business_id": businessId,
@@ -153,7 +193,7 @@ class SrankBazaar {
       final response = await http.post(
         Uri.parse('${serverURL}like_api.php'),
         body: jsonEncode(body),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200 && response.body.isNotEmpty) {
@@ -170,11 +210,10 @@ class SrankBazaar {
   // Leading ------------------
   static Future<http.Response?> campaignRecord(String bussinesId) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.post(
         Uri.parse('${serverURL}campaign_record.php'),
         body: jsonEncode({"business_id": bussinesId}),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -194,11 +233,10 @@ class SrankBazaar {
   static Future<http.Response?> redeemPoints(
       String srankId, String referBonaz) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-      final response = await http.post(
+       final response = await http.post(
         Uri.parse('${serverURL}redeem.php'),
         body: jsonEncode({"srank_id": srankId, "purpose": referBonaz}),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -215,12 +253,11 @@ class SrankBazaar {
 
   static Future<http.Response?> redeemRecord() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-      final response = await http.post(
+       final response = await http.post(
         Uri.parse('${serverURL}redeem_record.php'),
         body:
             jsonEncode(<String, dynamic>{"srank_id": UserRepository.getSUID()}),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -244,7 +281,7 @@ class SrankBazaar {
       // 🔹 Step 1: User ke FCM Token ko fetch karo
       final response = await http.post(
         Uri.parse('${serverURL}details.php'),
-        headers: {"Content-Type": "application/json"},
+        headers: headers,
         body: jsonEncode(<String, dynamic>{"id": userId}),
       );
 
@@ -339,7 +376,7 @@ class SrankBazaar {
         ));
       }
 
-      request.headers['Content-Type'] = 'multipart/form-data';
+      request.headers;
 
       final response = await request.send();
 
@@ -424,9 +461,6 @@ class SrankBazaar {
     id,
     email,
   ) async {
-    Map<String, String> header = {
-      "Content-Type": "application/x-www-form-urlencoded"
-    };
     try {
       final response = await http.post(
           Uri.parse(
@@ -435,7 +469,7 @@ class SrankBazaar {
             "id": id,
             "email": email,
           }),
-          headers: header);
+          headers: headers);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -497,9 +531,7 @@ class SrankBazaar {
   }
 
   static Future<http.Response?> registerUser(name, email, number) async {
-    Map<String, String> header = {
-      "Content-Type": "application/x-www-form-urlencoded"
-    };
+
     try {
       final response = await http.post(Uri.parse('${serverURL}registerOTP.php'),
           body: jsonEncode(<String, String>{
@@ -507,7 +539,7 @@ class SrankBazaar {
             "mobile": number,
             "name": name,
           }),
-          headers: header);
+          headers: headers);
       print(jsonEncode(<String, String>{
         "username": email,
         "mobile": number,
@@ -546,15 +578,13 @@ class SrankBazaar {
 
   // Number Login Api
   static Future<http.Response?> loginNum(number) async {
-    Map<String, String> header = {
-      "Content-Type": "application/x-www-form-urlencoded"
-    };
+
     try {
       final response = await http.post(Uri.parse('${serverURL}numberlogin.php'),
           body: jsonEncode(<String, dynamic>{
             "username": number,
           }),
-          headers: header);
+          headers: headers);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -567,9 +597,6 @@ class SrankBazaar {
 
   // Verify Otp Login
   static Future<http.Response?> verifyOTP(number, otp) async {
-    Map<String, String> header = {
-      "Content-Type": "application/x-www-form-urlencoded"
-    };
     (jsonEncode(<String, String>{
       "id": number,
       "otp": otp,
@@ -581,7 +608,7 @@ class SrankBazaar {
                 "id": number,
                 "otp": otp,
               }),
-              headers: header);
+              headers: headers);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -596,13 +623,9 @@ class SrankBazaar {
   static Future<List<Map<String, String>>?> numberOtp(
       String number, String otp) async {
     List<Map<String, String>> dataList = [];
-    Map<String, String> header = {
-      "Content-Type": "application/json",
-      "Accept": "application/json",
-    };
     try {
       final response = await http
-          .get(Uri.parse(otpUrl(number: number, otp: otp)), headers: header);
+          .get(Uri.parse(otpUrl(number: number, otp: otp)), headers: headers);
       if (response.statusCode == 200) {
         dataList.add({"number": number.toString(), "otp": otp.toString()});
         return dataList;
@@ -617,12 +640,11 @@ class SrankBazaar {
 //   User details
   static Future<http.Response?> userDetails() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-      final response = await http.post(
+        final response = await http.post(
         Uri.parse('${serverURL}details.php'),
         body:
             jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}),
-        headers: header,
+        headers: headers,
       );
       print(jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}));
       if (response.statusCode == 200) {
@@ -646,9 +668,7 @@ class SrankBazaar {
 
     final response = await http.post(
       uri,
-      headers: <String, String>{
-        'Content-Type': 'application/json; charset=UTF-8',
-      },
+      headers:headers,
       body: jsonEncode(<String, dynamic>{
         'district': UserRepository.getDistrict(),
       }),
@@ -666,10 +686,9 @@ class SrankBazaar {
 
   static Future<http.Response?> defaultBanner() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('${serverURL}defaultSlider.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -686,10 +705,9 @@ class SrankBazaar {
 
   static Future<http.Response?> allSkills() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-      final response = await http.get(
+       final response = await http.get(
         Uri.parse('${serverURL}skills.json'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -707,10 +725,10 @@ class SrankBazaar {
   static Future<http.Response?> purchaseBanner(
       String dist, String state) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
+
       final response = await http.post(
           Uri.parse('${serverURL}businessSlider.php'),
-          headers: header,
+          headers: headers,
           body: jsonEncode({"district": dist, "state": state}));
 
       if (response.statusCode == 200) {
@@ -727,10 +745,10 @@ class SrankBazaar {
 
   static Future<http.Response?> districtWiseBannerPOST() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
+
       final response = await http.post(
         Uri.parse('${serverURL}businessSlider.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -747,10 +765,9 @@ class SrankBazaar {
 
   static Future<http.Response?> getDistrict({required String pinCode}) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('http://www.postalpincode.in/api/pincode/$pinCode'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -767,10 +784,9 @@ class SrankBazaar {
   static Future<Map<String, String>?> getDistrictState(
       {required String pinCode}) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('http://www.postalpincode.in/api/pincode/$pinCode'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -799,10 +815,9 @@ class SrankBazaar {
 
   static Future<http.Response?> category() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-      final response = await http.get(
+        final response = await http.get(
         Uri.parse('${serverURL}categories.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -819,10 +834,9 @@ class SrankBazaar {
 
   static Future<http.Response?> professional() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('${serverURL}professionalskill.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -839,10 +853,9 @@ class SrankBazaar {
 
   static Future<http.Response?> AllBusiness() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('${serverURL}v1/b_detail_hour.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -859,10 +872,9 @@ class SrankBazaar {
 
   static Future<http.Response?> categoryWise() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.post(
         Uri.parse('${serverURL}categorywisebusiness.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "id": "161",
         }),
@@ -883,10 +895,9 @@ class SrankBazaar {
   static Future<http.Response?> SearchByCategory(
       String latitude, String longitude) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.post(
         Uri.parse('${serverURL}businessSlider.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "id": "161",
         }),
@@ -906,10 +917,9 @@ class SrankBazaar {
 
   static Future<http.Response?> YoutubeVideo() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('${serverURL}get_videos.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -926,11 +936,10 @@ class SrankBazaar {
 
   static Future<http.Response?> subCategoryPost({required String id}) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.post(
         Uri.parse('${serverURL}categorywisebusiness.php'),
         body: jsonEncode(<String, dynamic>{"id": id}),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -947,10 +956,9 @@ class SrankBazaar {
 
   static Future<http.Response?> subCategory() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.get(
         Uri.parse('${serverURL}v1/business_subcategory.php'),
-        headers: header,
+        headers: headers,
       );
 
       if (response.statusCode == 200) {
@@ -967,10 +975,9 @@ class SrankBazaar {
 
   static Future<http.Response?> digitslPopster(User? user) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.post(
         Uri.parse('${serverURL}poster_categorie.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "srank_id": user!.srankId,
         }),
@@ -991,10 +998,9 @@ class SrankBazaar {
   static Future<PosterResponse?> fetchDigitalPosterList(
       User? user, String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-      final response = await http.post(
+       final response = await http.post(
         Uri.parse('${serverURL}v1/poster.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode({
           "id": id,
           "srank_id": user?.srankId,
@@ -1018,11 +1024,9 @@ class SrankBazaar {
   static Future<http.Response?> categorywisebusinesslist(
       String id, Position position) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}categorywisebusinesslist.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "id": id,
           "lat": "${position.latitude}",
@@ -1049,11 +1053,9 @@ class SrankBazaar {
 
   static Future<BusinessTiming?> businessShowHour(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}businesshours.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "id": id,
         }),
@@ -1072,11 +1074,10 @@ class SrankBazaar {
 
   static Future<List<BusinessImage>> businessShowImage(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final response = await http.post(
         Uri.parse('${serverURL}businessImages.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode({"id": id}),
       );
 
@@ -1093,11 +1094,10 @@ class SrankBazaar {
 
   static Future<List<BusinessService>> businessViewService(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final response = await http.post(
         Uri.parse('${serverURL}ViewService.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "business_id": id,
         }),
@@ -1116,11 +1116,10 @@ class SrankBazaar {
 
   static Future<List<BusinessProduct>> businessViewProduct(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final response = await http.post(
         Uri.parse('${serverURL}ViewProduct.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "business_id": id,
         }),
@@ -1138,11 +1137,9 @@ class SrankBazaar {
 
   static Future<http.Response?> businessRating(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}review_ratingCount.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "business_id": id,
         }),
@@ -1160,11 +1157,9 @@ class SrankBazaar {
 
   static Future<http.Response?> businessRatingMessage(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}reviewlist.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "business_id": id,
         }),
@@ -1187,11 +1182,10 @@ class SrankBazaar {
     final userProvider = context.read<UserProvider>().user;
 
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final response = await http.post(
         Uri.parse('${serverURL}enquiryraised.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "businessID": list.businessId!,
           "businessCategoryId": list.businessCategoryId!,
@@ -1230,11 +1224,9 @@ class SrankBazaar {
       "username": user.name,
     };
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}addreview.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(feedbackData),
       );
       if (response.statusCode == 200) {
@@ -1254,11 +1246,9 @@ class SrankBazaar {
       required String desc,
       required BuildContext context}) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.get(
         Uri.parse(playStore),
-        headers: header,
+        headers: headers,
       );
       if (response.statusCode == 200) {
         return response;
@@ -1317,11 +1307,10 @@ class SrankBazaar {
       placemark?.postalCode
     ].where((e) => e != null && e.isNotEmpty).map((e) => e!).join(', ');
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       var request = http.MultipartRequest(
           'POST', Uri.parse('${serverURL}addBusiness.php'));
-      request.headers.addAll(header);
+      request.headers.addAll(headers);
       request.fields.addAll({
         "userId": user.srankId,
         "businessId": id, // This seems to be a placeholder
@@ -1380,7 +1369,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}add24Hours.php'),
-        headers: {"Content-Type": "application/json"},
+        headers: headers,
         body: jsonEncode(body),
       );
       if (response.statusCode == 200) return response;
@@ -1492,7 +1481,7 @@ class SrankBazaar {
     try {
       final response = await http.delete(
         Uri.parse(url),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: jsonEncode({'serviceID': serviceId}),
       );
 
@@ -1628,7 +1617,7 @@ class SrankBazaar {
     try {
       final response = await http.delete(
         Uri.parse(url),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: jsonEncode({'product_id': productId}),
       );
 
@@ -1665,10 +1654,10 @@ class SrankBazaar {
 
   static Future<http.Response?> businessModel(String id) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
+
       final response = await http.post(
         Uri.parse('${serverURL}mybusinesslist.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, dynamic>{"id": id}),
       );
 
@@ -1693,11 +1682,9 @@ class SrankBazaar {
     required String phoneNo,
   }) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}v1/addjobseekerprofile.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode({
           "srank_id": srankId,
           "full_name": fullName,
@@ -1719,7 +1706,7 @@ class SrankBazaar {
 
       final response = await http.post(
         Uri.parse('${serverURL}v1/job_user.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{
           "srank_id": srankId,
         }),
@@ -1849,11 +1836,9 @@ class SrankBazaar {
 
   static Future<http.Response?> JobSeeeker(String srankId) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}fetchjobs.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(<String, String>{"srank_id": srankId, "district": ""}),
       );
       if (response.statusCode == 200) {
@@ -1876,11 +1861,10 @@ class SrankBazaar {
     };
 
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final response = await http.post(
         Uri.parse('${serverURL}jobapplication.php'),
-        headers: header,
+        headers: headers,
         body: json.encode(requestBody),
       );
 
@@ -1899,11 +1883,9 @@ class SrankBazaar {
   // Job Hiriring
   static Future<http.Response?> jobAdd(JobModelHire job) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}addjob.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(job.toJson()),
       );
       if (response.statusCode == 200) {
@@ -1920,11 +1902,9 @@ class SrankBazaar {
 
   static Future<http.Response?> jobEdit(JobModelHire job) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
-
       final response = await http.post(
         Uri.parse('${serverURL}editjob.php'),
-        headers: header,
+        headers: headers,
         body: jsonEncode(job.toJson()),
       );
       if (response.statusCode == 200) {
@@ -1941,7 +1921,7 @@ class SrankBazaar {
   }) async {
     try {
       final uri = Uri.parse('${serverURL}myjobs.php');
-      final headers = {"Content-Type": "application/json"};
+
       final body = json.encode({
         "srank_id": srank_id,
         "job_id": jobId,
@@ -1973,10 +1953,9 @@ class SrankBazaar {
       "jobseeker_srank_id": jobseekerSrankId,
     }));
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
       final response = await http.post(
         Uri.parse('${serverURL}shortlistedprofile.php'),
-        headers: header,
+        headers: headers,
         body: json.encode({
           "srank_id": UserRepository.getSUID(),
           "job_id": jobId,
@@ -2001,7 +1980,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}rejectedprofile.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({
           "srank_id": UserRepository.getSUID(),
           "job_id": jobId,
@@ -2025,7 +2004,7 @@ class SrankBazaar {
     try {
       final response = await http.get(
         Uri.parse('${serverURL}adsetprice.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
       );
       if (response.statusCode == 200) {
         return response;
@@ -2083,7 +2062,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}fetch_adset.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({"id": UserRepository.getSUID()}),
       );
       return response;
@@ -2097,7 +2076,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}feedback.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: jsonEncode(<String, String>{
           "email": user.email,
           "name": user.name,
@@ -2116,11 +2095,11 @@ class SrankBazaar {
 
   static Future<http.Response?> jobCategory() async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
+
 
       final response = await http.post(
         Uri.parse('${serverURL}job_categories_api.php'),
-        headers: header,
+        headers: headers,
       );
       if (response.statusCode == 200) {
         return response;
@@ -2139,7 +2118,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}jobapplicationsstatus.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
       );
       return response;
@@ -2152,7 +2131,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}chatuser_list.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
       );
       return response;
@@ -2171,7 +2150,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}chatting.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: jsonEncode(data),
       );
       return response;
@@ -2185,7 +2164,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}chatInsert.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: jsonEncode(chatMessageModel.toJson()),
       );
       return response;
@@ -2198,7 +2177,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}allnotification.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
       );
       return response;
@@ -2211,7 +2190,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}get_notification.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
       );
       return response;
@@ -2224,7 +2203,7 @@ class SrankBazaar {
     try {
       final response = await http.post(
         Uri.parse('${serverURL}enquiryList.php'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
         body: json.encode({"id": UserRepository.getSUID()}),
       );
       return response;
@@ -2237,7 +2216,7 @@ class SrankBazaar {
     try {
       final response = await http.get(
         Uri.parse('http://192.168.113.83:5000/ask?prompt=$question'),
-        headers: {'Content-Type': 'application/json'},
+        headers: headers,
       );
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
