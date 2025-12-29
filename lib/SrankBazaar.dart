@@ -14,6 +14,7 @@ import 'package:srankbazaar/Model/Dynamic/BusinessImage.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import 'Adset/Model/AdSetUpload.dart';
 import 'Chat/Model/InserChat.dart';
+import 'Config/Validation.dart';
 import 'Constant/ConstantString.dart';
 import 'CustomFunction.dart';
 import 'HRMS/Backend/Model/JobApplicationModel.dart';
@@ -608,7 +609,7 @@ class SrankBazaar {
               body: jsonEncode(<String, String>{
                 "id": number,
                 "otp": otp,
-                "device_id":"postamna"
+                "device_id":await getDeviceInfoString()
               }),
               headers: headers);
       if (response.statusCode == 200) {
@@ -620,6 +621,24 @@ class SrankBazaar {
       return null;
     }
   }
+
+  static Future<void> logout() async {
+    try {
+      final response = await http.get(
+        Uri.parse("https://srankbazaar.com/api/logout"),
+        headers: headers,
+      );
+      if (response.statusCode == 200) {
+        print("Logout API success: ${response.body}");
+
+      } else {
+        print("Logout API failed: ${response.statusCode} - ${response.body}");
+      }
+    } catch (e) {
+      print("Logout failed: $e");
+    }
+  }
+
 
 // Otp Call
   static Future<List<Map<String, String>>?> numberOtp(
@@ -1359,10 +1378,12 @@ class SrankBazaar {
       }
 
       http.StreamedResponse response = await request.send();
-      _handleResponse(response);
+
       if (response.statusCode == 200) {
         return await http.Response.fromStream(response);
-      } else {}
+      } else {
+        _handleResponse(await http.Response.fromStream(response));
+      }
     } catch (e) {}
     return null;
   }

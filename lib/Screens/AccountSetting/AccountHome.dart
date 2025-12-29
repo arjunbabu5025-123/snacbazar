@@ -3,6 +3,7 @@ import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:provider/provider.dart'; // Add this import
+import 'package:srankbazaar/Comptech.dart';
 
 import 'package:srankbazaar/UserRepository.dart';
 import '../../Constant/ConstantString.dart';
@@ -207,6 +208,7 @@ class Account extends StatelessWidget {
       confirmButtonText: 'Logout',
       onConfirm: () async {
         UserRepository.doLogout();
+        SrankBazaar.logout();
         await DBHelper.getInstance.clearDatabaseOnLogout();
         Phoenix.rebirth(context);
         Get.offAllNamed('/');
