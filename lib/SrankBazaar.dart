@@ -533,7 +533,7 @@ class SrankBazaar {
   static Future<http.Response?> registerUser(name, email, number) async {
 
     try {
-      final response = await http.post(Uri.parse('${serverURL}registerOTP.php'),
+      final response = await http.post(Uri.parse('${serverURL}api/register/send-otp'),
           body: jsonEncode(<String, String>{
             "username": email,
             "mobile": number,
