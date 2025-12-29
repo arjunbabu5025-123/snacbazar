@@ -43,9 +43,9 @@ class AuthStore {
 class SrankBazaar {
   static Map<String, String> get headers {
     final h = {
-      "Content-Type": "application/x-www-form-urlencoded",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
     };
-
     if (AuthStore.token != null && AuthStore.token!.isNotEmpty) {
       h["Authorization"] = "Bearer ${AuthStore.token}";
     }
@@ -580,11 +580,12 @@ class SrankBazaar {
   static Future<http.Response?> loginNum(number) async {
 
     try {
-      final response = await http.post(Uri.parse('${serverURL}numberlogin.php'),
+      final response = await http.post(Uri.parse('https://uatsrankbazaar.in/api/login'),
           body: jsonEncode(<String, dynamic>{
             "username": number,
           }),
           headers: headers);
+      print(response.body);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -603,10 +604,11 @@ class SrankBazaar {
     }));
     try {
       final response =
-          await http.post(Uri.parse('${serverURL}validate_otp.php'),
+          await http.post(Uri.parse('https://uatsrankbazaar.in/api/verify-otp'),
               body: jsonEncode(<String, String>{
                 "id": number,
                 "otp": otp,
+                "device_id":"postamna"
               }),
               headers: headers);
       if (response.statusCode == 200) {

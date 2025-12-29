@@ -190,7 +190,9 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<void> initFCMToken() async {
+
     final newToken = await getDeviceToken();
+    AuthStore.token=UserRepository.getToken();
     if (newToken != null && _user != null && _user!.fcm != newToken) {
       await SrankBazaar.editProfile(
         fcmToken: newToken,

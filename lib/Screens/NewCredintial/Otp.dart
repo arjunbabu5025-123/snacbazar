@@ -258,8 +258,9 @@ class _OtpVerifyState extends State<OtpVerify> {
       if (response.statusCode == 200) {
         var data = jsonDecode(response.body);
         if (data['status'] == true) {
-          String token = data['data']['srank_id'].toString();
+          String token = data['user']['user_id'].toString();
           await UserRepository.setSUID(token);
+          UserRepository.setToken(data['access_token']);
           debugPrint("Token: $token");
           progress.hide();
           Get.offAllNamed('/home');
