@@ -278,6 +278,11 @@ class SignInProvider extends ChangeNotifier {
         }
       } else {
         progress.hide();
+        Get.offNamed(Routes.registration, arguments: {
+          '/data': number,
+          '/isEmail': isEmail,
+          '/isPhone': isPhone,
+        });
       }
     } catch (e) {
       debugPrint('Error in loginWithOtp: $e');

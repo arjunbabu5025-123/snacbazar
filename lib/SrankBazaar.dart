@@ -533,7 +533,7 @@ class SrankBazaar {
   static Future<http.Response?> registerUser(name, email, number) async {
 
     try {
-      final response = await http.post(Uri.parse('${serverURL}api/register/send-otp'),
+      final response = await http.post(Uri.parse('https://uatsrankbazaar.in/api/register/send-otp'),
           body: jsonEncode(<String, String>{
             "username": email,
             "mobile": number,
@@ -580,7 +580,7 @@ class SrankBazaar {
   static Future<http.Response?> loginNum(number) async {
 
     try {
-      final response = await http.post(Uri.parse('https://uatsrankbazaar.in/api/login'),
+      final response = await http.post(Uri.parse('https://srankbazaar.com/api/login'),
           body: jsonEncode(<String, dynamic>{
             "username": number,
           }),
@@ -604,7 +604,7 @@ class SrankBazaar {
     }));
     try {
       final response =
-          await http.post(Uri.parse('https://uatsrankbazaar.in/api/verify-otp'),
+          await http.post(Uri.parse('https://srankbazaar.com/api/verify-otp'),
               body: jsonEncode(<String, String>{
                 "id": number,
                 "otp": otp,
@@ -1359,6 +1359,7 @@ class SrankBazaar {
       }
 
       http.StreamedResponse response = await request.send();
+      _handleResponse(response);
       if (response.statusCode == 200) {
         return await http.Response.fromStream(response);
       } else {}
