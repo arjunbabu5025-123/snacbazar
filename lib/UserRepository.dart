@@ -16,6 +16,9 @@ class UserRepository {
   static String? getSUID() => prefs.getString(SUID);
   static Future<void> setSUID(String user) => prefs.setString(SUID, user);
 
+  static String? getToken() => prefs.getString(TOKEN);
+  static Future<void> setToken(String user) => prefs.setString(TOKEN, user);
+
   // 🌍 District
   static String? getDistrict() => prefs.getString(DIST);
   static Future<void> setDistrict(String dist) => prefs.setString(DIST, dist);

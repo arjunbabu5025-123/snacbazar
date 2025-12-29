@@ -1,5 +1,5 @@
-const String serverURL = "https://srankbazaar.com/API/";
-// const String serverURL = "https://uatsrankbazaar.in/";
+// const String serverURL = "https://srankbazaar.com/API/";
+const String serverURL = "https://uatsrankbazaar.in/";
 const String uatUrl = "https://ps-production.com/API/";
 const String postal = "http://www.postalpincode.in/api/pincode/";
 const String playStore =
@@ -25,6 +25,7 @@ const String accountDeletion =
 const String Equiry = 'Enquiry submitted successfully!';
 // ignore: constant_identifier_names
 const SUID = "token";
+const TOKEN = "token-server";
 const FCM = "fcm";
 const DIST = "dist";
 const STAT = "stat";
