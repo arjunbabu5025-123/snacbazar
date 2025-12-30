@@ -78,16 +78,14 @@ class _ShowBusinessDetailsState extends State<ShowBusinessDetails> {
         flexibleSpace: businessImage.isNotEmpty
             ? FlexibleSpaceBar(
           title: scrollProvider.showTitle
-              ? Text(
-            capitalizeFirstLetter(
-              str: businessProfile.businessName ?? "Business",
-            ),
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
-          )
+              ? Padding(
+                padding: const EdgeInsets.only(left: 40),
+                child: SranKText(TxtName:
+                            capitalizeFirstLetter(
+                str: businessProfile.businessName ?? "Business",
+                            ), maxLines: 1,
+                          ),
+              )
               : null,
           titlePadding: const EdgeInsets.only(left: 16, bottom: 16),
           background: _bannerTopShow(context, businessImage),
