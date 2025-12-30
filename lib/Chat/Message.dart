@@ -31,13 +31,13 @@ PreferredSizeWidget buildChatAppBar({
         )
       ],
     ),
-    actions: [
-      trailingIcon ??
-          IconButton(
-            icon: const Icon(FontAwesomeIcons.ellipsisVertical,
-                size: 18, color: Colors.black),
-            onPressed: onOptions ?? () {},
-          ),
-    ],
+    // actions: [
+    //   trailingIcon ??
+    //       IconButton(
+    //         icon: const Icon(FontAwesomeIcons.ellipsisVertical,
+    //             size: 18, color: Colors.black),
+    //         onPressed: onOptions ?? () {},
+    //       ),
+    // ],
   );
 }

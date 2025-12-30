@@ -287,7 +287,6 @@ class _OtpVerifyState extends State<OtpVerify> {
   }
 
   void _verifySignup(BuildContext context, String pin) {
-    print(pin);
     if (pin.isEmpty) {
       showCustomSnackBar(
         'Ohh No!',
