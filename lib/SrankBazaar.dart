@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
+import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:path/path.dart';
@@ -10,6 +11,7 @@ import 'package:http_parser/http_parser.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
+import 'package:srankbazaar/Constant/url_endpint.dart';
 import 'package:srankbazaar/Model/Dynamic/BusinessImage.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import 'Adset/Model/AdSetUpload.dart';
@@ -17,6 +19,7 @@ import 'Chat/Model/InserChat.dart';
 import 'Config/Validation.dart';
 import 'Constant/ConstantString.dart';
 import 'CustomFunction.dart';
+import 'Database/DBHelper.dart';
 import 'HRMS/Backend/Model/JobApplicationModel.dart';
 import 'HRMS/Backend/Model/JobHiringModel.dart';
 import 'HRMS/Backend/Model/JobSeekerProfile.dart';
@@ -36,9 +39,8 @@ import 'StateManagement/UpdateFlowChartProvider.dart';
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 
-
 class AuthStore {
-  static String? token;   // login ke baad set karo
+  static String? token; // login ke baad set karo
 }
 
 class SrankBazaar {
@@ -57,10 +59,13 @@ class SrankBazaar {
   // ============================
   // Central 401 Handler
   // ============================
-  static void _handleResponse(http.Response response) {
+  static Future<void> _handleResponse(http.Response response) async {
     if (response.statusCode == 401) {
       AuthStore.token = null;
-      Get.offNamed(Routes.login);   // Auto logout
+      UserRepository.doLogout();
+      SrankBazaar.logout();
+      await DBHelper.getInstance.clearDatabaseOnLogout();
+      Get.offAllNamed('/'); // Auto logout
     }
   }
 
@@ -68,13 +73,12 @@ class SrankBazaar {
   // IMAGE API (FIXED)
   // ============================
   static Future<Uint8List> getBytesFromUrl(
-      String imageUrl, {
-        int width = 100,
-      }) async {
-
+    String imageUrl, {
+    int width = 100,
+  }) async {
     final response = await http.get(
       Uri.parse(imageUrl),
-      headers: headers,   // 🔥 Bearer added
+      headers: headers, // 🔥 Bearer added
     );
 
     _handleResponse(response);
@@ -86,10 +90,10 @@ class SrankBazaar {
     final Uint8List bytes = response.bodyBytes;
 
     final ui.Codec codec =
-    await ui.instantiateImageCodec(bytes, targetWidth: width);
+        await ui.instantiateImageCodec(bytes, targetWidth: width);
     final ui.FrameInfo frameInfo = await codec.getNextFrame();
     final ByteData? byteData =
-    await frameInfo.image.toByteData(format: ui.ImageByteFormat.png);
+        await frameInfo.image.toByteData(format: ui.ImageByteFormat.png);
 
     return byteData!.buffer.asUint8List();
   }
@@ -101,13 +105,13 @@ class SrankBazaar {
     required String lat,
     required String lon,
   }) async {
-
     final url = Uri.parse(
       'https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m&current_weather=true',
     );
 
     try {
-      final response = await http.get(url, headers: headers); // 🔥 unified headers
+      final response =
+          await http.get(url, headers: headers); // 🔥 unified headers
       _handleResponse(response);
 
       if (response.statusCode == 200) {
@@ -184,7 +188,6 @@ class SrankBazaar {
   static Future<http.Response?> likeFetchBusiness(String businessId,
       {bool mode = true}) async {
     try {
-
       final body = {
         "business_id": businessId,
         "srank_id": UserRepository.getSUID(),
@@ -234,7 +237,7 @@ class SrankBazaar {
   static Future<http.Response?> redeemPoints(
       String srankId, String referBonaz) async {
     try {
-       final response = await http.post(
+      final response = await http.post(
         Uri.parse('${serverURL}redeem.php'),
         body: jsonEncode({"srank_id": srankId, "purpose": referBonaz}),
         headers: headers,
@@ -254,7 +257,7 @@ class SrankBazaar {
 
   static Future<http.Response?> redeemRecord() async {
     try {
-       final response = await http.post(
+      final response = await http.post(
         Uri.parse('${serverURL}redeem_record.php'),
         body:
             jsonEncode(<String, dynamic>{"srank_id": UserRepository.getSUID()}),
@@ -335,13 +338,14 @@ class SrankBazaar {
   }
 
   static Future<http.Response?> editProfile({
-    UserProfileUpdate? updatedProfile, // optional profile data
-    List<int>? profilePictureBytes, // optional image
-    String? fcmToken, // optional FCM token
-    String? verifyEmail, // ✅ optional email verification flag or code
+    UserProfileUpdate? updatedProfile,
+    List<int>? profilePictureBytes,
+    String? fcmToken,
+    String? verifyEmail,
   }) async {
     try {
       final userId = UserRepository.getSUID();
+
       if (userId == null || userId.isEmpty) {
         debugPrint("❌ User ID not found.");
         showCustomSnackBar("❌", "User not logged in");
@@ -351,7 +355,12 @@ class SrankBazaar {
       final uri = Uri.parse('https://srankbazaar.com/API/v1/EditProfile.php');
       final request = http.MultipartRequest('POST', uri);
 
+      // HEADERS
+      request.headers.addAll(headers);
+
+      // FIELDS
       final fields = {'userId': userId};
+
       if (updatedProfile != null) {
         fields.addAll(updatedProfile.toMap(userId, verifyEmail: verifyEmail));
       }
@@ -367,25 +376,31 @@ class SrankBazaar {
 
       request.fields.addAll(fields);
 
-      // ✅ attach profile picture if provided
+      // IMAGE
       if (profilePictureBytes != null) {
-        request.files.add(http.MultipartFile.fromBytes(
-          'profilePicture',
-          profilePictureBytes,
-          filename: 'profilePicture.jpg',
-          contentType: MediaType('image', 'jpeg'),
-        ));
+        request.files.add(
+          http.MultipartFile.fromBytes(
+            'profilePicture',
+            profilePictureBytes,
+            filename: 'profilePicture.jpg',
+            contentType: MediaType('image', 'jpeg'),
+          ),
+        );
       }
 
-      request.headers;
+      // SEND
+      final streamedResponse = await request.send();
+      final response = await http.Response.fromStream(streamedResponse);
 
-      final response = await request.send();
+      // Handle once
+      _handleResponse(response);
 
       if (response.statusCode == 200) {
-        return await http.Response.fromStream(response);
+        return response;
       } else {
-        debugPrint("❌ Server responded with status: ${response.statusCode}");
-        showCustomSnackBar("❌", "Server error: ${response.statusCode}");
+        debugPrint("❌ Server error: ${response.statusCode}");
+        debugPrint(response.body);
+        showCustomSnackBar("❌", "Server error");
         return null;
       }
     } catch (e) {
@@ -532,9 +547,9 @@ class SrankBazaar {
   }
 
   static Future<http.Response?> registerUser(name, email, number) async {
-
     try {
-      final response = await http.post(Uri.parse('https://uatsrankbazaar.in/api/register/send-otp'),
+      final response = await http.post(
+          Uri.parse(ApiUrl.registerSendOtp),
           body: jsonEncode(<String, String>{
             "username": email,
             "mobile": number,
@@ -546,6 +561,7 @@ class SrankBazaar {
         "mobile": number,
         "name": name,
       }));
+      print(response.body);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -555,6 +571,68 @@ class SrankBazaar {
       return null;
     }
   }
+
+  static Future<http.Response?> verifyOtpRegister({
+    required String mobile,
+    required String otp,
+  }) async {
+    try {
+      final uri = Uri.parse(ApiUrl.registerVerifyOtp);
+
+      final response = await http.post(
+        uri,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: jsonEncode({
+          "mobile": mobile,
+          "otp": otp,
+        }),
+      );
+
+      return response; // Always return Response
+    } catch (e) {
+      print("Verify OTP error: $e");
+      return null; // null = network/exception
+    }
+  }
+
+  static Future<http.Response?> completeRegistration({
+    required String name,
+    required String mobile,
+    required String email,
+    required String signupAddress,
+    String? referCode,
+    required String deviceId,
+  }) async {
+    try {
+      final uri = Uri.parse(ApiUrl.completeRegister);
+
+      final response = await http.post(
+        uri,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: jsonEncode({
+          "name": name,
+          "mobile": mobile,
+          "email": email,
+          "signupAddress": signupAddress,
+          "refer_code": referCode,
+          "device_id": deviceId,
+        }),
+      );
+
+      return response;
+    } catch (e) {
+      print("Complete Registration error: $e");
+      return null;
+    }
+  }
+
+
 
   static Future<http.StreamedResponse?> verifyOTPRegisterUser(String name,
       String email, String number, String address, String refer) async {
@@ -579,13 +657,13 @@ class SrankBazaar {
 
   // Number Login Api
   static Future<http.Response?> loginNum(number) async {
-
     try {
-      final response = await http.post(Uri.parse('https://srankbazaar.com/api/login'),
-          body: jsonEncode(<String, dynamic>{
-            "username": number,
-          }),
-          headers: headers);
+      final response =
+          await http.post(Uri.parse(ApiUrl.loginSendOtp),
+              body: jsonEncode(<String, dynamic>{
+                "username": number,
+              }),
+              headers: headers);
       print(response.body);
       if (response.statusCode == 200) {
         return response;
@@ -604,14 +682,14 @@ class SrankBazaar {
       "otp": otp,
     }));
     try {
-      final response =
-          await http.post(Uri.parse('https://srankbazaar.com/api/verify-otp'),
-              body: jsonEncode(<String, String>{
-                "id": number,
-                "otp": otp,
-                "device_id":await getDeviceInfoString()
-              }),
-              headers: headers);
+      final response = await http.post(
+          Uri.parse(ApiUrl.loginVerifyOtp),
+          body: jsonEncode(<String, String>{
+            "id": number,
+            "otp": otp,
+            "device_id": await getDeviceInfoString()
+          }),
+          headers: headers);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -625,12 +703,11 @@ class SrankBazaar {
   static Future<void> logout() async {
     try {
       final response = await http.get(
-        Uri.parse("https://srankbazaar.com/api/logout"),
+        Uri.parse(ApiUrl.logout),
         headers: headers,
       );
       if (response.statusCode == 200) {
         print("Logout API success: ${response.body}");
-
       } else {
         print("Logout API failed: ${response.statusCode} - ${response.body}");
       }
@@ -638,7 +715,6 @@ class SrankBazaar {
       print("Logout failed: $e");
     }
   }
-
 
 // Otp Call
   static Future<List<Map<String, String>>?> numberOtp(
@@ -661,13 +737,14 @@ class SrankBazaar {
 //   User details
   static Future<http.Response?> userDetails() async {
     try {
-        final response = await http.post(
+      final response = await http.post(
         Uri.parse('${serverURL}details.php'),
         body:
             jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}),
         headers: headers,
       );
       print(jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}));
+      _handleResponse(response);
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseBody = jsonDecode(response.body);
         if (responseBody['status'] == true) {
@@ -689,7 +766,7 @@ class SrankBazaar {
 
     final response = await http.post(
       uri,
-      headers:headers,
+      headers: headers,
       body: jsonEncode(<String, dynamic>{
         'district': UserRepository.getDistrict(),
       }),
@@ -726,7 +803,7 @@ class SrankBazaar {
 
   static Future<http.Response?> allSkills() async {
     try {
-       final response = await http.get(
+      final response = await http.get(
         Uri.parse('${serverURL}skills.json'),
         headers: headers,
       );
@@ -746,7 +823,6 @@ class SrankBazaar {
   static Future<http.Response?> purchaseBanner(
       String dist, String state) async {
     try {
-
       final response = await http.post(
           Uri.parse('${serverURL}businessSlider.php'),
           headers: headers,
@@ -766,7 +842,6 @@ class SrankBazaar {
 
   static Future<http.Response?> districtWiseBannerPOST() async {
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}businessSlider.php'),
         headers: headers,
@@ -836,7 +911,7 @@ class SrankBazaar {
 
   static Future<http.Response?> category() async {
     try {
-        final response = await http.get(
+      final response = await http.get(
         Uri.parse('${serverURL}categories.php'),
         headers: headers,
       );
@@ -1019,7 +1094,7 @@ class SrankBazaar {
   static Future<PosterResponse?> fetchDigitalPosterList(
       User? user, String id) async {
     try {
-       final response = await http.post(
+      final response = await http.post(
         Uri.parse('${serverURL}v1/poster.php'),
         headers: headers,
         body: jsonEncode({
@@ -1095,7 +1170,6 @@ class SrankBazaar {
 
   static Future<List<BusinessImage>> businessShowImage(String id) async {
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}businessImages.php'),
         headers: headers,
@@ -1115,7 +1189,6 @@ class SrankBazaar {
 
   static Future<List<BusinessService>> businessViewService(String id) async {
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}ViewService.php'),
         headers: headers,
@@ -1137,7 +1210,6 @@ class SrankBazaar {
 
   static Future<List<BusinessProduct>> businessViewProduct(String id) async {
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}ViewProduct.php'),
         headers: headers,
@@ -1203,7 +1275,6 @@ class SrankBazaar {
     final userProvider = context.read<UserProvider>().user;
 
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}enquiryraised.php'),
         headers: headers,
@@ -1328,7 +1399,6 @@ class SrankBazaar {
       placemark?.postalCode
     ].where((e) => e != null && e.isNotEmpty).map((e) => e!).join(', ');
     try {
-
       var request = http.MultipartRequest(
           'POST', Uri.parse('${serverURL}addBusiness.php'));
       request.headers.addAll(headers);
@@ -1678,7 +1748,6 @@ class SrankBazaar {
 
   static Future<http.Response?> businessModel(String id) async {
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}mybusinesslist.php'),
         headers: headers,
@@ -1885,7 +1954,6 @@ class SrankBazaar {
     };
 
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}jobapplication.php'),
         headers: headers,
@@ -2119,8 +2187,6 @@ class SrankBazaar {
 
   static Future<http.Response?> jobCategory() async {
     try {
-
-
       final response = await http.post(
         Uri.parse('${serverURL}job_categories_api.php'),
         headers: headers,

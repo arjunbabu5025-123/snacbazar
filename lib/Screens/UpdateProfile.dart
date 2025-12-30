@@ -91,6 +91,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
             occupation: _updatedProfile.occupation,
           ),
           profilePictureBytes: profilePictureBase64);
+      print(response!.body);
       final data = jsonDecode(response!.body);
       if (data['status'] == '200') {
         progress.hide();

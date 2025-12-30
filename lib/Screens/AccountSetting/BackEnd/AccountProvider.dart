@@ -116,7 +116,6 @@ class UserProvider with ChangeNotifier {
 
       if (localUpdate) {
         final response = await SrankBazaar.userDetails();
-
         if (response != null && response.statusCode == 200) {
           final Map<String, dynamic> responseBody = jsonDecode(response.body);
           if (responseBody['status'] == true) {

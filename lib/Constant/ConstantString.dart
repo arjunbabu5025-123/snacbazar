@@ -1,5 +1,4 @@
-const String serverURL = "https://srankbazaar.com/API/";
-// const String serverURL = "https://uatsrankbazaar.in/API/";
+
 const String uatUrl = "https://ps-production.com/API/";
 const String postal = "http://www.postalpincode.in/api/pincode/";
 const String playStore =
@@ -12,7 +11,7 @@ const String AppStore =
 const String AppStoreLink =
     'https://itunes.apple.com/lookup?bundleId=com.SrankBazaar.BusinessListing&country=in';
 const String otpUrl1 =
-    "https://sms.staticking.com/index.php/smsapi/httpapi/?secret=zacP8iqATzs8h5w75EFt&sender=SNKBZR&tempid=1707172491556779529&receiver=";
+    "https://sms.staticking.com/index.php/smsapi/httpapi/?secret=zacP8iqATzs8h5w75EFt&sender=DEE&tempid=1707172491556779529&receiver=";
 const String otpUrl2 =
     "&route=TA&msgtype=1&sms=OTP to login at SrankBazaar is ";
 const String otpUrl3 =

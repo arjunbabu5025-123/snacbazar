@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
 import 'package:srankbazaar/UserRepository.dart';
+import '../../Config/Validation.dart';
 import '../../Constant/ConstantString.dart';
 import '../../CustomWidget/ProgressBarCustom.dart';
 import '../../RenderWidget/CustomRender.dart';
@@ -286,6 +287,7 @@ class _OtpVerifyState extends State<OtpVerify> {
   }
 
   void _verifySignup(BuildContext context, String pin) {
+    print(pin);
     if (pin.isEmpty) {
       showCustomSnackBar(
         'Ohh No!',
@@ -294,6 +296,57 @@ class _OtpVerifyState extends State<OtpVerify> {
       );
       return;
     }
+
+// Always call verify OTP
+    SrankBazaar.verifyOtpRegister(
+      mobile: widget.data['number'],
+      otp: pin, // use entered OTP
+    ).then((response) async {
+      if (response == null) {
+        print("❌ API call failed (null response)");
+        return;
+      }
+      final home = Provider.of<AddressProvider>(context, listen: false).placemark;
+      try {
+        final data = jsonDecode(response.body);
+        final address = await  getDeviceInfoString();
+        if (data["status"] == true || data["status"] == "200") {
+          SrankBazaar.completeRegistration(name:widget.data['name'],mobile:  widget.data['number'], email: widget.data['email'], signupAddress: '${home!.name}, ${home.subLocality}, ${home.locality}, ${home.administrativeArea}, ${home.country}, ${home.postalCode}', deviceId: address,referCode: widget.data['refer']).then((response){
+            if (response == null) {
+              print("❌ API call failed (null response)");
+              return;
+            }
+            var data = jsonDecode(response.body);
+            if (data['status'] == true) {
+              progress.hide();
+              print(response.body);
+              UserRepository.setSUID(data['user']['user_id']);
+              UserRepository.setToken(data['access_token']);
+              Get.offAllNamed('/home');
+              context.read<UserProvider>().initFCMToken();
+            } else {
+              progress.hide();
+              Navigator.pushReplacementNamed(context, '/login');
+            }
+          });
+        } else {
+          progress.hide();
+          showCustomSnackBar(
+            'Invalid OTP!',
+            'The OTP you entered is incorrect.',
+            color: Colors.red.shade700,
+          );
+        }
+      } catch (e) {
+        progress.hide();
+        print("❌ JSON error: $e");
+      }
+    });
+
+
+    return;
+
+
     final home = Provider.of<AddressProvider>(context, listen: false).placemark;
     try {
       if (widget.data['OTP'] != null) {
