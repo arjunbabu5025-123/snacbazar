@@ -124,7 +124,6 @@ class Signupprovider with ChangeNotifier {
       final response = await SrankBazaar.registerUser(name, email, number);
       if (response != null && response.statusCode == 200) {
         final data = jsonDecode(response.body.toString());
-        print(response.body);
         if (data['status'] == true) {
           showCustomSnackBar("Wow ", 'Four digit OTP sent to your number');
           facebookAppEvents.logCompletedRegistration(
