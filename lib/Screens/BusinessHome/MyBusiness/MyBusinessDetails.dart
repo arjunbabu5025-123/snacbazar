@@ -186,7 +186,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             const SizedBox(height: 8),
             _titleValue("Address",
                 "${business.fullAddress}, ${business.district}, ${business.state}, ${business.pincode}"),
-            _titleValue("Map Address", "${business.gpsAddress}"),
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
