@@ -737,28 +737,45 @@ class SrankBazaar {
 //   User details
   static Future<http.Response?> userDetails() async {
     try {
+      final userId = UserRepository.getSUID();
+
+      // 🚫 Stop if user not logged in
+      if (userId == null || userId.isEmpty) {
+        debugPrint("❌ userDetails: User ID is null, skipping API call");
+        return null;
+      }
+
+      final body = jsonEncode(<String, dynamic>{
+        "id": userId,
+      });
+
+      print("📤 Request Body: $body");
+
       final response = await http.post(
         Uri.parse('${serverURL}details.php'),
-        body:
-            jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}),
         headers: headers,
+        body: body,
       );
-      print(jsonEncode(<String, dynamic>{"id": "${UserRepository.getSUID()}"}));
       _handleResponse(response);
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseBody = jsonDecode(response.body);
+
         if (responseBody['status'] == true) {
-          return response; // Notify listeners that the user data is updated
+          return response;
+        } else {
+          debugPrint("❌ API Error: ${response.body}");
+          return null;
         }
       } else {
-        ("Failed to load user data: ${response.statusCode}");
+        debugPrint("❌ HTTP Error: ${response.statusCode}");
+        return null;   // ❗ no _handleResponse when ID is null or API failed
       }
     } catch (e) {
-      ("Error making the request: $e");
+      debugPrint("❌ userDetails Exception: $e");
       return null;
     }
-    return null;
   }
+
 
 // Offer Details
   static Future<List<Product>> fetchProducts() async {
