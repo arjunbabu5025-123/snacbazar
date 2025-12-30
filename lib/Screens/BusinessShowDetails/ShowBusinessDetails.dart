@@ -1017,7 +1017,7 @@ void handleButtonTap(
       break;
     case '/download':
       if (profile.brochure!.isNotEmpty) {
-        downloadAndOpenPdf("${profile.brochure}");
+        UrlHelper.openUrl(context, profile.brochure!);
       } else {
         Get.snackbar(
           'Brochure Unavailable',

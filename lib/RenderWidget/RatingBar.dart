@@ -14,6 +14,7 @@ import '../StateManagement/CustomScrollProvider.dart';
 
 class RatingController extends GetxController {
   var rating = 3.0.obs;
+  var isSheetOpen = false.obs;
 
   void updateRating(double value) {
     rating.value = value;
@@ -40,7 +41,13 @@ class RatingWidgetBar extends StatelessWidget {
       ),
       onRatingUpdate: (rating) {
         controller.updateRating(rating);
-        onSheetShowContents(context, _ratingField(context, rating.toString()));
+        if (!controller.isSheetOpen.value) {
+          controller.isSheetOpen.value = true; // lock it
+          onSheetShowContents(
+            context,
+            _ratingField(context, rating.toString()),
+          );
+        }
       },
     );
   }
