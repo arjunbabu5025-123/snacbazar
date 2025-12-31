@@ -51,8 +51,8 @@ android {
             isDebuggable = true
         }
         release {
-            isMinifyEnabled = false
-            isShrinkResources = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -94,5 +94,6 @@ dependencies {
     // ✅ TensorFlow Lite (16KB supported)
     implementation("org.tensorflow:tensorflow-lite:2.17.0")
     implementation("org.tensorflow:tensorflow-lite-gpu:2.17.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 }
 
