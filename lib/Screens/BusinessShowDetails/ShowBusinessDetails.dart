@@ -301,11 +301,11 @@ Widget _swipable(
 }
 
 Widget _button(BuildContext context, BusinessProfile profile) {
-  return Container(child: ActionButtonsGrid(
+  return ActionButtonsGrid(
     onPresses: (String path) {
       handleButtonTap(context, path, profile);
     },
-  ));
+  );
 }
 
 Padding _About(BuildContext context, BusinessProfile profile) {
