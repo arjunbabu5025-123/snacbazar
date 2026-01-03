@@ -1,56 +1,66 @@
 ############################################
-# Flutter base (safe defaults)
+# Flutter base
 ############################################
 -keep class io.flutter.** { *; }
 -keep class io.flutter.embedding.** { *; }
 -dontwarn io.flutter.**
 
 ############################################
-# AndroidX / Annotations
+# AndroidX
 ############################################
--keep class androidx.annotation.** { *; }
+-keep class androidx.** { *; }
 -dontwarn androidx.**
 
 ############################################
-# TensorFlow Lite core + GPU delegate
+# Kotlin
+############################################
+-keep class kotlin.Metadata { *; }
+
+############################################
+# TensorFlow Lite (CORE + GPU)
 ############################################
 -keep class org.tensorflow.** { *; }
 -keepclassmembers class org.tensorflow.** { *; }
+-dontwarn org.tensorflow.**
 
 -keep class org.tensorflow.lite.gpu.** { *; }
 -keepclassmembers class org.tensorflow.lite.gpu.** { *; }
 
-# Prevent R8 from stripping nested options
 -keep class org.tensorflow.lite.gpu.GpuDelegateFactory$Options { *; }
 -keep class org.tensorflow.lite.gpu.GpuDelegateFactory$Options$GpuBackend { *; }
 
 ############################################
-# UCrop (image cropper)
+# TFLite Flutter Plugin
+############################################
+-keep class com.tflite_flutter.** { *; }
+-dontwarn com.tflite_flutter.**
+
+############################################
+# Image Cropper (uCrop)
 ############################################
 -keep class com.yalantis.ucrop.** { *; }
 -keepclassmembers class com.yalantis.ucrop.** { *; }
 
 ############################################
-# OkHttp (used internally by UCrop)
+# OkHttp (used by uCrop, PDF, printing)
 ############################################
 -keep class okhttp3.** { *; }
 -keepclassmembers class okhttp3.** { *; }
 -dontwarn okhttp3.**
 
 ############################################
-# Razorpay SDK
+# PDF & Printing
+############################################
+-keep class com.shockwave.** { *; }
+-keep class net.nfet.flutter.printing.** { *; }
+-dontwarn com.shockwave.**
+-dontwarn net.nfet.flutter.printing.**
+
+############################################
+# Razorpay
 ############################################
 -keep class com.razorpay.** { *; }
 -dontwarn com.razorpay.**
-
-############################################
-# Firebase & Google Play Services
-############################################
--keep class com.google.firebase.** { *; }
--dontwarn com.google.firebase.**
-
--keep class com.google.android.gms.** { *; }
--dontwarn com.google.android.gms.**
 
 ############################################
 # Facebook SDK
@@ -59,20 +69,34 @@
 -dontwarn com.facebook.**
 
 ############################################
-# Kotlin metadata (prevents crashes)
+# Google Play Services + Firebase
 ############################################
--keep class kotlin.Metadata { *; }
+-keep class com.google.android.gms.** { *; }
+-keep class com.google.firebase.** { *; }
+-dontwarn com.google.android.gms.**
+-dontwarn com.google.firebase.**
 
 ############################################
-# Prevent R8 from stripping native methods
+# WebView
 ############################################
--keepclasseswithmembernames class * {
-    native <methods>;
-}
+-keep class android.webkit.** { *; }
 
 ############################################
-# Keep all models used via reflection (Flutter JSON, APIs)
+# File Picker / Open File
+############################################
+-keep class com.mr.flutter.plugin.filepicker.** { *; }
+-keep class com.crazecoder.openfile.** { *; }
+
+############################################
+# JSON / Gson (Flutter APIs)
 ############################################
 -keepclassmembers class * {
     @com.google.gson.annotations.SerializedName <fields>;
+}
+
+############################################
+# Prevent native method stripping
+############################################
+-keepclasseswithmembernames class * {
+    native <methods>;
 }
