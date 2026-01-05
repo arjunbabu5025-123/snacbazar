@@ -52,7 +52,6 @@ class SrankBazaar {
     if (AuthStore.token != null && AuthStore.token!.isNotEmpty) {
       h["Authorization"] = "Bearer ${AuthStore.token}";
     }
-
     return h;
   }
 
@@ -739,24 +738,21 @@ class SrankBazaar {
     try {
       final userId = UserRepository.getSUID();
 
-      // 🚫 Stop if user not logged in
       if (userId == null || userId.isEmpty) {
         debugPrint("❌ userDetails: User ID is null, skipping API call");
         return null;
       }
 
-      final body = jsonEncode(<String, dynamic>{
-        "id": userId,
-      });
 
-      print("📤 Request Body: $body");
+
+
 
       final response = await http.post(
         Uri.parse('${serverURL}details.php'),
         headers: headers,
-        body: body,
       );
       _handleResponse(response);
+      print(response.body);
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseBody = jsonDecode(response.body);
 
