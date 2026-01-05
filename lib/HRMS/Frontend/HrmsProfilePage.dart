@@ -903,8 +903,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 text: 'Update',
                                                 onPressed: () async {
                                                   if (!profileProvider
-                                                      .validateExperienceSection())
+                                                      .validateExperienceSection()) {
                                                     return;
+                                                  }
                                                   final isExperienced =
                                                       profileProvider
                                                               .expertStatus

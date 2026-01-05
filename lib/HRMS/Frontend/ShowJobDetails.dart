@@ -8,7 +8,6 @@ import 'package:provider/provider.dart';
 import 'package:srankbazaar/Constant/ConstantColor.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/SrankBazaar.dart';
-import 'package:url_launcher/url_launcher.dart';
 import '../../../CustomWidget/Modern.dart';
 import '../../CustomHelperClass/CustomWidget.dart';
 import '../../CustomWidget/BottomSheets.dart';

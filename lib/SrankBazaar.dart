@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
-import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/src/extension_navigation.dart';
 import 'package:path/path.dart';
@@ -30,7 +29,6 @@ import 'Model/Dynamic/User.dart';
 import 'Model/Dynamic/UserProfile.dart';
 import 'Model/Dynamic/hoursModel.dart';
 import 'RenderWidget/CustomRender.dart';
-import 'Route/RoutesNames.dart';
 import 'Screens/AccountSetting/BackEnd/AccountProvider.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -1808,7 +1806,6 @@ class SrankBazaar {
 
   static Future<http.Response?> hrmsUserDetails(String srankId) async {
     try {
-      Map<String, String> header = {"Content-Type": "application/json"};
 
       final response = await http.post(
         Uri.parse('${serverURL}v1/job_user.php'),

@@ -1,8 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_phoenix/flutter_phoenix.dart';
-import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:provider/provider.dart'; // Add this import
+// Add this import
 import 'package:srankbazaar/Comptech.dart';
 
 import 'package:srankbazaar/UserRepository.dart';
@@ -10,11 +8,8 @@ import '../../Constant/ConstantString.dart';
 import '../../CustomHelperClass/DecorationFuntion.dart';
 import '../../CustomWidget/AlertDialog.dart';
 import '../../CustomWidget/BottomSheets.dart';
-import '../../CustomWidget/ProgressBarCustom.dart';
 import '../../Database/DBHelper.dart';
-import '../../Route/RoutesNames.dart';
 import 'BackEnd/AccountProvider.dart';
-import '../UpdateProfile.dart';
 import 'BackEnd/Constant.dart';
 import 'FrontEnd/ExpandableSection.dart';
 import 'FrontEnd/MenuGridSection.dart';

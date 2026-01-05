@@ -5,7 +5,6 @@ import 'package:lottie/lottie.dart';
 import 'package:srankbazaar/Constant/AppFonts.dart';
 import 'package:srankbazaar/Constant/ConstantColor.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
-import 'package:srankbazaar/CustomWidget/SrankText.dart';
 import '../CustomFunction.dart';
 import '../Model/Dynamic/Category.dart';
 

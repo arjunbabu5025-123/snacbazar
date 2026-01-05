@@ -92,7 +92,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
           ),
           profilePictureBytes: profilePictureBase64);
       print(response!.body);
-      final data = jsonDecode(response!.body);
+      final data = jsonDecode(response.body);
       if (data['status'] == '200') {
         progress.hide();
         showCustomSnackBar("✅", "Profile Updated");

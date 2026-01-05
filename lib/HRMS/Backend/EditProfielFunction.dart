@@ -1,18 +1,10 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
 
-import '../../../Constant/ConstantColor.dart';
 import '../../../CustomWidget/Modern.dart';
-import '../../../CustomWidget/SrankIconsButton.dart';
-import '../../../CustomWidget/SrankText.dart';
-import '../../../SrankBazaar.dart';
 import '../../../UserRepository.dart';
 import '../../Comptech.dart';
 import '../../CustomWidget/BottomSheets.dart';
-import '../../CustomWidget/ProgressBarCustom.dart';
 import '../Layout/CustomLayout.dart';
 import '../Layout/HRMSTextFields.dart';
 import 'HRSMProfileUpdate.dart';
