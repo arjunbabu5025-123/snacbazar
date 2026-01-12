@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:rate_my_app/rate_my_app.dart';
 
 class AppRating {
@@ -20,22 +21,22 @@ class AppRating {
     if (rateMyApp.shouldOpenDialog) {
       rateMyApp.showRateDialog(
         context,
-        title: 'Enjoy Our App',
+        title: 'enjoy_our_app'.tr,
         message:
-            'If you enjoy using this app, please take a moment to rate it. Your feedback helps us improve!',
-        rateButton: 'RATE NOW',
-        noButton: 'NO THANKS',
-        laterButton: 'MAYBE LATER',
+            'rate_app_message'.tr,
+        rateButton: 'rate_now'.tr,
+        noButton: 'no_thanks'.tr,
+        laterButton: 'maybe_later'.tr,
         listener: (button) {
           switch (button) {
             case RateMyAppDialogButton.rate:
-              if (kDebugMode) print('User clicked RATE');
+              if (kDebugMode) print('user_clicked_rate'.tr);
               break;
             case RateMyAppDialogButton.later:
-              if (kDebugMode) print('User clicked MAYBE LATER');
+              if (kDebugMode) print('user_clicked_later'.tr);
               break;
             case RateMyAppDialogButton.no:
-              if (kDebugMode) print('User clicked NO THANKS');
+              if (kDebugMode) print('user_clicked_no'.tr);
               break;
           }
           return true;

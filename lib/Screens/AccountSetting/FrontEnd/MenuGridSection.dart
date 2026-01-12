@@ -78,7 +78,7 @@ class MenuGridSection extends StatelessWidget {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              it.description,
+                              it.description.tr,
                               style: const TextStyle(
                                 fontSize: 13,
                                 color: Colors.black54,
@@ -119,7 +119,7 @@ class MenuGridSection extends StatelessWidget {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              it.description,
+                              it.description.tr,
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: Colors.black54,

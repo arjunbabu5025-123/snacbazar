@@ -23,13 +23,13 @@ class ViewAll extends StatelessWidget {
     return SearchAppBarPage<Map<String, dynamic>>(
       searchAppBarActions: <Widget>[
         SranKText(
-          TxtName: 'Search',
+          TxtName: 'search'.tr,
           textStyle: AppFonts.firaSans(size: 20),
         )
       ],
       searchAppBarBackgroundColor: Colors.green.shade200,
       searchAppBarTitle: Text(capitalizeFirstLetter(str: message)),
-      searchAppBarHintText: "Search categories",
+      searchAppBarHintText: "search_Category".tr,
       listFull: categoryItems,
       stringFilter: (item) => item['title'], // ✅ only search in title
       filtersType: FiltersTypes.contains,

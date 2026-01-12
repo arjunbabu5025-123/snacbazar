@@ -46,16 +46,16 @@ class _NotificationPageState extends State<NotificationPage>
     final enquiryNotify = Provider.of<NotificationProvider>(context).enquiries;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Notifications'),
+        title: Text('notifications'.tr),
         bottom: TabBar(
           controller: _tabController,
           labelColor: Colors.green,
           unselectedLabelColor: Colors.grey,
           indicatorColor: Colors.green,
-          tabs: const [
-            Tab(text: 'Public'),
-            Tab(text: 'Private'),
-            Tab(text: 'Enquiry'),
+          tabs: [
+            Tab(text: 'public'.tr),
+            Tab(text: 'private'.tr),
+            Tab(text: 'enquiry'.tr),
           ],
         ),
       ),
@@ -77,7 +77,7 @@ class _NotificationPageState extends State<NotificationPage>
                       child: ListTile(
                         leading: const Icon(Icons.public, color: Colors.green),
                         title: Text(
-                          "Public Notification",
+                          "public_notification".tr,
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         subtitle: Text(publicNotify.messages[index]),
@@ -132,9 +132,9 @@ class _NotificationPageState extends State<NotificationPage>
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("Enquiry: ${enquiry.enquiry}"),
-                            Text("From: ${enquiry.mobile}"),
-                            Text("Status: ${enquiry.status}",
+                            Text("enquiry: ${enquiry.enquiry}".tr),
+                            Text("from: ${enquiry.mobile}".tr),
+                            Text("status: ${enquiry.status}".tr,
                                 style: TextStyle(
                                   color:
                                       enquiry.status.toLowerCase() == "pending"

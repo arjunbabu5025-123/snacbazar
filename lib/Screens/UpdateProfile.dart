@@ -57,14 +57,14 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
       aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1), // Square crop
       uiSettings: [
         AndroidUiSettings(
-          toolbarTitle: 'Crop Image',
+          toolbarTitle: 'crop_image'.tr,
           toolbarColor: Colors.green,
           toolbarWidgetColor: Colors.white,
           initAspectRatio: CropAspectRatioPreset.square,
           lockAspectRatio: false,
         ),
         IOSUiSettings(
-          title: 'Crop Image',
+          title: 'crop_image'.tr,
           aspectRatioLockEnabled: false,
         ),
       ],
@@ -95,12 +95,12 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
       final data = jsonDecode(response!.body);
       if (data['status'] == '200') {
         progress.hide();
-        showCustomSnackBar("✅", "Profile Updated");
+        showCustomSnackBar("✅", "profile_updated".tr);
         Provider.of<UserProvider>(context, listen: false)
             .fetchUserData(localUpdate: true);
         Navigator.of(context).pop(false);
       } else {
-        showCustomSnackBar("❌", data['message'] ?? "Update failed");
+        showCustomSnackBar("❌", data['message'] ?? "update_failed".tr);
       }
       progress.hide();
     }
@@ -170,8 +170,8 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
                         icon: Icons.arrow_back_ios_new,
                         onPressed: () => Navigator.of(context).pop(false),
                       ),
-                      const Text(
-                        "Profile Update",
+                      Text(
+                        "profile_update".tr,
                         style: TextStyle(
                             fontSize: 20, fontWeight: FontWeight.w600),
                       ),
@@ -295,14 +295,14 @@ class CustomImageSourceDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Select Upload Type',
+      title: Text('select_upload_type'.tr,
           style: TextStyle(color: Colors.green)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
             leading: const Icon(Icons.image, color: Colors.green),
-            title: const Text('Gallery'),
+            title: Text('gallery'.tr),
             onTap: () async {
               final pickedFile =
                   await imagePicker.pickImage(source: ImageSource.gallery);
@@ -311,7 +311,7 @@ class CustomImageSourceDialog extends StatelessWidget {
           ),
           ListTile(
             leading: const Icon(Icons.camera_alt, color: Colors.green),
-            title: const Text('Camera'),
+            title: Text('camera'.tr),
             onTap: () async {
               final pickedFile =
                   await imagePicker.pickImage(source: ImageSource.camera);

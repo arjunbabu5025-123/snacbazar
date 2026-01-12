@@ -26,7 +26,7 @@ class SubViewAll extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.green,
-        title: Text(capitalizeFirstLetter(str: data.categoryName)),
+        title: Text(capitalizeFirstLetter(str: data.categoryName.tr)),
       ),
       body: Column(
         children: [
@@ -45,7 +45,7 @@ class SubViewAll extends StatelessWidget {
 
   Widget ListOfContent(List<Category> categories) {
     if (categories.isEmpty) {
-      return const Center(child: Text("No Data Found"));
+      return Center(child: Text("no_data_found".tr));
     }
 
     return ListView.builder(

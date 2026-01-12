@@ -80,13 +80,13 @@ class _SignUpState extends State<SignUp> {
                         height: 180,
                         child: aboutApp(size.height * 0.9),
                       ),
-                    richText(mess: 'Registration'),
+                    richText(mess: 'registration'.tr),
                     const SizedBox(height: 20),
                     SignUpForm(),
                     const SizedBox(height: 10),
                     buildFooter(
-                      'Have an account? ',
-                      'Sign In here',
+                      'haveAnAccount'.tr,
+                      'signInHere'.tr,
                       onTap: () => Get.offNamed(Routes.login),
                     ),
                     const SizedBox(height: 20),
@@ -116,10 +116,10 @@ class SignUpForm extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SranKText(TxtName: 'Name*', Txtsize: textSize),
+          SranKText(TxtName: 'nameRequired'.tr, Txtsize: textSize),
           FromTextField(
             controller: provider.nameController,
-            hintText: "Name",
+            hintText: "name".tr,
             prefixIcon: Icons.person,
             errorText:
                 provider.shouldShowErrors ? provider.fieldErrors['name'] : null,
@@ -127,10 +127,10 @@ class SignUpForm extends StatelessWidget {
             onChanged: (_) => provider.validateSingleField('name'),
             autofillHints: const [AutofillHints.name],
           ),
-          SranKText(TxtName: 'Phone Number*', Txtsize: textSize),
+          SranKText(TxtName: 'phoneNumberRequired'.tr, Txtsize: textSize),
           FromTextField(
             controller: provider.phoneController,
-            hintText: "Phone",
+            hintText: "phone".tr,
             prefixIcon: Icons.phone_android_outlined,
             errorText: provider.shouldShowErrors
                 ? provider.fieldErrors['phone']
@@ -139,10 +139,10 @@ class SignUpForm extends StatelessWidget {
             onChanged: (_) => provider.validateSingleField('phone'),
             autofillHints: const [AutofillHints.telephoneNumber],
           ),
-          SranKText(TxtName: 'Email (Optional)', Txtsize: textSize),
+          SranKText(TxtName: 'emailOptional'.tr, Txtsize: textSize),
           FromTextField(
             controller: provider.emailController,
-            hintText: "Email",
+            hintText: "email".tr,
             prefixIcon: Icons.email_outlined,
             errorText: provider.shouldShowErrors
                 ? provider.fieldErrors['email']
@@ -151,10 +151,10 @@ class SignUpForm extends StatelessWidget {
             onChanged: (_) => provider.validateSingleField('email'),
             autofillHints: const [AutofillHints.email],
           ),
-          SranKText(TxtName: 'Refer Code (Optional)', Txtsize: textSize),
+          SranKText(TxtName: 'referCodeOptional'.tr, Txtsize: textSize),
           FromTextField(
             controller: provider.referController,
-            hintText: "Refer Code",
+            hintText: "referCode".tr,
             prefixIcon: Icons.card_giftcard,
             errorText: null,
             keyboardType: TextInputType.text,
@@ -163,7 +163,7 @@ class SignUpForm extends StatelessWidget {
           const SizedBox(height: 20),
           signInButton(
             isEnabled: provider.isFormValidForButton,
-            text: 'Sign Up',
+            text: 'signUp'.tr,
             onTap: () {
               if (provider.validateFields()) {
                 provider.signupWithOtp(

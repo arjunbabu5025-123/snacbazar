@@ -31,23 +31,23 @@ class AdsetUploadPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: CustomColor.topBars,
-        title: const Text("Upload Adset"),
+        title: Text("upload_adset".tr),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildHeader('Customer Details (For Billing)'),
+            _buildHeader('customer_details_billing'.tr),
             const SizedBox(height: 10),
             _buildLabeledField(
-                'Full Name',
+                'full_name'.tr,
                 provider.nameController,
                 Icons.person_outline,
                 provider.fieldErrors['name'],
                 () => provider.clearError('name')),
             _buildLabeledField(
-                'Mobile Number',
+                'mobile_number'.tr,
                 provider.numberController,
                 Icons.phone_android,
                 provider.fieldErrors['number'],
@@ -60,7 +60,7 @@ class AdsetUploadPage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: _buildLabeledField(
-                          'Business Email',
+                          'business_email'.tr,
                           provider.emailController,
                           Icons.email_outlined,
                           provider.fieldErrors['email'],
@@ -76,8 +76,8 @@ class AdsetUploadPage extends StatelessWidget {
                             },
                             icon: const Icon(Icons.verified_user,
                                 size: 18, color: Colors.white),
-                            label: const Text(
-                              'Verify',
+                            label: Text(
+                              'verify'.tr,
                               style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,
@@ -112,7 +112,7 @@ class AdsetUploadPage extends StatelessWidget {
                       Expanded(
                         child: FromTextField(
                           controller: provider.emailOtpController,
-                          hintText: "Enter Otp",
+                          hintText: "enter_OTP".tr,
                           prefixIcon: Icons.lock_outline,
                           errorText: provider.fieldErrors['otp'],
                           keyboardType: TextInputType.number,
@@ -129,8 +129,8 @@ class AdsetUploadPage extends StatelessWidget {
                         },
                         icon: const Icon(Icons.verified_user,
                             size: 18, color: Colors.white),
-                        label: const Text(
-                          'Validate',
+                        label: Text(
+                          'validate'.tr,
                           style: TextStyle(
                               color: Colors.white,
                               fontSize: 12,
@@ -150,36 +150,33 @@ class AdsetUploadPage extends StatelessWidget {
               ],
             ),
             _buildLabeledField(
-                'Address',
+                'address'.tr,
                 provider.addressController,
                 Icons.location_on_outlined,
                 provider.fieldErrors['address'],
                 () => provider.clearError('address')),
             _buildLabeledFieldPin(
-                'PinCode',
+                'pincode'.tr,
                 provider,
                 Icons.pin_drop_outlined,
                 provider.fieldErrors['pincode'],
                 () => provider.clearError('pincode'),
                 keyboardType: TextInputType.number),
             _buildLabeledField(
-                'Business/Company Name',
+                'company_Name'.tr,
                 provider.businessNameController,
                 Icons.business_outlined,
                 provider.fieldErrors['businessName'],
                 () => provider.clearError('businessName')),
-            const SranKText(
-                TxtName: 'Do You have GST Number? (Optional)',
-                Txtsize: 15,
-                textlength: 100),
+            SranKText(TxtName: 'gst_optional'.tr, Txtsize: 15, textlength: 100),
             FromTextField(
               controller: provider.gstNumberController,
-              hintText: "GST Number (Optional)",
+              hintText: "gst_number_optional".tr,
               prefixIcon: Icons.description_outlined,
               errorText: provider.fieldErrors['gst'],
               onChanged: (_) => provider.clearError('gst'),
             ),
-            _buildHeader('Upload Adset Image'),
+            _buildHeader('upload_adset_image'.tr),
             GestureDetector(
               onTap: () {
                 if (provider.selectedImage == null) {
@@ -193,7 +190,7 @@ class AdsetUploadPage extends StatelessWidget {
                       children: [
                         ListTile(
                           leading: const Icon(Icons.image),
-                          title: const Text("Change Image"),
+                          title: Text("change_image".tr),
                           onTap: () {
                             Navigator.pop(context);
                             provider.pickImage();
@@ -202,7 +199,7 @@ class AdsetUploadPage extends StatelessWidget {
                         CustomDivider(),
                         ListTile(
                           leading: const Icon(Icons.delete),
-                          title: const Text("Remove Image"),
+                          title: Text("remove_image".tr),
                           onTap: () {
                             Navigator.pop(context);
                             provider.clearImage();
@@ -226,8 +223,8 @@ class AdsetUploadPage extends StatelessWidget {
                   color: Colors.white,
                 ),
                 child: provider.selectedImage == null
-                    ? const Center(
-                        child: Text("Tap to upload image"),
+                    ? Center(
+                        child: Text("tap_to_upload_image".tr),
                       )
                     : Stack(
                         fit: StackFit.expand,
@@ -267,17 +264,17 @@ class AdsetUploadPage extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 10),
-            _buildHeader('Select Adset type'),
+            _buildHeader('select_adset_type'.tr),
             const SizedBox(height: 10),
             Row(
-              children: ['Dashboard', 'Category']
+              children: ['dashboard'.tr, 'category'.tr]
                   .map((item) => _buildToggleButton(context, item, provider))
                   .toList(),
             ),
             const SizedBox(height: 10),
-            if (provider.selectedSection == "Dashboard")
+            if (provider.selectedSection == "dashboard".tr)
               _buildDashboardSection(context, provider),
-            if (provider.selectedSection == "Category")
+            if (provider.selectedSection == "category".tr)
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -365,7 +362,7 @@ class AdsetUploadPage extends StatelessWidget {
             Expanded(
               child: FromTextField(
                 controller: provider.stateController,
-                hintText: "State (required)",
+                hintText: "state_required".tr,
                 errorText: provider.fieldErrors['state'],
                 enabled: false,
               ),
@@ -374,7 +371,7 @@ class AdsetUploadPage extends StatelessWidget {
             Expanded(
               child: FromTextField(
                 controller: provider.districtController,
-                hintText: "City (required)",
+                hintText: "city_required".tr,
                 errorText: provider.fieldErrors['city'],
                 enabled: false,
               ),
@@ -413,14 +410,14 @@ class AdsetUploadPage extends StatelessWidget {
 
   Widget _buildDashboardSection(BuildContext context, AdsetProvider provider) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        SranKText(TxtName: 'Selected Banner', Txtsize: 14),
+        SranKText(TxtName: 'selected_banner'.tr, Txtsize: 14),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildDropdown<String>(
                 provider.businessTypeList,
                 provider.businessType,
-                'Select Banner Position',
+                'select_banner_position'.tr,
                 (val) => provider.setBusinessType(context, val)),
             if (provider.fieldErrors['banner'] != null)
               Padding(
@@ -435,14 +432,14 @@ class AdsetUploadPage extends StatelessWidget {
         if (provider.businessType != null)
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const SizedBox(height: 15),
-            SranKText(TxtName: 'Selected Banner', Txtsize: 14),
+            SranKText(TxtName: 'selected_banner'.tr, Txtsize: 14),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 _buildDropdown<String>(
                     provider.adsetSelectList,
                     provider.adsetSelectPlan,
-                    'Select Plans',
+                    'select_plans'.tr,
                     (val) => provider.setSelectPlan(context, val)),
                 if (provider.fieldErrors['plans'] != null)
                   Padding(
@@ -466,11 +463,11 @@ class AdsetUploadPage extends StatelessWidget {
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SranKText(TxtName: 'Selected Category', Txtsize: 14),
+            SranKText(TxtName: 'selected_category'.tr, Txtsize: 14),
             _buildDropdown<Category>(
                 categoryProvider.category,
                 provider.selectedCategory,
-                'Select Category',
+                'select_Category'.tr,
                 (cat) => provider.setSelectedCategory(cat)),
           ],
         ),
@@ -480,11 +477,11 @@ class AdsetUploadPage extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SranKText(TxtName: 'Selected SubCategory', Txtsize: 14),
+              SranKText(TxtName: 'selected_subcategory'.tr, Txtsize: 14),
               _buildDropdown<Category>(
                   filteredSubcategories,
                   provider.selectedSubCategory,
-                  'Select Subcategory',
+                  'select_subcategory'.tr,
                   (sub) => provider.setSelectedSubCategory(sub)),
             ],
           ),
@@ -492,11 +489,11 @@ class AdsetUploadPage extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SranKText(TxtName: 'Selected Plans', Txtsize: 14),
+              SranKText(TxtName: 'selected_plans'.tr, Txtsize: 14),
               _buildDropdown<String>(
                   provider.adsetSelectList,
                   provider.adsetSelectPlan,
-                  'Select Plans',
+                  'select_plans'.tr,
                   (val) => provider.setSelectPlan(context, val)),
               if (provider.fieldErrors['plans'] != null)
                 Padding(
@@ -538,7 +535,7 @@ class AdsetUploadPage extends StatelessWidget {
               }
               return DropdownMenuItem<T>(
                 value: null,
-                child: const Text("Invalid"),
+                child: Text("invalid".tr),
               );
             }).toList(),
             onChanged: onChanged,
@@ -568,7 +565,7 @@ class AdsetUploadPage extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('Total Amount',
+                Text('total_amount'.tr,
                     style: TextStyle(fontSize: 13, color: Colors.grey)),
                 Text(
                   '₹ ${adSetProvide.priceAdSet ?? 0}',
@@ -599,11 +596,11 @@ class AdsetUploadPage extends StatelessWidget {
                         getBannerCode(adSetProvide.businessType ?? ''),
                     state: adSetProvide.stateController.text,
                     district: adSetProvide.districtController.text,
-                    adsettype: "For ${adSetProvide.selectedSection}",
+                    adsettype: "for ${adSetProvide.selectedSection}".tr,
                     months: adSetProvide.adsetSelectPlan!,
-                    bannerPlace: adSetProvide.selectedSection == "Dashboard"
+                    bannerPlace: adSetProvide.selectedSection == "dashboard".tr
                         ? adSetProvide.businessType!
-                        : "Category",
+                        : "category".tr,
                     price: adSetProvide.priceAdSet!,
                     imagePath: adSetProvide.selectedImage!.path,
                   );
@@ -617,8 +614,8 @@ class AdsetUploadPage extends StatelessWidget {
                     adSetProvide.clearAllFields();
 
                     Get.snackbar(
-                      'Banner Ad Request',
-                      'Your banner ad request has been submitted successfully.\n\nOur team will review it shortly.',
+                      'banner_ad_request'.tr,
+                      'banner_ad_request_success'.tr,
                     );
 
                     // ❌ NO MORE context.read AFTER await
@@ -627,8 +624,8 @@ class AdsetUploadPage extends StatelessWidget {
                     Get.offNamed('/adsetHistory');
                   } else {
                     if (!context.mounted) return;
-                    Get.snackbar('Error',
-                        '❌ Submission failed: ${response?.statusCode}');
+                    Get.snackbar('error'.tr,
+                        '❌ submission_failed: ${response?.statusCode}'.tr);
                   }
                 }
               },
@@ -639,7 +636,7 @@ class AdsetUploadPage extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12)),
               ),
-              child: const Text('Save Now',
+              child: Text('save_now'.tr,
                   style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,

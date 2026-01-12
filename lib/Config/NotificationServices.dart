@@ -3,6 +3,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class NotificationServices {
   FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -19,12 +20,12 @@ class NotificationServices {
     );
 
     if (settings.authorizationStatus == AuthorizationStatus.authorized) {
-      if (kDebugMode) print('User granted permission');
+      if (kDebugMode) print('user_granted_permission'.tr);
     } else if (settings.authorizationStatus ==
         AuthorizationStatus.provisional) {
-      if (kDebugMode) print('User granted provisional permission');
+      if (kDebugMode) print('user_granted_provisional_permission'.tr);
     } else {
-      if (kDebugMode) print('User denied permission');
+      if (kDebugMode) print('user_denied_permission'.tr);
     }
   }
 
@@ -47,10 +48,10 @@ class NotificationServices {
     if (apnsToken == null) {
       if (kDebugMode) {
         print(
-            'APNS token still null after retries, iOS may not have registered yet');
+            'apns_token_null'.tr);
       }
     } else {
-      if (kDebugMode) print('APNS token available: $apnsToken');
+      if (kDebugMode) print('apns_token_available $apnsToken'.tr);
     }
 
     return apnsToken;
@@ -67,7 +68,7 @@ class NotificationServices {
   // Listen for token refresh
   Future<void> isTokenRefresh() async {
     messaging.onTokenRefresh.listen((String newToken) {
-      if (kDebugMode) print('New token: $newToken');
+      if (kDebugMode) print('new_token $newToken'.tr);
       // Update your server with the new token if necessary
     });
   }
@@ -86,7 +87,7 @@ class NotificationServices {
       initSettings,
       onDidReceiveNotificationResponse: (NotificationResponse response) {
         if (kDebugMode) {
-          print('Notification tapped: ${response.payload}');
+          print('notification_tapped ${response.payload}'.tr);
         }
       },
     );
@@ -115,10 +116,10 @@ class NotificationServices {
 
   // Show notification manually
   void showMessage(RemoteMessage message) async {
-    var androidDetails = const AndroidNotificationDetails(
+    var androidDetails =  AndroidNotificationDetails(
       'default_channel',
-      'Default Notifications',
-      channelDescription: 'Used for important notifications',
+      'default_notifications'.tr,
+      channelDescription: 'notification_channel_description'.tr,
       importance: Importance.max,
       priority: Priority.high,
     );

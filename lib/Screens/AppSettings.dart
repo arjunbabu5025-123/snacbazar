@@ -12,7 +12,7 @@ class AppSettings extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('App Settings'),
+        title: Text('appSettings'.tr),
       ),
       body: Column(
         children: [
@@ -46,9 +46,9 @@ class AppSettings extends StatelessWidget {
                         case 'hi':
                           newLocale = const Locale('hi', 'IN');
                           break;
-                        case 'ar':
-                          newLocale = const Locale('ar', 'SA');
-                          break;
+                        // case 'ar':
+                        //   newLocale = const Locale('ar', 'SA');
+                        //   break;
                         default:
                           newLocale = const Locale('en', 'US');
                       }
@@ -61,7 +61,7 @@ class AppSettings extends StatelessWidget {
                       Get.updateLocale(newLocale);
                     }
                   },
-                  items: const ['en', 'hi', 'ar']
+                  items: const ['en', 'hi']
                       .map<DropdownMenuItem<String>>((String value) {
                     return DropdownMenuItem<String>(
                       value: value,

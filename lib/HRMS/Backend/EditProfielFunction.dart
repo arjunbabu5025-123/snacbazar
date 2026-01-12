@@ -46,7 +46,7 @@ void showEditProfileSheet({
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  SranKText(TxtName: "Update Profile"),
+                  SranKText(TxtName: "update_profile".tr),
                   GestureDetector(
                     onTap: () => Navigator.pop(context),
                     child: SrankIcon(
@@ -96,38 +96,38 @@ void showEditProfileSheet({
               const SizedBox(height: 20),
 
               // Full Name
-              SranKText(TxtName: 'Full Name',Txtsize: 16,),
+              SranKText(TxtName: 'full_name'.tr,Txtsize: 16,),
               Hrmstextfields(
-                hintText: 'Full Name',
+                hintText: 'full_name'.tr,
                 controller: provider.nameController,
                 errorText: provider.nameError,
               ),
 
               // Mobile
-              SranKText(TxtName: 'Mobile No',Txtsize: 16,),
+              SranKText(TxtName: 'mobile_no'.tr,Txtsize: 16,),
               Hrmstextfields(
                 inputFormatters: [
                   LengthLimitingTextInputFormatter(10),
                   FilteringTextInputFormatter.digitsOnly,
                 ],
-                hintText: 'Mobile Number',
+                hintText: 'mobile_number'.tr,
                 keyboardType: TextInputType.phone,
                 controller: provider.mobileController,
                 errorText: provider.mobileError,
               ),
 
               // State
-              SranKText(TxtName: 'State',Txtsize: 16,),
+              SranKText(TxtName: 'state'.tr,Txtsize: 16,),
               Hrmstextfields(
-                hintText: 'State',
+                hintText: 'state'.tr,
                 controller: provider.preferredStateController,
                 errorText: provider.stateError,
               ),
 
               // City
-              SranKText(TxtName: 'City',Txtsize: 16,),
+              SranKText(TxtName: 'city'.tr,Txtsize: 16,),
               Hrmstextfields(
-                hintText: 'City',
+                hintText: 'city'.tr,
                 controller: provider.preferredDistrictController,
                 errorText: provider.districtError,
               ),
@@ -139,7 +139,7 @@ void showEditProfileSheet({
                   height: 40,
                   width: 120,
                   child: ModernButton(
-                    text: 'Update',
+                    text: 'update'.tr,
                     onPressed: () async {
                       final isValid = provider.validateAll();
                       if (!isValid) return;
@@ -167,14 +167,14 @@ void showEditProfileSheet({
                       if (response != null &&
                           response.statusCode == 200) {
                         showUpdateSnackBar(
-                            context, "🎊 Profile Updated 🎊");
+                            context, "profile_updated".tr);
                         onProfileUpdated();
                         Navigator.pop(context);
                       } else {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
+                          SnackBar(
                               content:
-                              Text('❌ Failed to update profile')),
+                              Text('profile_update_failed'.tr)),
                         );
                       }
                     },

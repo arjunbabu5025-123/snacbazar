@@ -34,7 +34,7 @@ class UpdateFlowProvider with ChangeNotifier {
     tagLineController.clear();
     descController.clear();
     personNameController.clear();
-    setPageTitle('Add Business');
+    setPageTitle('addBusiness'.tr);
   }
 
   // handle Page Tittle
@@ -108,7 +108,7 @@ class UpdateFlowProvider with ChangeNotifier {
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
 
     if (email.isEmpty || !emailRegex.hasMatch(email)) {
-      fieldErrors['email'] = 'Enter a valid email';
+      fieldErrors['email'] = 'enter_valid_email'.tr;
     } else {
       fieldErrors.remove('email');
       _emailVerificationVisible = true;
@@ -117,7 +117,7 @@ class UpdateFlowProvider with ChangeNotifier {
       SrankBazaar.verifyEmailOtp(
         email: email,
         otp: _generatedOtp!, // use stored OTP
-        message: 'Add Business Verification ',
+        message: 'add_business_verification'.tr,
       ).then((value) {
         notifyListeners();
       });
@@ -145,7 +145,7 @@ class UpdateFlowProvider with ChangeNotifier {
     otp = otp.trim();
 
     if (otp.isEmpty) {
-      fieldErrors['otp'] = 'Enter an OTP';
+      fieldErrors['otp'] = 'enter_otp'.tr;
     } else {
       fieldErrors.remove('otp');
 
@@ -153,7 +153,7 @@ class UpdateFlowProvider with ChangeNotifier {
         _emailVerified = true;
         _emailVerificationVisible = false;
       } else {
-        fieldErrors['otp'] = 'Enter Valid Otp';
+        fieldErrors['otp'] = 'enter_valid_otp'.tr;
       }
     }
     notifyListeners();
@@ -199,7 +199,7 @@ class UpdateFlowProvider with ChangeNotifier {
         fieldErrors[key] = message;
         isValid = false;
       } else if (_emailTextFieldVisible) {
-        fieldErrors[key] = "Verify your Email";
+        fieldErrors[key] = "verify_Your_Email".tr;
         isValid = false;
       } else {
         fieldErrors.remove(key);
@@ -220,26 +220,26 @@ class UpdateFlowProvider with ChangeNotifier {
     if (checked) {
       // ✅ Validate text fields
       check(
-          businessNameController, 'businessName', 'Business name is required');
-      check(personNameController, 'personName', 'Person name is required');
-      checkEmail(businessEmailController, 'email', 'Enter a valid email');
+          businessNameController, 'businessName', 'business_name_required'.tr);
+      check(personNameController, 'personName', 'person_name_required_error'.tr);
+      checkEmail(businessEmailController, 'email', 'valid_a_Email'.tr);
       checkMobile(
-          businessPhoneController, 'phone', 'Enter valid 10-digit number');
+          businessPhoneController, 'phone', 'enter_valid_10_digit_number'.tr);
       check(
-          businesswhatAppController, 'whatapp', 'WhatsApp number is required');
-      check(pincodeController, 'pincode', 'Pincode is required');
-      check(stateController, 'state', 'State is required');
-      check(cityController, 'city', 'City is required');
-      check(houseNoController, 'house', 'House/Building is required');
-      check(roadNameController, 'road', 'Road/Area is required');
-      check(descController, 'description', 'Description is required');
+          businesswhatAppController, 'whatapp', 'error_whatsapp_required'.tr);
+      check(pincodeController, 'pincode', 'pincode_required'.tr);
+      check(stateController, 'state', 'state_business_required'.tr);
+      check(cityController, 'city', 'city_is_required'.tr);
+      check(houseNoController, 'house', 'house_required'.tr);
+      check(roadNameController, 'road', 'road_required'.tr);
+      check(descController, 'description', 'description_required'.tr);
       if (emailOtp) {
-        check(emailOtpController, 'otp', "Invalid Otp");
+        check(emailOtpController, 'otp', "invalid_otp".tr);
       }
     }
     // ✅ Category validation
     if (categoryProvider.selectedCategories.isEmpty) {
-      fieldErrors['category'] = 'Please select at least one category';
+      fieldErrors['category'] = 'select_at_least_one_category'.tr;
       isValid = false;
     } else {
       fieldErrors.remove('category');
@@ -261,7 +261,7 @@ class UpdateFlowProvider with ChangeNotifier {
 
     if (subCategoryRequired) {
       if (selectedSubCategoryProvider.isEmpty) {
-        fieldErrors['subCategory'] = 'Please select at least one subcategory';
+        fieldErrors['subCategory'] = 'select_at_least_one_subcategory'.tr;
         isValid = false;
       } else {
         fieldErrors['subCategory'] = null;
@@ -272,7 +272,7 @@ class UpdateFlowProvider with ChangeNotifier {
     if (_emailVerified) {
       fieldErrors.remove('otp');
     } else {
-      fieldErrors['otp'] = 'Enter Valid Otp';
+      fieldErrors['otp'] = 'enter_valid_otp'.tr;
       isValid = false;
     }
 

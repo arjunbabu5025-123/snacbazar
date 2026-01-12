@@ -25,8 +25,8 @@ class RewardsPage extends StatelessWidget {
         iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
-          "🎁 SrankBazaar Rewards",
+        title: Text(
+          "srankBazaarRewards".tr,
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -44,7 +44,7 @@ class RewardsPage extends StatelessWidget {
               FontAwesomeIcons.history,
               color: Colors.white,
             ),
-            tooltip: "Redeem History",
+            tooltip: "redeemHistory".tr,
             onPressed: () => Get.toNamed('/refer/redeem'),
           ),
         ],
@@ -90,7 +90,7 @@ class RewardsPage extends StatelessWidget {
                             const SizedBox(height: 40),
                             Center(
                               child: Text(
-                                "✨ Keep Earning & Redeem Amazing Rewards ✨",
+                                "keepEarningMessage".tr,
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Colors.white.withOpacity(0.85),
@@ -116,19 +116,19 @@ class RewardsPage extends StatelessWidget {
 
   List<Widget> _buildAdBanners(User user) {
     return [
-      _buildSectionTitle("📢 Ad Banner Placements"),
+      _buildSectionTitle("adBannerPlacements".tr),
       const SizedBox(height: 12),
       AdBannerCard(
           coins: 500,
-          description: "Eligible for 1-month free Ad Banner placement.",
+          description: "eligibleOneMonthBanner".tr,
           user: user),
       AdBannerCard(
           coins: 1200,
-          description: "Eligible for 3-months free Ad Banner placement.",
+          description: "eligibleThreeMonthBanner".tr,
           user: user),
       AdBannerCard(
           coins: 2200,
-          description: "Eligible for 6-months free Ad Banner placement.",
+          description: "eligibleSixMonthBanner".tr,
           user: user),
     ];
   }
@@ -136,20 +136,20 @@ class RewardsPage extends StatelessWidget {
   /// 🔹 Rewards for users without business
   List<Widget> _buildRewards(User user) {
     return [
-      _buildSectionTitle("🎲 Lottery & Special Rewards"),
+      _buildSectionTitle("lotteryAndSpecialRewards".tr),
       const SizedBox(height: 12),
       GenericRewardCard(
-        title: "Claim Referral Bonanza",
+        title: "claimReferralBonanza".tr,
         coins: 10,
         description:
-            "Claim Smart Watch, Earbuds etc. Requires 10 successful referrals and 10 Coins.",
+            "claimSmartGadgets".tr,
         icon: "🏆",
         user: user,
       ),
       GenericRewardCard(
-        title: "Lottery Entry Ticket",
+        title: "lotteryEntryTicket".tr,
         coins: 500,
-        description: "Redeem for one entry into the SrankBazaar Lottery.",
+        description: "redeemLotteryEntry".tr,
         icon: "🎟️",
         user: user,
       ),

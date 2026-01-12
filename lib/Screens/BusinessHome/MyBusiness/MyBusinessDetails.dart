@@ -84,10 +84,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           pressedColor: CustomColor.hometopBars.withOpacity(0.2),
           groupValue: selectedSegment,
           children: {
-            0: buildSegmentLabel('Overview', 0),
-            1: buildSegmentLabel('Abouts', 1),
-            2: buildSegmentLabel('Services', 2),
-            3: buildSegmentLabel('Lead', 3),
+            0: buildSegmentLabel('overview'.tr, 0),
+            1: buildSegmentLabel('abouts'.tr, 1),
+            2: buildSegmentLabel('services'.tr, 2),
+            3: buildSegmentLabel('lead'.tr, 3),
           },
           onValueChanged: (value) {
             setState(() => selectedSegment = value);
@@ -99,7 +99,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           },
         ),
       ),
-      previousPageTitle: 'My Business',
+      previousPageTitle: 'myBusiness'.tr,
       title: business.businessName!,
       child: PageView(
         controller: _pageController,
@@ -130,10 +130,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              title: 'Business Details'.tr,
+              title: 'BusinessDetails'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -174,17 +174,17 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _titleValue1("Type", business.businessType),
-                      _titleValue1("ID", business.businessId),
-                      _titleValue1("Email", business.email),
-                      _titleValue1("Phone", business.mobileNumber),
+                      _titleValue1("type".tr, business.businessType),
+                      _titleValue1("id".tr, business.businessId),
+                      _titleValue1("email".tr, business.email),
+                      _titleValue1("phone".tr, business.mobileNumber),
                     ],
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            _titleValue("Address",
+            _titleValue("address".tr,
                 "${business.fullAddress}, ${business.district}, ${business.state}, ${business.pincode}"),
             Container(
               padding: const EdgeInsets.all(12),
@@ -208,7 +208,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SranKText(
-                          TxtName: 'Business Location',
+                          TxtName: 'business_location'.tr,
                           Txtsize: 12,
                           Txtfontweight: FontWeight.w600,
                           TxtColor: Colors.green[800],
@@ -223,7 +223,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                         const SizedBox(height: 6),
                         SranKText(
                           TxtName:
-                              'This is the registered location of your business. You can update or verify it as needed.',
+                              'registered_location_info'.tr,
                           Txtsize: 11,
                           textlength: 200,
                           maxLines: 5,
@@ -382,29 +382,29 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 ],
               ),
             ),
-            _titleValue("Category",
+            _titleValue("category".tr,
                 capitalizeFirstLetter(str: business.businessCategoryName!)),
-            _titleValue("Subcategory",
+            _titleValue("subcategory".tr,
                 capitalizeFirstLetter(str: business.businessSubCategoryName!)),
-            _titleValue("WhatsApp", business.whatsappNumber),
-            _titleValue("Contact Person", business.contactPersonName),
-            _titleValue("Tagline", business.tagLine),
-            _titleValue("Description", business.description),
-            _titleValue("Rating", business.rating),
-            _titleValue("Established", business.yearOfEstablishment),
-            _titleValue("Facebook", business.facebookLink),
-            _titleValue("Instagram", business.instagramLink),
-            _titleValue("Twitter", business.twitterLink),
-            _titleValue("LinkedIn", business.linkedinLink),
-            _titleValue("Payment Mode", business.modePayment),
-            _titleValue("GSTIN", business.gstin),
-            _titleValue("Created At", business.createAt),
+            _titleValue("whatsapp".tr, business.whatsappNumber),
+            _titleValue("contactPerson".tr, business.contactPersonName),
+            _titleValue("tagline".tr, business.tagLine),
+            _titleValue("description".tr, business.description),
+            _titleValue("rating".tr, business.rating),
+            _titleValue("established".tr, business.yearOfEstablishment),
+            _titleValue("facebook".tr, business.facebookLink),
+            _titleValue("instagram".tr, business.instagramLink),
+            _titleValue("twitter".tr, business.twitterLink),
+            _titleValue("linkedin".tr, business.linkedinLink),
+            _titleValue("payment_mode".tr, business.modePayment),
+            _titleValue("gstin".tr, business.gstin),
+            _titleValue("created_at".tr, business.createAt),
             GestureDetector(
                 onTap: (){
                   UrlHelper.openUrl(
                       context, business.website ?? 'https://www.srankbazaar.com/');
                 },
-                child: _titleValue("Website", business.website,valueColor: Colors.green.shade500)),
+                child: _titleValue("website".tr, business.website,valueColor: Colors.green.shade500)),
             SizedBox(
               height: 25,
             ),
@@ -475,10 +475,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              title: 'Business Hours'.tr,
+              title: 'businessHours'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -495,10 +495,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
-              title: 'Business Images'.tr,
+              title: 'business_images'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -528,10 +528,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              title: 'Business Services'.tr,
+              title: 'businessCategory'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -548,7 +548,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             ),
             sectionHeader(
               button: false,
-              title: 'Business Products'.tr,
+              title: 'business_products'.tr,
               onEdit: () {},
             ),
             CustomDivider(),
@@ -667,21 +667,21 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                   children: [
                                     buildContactOption(
                                       icon: Icons.email,
-                                      label: 'Email',
+                                      label: 'email'.tr,
                                       color: Colors.blue,
                                       onTap: () =>
                                           UrlHelper.email(context, user.email),
                                     ),
                                     buildContactOption(
                                       icon: Icons.call,
-                                      label: 'Call',
+                                      label: 'call'.tr,
                                       color: Colors.green,
                                       onTap: () =>
                                           UrlHelper.call(context, user.mobile),
                                     ),
                                     buildContactOption(
                                       iconData: FontAwesomeIcons.message,
-                                      label: 'Chat',
+                                      label: 'chat'.tr,
                                       color: Colors.orange,
                                       onTap: () {
                                         Get.toNamed('/chat', arguments: {
@@ -696,7 +696,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                     ),
                                     buildContactOption(
                                       iconData: FontAwesomeIcons.whatsapp,
-                                      label: 'WhatsApp',
+                                      label: 'whatsapp'.tr,
                                       color: Colors.teal,
                                       onTap: () => UrlHelper.whatsapp(
                                           context, user.mobile,
@@ -941,7 +941,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   Widget businessTimingWidget(BusinessTiming? timing) {
     if (timing == null) {
-      return const SranKText(TxtName: "No timing data available");
+      return const SranKText(TxtName: "no_timing_data");
     }
 
     final isCustomTime = timing.customTime?.trim() == "1";
@@ -1038,7 +1038,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     if (businessServ.isEmpty) {
       return Center(
         child: SranKText(
-          TxtName: 'No services available',
+          TxtName: 'no_services_available'.tr,
         ),
       );
     }
@@ -1086,7 +1086,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     if (products.isEmpty) {
       return Center(
         child: SranKText(
-          TxtName: 'No products available',
+          TxtName: 'no_products_available'.tr,
         ),
       );
     }
@@ -1212,12 +1212,13 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           ),
           const SizedBox(height: 12),
           SrankButton1(
-            text: 'Update Your Business Location',
+            text: 'business_location'.tr,
             onPressed: () async {
               debugPrint('Final Location: $selectedLat, $selectedLng');
               Map<String, String> businessData = {
                 "gpslatitude": "$selectedLat",
                 "gpslongitude": "$selectedLng",
+
                 // "businessName": provider.businessNameController.text,
                 // "isSelectCategoryId":
                 // isSelectedCategory.map((e) => e.id.toString()).join(','),

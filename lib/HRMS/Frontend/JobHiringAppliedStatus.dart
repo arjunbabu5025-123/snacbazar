@@ -31,11 +31,11 @@ class _JobhiringappliedstatusState extends State<Jobhiringappliedstatus> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Job Applications'),
+        title: Text('job_applications'.tr),
         backgroundColor: Colors.blueAccent,
       ),
       body: jobApplications.isEmpty
-          ? const Center(child: Text("No Applications Found"))
+          ?  Center(child: Text("no_applications_found".tr))
           : ListView.builder(
               itemCount: jobApplications.length,
               itemBuilder: (context, index) {
@@ -85,7 +85,7 @@ class _JobhiringappliedstatusState extends State<Jobhiringappliedstatus> {
                                   );
                                 },
                                 icon: const Icon(Icons.picture_as_pdf),
-                                label: const Text("View Resume"),
+                                label: Text("view_resume".tr),
                                 style: ElevatedButton.styleFrom(
                                   backgroundColor: Colors.blue,
                                   foregroundColor: Colors.white,
@@ -104,8 +104,8 @@ class _JobhiringappliedstatusState extends State<Jobhiringappliedstatus> {
                               child: SrankButtonAsync(
                                 fontSize: 10,
                                 text: status == "Shortlisted"
-                                    ? "Shortlisted"
-                                    : "Shortlist",
+                                    ? "shortlisted".tr
+                                    : "shortlist".tr,
                                 onPressed: status == "Shortlisted"
                                     ? null // DISABLED IF ALREADY SHORTLISTED
                                     : () async {
@@ -123,11 +123,11 @@ class _JobhiringappliedstatusState extends State<Jobhiringappliedstatus> {
                                             responseData['status'] == true) {
                                           progress.hide();
                                           Get.snackbar(
-                                              "Shortlisted Successfully",
-                                              "Candidate added to shortlist.");
+                                              "shortlisted_successfully".tr,
+                                              "candidate_added_to_shortlist".tr);
                                         } else {
-                                          Get.snackbar("Shortlist Failed",
-                                              "Something went wrong.");
+                                          Get.snackbar("shortlist_failed".tr,
+                                              "something_went_wrong".tr);
                                         }
 
                                         Navigator.of(context).pop();
@@ -145,8 +145,8 @@ class _JobhiringappliedstatusState extends State<Jobhiringappliedstatus> {
                               child: SrankButtonAsync(
                                 fontSize: 10,
                                 text: status == "Rejected"
-                                    ? "Rejected"
-                                    : "Reject",
+                                    ? "rejected".tr
+                                    : "reject".tr,
                                 onPressed: status == "Rejected"
                                     ? null // DISABLED IF ALREADY REJECTED
                                     : () async {
@@ -163,11 +163,11 @@ class _JobhiringappliedstatusState extends State<Jobhiringappliedstatus> {
                                         if (response.statusCode == 200 &&
                                             responseData['status'] == true) {
                                           progress.hide();
-                                          Get.snackbar("Rejected Successfully",
-                                              "Candidate has been rejected.");
+                                          Get.snackbar("rejected_successfully".tr,
+                                              "candidate_rejected".tr);
                                         } else {
-                                          Get.snackbar("Reject Failed",
-                                              "Something went wrong.");
+                                          Get.snackbar("reject_failed".tr,
+                                              "something_went_wrong".tr);
                                         }
 
                                         Navigator.of(context).pop();

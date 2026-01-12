@@ -22,7 +22,7 @@ class Supportcenter extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: CustomColor.topBars,
-        title: const Text('Support Center '),
+        title: Text('support_center'.tr),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -35,7 +35,7 @@ class Supportcenter extends StatelessWidget {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SranKText(TxtName: 'Business Type', Txtsize: 14),
+                      SranKText(TxtName: 'business_type'.tr, Txtsize: 14),
                       SizedBox(
                         height: 6,
                       ),
@@ -45,18 +45,18 @@ class Supportcenter extends StatelessWidget {
                       ),
                     ],
                   ),
-                SranKText(TxtName: 'Title*', Txtsize: 14),
+                SranKText(TxtName: 'title_required'.tr, Txtsize: 14),
                 FromTextField(
                   controller: provider.tittleController,
-                  hintText: 'Title',
+                  hintText: 'title'.tr,
                   prefixIcon: Icons.title,
                   errorText: provider.fieldErrors['tittle'],
                   onChanged: (_) => provider.clearError('tittle'),
                 ),
-                SranKText(TxtName: 'Description*', Txtsize: 14),
+                SranKText(TxtName: 'description_required'.tr, Txtsize: 14),
                 FromTextField(
                   controller: provider.descController,
-                  hintText: 'write Your Problem in Details',
+                  hintText: 'write_problem_details'.tr,
                   prefixIcon: Icons.description,
                   errorText: provider.fieldErrors['dsc'],
                   maxLines: 4,
@@ -69,7 +69,7 @@ class Supportcenter extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SrankButton(
-                        text: '   Submit  ',
+                        text: 'submit_button'.tr,
                         onPressed: () async {
                           if (buasinessHas) {
                             bool busines = provider.validate();
@@ -82,8 +82,8 @@ class Supportcenter extends StatelessWidget {
                                   provider.tittleController.text,
                                   provider.descController.text);
                               if (response!.statusCode == 200) {
-                                Get.snackbar("Thank You for reaching out!",
-                                    'We have received your support request. Our team is reviewing your query and will get back to you within 72 working hours. We appreciate your patience. \n– Team SrankBazaar');
+                                Get.snackbar("thank_you_reaching_out".tr,
+                                    'support_request_received'.tr);
                               }
                               provider.clearAllFields();
                               Navigator.of(context).pop();
@@ -98,8 +98,8 @@ class Supportcenter extends StatelessWidget {
                                   provider.tittleController.text,
                                   provider.descController.text);
                               if (response!.statusCode == 200) {
-                                Get.snackbar("Thank You for reaching out!",
-                                    'We have received your support request. Our team is reviewing your query and will get back to you within 72 working hours. We appreciate your patience. \n– Team SrankBazaar');
+                                Get.snackbar("thank_you_reaching_out".tr,
+                                    'support_request_received'.tr);
                               }
                               provider.clearAllFields();
                               Navigator.of(context).pop();
@@ -111,32 +111,28 @@ class Supportcenter extends StatelessWidget {
                 SizedBox(
                   height: 50,
                 ),
-                SranKText(TxtName: 'Download Manual Guide', Txtsize: 20),
+                SranKText(TxtName: 'download_manual_guide'.tr, Txtsize: 20),
                 buildManualCard(
-                  title: "Sign Up / Login",
-                  description:
-                      "Easily register or log in to your SrankBazaar account using mobile number or email with OTP verification.",
+                  title: "signup_login".tr,
+                  description: "signup_login_description".tr,
                   onCallback: () => openFileUrl(
                       'https://admin.srankbazaar.com/UserManual/662060210_Login & Signup Manual.pdf'),
                 ),
                 buildManualCard(
-                  title: "Business Listing",
-                  description:
-                      "List your business with complete details including name, category, logo, and contact information to boost visibility.",
+                  title: "business_listing".tr,
+                  description: "business_listing_description".tr,
                   onCallback: () => openFileUrl(
                       'https://admin.srankbazaar.com/UserManual/484459956_Business Listings Manual.pdf'),
                 ),
                 buildManualCard(
-                  title: "Adset Upload",
-                  description:
-                      "Upload promotional banners and select top, middle, or bottom placement to promote your business across the platform.",
+                  title: "adset_upload".tr,
+                  description: "adset_upload_description".tr,
                   onCallback: () => openFileUrl(
                       'https://admin.srankbazaar.com/UserManual/630181762_Adset Listing Manual.pdf'),
                 ),
                 buildManualCard(
-                  title: "Human Resource",
-                  description:
-                      "Post jobs, manage applicants, and streamline hiring through SrankBazaar's built-in HRMS tools.",
+                  title: "human_resource".tr,
+                  description: "hr_description".tr,
                   onCallback: () => openFileUrl(
                       'https://admin.srankbazaar.com/UserManual/443486483_Job Listing Manual.pdf'),
                 ),
@@ -148,6 +144,8 @@ class Supportcenter extends StatelessWidget {
       ),
     );
   }
+
+  //yaha ke uper tak ka ho gya...
 
   Widget _buildBusinessTypeDropdown(Supportprovider supportprovider) {
     return Column(
@@ -180,7 +178,7 @@ class Supportcenter extends StatelessWidget {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: supportprovider.businessType,
-                    hint: const Text("Choose a business type"),
+                    hint: Text("choose_business_type".tr),
                     isExpanded: true,
                     isDense: true,
                     items: supportprovider.businessTypeList.map((item) {
@@ -203,7 +201,7 @@ class Supportcenter extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
             child: Text(
-              "Please select business type",
+              "select_business_type".tr,
               style: TextStyle(color: Colors.red, fontSize: 12),
             ),
           ),
@@ -265,8 +263,8 @@ class Supportcenter extends StatelessWidget {
                 // View Button
                 TextButton(
                   onPressed: onCallback,
-                  child: const Text(
-                    "View Now",
+                  child: Text(
+                    "view_now".tr,
                     style: TextStyle(
                       color: Colors.blueAccent,
                       fontWeight: FontWeight.bold,
@@ -292,8 +290,8 @@ class Supportcenter extends StatelessWidget {
         data: ThemeData().copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
           leading: const Icon(Icons.help_outline, color: Colors.blueAccent),
-          title: const Text(
-            'Frequently Asked Questions',
+          title: Text(
+            'faq'.tr,
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
           ),
           childrenPadding:
@@ -307,73 +305,74 @@ class Supportcenter extends StatelessWidget {
   List<Widget> _buildFaqList() {
     final List<Map<String, String>> faqData = [
       {
-        'question': 'What is SrankBazaar, how does it work?',
+        'question': 'what_is_srankbazaar_question'.tr,
         'answer':
-            'SrankBazaar is an online local search platform and business directory. It helps users find businesses, services, and products across India.'
+            'what_is_srankbazaar_answer'.tr
       },
       {
-        'question': 'Is SrankBazaar available on Android and iOS?',
+        'question': 'android_ios_question'.tr,
         'answer':
-            'Yes, the app is available on both Android and iOS platforms with deals, discounts, and a wide business database.'
+            'android_ios_answer'.tr
       },
       {
-        'question': 'Can I find local services near me?',
+        'question': 'local_services_question'.tr,
         'answer':
-            'Yes. Use location or GPS to find services like restaurants, electricians, and hospitals near you.'
+            'local_services_answer'.tr
       },
       {
-        'question': 'Can I read/write reviews for businesses?',
+        'question': 'reviews_question'.tr,
         'answer':
-            'Yes, just tap the business profile and add or view reviews and ratings.'
+            'reviews_answer'.tr
       },
       {
-        'question': 'How to book appointments or services?',
+        'question': 'booking_question'.tr,
         'answer':
-            'Search the business → go to profile → book via call or WhatsApp. Set a reminder after confirmation.'
+            'booking_answer'.tr
       },
       {
-        'question': 'How do I contact customer support?',
+        'question': 'customer_support_question'.tr,
         'answer':
-            'Login to the app → Go to Account → Help Centre → Submit your query via email. Our team will reply shortly.'
+            'customer_support_answer'.tr
       },
       {
-        'question': 'Is the app available in multiple languages?',
-        'answer': 'Currently available in English. More languages coming soon.'
+        'question': 'multi_language_question'.tr,
+        'answer':
+            'multi_language_answer'.tr
       },
       {
-        'question': 'Is my information secure?',
+        'question': 'data_security_question'.tr,
         'answer':
-            'Yes. We use best practices to protect your personal and payment data.'
+            'data_security_answer'.tr
       },
       {
-        'question': 'What services are available?',
+        'question': 'services_question'.tr,
         'answer':
-            'Find restaurants, shops, schools, doctors, plumbers, electricians, and more by category, location, or name.'
+            'services_answer'.tr
       },
       {
-        'question': 'Is SrankBazaar free to use?',
+        'question': 'free_use_question'.tr,
         'answer':
-            'Yes. You can browse, search, and book services without any fee.'
+            'free_use_answer'.tr
       },
       {
-        'question': 'What payment methods are accepted?',
+        'question': 'payment_methods_question'.tr,
         'answer':
-            'Depends on the business. It may include COD, GPay, Paytm, Cards, NetBanking, etc.'
+            'payment_methods_answer'.tr
       },
       {
-        'question': 'How to update my profile?',
+        'question': 'update_profile_question'.tr,
         'answer':
-            'Login → Go to Account → My Profile → Edit Profile → Update information.'
+            'update_profile_answer'.tr
       },
       {
-        'question': 'Facing technical issues?',
+        'question': 'technical_issues_question'.tr,
         'answer':
-            'Check internet, restart app, update app. Still an issue? Contact us via Help Centre.'
+            'technical_issues_answer'.tr
       },
       {
-        'question': 'How to create a business account?',
+        'question': 'create_business_account_question'.tr,
         'answer':
-            'Login → Go to Account → Add Business → Fill required details → Submit → Approval by backend team.'
+            'create_business_account_answer'.tr
       },
     ];
 

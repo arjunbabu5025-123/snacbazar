@@ -40,8 +40,8 @@ class BusinessCertificate extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const SranKText(
-                    TxtName: "My Business Certificate",
+                  SranKText(
+                    TxtName: "myBusinessCertificate".tr,
                     Txtsize: 25,
                     Txtfontweight: FontWeight.bold,
                     textlength: 100,

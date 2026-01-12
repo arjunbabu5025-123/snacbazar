@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import '../StateManagement/AdressProvider.dart';
 
@@ -10,13 +11,13 @@ class CurrentLocationScreen extends StatelessWidget {
     final home = Provider.of<AddressProvider>(context);
     final locationText = home.placemark != null
         ? '${home.placemark!.name}, ${home.placemark!.subLocality}, ${home.placemark!.locality}, ${home.placemark!.administrativeArea}, ${home.placemark!.country}, ${home.placemark!.postalCode}'
-        : "Please wait...";
+        : "please_wait".tr;
 
     return Scaffold(
       backgroundColor: const Color(0xFFDFF7FF),
       appBar: AppBar(
         backgroundColor: Colors.green,
-        title: const Text('Current Location'),
+        title: Text('current_location'.tr),
       ),
       body: Center(
         child: Padding(
@@ -71,10 +72,10 @@ class CurrentLocationScreen extends StatelessWidget {
             backgroundColor: Colors.green,
             child: const Icon(Icons.my_location),
           ),
-          const Padding(
+          Padding(
             padding: EdgeInsets.all(8.0),
             child: Text(
-              'Get Current Location',
+              'get_current_location'.tr,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Colors.green,

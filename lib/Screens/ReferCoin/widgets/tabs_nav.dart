@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 import '../BackEnd/redeem_provider.dart';
@@ -16,8 +17,8 @@ class TabsNav extends StatelessWidget {
         _buildTab(
           context,
           title: context.watch<UserProvider>().hasBusiness
-              ? "Ad Banner Rewards"
-              : "Lottery & More",
+              ? "adBannerRewards".tr
+              : "lotteryAndMore".tr,
           isSelected: provider.selectedTab == 0,
           onTap: () {},
         ),

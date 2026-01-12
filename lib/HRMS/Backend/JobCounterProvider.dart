@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:srankbazaar/Constant/ConstantColor.dart';
 import '../Frontend/HrmsMyActivityPage.dart';
 
@@ -77,9 +78,9 @@ class _JobSwipePageState extends State<JobSwipePage> {
           // Tab row
           Row(
             children: [
-              _buildTab('ShortList Jobs', 0),
-              _buildTab('Applied Jobs', 1),
-              _buildTab('Saved Jobs', 2),
+              _buildTab('tab_shortlist_jobs'.tr, 0),
+              _buildTab('tab_applied_jobs'.tr, 1),
+              _buildTab('tab_saved_jobs'.tr, 2),
             ],
           ),
 

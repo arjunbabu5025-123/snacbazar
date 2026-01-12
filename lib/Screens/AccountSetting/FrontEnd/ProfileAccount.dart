@@ -198,7 +198,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
           const Icon(Icons.email_outlined, color: Colors.black87, size: 18),
           const SizedBox(width: 7),
           Text(
-            "Add your email",
+            'add_your_email'.tr,
             style: TextStyle(
               color: Colors.green.shade600,
               fontSize: 13,
@@ -216,7 +216,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 SranKText(
-                  TxtName: 'Add Your Email',
+                  TxtName: 'add_your_email'.tr,
                   Txtsize: 18,
                   TxtColor: Colors.green.shade600,
                 ),
@@ -225,18 +225,18 @@ class _ProfileAccountState extends State<ProfileAccount> {
                   prefixIcon: Icons.email,
                   autofocus: true,
                   controller: emailController,
-                  hintText: "Enter Email",
+                  hintText: 'enter_Email'.tr,
                   errorText: errorText,
                 ),
                 const SizedBox(height: 12),
                 SrankButton1(
-                    text: 'Save Email',
+                    text: 'save_Email'.tr,
                     onPressed: () async {
                       final email = emailController.text.trim();
                       if (email.isEmpty) {
-                        setState(() => errorText = 'Enter Email ID');
+                        setState(() => errorText = 'enterEmailId'.tr);
                       } else if (!isValidEmail(email)) {
-                        setState(() => errorText = 'Enter a valid Email ID');
+                        setState(() => errorText = 'enter_a_valid_Email_ID'.tr);
                       } else {
                         setState(() => errorText = null);
                         await SrankBazaar.editProfile(
@@ -280,7 +280,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
               color: Colors.amber, size: 18),
           const SizedBox(width: 2),
           Text(
-            "Verify",
+            "verify".tr,
             style: TextStyle(
               color: Colors.amber.shade800,
               fontSize: 13,
@@ -325,8 +325,8 @@ class _ProfileAccountState extends State<ProfileAccount> {
                     fit: BoxFit.contain,
                   ),
                   const SizedBox(width: 3),
-                  const Text(
-                    'Verified',
+                  Text(
+                    'verified'.tr,
                     style: TextStyle(
                       fontSize: 10,
                       color: Colors.green,
@@ -380,9 +380,9 @@ class _ProfileAccountState extends State<ProfileAccount> {
             SranKText(
               TxtName: idOtp
                   ? showMess
-                      ? 'Verify Your Email'
-                      : "Update Email"
-                  : 'Enter OTP',
+                      ? 'verify_Your_Email'.tr
+                      : "update_Email".tr
+                  : 'enter_OTP'.tr,
               Txtsize: 18,
               TxtColor: Colors.green.shade600,
             ),
@@ -391,8 +391,8 @@ class _ProfileAccountState extends State<ProfileAccount> {
             SranKText(
               textlength: 80,
               TxtName: idOtp
-                  ? "Click the pen icon to edit your email."
-                  : "An OTP has been sent to this email\n     ${emailController.text}",
+                  ? "click_the_pen".tr
+                  : "an_OTP_sent\n     ${emailController.text}".tr,
               Txtsize: 14,
               TxtColor: Colors.blue.shade800,
               Txtfontweight: FontWeight.w600,
@@ -405,7 +405,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
                     child: FromTextField(
                       prefixIcon: Icons.email,
                       controller: emailController,
-                      hintText: "Enter your email",
+                      hintText: "enter_your_email".tr,
                       errorText: errorText,
                       enabled: fieldEnable,
                     ),
@@ -435,7 +435,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
                     focusNode: FocusNode(),
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return 'Enter OTP';
+                        return 'enter_OTP'.tr;
                       }
                       return null;
                     },
@@ -457,9 +457,9 @@ class _ProfileAccountState extends State<ProfileAccount> {
 
                         Navigator.pop(context);
                         showCustomSnackBar(
-                            '✅ Verified', 'OTP verified successfully');
+                            '✅ verified'.tr, 'OTP_verified'.tr);
                       } else {
-                        showCustomSnackBar('❌ Error', 'Incorrect OTP');
+                        showCustomSnackBar('❌ error'.tr, 'incorrect_OTP'.tr);
                       }
                     },
                   ),
@@ -471,19 +471,19 @@ class _ProfileAccountState extends State<ProfileAccount> {
             // 🔹 Send OTP button
             if (idOtp)
               SrankButton1(
-                text: showMess ? 'Send Email OTP' : "Update Email",
+                text: showMess ? 'send_Email_OTP'.tr : "update_Email".tr,
                 onPressed: () async {
                   final mail = emailController.text.trim();
 
                   if (mail.isEmpty) {
-                    setState(() => errorText = 'Enter Email ID');
+                    setState(() => errorText = 'enterEmailId'.tr);
                   } else if (!isValidEmail(mail)) {
-                    setState(() => errorText = 'Enter a valid Email ID');
+                    setState(() => errorText = 'enter_a_valid_Email_ID'.tr);
                   } else {
                     if (user.emailVerifiedAt.isNotEmpty && user.email == mail) {
                       Navigator.pop(context);
                       showCustomSnackBar(
-                          '✅ Verified', 'Email already verified');
+                          '✅ verified'.tr, 'email_already_verified'.tr);
                       return;
                     }
                     setState(() => errorText = null);
@@ -492,7 +492,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
                     await SrankBazaar.verifyEmailOtp(
                       email: mail,
                       otp: otp,
-                      message: "One Step Away! Enter Your Email OTP",
+                      message: "one_Step_Away".tr,
                     );
                   }
                 },
@@ -513,8 +513,8 @@ Widget checkVerified(String value, {VoidCallback? onTap}) {
           child: Image.asset('assets/verified.png'),
         ),
         const SizedBox(width: 4),
-        const Text(
-          'Verified',
+        Text(
+          'verified'.tr,
           style: TextStyle(
             fontSize: 10,
             color: Colors.green,
@@ -533,7 +533,7 @@ Widget checkVerified(String value, {VoidCallback? onTap}) {
           ),
           const SizedBox(width: 4),
           Text(
-            'Tap to Verify',
+            'tap_to_Verify'.tr,
             style: TextStyle(
               fontSize: 12,
               color: Colors.amberAccent.shade700,

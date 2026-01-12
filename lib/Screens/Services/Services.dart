@@ -37,7 +37,7 @@ class Services extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
               child: Text(
-                'Services',
+                'services'.tr,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                 ),

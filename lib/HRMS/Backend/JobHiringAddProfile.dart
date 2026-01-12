@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import '../../SrankBazaar.dart';
 import 'Model/JobHiringModel.dart';
 
@@ -191,7 +192,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validatecompanyAddressError => _validatecompanyAddressError;
   void _validatecompanyAddressFun() {
     companyAddressError = companyAddressController.text.trim().isEmpty
-        ? "Company Address can't be empty"
+        ? "error_company_address_empty".tr
         : null;
     notifyListeners();
   }
@@ -200,7 +201,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validateofficeAddressError => _validateofficeAddressError;
   void _onOfficeAddressChanged() {
     officeAddressError = officeAddressController.text.trim().isEmpty
-        ? "Office Address can't be empty"
+        ? "error_office_address_empty".tr
         : null;
     notifyListeners();
   }
@@ -209,7 +210,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validatejobDscError => _validatejobDscError;
   void _jobDescErrorMessFun() {
     jobDescError = jobDescController.text.trim().isEmpty
-        ? "Job Description can't be empty"
+        ? "error_job_desc_empty".tr
         : null;
     notifyListeners();
   }
@@ -218,7 +219,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validateworkTimeError => _validateworkTimeError;
   void _workTimeErrorFun() {
     workTimeError = workingTimeController.text.trim().isEmpty
-        ? "Working Time can't be empty"
+        ? "error_working_time_empty".tr
         : null;
     notifyListeners();
   }
@@ -227,7 +228,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validateInterViewTimeError => _validateInterViewTimeError;
   void _interViewTimeErrorFun() {
     interViewTimeError = interviewTimeController.text.trim().isEmpty
-        ? "Interview Time can't be empty"
+        ? "error_interview_time_empty".tr
         : null;
     notifyListeners();
   }
@@ -236,7 +237,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validateCompoanyNameError => _validateCompoanyNameError;
   void _companyNameErrorFun() {
     compoanyNameError = officeNameController.text.trim().isEmpty
-        ? "Office Address can't be empty"
+        ? "error_office_address_empty".tr
         : null;
     notifyListeners();
   }
@@ -245,7 +246,7 @@ class JobProfileProvider with ChangeNotifier {
   bool get validateContactPersonError => _validateContactPersonError;
   void _contactPersonErrorFun() {
     contactPersonError = contactPersonController.text.trim().isEmpty
-        ? "Contact Person Address can't be empty"
+        ? "error_contact_person_empty".tr
         : null;
     notifyListeners();
   }
@@ -253,7 +254,7 @@ class JobProfileProvider with ChangeNotifier {
   // === Job Title Validation ===
   void _onJobTitleChanged() {
     jobTitleError = jobTitleController.text.trim().isEmpty
-        ? "Job title can't be empty"
+        ? "error_job_title_empty".tr
         : null;
     notifyListeners();
   }
@@ -263,9 +264,9 @@ class JobProfileProvider with ChangeNotifier {
     final email = emailController.text.trim();
     final emailRegex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
     emailError = email.isEmpty
-        ? "Email is required"
+        ? "error_email_required".tr
         : !emailRegex.hasMatch(email)
-            ? "Enter a valid email"
+            ? "error_email_invalid".tr
             : null;
   }
 
@@ -273,9 +274,9 @@ class JobProfileProvider with ChangeNotifier {
   void _validatePhone() {
     final phone = phoneController.text.trim();
     phoneError = phone.isEmpty
-        ? "Phone number is required"
+        ? "error_phone_required".tr
         : phone.length != 10
-            ? "Enter 10-digit phone number"
+            ? "error_phone_invalid".tr
             : null;
   }
 
@@ -283,9 +284,9 @@ class JobProfileProvider with ChangeNotifier {
   void _validateWhatsapp() {
     final whatsapp = whatsappController.text.trim();
     whatsappError = whatsapp.isEmpty
-        ? "WhatsApp number is required"
+        ? "error_whatsapp_required".tr
         : whatsapp.length != 10
-            ? "Enter 10-digit WhatsApp number"
+            ? "error_whatsapp_invalid".tr
             : null;
   }
 
@@ -298,23 +299,23 @@ class JobProfileProvider with ChangeNotifier {
     if (_selectedPayType == "Fixed Only" ||
         _selectedPayType == "Fixed + Incentive") {
       if (minSalaryController.text.trim().isEmpty) {
-        minSalaryError = "Enter minimum salary";
+        minSalaryError = "error_min_salary_required".tr;
       }
       if (maxSalaryController.text.trim().isEmpty) {
-        maxSalaryError = "Enter maximum salary";
+        maxSalaryError = "error_max_salary_required".tr;
       }
     }
 
     if (_selectedPayType == "Incentive" ||
         _selectedPayType == "Fixed + Incentive") {
       if (incentiveController.text.trim().isEmpty) {
-        incentiveError = "Enter incentive amount";
+        incentiveError = "error_incentive_required".tr;
       }
     }
 
     if (_selectedExperienceType == "Expericed") {
       if (incentiveController.text.trim().isEmpty) {
-        incentiveError = "Incentive required for experienced";
+        incentiveError = "error_incentive_experienced".tr;
       }
     }
   }
@@ -439,7 +440,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get applicationDeadlineError {
     if (_validateDeadline && _applicationDeadline == null) {
-      return 'Please select an application deadline';
+      return 'error_deadline_required'.tr;
     }
     return null;
   }
@@ -487,7 +488,7 @@ class JobProfileProvider with ChangeNotifier {
 // ✅ Show error if none selected and validation triggered
   String? get contactTypeError {
     if (_validateContact && _selectedContactTypes.isEmpty) {
-      return "Please select at least one contact type";
+      return "error_contact_type_required".tr;
     }
     return null;
   }
@@ -571,7 +572,7 @@ class JobProfileProvider with ChangeNotifier {
 
     if (_selectedLanguages.contains("Other")) {
       if (otherLanguageController.text.trim().isEmpty) {
-        otherLanguageError = "Please enter other language";
+        otherLanguageError = "error_other_language_required".tr;
       } else {
         otherLanguageError = null;
       }
@@ -585,7 +586,7 @@ class JobProfileProvider with ChangeNotifier {
 // ✅ Error getter
   String? get languageError {
     if (_validateLanguages && _selectedLanguages.isEmpty) {
-      return "Please select at least one language";
+      return "error_language_required".tr;
     }
     return null;
   }
@@ -618,7 +619,7 @@ class JobProfileProvider with ChangeNotifier {
 // ✅ Getter for error message if validation fails
   String? get genderError {
     if (_validateGender && _selectedGender == null) {
-      return "Please select gender";
+      return "error_gender_required".tr;
     }
     return null;
   }
@@ -657,7 +658,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get qualificationError {
     if (_validateQualification && _selectedQualification == null) {
-      return "Please select a qualification";
+      return "error_qualification_required".tr;
     }
     return null;
   }
@@ -695,7 +696,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get shiftTypeError {
     if (_validateShift && _selectedShiftTypes.isEmpty) {
-      return "Please select at least one shift";
+      return "error_shift_required".tr;
     }
     return null;
   }
@@ -730,7 +731,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get payTypeError {
     if (_validatePayType && _selectedPayType == null) {
-      return "Please select a pay type";
+      return "error_pay_type_required".tr;
     }
     return null;
   }
@@ -765,7 +766,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get jobTypeError {
     if (_validateJobType && _selectedJobType == null) {
-      return "Please select a job type";
+      return "error_job_type_required".tr;
     }
     return null;
   }
@@ -801,7 +802,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get workTypeError {
     if (_validateWorkType && _selectedWorkType == null) {
-      return "Please select a work type";
+      return "error_work_type_required".tr;
     }
     return null;
   }
@@ -834,7 +835,7 @@ class JobProfileProvider with ChangeNotifier {
 // ✅ Error message for validation
   String? get experienceError {
     if (_validateExperience && _selectedExperienceType == null) {
-      return "Please select experience type";
+      return "error_experience_required".tr;
     }
     return null;
   }
@@ -882,7 +883,7 @@ class JobProfileProvider with ChangeNotifier {
 
   String? get perksError {
     if (_validatePerks && _selectedPerks.isEmpty) {
-      return "Please select at least one perk";
+      return "error_perk_required".tr;
     }
     return null;
   }

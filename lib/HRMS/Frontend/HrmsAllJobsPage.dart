@@ -17,8 +17,8 @@ class HrmsAllJobsPage extends StatelessWidget {
     final job = jobSeeker.jobSeeker;
     if (job.isEmpty) {
       return Scaffold(
-        appBar: AppBar(title: Text("All Job")),
-        body: Center(child: Text("No Jobs")),
+        appBar: AppBar(title: Text("all_jobs".tr)),
+        body: Center(child: Text("no_jobs".tr)),
       );
     }
     return Scaffold(
@@ -26,7 +26,7 @@ class HrmsAllJobsPage extends StatelessWidget {
       appBar: buildCustomAppBar(
         context: context,
         message: SranKText(
-          TxtName: 'All Jobs',
+          TxtName: 'all_jobs'.tr,
           TxtColor: CustomColor.backgroundBar,
         ),
         widget: search(context),
@@ -49,7 +49,7 @@ class HrmsAllJobsPage extends StatelessWidget {
                 // ignore: unnecessary_null_comparison
                 salary: (data.monthlySalaryTo != null)
                     ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
-                    : 'Not disclosed',
+                    : 'not_disclosed'.tr,
                 location: '${data.district} | ${data.state}',
                 experience:
                     data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:srankbazaar/UserRepository.dart';
 
 class JobSeekerProfileProvider with ChangeNotifier {
@@ -21,7 +22,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
   bool validateName() {
     if (nameController.text.trim().isEmpty) {
-      nameError = 'Full name is required';
+      nameError = 'full_name_required'.tr;
       notifyListeners();
       return false;
     }
@@ -33,12 +34,12 @@ class JobSeekerProfileProvider with ChangeNotifier {
   bool validateMobile() {
     final mobile = mobileController.text.trim();
     if (mobile.isEmpty) {
-      mobileError = 'Mobile number is required';
+      mobileError = 'mobile_required'.tr;
       notifyListeners();
       return false;
     }
     if (!RegExp(r'^[6-9]\d{9}$').hasMatch(mobile)) {
-      mobileError = 'Enter valid 10 digit mobile number';
+      mobileError = 'mobile_invalid'.tr;
       notifyListeners();
       return false;
     }
@@ -49,7 +50,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
   bool validateState() {
     if (preferredStateController.text.trim().isEmpty) {
-      stateError = 'State is required';
+      stateError = 'state_is_required'.tr;
       notifyListeners();
       return false;
     }
@@ -60,7 +61,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
   bool validateDistrict() {
     if (preferredDistrictController.text.trim().isEmpty) {
-      districtError = 'City is required';
+      districtError = 'district_required'.tr;
       notifyListeners();
       return false;
     }
@@ -106,7 +107,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     final email = userEmailController.text.trim();
 
     if (email.isEmpty) {
-      fieldErrors['email'] = 'Email is required';
+      fieldErrors['email'] = 'email_required'.tr;
       notifyListeners();
       return false;
     }
@@ -116,7 +117,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     );
 
     if (!emailRegex.hasMatch(email)) {
-      fieldErrors['email'] = 'Enter a valid email address';
+      fieldErrors['email'] = 'email_invalid'.tr;
       notifyListeners();
       return false;
     }
@@ -189,7 +190,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
   // =======================
   bool validateGenderField() {
     if (_selectedGender == null || _selectedGender!.isEmpty) {
-      _errorMessGender = 'Please select gender';
+      _errorMessGender = 'gender_required'.tr;
       _validateGender = true;
       notifyListeners();
       return false;
@@ -208,7 +209,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     final dob = dobController.text.trim();
 
     if (dob.isEmpty) {
-      _errorMessDOB = 'Please enter date of birth';
+      _errorMessDOB = 'dob_required'.tr;
       _validateDOB = true;
       notifyListeners();
       return false;
@@ -216,7 +217,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Format check
     if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(dob)) {
-      _errorMessDOB = 'DOB must be in YYYY-MM-DD format';
+      _errorMessDOB = 'dob_format_invalid'.tr;
       _validateDOB = true;
       notifyListeners();
       return false;
@@ -224,7 +225,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Fake API date
     if (dob == '0000-00-00') {
-      _errorMessDOB = 'Please enter a valid date of birth';
+      _errorMessDOB = 'dob_invalid'.tr;
       _validateDOB = true;
       notifyListeners();
       return false;
@@ -234,7 +235,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     try {
       DateTime.parse(dob);
     } catch (e) {
-      _errorMessDOB = 'Invalid date';
+      _errorMessDOB = 'dob_invalid_date'.tr;
       _validateDOB = true;
       notifyListeners();
       return false;
@@ -344,7 +345,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
   bool validateEducationField() {
     if (educationStatus == null || educationStatus!.isEmpty) {
-      _errorEducation = "Please select education level";
+      _errorEducation = "education_required".tr;
       notifyListeners();
       return false;
     }
@@ -464,15 +465,15 @@ class JobSeekerProfileProvider with ChangeNotifier {
     }
 
     if (checked) {
-      check(nameController, 'businessName', 'Business name is required');
-      checkEmail(userEmailController, 'email', 'Enter a valid email');
-      check(dobController, 'dob', 'Date Of Birth is required');
-      check(languageController, 'pincode', 'Pincode is required');
-      check(otherLanguageController, 'state', 'State is required');
-      check(aboutController, 'city', 'City is required');
-      check(houseNoController, 'house', 'House/Building is required');
-      check(roadNameController, 'road', 'Road/Area is required');
-      check(descController, 'description', 'Description is required');
+      check(nameController, 'businessName', 'business_name_required'.tr);
+      checkEmail(userEmailController, 'email', 'valid_a_Email'.tr);
+      check(dobController, 'dob', 'dob_business_required'.tr);
+      check(languageController, 'pincode', 'pincode_required'.tr);
+      check(otherLanguageController, 'state', 'state_business_required'.tr);
+      check(aboutController, 'city', 'city_is_required'.tr);
+      check(houseNoController, 'house', 'house_required'.tr);
+      check(roadNameController, 'road', 'road_required'.tr);
+      check(descController, 'description', 'description_required'.tr);
     }
 
     notifyListeners();
@@ -522,7 +523,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Language validation
     if (languageController.text.trim().isEmpty) {
-      languageError = 'Please enter language';
+      languageError = 'language_required'.tr;
       isValid = false;
     } else {
       languageError = null;
@@ -530,7 +531,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Other language validation
     if (otherLanguageController.text.trim().isEmpty) {
-      otherLanguageError = 'Please enter other language';
+      otherLanguageError = 'other_language_required'.tr;
       isValid = false;
     } else {
       otherLanguageError = null;
@@ -558,7 +559,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Language validation
     if (aboutController.text.trim().isEmpty) {
-      aboutError = 'Please enter About';
+      aboutError = 'about_required'.tr;
       isValid = false;
     } else {
       aboutError = null;
@@ -579,7 +580,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Total Experience
     if (experienceController.text.trim().isEmpty) {
-      experienceError = 'Enter experience';
+      experienceError = 'experience_required'.tr;
       isValid = false;
     } else {
       experienceError = null;
@@ -587,7 +588,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Company Name
     if (companyNameController.text.trim().isEmpty) {
-      companyNameError = 'Enter company name';
+      companyNameError = 'company_name_required'.tr;
       isValid = false;
     } else {
       companyNameError = null;
@@ -595,7 +596,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
     // Job Title
     if (jobTitleController.text.trim().isEmpty) {
-      jobTitleError = 'Enter job title';
+      jobTitleError = 'job_title_required'.tr;
       isValid = false;
     } else {
       jobTitleError = null;
@@ -604,7 +605,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
     // Salary (optional but numeric)
     if (salaryController.text.isNotEmpty &&
         int.tryParse(salaryController.text) == null) {
-      salaryError = 'Enter valid salary';
+      salaryError = 'salary_invalid'.tr;
       isValid = false;
     } else {
       salaryError = null;
@@ -620,7 +621,7 @@ class JobSeekerProfileProvider with ChangeNotifier {
 
   bool validateResume() {
     if (resumePath == null || resumePath!.isEmpty) {
-      resumeError = 'Please upload your resume';
+      resumeError = 'resume_required';
       notifyListeners();
       return false;
     }

@@ -27,7 +27,7 @@ class _DigitalPosterState extends State<DigitalPoster> {
         Future.delayed(const Duration(seconds: 1), () {
           showTopSnackBar(
             context,
-            "🎉 Please update your profile to enjoy a better experience.",
+              "updateProfileMessage".tr,
           );
         });
       }
@@ -40,7 +40,7 @@ class _DigitalPosterState extends State<DigitalPoster> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: CustomColor.topBars,
-        title: const Text('Digital Poster'),
+        title: Text('digital_poster'.tr),
       ),
       body: (posterList.isEmpty)
           ? Center(child: PlatformProgress())
@@ -48,7 +48,7 @@ class _DigitalPosterState extends State<DigitalPoster> {
               child: Column(
                 children: [
                   const SizedBox(height: 10),
-                  const SranKText(TxtName: 'Select Poster Category'),
+                  SranKText(TxtName: 'selectPosterCategory'.tr),
                   Expanded(
                     child: ListView.builder(
                       padding: EdgeInsets.zero,
@@ -61,7 +61,7 @@ class _DigitalPosterState extends State<DigitalPoster> {
                             final user = context.read<UserProvider>().user;
                             if (user == null) {
                               showTopSnackBar(
-                                  context, "⚠️ Please log in first.");
+                                  context, "pleaseLoginFirst".tr);
                               return;
                             }
 
@@ -80,11 +80,11 @@ class _DigitalPosterState extends State<DigitalPoster> {
                                   "/path": ""
                                 });
                               } else {
-                                showTopSnackBar(context, "😔 Coming Soon");
+                                showTopSnackBar(context, "comingSoon".tr);
                               }
                             } else {
                               showTopSnackBar(
-                                  context, "❌ Failed to load posters");
+                                  context, "failedToLoadPosters".tr);
                             }
                           },
                           child: Container(

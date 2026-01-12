@@ -200,7 +200,7 @@ Widget enquiryBusiness(BuildContext context, BusinessProfile list) {
 
         /// Enquiry Field
         Text(
-          "${"Enquiry".tr} *",
+          "${"enquiry".tr} *",
           style: theme.textTheme.titleMedium
               ?.copyWith(fontWeight: FontWeight.bold),
         ),
@@ -210,7 +210,7 @@ Widget enquiryBusiness(BuildContext context, BusinessProfile list) {
           autofocus: true,
           maxLines: 3,
           controller: dscController,
-          hintText: "Type your message here...",
+          hintText: "message_input".tr,
         ),
         const SizedBox(height: 10),
 
@@ -236,12 +236,12 @@ Widget enquiryBusiness(BuildContext context, BusinessProfile list) {
               if (dscController.text.trim().isEmpty) {
                 SrankBazaar.sendNotificationToUser(
                     userId: list.userId!,
-                    title: "Enquiry",
+                    title: "enquiry".tr,
                     body: 'dscController.text');
 
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                      content: Text("⚠️ Please enter your enquiry.")),
+                  SnackBar(
+                      content: Text("enquiry_required".tr)),
                 );
                 return;
               }
@@ -254,21 +254,21 @@ Widget enquiryBusiness(BuildContext context, BusinessProfile list) {
                 Navigator.pop(context);
                 if (response?.statusCode == 200) {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                        content: Text("✅ Enquiry submitted successfully!")),
+                    SnackBar(
+                        content: Text("enquiry_success".tr)),
                   );
                   SrankBazaar.championUpdate(
                       businessId: list.businessId!,
                       enquirySrankId: UserRepository.getSUID());
                   SrankBazaar.sendNotificationToUser(
                       userId: list.userId!,
-                      title: "Enquiry",
+                      title: "enquiry".tr,
                       body: dscController.text);
                 } else {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
+                    SnackBar(
                         content:
-                            Text("❌ Something went wrong. Please try again.")),
+                            Text("enquiry_failure".tr)),
                   );
                 }
               });
@@ -553,7 +553,7 @@ class GradientCardModel {
 final List<GradientCardModel> serviceList = [
   GradientCardModel(
       path: 'assets/lottie/Animation - 1745315652989.json',
-      title: "Doctor Consult",
+      title: "doctor_consult".tr,
       gradientColors: [
         Color(0xFF43CEA2),
         Color(0xFF185A9D)
@@ -561,12 +561,12 @@ final List<GradientCardModel> serviceList = [
       ),
   GradientCardModel(
     path: 'assets/lottie/Animation - 1745313423660.json',
-    title: "Rent & Hire",
+    title: "rent_hire".tr,
     gradientColors: [Color(0xFFB2FEFA), Color(0xFF0ED2F7)], // Soft Sunset
   ),
   GradientCardModel(
       path: "assets/lottie/Animation - 1745314823676.json",
-      title: "Real Estate",
+      title: "real_estate".tr,
       gradientColors: [
         Color(0xFF8360C3),
         Color(0xFF2EBF91)
@@ -574,17 +574,17 @@ final List<GradientCardModel> serviceList = [
       ),
   GradientCardModel(
     path: "assets/lottie/Animation - 1745315131643.json",
-    title: "Digital Marketing",
+    title: "digital_marketing".tr,
     gradientColors: [Color(0xFFFAD0C4), Color(0xFFFFD1FF)], // Rose Cotton
   ),
   GradientCardModel(
     path: "assets/lottie/Animation - 1745321231819.json",
-    title: "Business Consult",
+    title: "business_consult".tr,
     gradientColors: [Color(0xFFBFF098), Color(0xFF6FD6FF)], // Rose Cotton
   ),
   GradientCardModel(
     path: "assets/lottie/Animation - 1745322268131.json",
-    title: "App & Web Development",
+    title: "app_web_development".tr,
     gradientColors: [Color(0xFFFFECD2), Color(0xFFFCB69F)], // Rose Cotton
   ),
 ];
@@ -1009,12 +1009,12 @@ Widget bannerBusinessShow(List<String> imageUrls) {
 }
 
 List<String> addListBusinessMess = [
-  '💁🏻Add Basic Business Details',
-  '💁🏻Add Open Hour Details',
-  '💁🏻Upload Business Details',
-  '💁🏻Add Services Provide',
-  '💁🏻Add Product',
-  '💁🏻Check Your Fill Data',
+  'add_basic_business_details',
+  'add_open_hour_details',
+  'upload_business_details',
+  'add_services_provide',
+  'add_product',
+  'check_your_fill_data',
 ];
 
 String formatTime(TimeOfDay? time) {
@@ -1347,7 +1347,7 @@ Widget buildStatusBadge(String status) {
 
 Widget businessphotoShow(BuildContext context, List<BusinessImage> images) {
   if (images.isEmpty) {
-    return Center(child: SranKText(TxtName: "No photos available."));
+    return Center(child: SranKText(TxtName: "no_photos_available".tr));
   }
 
   return Column(
@@ -1511,11 +1511,11 @@ Widget listSkills(String data,
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
-                  children: const [
+                  children: [
                     Icon(Icons.add, size: 18, color: Colors.blue),
                     SizedBox(width: 6),
                     Text(
-                      'Add Skill',
+                      'add_skill'.tr,
                       style: TextStyle(
                         fontSize: 14,
                         color: Colors.blue,
@@ -1569,10 +1569,10 @@ Future<void> showYearPickerDialog({
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Padding(
+          Padding(
             padding: EdgeInsets.symmetric(vertical: 16),
             child: Text(
-              "Select Establishment Year",
+              "select_establishment_year".tr,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -1730,7 +1730,7 @@ Future<void> downloadImage(
     final Uint8List? imageBytes = await controller.capture();
     if (imageBytes == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Failed to capture poster")));
+          SnackBar(content: Text("failed_capture_poster".tr)));
       return;
     }
 
@@ -1738,7 +1738,7 @@ Future<void> downloadImage(
 
     if (!isPermissionGranted) {
       ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text("Storage permission denied")));
+          SnackBar(content: Text("storage_permission_denied".tr)));
       return;
     }
 
@@ -1749,14 +1749,14 @@ Future<void> downloadImage(
     );
 
     if (result['isSuccess'] == true || result['filePath'] != null) {
-      Get.snackbar("Image", "Poster saved to gallery");
+      Get.snackbar("image".tr, "poster_saved_gallery".tr);
     } else {
       ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text("Failed to save poster")));
+          .showSnackBar(SnackBar(content: Text("failed_save_poster".tr)));
     }
   } catch (e) {
     ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text("Failed to save poster")));
+        .showSnackBar(SnackBar(content: Text("failed_save_poster".tr)));
   }
 }
 
@@ -1801,7 +1801,7 @@ String formatPhoneNumber(String number) {
 }
 
 String getFormattedAddress(Placemark? placemark) {
-  if (placemark == null) return "please wait...";
+  if (placemark == null) return "please_wait".tr;
 
   final parts = [
     placemark.subLocality,

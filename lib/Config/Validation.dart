@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:device_info_plus/device_info_plus.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 bool isValidEmail(String? email) {
   if (email == null || email.trim().isEmpty) return false;
@@ -32,11 +33,11 @@ Physical Device: ${iosInfo.isPhysicalDevice}
 ''';
     } else if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
       // Optional: Platform-specific info for desktop
-      return "Desktop device detected. Detailed info not implemented.";
+      return "desktop_device_detected".tr;
     } else {
-      return "Unknown platform.";
+      return "unknown_platform".tr;
     }
   } catch (e) {
-    return "Failed to get device info: $e";
+    return "failed_to_get_device_info $e".tr;
   }
 }

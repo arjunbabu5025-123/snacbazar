@@ -1,4 +1,3 @@
-
 import '../Comptech.dart';
 import '../CustomHelperClass/DecorationFuntion.dart';
 import '../Model/Dynamic/OfferProduct.dart';
@@ -42,16 +41,16 @@ class _UserOfferState extends State<UserOffer> {
           children: [
             // Top bar
             Padding(
-              padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
+              padding: EdgeInsets.only(left: 20, bottom: 5, top: 5),
               child: Text(
-                'Offers',
+                'offers'.tr,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                 ),
               ),
             ),
 
-            // Chat list
+            // Offer Grid
             Expanded(
               child: RefreshIndicator(
                 onRefresh: _refreshData,
@@ -67,21 +66,33 @@ class _UserOfferState extends State<UserOffer> {
                         child: Text('Error: ${snapshot.error}'),
                       );
                     } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                      return const Center(
-                        child: Text('No Offer available.'),
+                      return Center(
+                        child: Text('no_offer_available'.tr),
                       );
                     } else {
                       final products = snapshot.data!;
                       return GridView.builder(
                         gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
-                          crossAxisSpacing: 12.0,
-                          mainAxisSpacing: 12.0,
+                          crossAxisSpacing: 0,
+                          mainAxisSpacing: 15,
+                          childAspectRatio: 0.9,
                         ),
                         itemCount: products.length,
                         itemBuilder: (context, index) {
                           final product = products[index];
+
+                          // ✅ Safe discount parsing & clamping
+                          int discount = 0;
+                          try {
+                            discount = int.parse(product.productDiscount);
+                          } catch (e) {
+                            discount = 0;
+                          }
+                          if (discount < 0) discount = 0;
+                          if (discount > 100) discount = 100;
+
                           return InkWell(
                             onTap: () async {
                               if (UserRepository.getSUID() == null) {
@@ -92,19 +103,19 @@ class _UserOfferState extends State<UserOffer> {
                                   businessId: product.businessId,
                                   clickedSrankId: UserRepository.getSUID());
                               final scrollProvider =
-                                  Provider.of<ScrollStateProvider>(context,
-                                      listen: false);
+                              Provider.of<ScrollStateProvider>(context,
+                                  listen: false);
                               scrollProvider
                                   .reviewModelMessFun(product.businessId);
                               scrollProvider.reviewCountFun(product.businessId);
                               Provider.of<CustomProvider>(context,
-                                      listen: false)
+                                  listen: false)
                                   .resetAll();
                               Provider.of<TabProvider>(context, listen: false)
                                   .resetIndex();
                               final item = await Provider.of<UserProvider>(
-                                      context,
-                                      listen: false)
+                                  context,
+                                  listen: false)
                                   .fetchBusinessProfile(product.businessId);
 
                               final results = await Future.wait([
@@ -126,50 +137,58 @@ class _UserOfferState extends State<UserOffer> {
                                 },
                               );
                             },
-                            child: Stack(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.all(15.0),
-                                  child: FadeInImage(
-                                    placeholder: const AssetImage(
-                                        'assets/images/logo1.jpeg'),
-                                    image: NetworkImage(product.productImage),
-                                    fit: BoxFit.scaleDown,
-                                    width: double.infinity,
-                                  ),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 11.0),
+                              child: Card(
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(15),
                                 ),
-
-                                // ⭐ Modern Price Tag Offer Badge
-                                Positioned(
-                                  top: 10,
-                                  left: 10,
-                                  child: ClipPath(
-                                    clipper: PriceTagClipper(),
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 14, vertical: 6),
-                                      decoration: BoxDecoration(
-                                        color: Colors.orangeAccent.shade700,
-                                        boxShadow: [
-                                          BoxShadow(
-                                            color: Colors.black26,
-                                            blurRadius: 4,
-                                            offset: Offset(2, 2),
-                                          )
-                                        ],
+                                elevation: 4,
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(16),
+                                  child: Stack(
+                                    children: [
+                                      FadeInImage(
+                                        placeholder: const AssetImage(
+                                            'assets/images/logo1.jpeg'),
+                                        image: NetworkImage(product.productImage),
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        height: double.infinity,
                                       ),
-                                      child: Text(
-                                        "${product.productDiscount}% OFF",
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.bold,
+
+                                      // ✅ Offer Tag (original color, safe discount)
+                                      Positioned(
+                                        top: 8,
+                                        left: 8,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                              horizontal: 12, vertical: 6),
+                                          decoration: BoxDecoration(
+                                            color: Color(0xFF870039), // unchanged
+                                            borderRadius: BorderRadius.circular(12),
+                                            boxShadow: [
+                                              BoxShadow(
+                                                color: Colors.black26,
+                                                blurRadius: 6,
+                                                offset: Offset(2, 2),
+                                              )
+                                            ],
+                                          ),
+                                          child: Text(
+                                            "$discount% OFF",
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 12,
+                                            ),
+                                          ),
                                         ),
                                       ),
-                                    ),
+                                    ],
                                   ),
                                 ),
-                              ],
+                              ),
                             ),
                           );
                         },
@@ -184,32 +203,4 @@ class _UserOfferState extends State<UserOffer> {
       ),
     );
   }
-}
-
-class PriceTagClipper extends CustomClipper<Path> {
-  @override
-  Path getClip(Size size) {
-    final Path path = Path();
-
-    // Start at top-left
-    path.moveTo(0, 0);
-
-    // Top right with small cut
-    path.lineTo(size.width - 12, 0);
-
-    // Right middle sharp point
-    path.lineTo(size.width, size.height / 2);
-
-    // Bottom right cut
-    path.lineTo(size.width - 12, size.height);
-
-    // Bottom left
-    path.lineTo(0, size.height);
-
-    path.close();
-    return path;
-  }
-
-  @override
-  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
 }

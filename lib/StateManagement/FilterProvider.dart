@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 
 import '../Model/Dynamic/BusinessProfile.dart';
@@ -18,9 +19,9 @@ class FilterProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get shortByList => [
-        {"title": "A to Z", "value": "name"},
-        {"title": "Distance", "value": "distance"},
-        {"title": "Relevance", "value": "relevance"},
+        {"title": "sort_a_to_z", "value": "name"},
+        {"title": "distance", "value": "distance"},
+        {"title": "relevance", "value": "relevance"},
       ];
 
   // ----------------- Business Type -----------------
@@ -33,13 +34,13 @@ class FilterProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-        {"title": "All", "value": "All"},
-        {"title": "Seller", "value": "Seller"},
-        {"title": "Trader", "value": "Trader"},
-        {"title": "Manufacturer", "value": "Manufacturer"},
-        {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
-        {"title": "Trader/Seller", "value": "Trader/Seller"},
-        {"title": "Service Provider", "value": "Service Provider"},
+        {"title": "all", "value": "All"},
+        {"title": "seller", "value": "Seller"},
+        {"title": "trader", "value": "Trader"},
+        {"title": "manufacturer", "value": "Manufacturer"},
+        {"title": "manufacturer_trader", "value": "Manufacturer/Trader"},
+        {"title": "trader_seller", "value": "Trader/Seller"},
+        {"title": "serviceProvider", "value": "Service Provider"},
       ];
 
   // ----------------- Rating -----------------
@@ -52,7 +53,7 @@ class FilterProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get ratingList => [
-        {"title": "All", "value": "All"},
+        {"title": "all", "value": "All"},
         {"title": "4.0+", "value": "4"},
         {"title": "3.0+", "value": "3"},
         {"title": "2.0+", "value": "2"},
@@ -157,7 +158,7 @@ class AddBusinessCategory with ChangeNotifier {
   /// Validate selected business type
   bool validateBusinessType() {
     if (_businessType == "Select Business Type") {
-      _errorText = "Please select a valid business type";
+      _errorText = "select_valid_business_type".tr;
       notifyListeners();
       return false;
     }
@@ -182,12 +183,12 @@ class AddBusinessCategory with ChangeNotifier {
 
   /// Business type dropdown list
   List<Map<String, String>> get businessTypeList => [
-        {"title": "Select Business Type", "value": "Select Business Type"},
-        {"title": "Seller", "value": "Seller"},
-        {"title": "Trader", "value": "Trader"},
-        {"title": "Manufacturer", "value": "Manufacturer"},
-        {"title": "Manufacturer/Trader", "value": "Manufacturer/Trader"},
-        {"title": "Trader/Seller", "value": "Trader/Seller"},
-        {"title": "Service Provider", "value": "Service Provider"},
+        {"title": "select_business".tr, "value": "Select Business Type"},
+        {"title": "seller".tr, "value": "Seller"},
+        {"title": "trader".tr, "value": "Trader"},
+        {"title": "manufacturer".tr, "value": "Manufacturer"},
+        {"title": "manufacturer_trader".tr, "value": "Manufacturer/Trader"},
+        {"title": "trader_seller".tr, "value": "Trader/Seller"},
+        {"title": "service_provider".tr, "value": "Service Provider"},
       ];
 }

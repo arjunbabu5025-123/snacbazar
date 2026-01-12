@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 import '../../SrankBazaar.dart';
 import '../Model/AdSetModelPrice.dart';
@@ -40,10 +41,10 @@ class Adsetproviderhome extends ChangeNotifier {
             .toList();
         notifyListeners();
       } else {
-        ("Failed to load categories: ${response!.statusCode}");
+        ("failed_load_categories: ${response!.statusCode}".tr);
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ("error_making_request: $e".tr);
     }
   }
 
@@ -80,12 +81,12 @@ class Adsetproviderhome extends ChangeNotifier {
             .toList();
       } else {
         if (kDebugMode) {
-          print("Failed to load Adset history: ${response?.statusCode}");
+          print("failed_load_adset_history: ${response?.statusCode}".tr);
         }
       }
     } catch (e) {
       if (kDebugMode) {
-        print("Error making the request: $e");
+        print("error_making_request: $e".tr);
       }
     } finally {
       _adsetHistoryProgress = false;

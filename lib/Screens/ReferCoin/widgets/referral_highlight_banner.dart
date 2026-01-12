@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class ReferralHighlightBanner extends StatelessWidget {
   const ReferralHighlightBanner({super.key});
@@ -21,11 +22,11 @@ class ReferralHighlightBanner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            children: const [
+            children: [
               Icon(Icons.celebration, color: Colors.white, size: 28),
               SizedBox(width: 8),
               Text(
-                "Exclusive Referral Bonanza!",
+                "exclusiveReferralBonanza".tr,
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -35,8 +36,8 @@ class ReferralHighlightBanner extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          const Text(
-            "Refer 10 friends to SrankBazaar and unlock amazing rewards 🎁",
+          Text(
+            "referFriendsReward".tr,
             style: TextStyle(color: Colors.white70, fontSize: 14),
           ),
           // const SizedBox(height: 14),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 import '../Constant/ConstantColor.dart';
 
@@ -49,7 +50,7 @@ class ModernButton extends StatelessWidget {
           : icon != null
               ? Icon(icon, size: 20)
               : const SizedBox(width: 0),
-      label: Text(isLoading ? 'Please wait...' : text),
+      label: Text(isLoading ? 'please_wait'.tr : text),
       onPressed: isLoading ? null : onPressed,
     );
   }
@@ -93,7 +94,7 @@ Widget editButton({
       size: 20,
     ),
     label: Text(
-      'Edit',
+      'edit'.tr,
       style: TextStyle(color: CustomColor.jobtopBars, fontSize: 16),
     ),
   );

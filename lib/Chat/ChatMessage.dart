@@ -92,7 +92,7 @@ class _ChatPageState extends State<ChatPage> {
               child: chatProvider.isLoading
                   ? const Center(child: CircularProgressIndicator())
                   : chatProvider.messages.isEmpty
-                      ? const Center(child: Text("No messages found."))
+                      ? Center(child: Text("no_messages_found".tr))
                       : ListView.builder(
                           controller: chatProvider.scrollController,
                           padding: const EdgeInsets.all(12),
@@ -282,9 +282,9 @@ class _ChatPageState extends State<ChatPage> {
     final msgDay = DateTime(msgDate.year, msgDate.month, msgDate.day);
 
     if (msgDay == today) {
-      return "Today";
+      return "today".tr;
     } else if (msgDay == yesterday) {
-      return "Yesterday";
+      return "yesterday".tr;
     } else {
       // ✅ महीने को "Jan, Feb, ..." फॉर्मेट में दिखाना
       return DateFormat("d MMM yyyy").format(msgDate);

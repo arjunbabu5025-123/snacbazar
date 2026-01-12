@@ -68,3 +68,5 @@ open srankbazaar.xcworkspace
 
 
 brew services start mysql
+
+/Library/WebServer/Documents  

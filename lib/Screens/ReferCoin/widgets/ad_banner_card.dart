@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import '../../../CustomWidget/AlertDialog.dart';
 import '../../../Model/Dynamic/User.dart';
@@ -84,7 +85,7 @@ class AdBannerCard extends StatelessWidget {
               } else {
                 showConfirmationDialog(
                   context: context,
-                  title: '⚠️ Not enough coins to redeem.',
+                  title: 'notEnoughCoins'.tr,
                   message: 'You need $coins coins to redeem $description.',
                 );
               }
@@ -100,8 +101,8 @@ class AdBannerCard extends StatelessWidget {
                 vertical: 10,
               ),
             ),
-            child: const Text(
-              "Redeem",
+            child: Text(
+              "redeem".tr,
               style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
             ),
           ),

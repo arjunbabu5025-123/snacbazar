@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import '../../../../Model/Static/MenuItems.dart';
 
 final List<MenuItem> buisenessList = [
   MenuItem(
-    "My Business",
-    "View and manage your registered businesses",
+    "my_business",
+    "view_manage_businesses",
     Icons.business,
     Colors.blue,
   ),
   MenuItem(
-    "Add Business",
-    "Register a new business with details",
+    "addBusiness",
+    "register_new_business",
     Icons.add_business_outlined,
     Colors.green,
   ),
   MenuItem(
-    "Business Certificate",
-    "Download and verify your business certificate",
+    "businessCertificate",
+    "download_verify_certificate",
     Icons.verified, // thoda relevant icon use kiya
     Colors.orange,
   ),

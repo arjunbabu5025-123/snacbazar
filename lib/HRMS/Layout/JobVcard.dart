@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 import '../../../CustomWidget/Modern.dart';
 
@@ -79,7 +80,7 @@ class JobCard extends StatelessWidget {
               Align(
                 alignment: Alignment.center,
                 child: ModernButton(
-                  text: 'Apply Job',
+                  text: 'apply_job'.tr,
                   onPressed: onClick, // <-- Use the passed callback
                 ),
               ),

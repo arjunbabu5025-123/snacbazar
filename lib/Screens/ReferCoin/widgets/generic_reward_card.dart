@@ -123,7 +123,7 @@ class GenericRewardCard extends StatelessWidget {
                 );
               }
             },
-            child: const Text("Redeem"),
+            child: Text("redeem".tr),
           ),
         ],
       ),

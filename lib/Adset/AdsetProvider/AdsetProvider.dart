@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../CustomFunction.dart';
@@ -35,7 +36,7 @@ class AdsetProvider with ChangeNotifier {
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
 
     if (email.isEmpty || !emailRegex.hasMatch(email)) {
-      fieldErrors['email'] = 'Enter a valid email';
+      fieldErrors['email'] = 'enter_valid_email'..tr;
     } else {
       fieldErrors.remove('email');
       _emailVerificationVisible = true;
@@ -44,7 +45,7 @@ class AdsetProvider with ChangeNotifier {
       SrankBazaar.verifyEmailOtp(
         email: email,
         otp: _generatedOtp!, // use stored OTP
-        message: 'Add Business Verification ',
+        message: 'add_business_verification '.tr,
       ).then((value) {
         notifyListeners();
       });
@@ -65,7 +66,7 @@ class AdsetProvider with ChangeNotifier {
     otp = otp.trim();
 
     if (otp.isEmpty) {
-      fieldErrors['otp'] = 'Enter an OTP';
+      fieldErrors['otp'] = 'enter_otp'.tr;
     } else {
       fieldErrors.remove('otp');
 
@@ -73,7 +74,7 @@ class AdsetProvider with ChangeNotifier {
         _emailVerified = true;
         _emailVerificationVisible = false;
       } else {
-        fieldErrors['otp'] = 'Enter Valid Otp';
+        fieldErrors['otp'] = 'enter_valid_otp'.tr;
       }
     }
     notifyListeners();
@@ -92,62 +93,62 @@ class AdsetProvider with ChangeNotifier {
     final pincodeRegex = RegExp(r'^[0-9]{6}$');
 
     if (nameController.text.trim().isEmpty) {
-      fieldErrors['name'] = "Enter full name";
+      fieldErrors['name'] = "enter_full_name".tr;
       isValid = false;
     }
 
     if (!numberRegex.hasMatch(numberController.text.trim())) {
-      fieldErrors['number'] = "Enter valid 10-digit mobile number";
+      fieldErrors['number'] = "enter_valid_mobile".tr;
       isValid = false;
     }
 
     if (!emailRegex.hasMatch(emailController.text.trim())) {
-      fieldErrors['email'] = "Enter valid email";
+      fieldErrors['email'] = "enter_valid_email".tr;
       isValid = false;
     } else if (!_emailVerified) {
-      fieldErrors['email'] = 'Enter Email Not Verified';
+      fieldErrors['email'] = 'email_not_verified'.tr;
       verifyEmailOtp(emailOtpController.text.trim());
       isValid = false;
     }
 
     if (addressController.text.trim().isEmpty) {
-      fieldErrors['address'] = "Enter address";
+      fieldErrors['address'] = "enter_address".tr;
       isValid = false;
     }
 
     if (!pincodeRegex.hasMatch(pincodeController.text.trim())) {
-      fieldErrors['pincode'] = "Enter valid 6-digit pin code";
+      fieldErrors['pincode'] = "enter_valid_pincode".tr;
       isValid = false;
     } else if (stateController.text.isEmpty &&
         districtController.text.isEmpty) {
-      fieldErrors['pincode'] = "Enter valid 6-digit pin code";
+      fieldErrors['pincode'] = "enter_valid_pincode".tr;
       isValid = false;
     }
 
     if (businessNameController.text.trim().isEmpty) {
-      fieldErrors['businessName'] = "Enter business/company name";
+      fieldErrors['businessName'] = "enter_business_name".tr;
       isValid = false;
     }
 
     if (_selectedImage == null) {
-      fieldErrors['image'] = "Please upload an image";
+      fieldErrors['image'] = "upload_image".tr;
       isValid = false;
     }
-    if (_selectedSection == 'Dashboard') {
+    if (_selectedSection == 'dashboard'.tr) {
       if (_businessType == null) {
-        fieldErrors['banner'] = "Please Select Where Place Banner";
+        fieldErrors['banner'] = "select_banner_place".tr;
         isValid = false;
       }
     }
 
     if (_adsetSelectPlan == null) {
-      fieldErrors['plans'] = "Please Select Plan";
+      fieldErrors['plans'] = "select_plan".tr;
       isValid = false;
     }
 
-    if (_selectedSection != 'Dashboard') {
+    if (_selectedSection != 'dashboard'.tr) {
       if (_selectedCategory == null) {
-        fieldErrors['category'] = "Please Select Category";
+        fieldErrors['category'] = "select_category".tr;
         isValid = false;
       }
     }
@@ -199,7 +200,7 @@ class AdsetProvider with ChangeNotifier {
   }
 
   // Section Toggle: Dashboard or Category
-  String _selectedSection = 'Dashboard';
+  String _selectedSection = 'dashboard'.tr;
   String get selectedSection => _selectedSection;
   void setSelectedSection(String section) {
     _selectedSection = section;
@@ -241,9 +242,9 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-        {"title": "Top Banner", "value": "Top Banner"},
-        {"title": "Middle Banner", "value": "Middle Banner"},
-        {"title": "Bottom Banner", "value": "Bottom Banner"},
+        {"title": "top_banner".tr, "value": "top_banner".tr},
+        {"title": "middle_banner".tr, "value": "middle_banner".tr},
+        {"title": "bottom_banner".tr, "value": "bottom_banner".tr},
       ];
 
   // Plan Dropdown
@@ -258,8 +259,8 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get adsetSelectList => [
-        {"title": "1 Month", "value": "1 Month"},
-        {"title": "3 Months", "value": "3 Months"},
+        {"title": "one_month".tr, "value": "one_month".tr},
+        {"title": "three_months".tr, "value": "three_months".tr},
       ];
 
   // Category Dropdown
@@ -289,13 +290,13 @@ class AdsetProvider with ChangeNotifier {
     if (adsetSelectPlan == null || selectedSection.isEmpty) return;
 
     final String target =
-        selectedSection == "Dashboard" ? (businessType ?? "") : "Category";
+        selectedSection == "dashboard".tr ? (businessType ?? "") : "category".tr;
 
     if (target.isEmpty) return;
 
     _priceAdSet = context.read<Adsetproviderhome>().getPrice(
           adsetSelectPlan!,
-          "For $selectedSection",
+          "for $selectedSection".tr,
           target,
         );
 

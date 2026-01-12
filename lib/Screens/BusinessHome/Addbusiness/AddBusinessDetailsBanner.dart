@@ -64,8 +64,8 @@ class AddBusinessDetails extends StatelessWidget {
                                         ),
                                         label: Text(
                                           provider.data
-                                              ? "View Less"
-                                              : "View More",
+                                              ? "viewLess".tr
+                                              : "viewMore".tr,
                                           style: TextStyle(
                                             fontSize: 16,
                                             fontWeight: FontWeight.w500,
@@ -200,8 +200,8 @@ class AddBusinessDetails extends StatelessWidget {
                                           ),
                                           label: Text(
                                             provider.data
-                                                ? "View Less"
-                                                : "View More",
+                                                ? "viewLess".tr
+                                                : "viewMore".tr,
                                             style: TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.w500,
@@ -223,7 +223,7 @@ class AddBusinessDetails extends StatelessWidget {
                                     ),
                                     SizedBox(height: 10),
                                     Text(
-                                      'Shop Ho Ya Service – SrankBazaar Pe Sabka Business Online FREE!',
+                                      'srankbazaar_tagline'.tr,
                                       style: TextStyle(
                                         color: Colors.green,
                                         fontSize: 30,
@@ -234,7 +234,7 @@ class AddBusinessDetails extends StatelessWidget {
                                     Container(
                                       padding: EdgeInsets.all(8.0),
                                       child: Text(
-                                        '*  We are excited to showcase your business to our community.',
+                                        'business_showcase_message'.tr,
                                         style: TextStyle(
                                           color: Colors.black,
                                           fontSize: 18,
@@ -379,10 +379,10 @@ class AddBusinessDetails extends StatelessWidget {
             imageUrl:
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4WcXH2_LHfxK9yr9T8Gy2RdSigjafVzlZCA&s",
             buttonColor: Colors.blue.shade600,
-            buttonText: "Add Business",
+            buttonText: "addBusiness".tr,
             buttonIcon: FontAwesomeIcons.briefcase,
             description:
-                "For Shop, Retailer, Traders, Manufacturing, Factory and Office based service providers, etc",
+                "shop_business_types".tr,
             onPressed: () {
               Provider.of<UpdateFlowProvider>(context, listen: false)
                   .removeBusinessId;
@@ -396,10 +396,10 @@ class AddBusinessDetails extends StatelessWidget {
             imageUrl:
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeGN3FnprEhddUxjus_h14cPdpLBXIi3L4hw&s",
             buttonColor: Colors.green.shade600,
-            buttonText: "Add Service",
+            buttonText: "add_service".tr,
             buttonIcon: FontAwesomeIcons.cogs,
             description:
-                "For Driver, Electrican, Painter, Plumber, House Keeper, Maison, Home Appliances Service & Individual Home Service.",
+            'individual_service_types'.tr,
             onPressed: () {
               Provider.of<UpdateFlowProvider>(context, listen: false)
                   .removeBusinessId;
@@ -421,7 +421,7 @@ class AddBusinessDetails extends StatelessWidget {
           children: [
             SizedBox(height: 20),
             Text(
-              'Enhanced Business Information',
+              'enhanced_business_information'.tr,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -432,7 +432,7 @@ class AddBusinessDetails extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(8.0),
               child: Text(
-                'Srank Bazaar allows you to provide detailed information about your business, such as contact details, business hours, services offered, and customer reviews. This comprehensive information helps potential customers make informed decisions.',
+                'enhanced_business_info_description'.tr,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.black,
@@ -441,7 +441,7 @@ class AddBusinessDetails extends StatelessWidget {
             ),
             SizedBox(height: 10),
             Text(
-              'Key Advantages:',
+              'key_advantages'.tr,
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
@@ -455,7 +455,7 @@ class AddBusinessDetails extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '*  SrankBazaar provides consistent and accurate information about your business.',
+                    'advantage_consistent_info'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.black,
@@ -463,7 +463,7 @@ class AddBusinessDetails extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    '*  SrankBazaar positively impacts your local search rankings.',
+                    'advantage_local_ranking'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.black,
@@ -471,7 +471,7 @@ class AddBusinessDetails extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    '*  We allow you to categorize your business appropriately.',
+                    'advantage_business_category'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.black,
@@ -479,7 +479,7 @@ class AddBusinessDetails extends StatelessWidget {
                   ),
                   SizedBox(height: 10),
                   Text(
-                    '*  This targeted approach can lead to more qualified leads.',
+                    'advantage_qualified_leads'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       color: Colors.black,
@@ -490,7 +490,7 @@ class AddBusinessDetails extends StatelessWidget {
             ),
             SizedBox(height: 10),
             Text(
-              'Customer Reviews and Feedback',
+              'customer_reviews_feedback'.tr,
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.bold,
@@ -501,7 +501,7 @@ class AddBusinessDetails extends StatelessWidget {
             Container(
               padding: EdgeInsets.all(8.0),
               child: Text(
-                'Business directories often include a review and rating system. Positive reviews can attract more customers, while negative feedback can provide valuable insights for improving your products or services.',
+                'reviews_description'.tr,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.black,
