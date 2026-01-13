@@ -401,8 +401,7 @@ class AddBusinessDetails extends StatelessWidget {
             description:
                 "For Driver, Electrican, Painter, Plumber, House Keeper, Maison, Home Appliances Service & Individual Home Service.",
             onPressed: () {
-              Provider.of<UpdateFlowProvider>(context, listen: false)
-                  .removeBusinessId;
+              Provider.of<UpdateFlowProvider>(context, listen: false).removeBusinessId;
               Get.offNamed(Routes.addBusinessList, arguments: {"/data": true});
             },
           ),

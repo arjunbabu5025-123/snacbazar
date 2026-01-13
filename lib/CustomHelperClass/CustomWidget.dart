@@ -352,7 +352,7 @@ ImageProvider getImageProviderFromString(String? img) {
 //========================================
 // EDIT BUTTON
 //========================================
-Widget buildEditButton() {
+Widget buildEditButton({required String text }) {
   return Container(
     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
     decoration: BoxDecoration(
@@ -361,9 +361,9 @@ Widget buildEditButton() {
     ),
     child: Row(
       children:  [
-        Icon(Icons.edit, size: 18, color: Colors.black87),
+        Icon(text=='add'?Icons.add:Icons.edit, size: 18, color: Colors.black87),
         SizedBox(width: 4),
-        SranKText(TxtName: 'edit'.tr,Txtsize: 14,Txtfontweight: FontWeight.w600,)
+        SranKText(TxtName: text.tr,Txtsize: 14,Txtfontweight: FontWeight.w600,)
       ],
     ),
   );

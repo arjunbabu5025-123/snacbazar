@@ -9,8 +9,7 @@ class SubCategory with ChangeNotifier {
 
   Future<void> fetchCategory() async {
     try {
-      final response =
-          await SrankBazaar.subCategory(); // Fetch the JSON response
+      final response = await SrankBazaar.subCategory();
       if (response != null && response.statusCode == 200) {
         final List<dynamic> categoryList = jsonDecode(response.body);
         _subCategory =

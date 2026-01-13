@@ -11,6 +11,7 @@ class BusinessModel {
   final String? businessName;
   final String? businessImage;
   final String? email;
+  final String? emailVerifed;
   final String? pincode;
   final String? area;
   final String? district;
@@ -57,6 +58,7 @@ class BusinessModel {
     this.businessName,
     this.businessImage,
     this.email,
+    this.emailVerifed,
     this.pincode,
     this.area,
     this.district,
@@ -105,6 +107,7 @@ class BusinessModel {
       businessName: json['businessName'],
       businessImage: json['businessImage'],
       email: json['email'],
+      emailVerifed: json['email_verified'],
       pincode: json['pincode'],
       area: json['area'],
       district: json['district'],
@@ -154,6 +157,7 @@ class BusinessModel {
       'businessName': businessName,
       'businessImage': businessImage,
       'email': email,
+      'email_verified':emailVerifed,
       'pincode': pincode,
       'area': area,
       'district': district,

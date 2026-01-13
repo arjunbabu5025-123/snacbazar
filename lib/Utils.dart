@@ -68,8 +68,6 @@ class ServerMaintenancePage extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-
-                // Optional footer
                 const Text(
                   "Thank you for your patience!",
                   style: TextStyle(

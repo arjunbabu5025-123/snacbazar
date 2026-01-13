@@ -511,11 +511,6 @@ class SrankBazaar {
       'otp': otp,
       'message': message,
     });
-    print(json.encode({
-      'email': email,
-      'otp': otp,
-      'message': message,
-    }));
     final request = http.Request('POST', url)
       ..headers.addAll(headers)
       ..body = body;
@@ -523,7 +518,6 @@ class SrankBazaar {
     try {
       final response = await request.send();
       final responseBody = await response.stream.bytesToString();
-      print(response.statusCode);
       if (response.statusCode == 200) {
         return {
           'success': true,
@@ -553,12 +547,6 @@ class SrankBazaar {
             "name": name,
           }),
           headers: headers);
-      print(jsonEncode(<String, String>{
-        "username": email,
-        "mobile": number,
-        "name": name,
-      }));
-      print(response.body);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -590,7 +578,6 @@ class SrankBazaar {
 
       return response; // Always return Response
     } catch (e) {
-      print("Verify OTP error: $e");
       return null; // null = network/exception
     }
   }
@@ -624,7 +611,6 @@ class SrankBazaar {
 
       return response;
     } catch (e) {
-      print("Complete Registration error: $e");
       return null;
     }
   }
@@ -661,7 +647,6 @@ class SrankBazaar {
                 "username": number,
               }),
               headers: headers);
-      print(response.body);
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -704,12 +689,9 @@ class SrankBazaar {
         headers: headers,
       );
       if (response.statusCode == 200) {
-        print("Logout API success: ${response.body}");
       } else {
-        print("Logout API failed: ${response.statusCode} - ${response.body}");
       }
     } catch (e) {
-      print("Logout failed: $e");
     }
   }
 
@@ -750,7 +732,6 @@ class SrankBazaar {
         headers: headers,
       );
       _handleResponse(response);
-      print(response.body);
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseBody = jsonDecode(response.body);
 
@@ -1113,10 +1094,6 @@ class SrankBazaar {
           "srank_id": user?.srankId,
         }),
       );
-      print(jsonEncode({
-        "id": id,
-        "srank_id": user?.srankId,
-      }));
       if (response.statusCode == 200) {
         final jsonData = jsonDecode(response.body);
         return PosterResponse.fromJson(jsonData);
@@ -1401,7 +1378,6 @@ class SrankBazaar {
       Map<String, String> data,
       AddressProvider addressProvider,
       User user) async {
-    print(data['website']);
     final placemark = addressProvider.placemark;
     final address = [
       placemark?.subLocality,
@@ -1423,6 +1399,7 @@ class SrankBazaar {
         "businessSubCategoryName": data['isSelectSubCategoryName']!,
         "businessName": data['businessName']!,
         "email": data['email']!,
+        "email_verified": data['email_verified']!,
         "pincode": data['pinCode']!,
         "mobileNumber": data['phone']!,
         "contactpersonname": data['personName']!,
@@ -1441,10 +1418,6 @@ class SrankBazaar {
         "city": data['city']!,
         "state": data['state']!,
       });
-      print(data['gpsLat']);
-      print(data['gpsLong']);
-      print(data['gpsAdd']);
-      print(addressProvider.position!.latitude);
       if (file.logoImage != null) {
         request.files.add(
             await http.MultipartFile.fromPath('logo', file.logoImage!.path));
@@ -1592,7 +1565,6 @@ class SrankBazaar {
 
       if (response.statusCode == 200) {
         final data = response.body.toString();
-        print('Response: $data');
 
         // ✅ Agar response me "Delete Successfully" hai
         if (data.contains("Delete Successfully")) {
@@ -1601,11 +1573,9 @@ class SrankBazaar {
           return false;
         }
       } else {
-        print('Failed to delete service: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      print('Error deleting service: $e');
       return false;
     }
   }
@@ -1703,15 +1673,12 @@ class SrankBazaar {
         if (jsonResp['status'] == "200") {
           return true; // Success
         } else {
-          print("Error: ${jsonResp['message']}");
           return false;
         }
       } else {
-        print("Server error: ${response.statusCode}");
         return false;
       }
     } catch (e) {
-      print("Exception: $e");
       return false;
     }
   }
@@ -1728,7 +1695,6 @@ class SrankBazaar {
 
       if (response.statusCode == 200) {
         final data = response.body.toString();
-        print('Response: $data');
 
         // ✅ Agar response me "Delete Successfully" hai
         if (data.contains("Delete Successfully")) {
@@ -1737,11 +1703,9 @@ class SrankBazaar {
           return false;
         }
       } else {
-        print('Failed to delete service: ${response.statusCode}');
         return false;
       }
     } catch (e) {
-      print('Error deleting service: $e');
       return false;
     }
   }
@@ -1800,13 +1764,14 @@ class SrankBazaar {
       if (response.statusCode == 200) {
         return response;
       } else {}
-    } catch (e) {}
+    } catch (e) {
+
+    }
     return null;
   }
 
   static Future<http.Response?> hrmsUserDetails(String srankId) async {
     try {
-
       final response = await http.post(
         Uri.parse('${serverURL}v1/job_user.php'),
         headers: headers,
@@ -2049,11 +2014,6 @@ class SrankBazaar {
 
   static Future<http.Response?> shortlistCandidate(
       String jobId, String jobseekerSrankId) async {
-    print(json.encode({
-      "srank_id": UserRepository.getSUID(),
-      "job_id": jobId,
-      "jobseeker_srank_id": jobseekerSrankId,
-    }));
     try {
       final response = await http.post(
         Uri.parse('${serverURL}shortlistedprofile.php'),
@@ -2065,7 +2025,6 @@ class SrankBazaar {
         }),
       );
       if (response.statusCode == 200) {
-        print(response.body);
         return response;
       } else {
         ("Failed to load user data: ${response.statusCode}");
@@ -2090,7 +2049,6 @@ class SrankBazaar {
         }),
       );
       if (response.statusCode == 200) {
-        print(response.body);
         return response;
       } else {
         ("Failed to load user data: ${response.statusCode}");

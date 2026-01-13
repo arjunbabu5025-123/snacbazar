@@ -1,3 +1,4 @@
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
@@ -7,7 +8,6 @@ import 'package:flutter_phoenix/flutter_phoenix.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import 'package:showcaseview/showcaseview.dart';
 import 'package:srankbazaar/UserRepository.dart';
 import 'package:srankbazaar/service/internet_service.dart';
 import 'Adset/AdsetProvider/AdsetProvider.dart';
@@ -54,6 +54,7 @@ import 'StateManagement/UpdateFlowChartProvider.dart';
 import 'StateManagement/WebViewProvider.dart';
 import 'firebase_options.dart';
 import 'locale/translation_service.dart';
+
 final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
 GlobalKey<ScaffoldMessengerState>();
 void main() async {
@@ -70,11 +71,17 @@ void main() async {
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
-  PlatformDispatcher.instance.onError = (error, stack) {
-    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
-    return true;
-  };
+  if (!kDebugMode) {
+    // Flutter framework errors
+    FlutterError.onError =
+        FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+    // Platform / async errors
+    PlatformDispatcher.instance.onError = (error, stack) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+      return true;
+    };
+  }
   final notificationService = NotificationServices();
   notificationService.firebaseInit();
   LicenseRegistry.addLicense(() async* {
@@ -88,26 +95,16 @@ void main() async {
     Phoenix(
       child: MultiProvider(
         providers: [
-          /// 🌟 CRITICAL PROVIDERS — These must never dispose
           ChangeNotifierProvider(lazy: false, create: (_) => ThemeProvider()),
           ChangeNotifierProvider(lazy: false, create: (_) => UserProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => BottomNavBarProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => HomePageStateProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => NotificationProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => MessageCountProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => BottomNavBarProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => HomePageStateProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => NotificationProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => MessageCountProvider()),
           ChangeNotifierProvider(lazy: false, create: (_) => ChatProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => LanguageProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => ScrollStateProvider()),
-          ChangeNotifierProvider(
-              lazy: false,
-              create: (_) => TextCarouselProvider()..startAutoScroll()),
-
+          ChangeNotifierProvider(lazy: false, create: (_) => LanguageProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => ScrollStateProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => TextCarouselProvider()..startAutoScroll()),
           ChangeNotifierProvider(create: (_) => SplashScreenState()),
           ChangeNotifierProvider(create: (_) => InternetProvider()),
           ChangeNotifierProvider(create: (_) => Signupprovider()),
@@ -123,8 +120,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => FilteredBusinessProvider()),
           ChangeNotifierProvider(create: (_) => AddressProvider()),
           ChangeNotifierProvider(create: (_) => CustomProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => UpdateFlowProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => UpdateFlowProvider()),
           ChangeNotifierProvider(create: (_) => WebViewProvider()),
           ChangeNotifierProvider(create: (_) => WebViewProviderHtml()),
           ChangeNotifierProvider(create: (_) => TabProvider()),
@@ -134,8 +130,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => PaymentModeProvider()),
           ChangeNotifierProvider(create: (_) => CategoryProvider()),
           ChangeNotifierProvider(create: (_) => SelectedSubCategoryProvider()),
-          ChangeNotifierProvider(
-              lazy: false, create: (_) => HrmsBottomNavBarProvider()),
+          ChangeNotifierProvider(lazy: false, create: (_) => HrmsBottomNavBarProvider()),
           ChangeNotifierProvider(create: (_) => CarouselProvider()),
           ChangeNotifierProvider(create: (_) => JobSeekerProfileProvider()),
           ChangeNotifierProvider(create: (_) => JobMyActivityProvider()),
@@ -149,9 +144,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => LikeProvider()),
           ChangeNotifierProvider(create: (_) => SaveProvider()),
         ],
-        child: ShowCaseWidget(
-          builder: (BuildContext context) => const MyApp(),
-        ),
+        child: const MyApp(),
       ),
     ),
   );
@@ -195,6 +188,9 @@ class _MyAppState extends State<MyApp> {
                     AppBarTheme(backgroundColor: CustomColor.backgroundBar));
 
         return GetMaterialApp(
+          navigatorObservers: [
+            FirebaseAnalyticsObserver(analytics: FirebaseAnalytics.instance),
+          ],
           enableLog: kDebugMode,
           smartManagement: SmartManagement.full,
           debugShowCheckedModeBanner: false,

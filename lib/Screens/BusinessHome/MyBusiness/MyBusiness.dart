@@ -70,6 +70,7 @@ class MyBusiness extends StatelessWidget {
               padding: EdgeInsets.zero,
               itemCount: businessList.length,
               itemBuilder: (context, index) {
+
                 final business = businessList[index];
                 return GestureDetector(
                     onTap: () async {

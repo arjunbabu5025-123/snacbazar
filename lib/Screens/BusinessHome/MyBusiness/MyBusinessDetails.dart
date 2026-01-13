@@ -72,6 +72,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   late PageController _pageController;
 
+
+
+
+
   @override
   Widget build(BuildContext context) {
     return AdaptivePage(
@@ -475,6 +479,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
+              buttonText:businessHour == null ? 'add':"edit" ,
               title: 'Business Hours'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
@@ -495,6 +500,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
+              buttonText:businessHour == null ? 'add':"edit",
               title: 'Business Images'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
@@ -528,6 +534,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
+              buttonText: businessServ.isEmpty ?"add":"edit",
               title: 'Business Services'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
@@ -547,9 +554,19 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
-              button: false,
+              buttonText: businessPro.isEmpty ?"add":"edit",
               title: 'Business Products'.tr,
-              onEdit: () {},
+              onEdit: () {
+                Get.toNamed(Routes.addBusinessList, arguments: {
+                  "/title": "Business Update",
+                  "/business": business,
+                  "/businessHour": businessHour,
+                  "/businessImg": businessImg,
+                  "/businessServ": businessServ,
+                  "/businessPro": businessPro,
+                  "/goto": 3,
+                });
+              },
             ),
             CustomDivider(),
             _productsShow(businessPro),
@@ -811,6 +828,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   Widget sectionHeader({
     bool button = true,
+    String buttonText ='edit',
     required String title,
     required VoidCallback onEdit,
   }) {
@@ -827,7 +845,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 Txtfontweight: FontWeight.bold,
               ),
               if (button)
-                buildEditButton().onTap(() {
+                buildEditButton(text: buttonText).onTap(() {
                   onEdit();
                 })
             ],
@@ -941,7 +959,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   Widget businessTimingWidget(BusinessTiming? timing) {
     if (timing == null) {
-      return const SranKText(TxtName: "No timing data available");
+      return Center(child: const SranKText(TxtName: "No timing data available"));
     }
 
     final isCustomTime = timing.customTime?.trim() == "1";

@@ -79,6 +79,7 @@ class UserProvider with ChangeNotifier {
     try {
       final response = await SrankBazaar.businessModel(user!.srankId);
       if (response != null && response.statusCode == 200) {
+        print(response.body);
         final List<dynamic> data = jsonDecode(response.body);
         _businessList = data
             .map((item) => BusinessModel.fromJson(item))
@@ -90,6 +91,7 @@ class UserProvider with ChangeNotifier {
             .toList();
 
         updateHasBusiness(_businessListAprroved);
+        print(businessList[0].emailVerifed);
         notifyListeners();
       } else {}
     } catch (e) {}

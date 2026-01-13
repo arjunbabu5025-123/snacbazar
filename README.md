@@ -39,8 +39,8 @@ Desc-Local business Listing market
 - Given services Company in 
 
 cd /Users/shashiranjansingh/srankbazaar                                                   
-1. [ ] python3 -m venv venv
-2. [ ] source venv/bin/activate
+python3 -m venv venv 
+source venv/bin/activate
 python task.py
 Adset Home Page And Show Package Deatils Complete-adset Upload in server 
 

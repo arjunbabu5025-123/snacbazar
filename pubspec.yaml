@@ -78,7 +78,7 @@ dependencies:
   path: any
   latlong2: any
   http_parser: any
-
+  firebase_analytics: ^12.1.0
 
 
 dev_dependencies:

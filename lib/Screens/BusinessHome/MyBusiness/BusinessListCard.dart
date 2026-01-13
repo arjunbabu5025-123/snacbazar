@@ -6,6 +6,7 @@ import '../../../CustomWidget/BottomSheets.dart';
 import '../../../Model/Dynamic/BusinessModel.dart';
 import '../../../UserRepository.dart';
 import '../../YouTube/ConnectYoutubeSheet.dart';
+import '../layout/business_list_progress.dart';
 
 class BusinessListCard extends StatefulWidget {
   final BusinessModel business;
@@ -55,7 +56,7 @@ class _BusinessListCardState extends State<BusinessListCard> {
           Positioned(
             top: 4,
             right: 8,
-            child: buildEditButton(),
+            child: buildEditButton(text: 'edit'),
           ),
 
           // Positioned(
@@ -121,28 +122,43 @@ class _BusinessListCardState extends State<BusinessListCard> {
                 child: Container(
                   color: Colors.green.shade50,
                   padding: const EdgeInsets.all(10),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  child: Stack(
                     children: [
+                      // LEFT CONTENT
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(right: 80),
+                            child: SranKText(
+                              maxLines: 1,
+                              TxtName: capitalizeFirstLetter(str: "${business.businessName}"),
+                              textlength: 20,
+                              Txtsize: 14,
+                              textAlign: TextAlign.start,
+                            ),
+                          ),
+                          Text("Type: ${business.businessType}"),
+                          Text("Name: ${business.contactPersonName}"),
+                          Text("Phone: ${business.mobileNumber}"),
+                        ],
+                      ),
 
-                      Padding(
-                        padding: const EdgeInsets.only(right: 80),
-                        child: SranKText(
-                          maxLines:1,
-                          TxtName: capitalizeFirstLetter(str: "${business.businessName}"),
-                          textlength: 20,
-                          Txtsize: 14,
-                          textAlign: TextAlign.start,
+                      // 🔥 BOTTOM RIGHT CIRCLE
+                      Positioned(
+                        right: -5,
+                        bottom: -5,
+                        child: ProfileCircleProgress(
+                          completedSteps: 3,
+                          totalSteps: 3,
                         ),
                       ),
-                      Text("Type: ${business.businessType}"),
-                      Text("Name: ${business.contactPersonName}"),
-                      Text("Phone: ${business.mobileNumber}"),
                     ],
                   ),
                 ),
-              ),
+              )
+
             ],
           ),
         ),
