@@ -180,7 +180,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                     children: [
                       _titleValue1("Type", business.businessType),
                       _titleValue1("ID", business.businessId),
-                      _titleValue1("Email", business.email),
+                      _titleValue1("Email", business.email,data: business.emailVerifed),
                       _titleValue1("Phone", business.mobileNumber),
                     ],
                   ),
@@ -896,7 +896,11 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
 
-  Widget _titleValue1(String title, String? value) {
+  Widget _titleValue1(String title, String? value,{
+    String?  data , // 👈 optional + default false
+    VoidCallback? onVerifiedTap,
+    VoidCallback? onNotVerifiedTap,
+  }) {
     if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
       return const SizedBox();
     }
@@ -923,7 +927,21 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               TxtColor: Colors.black87,
             ),
           ),
-        ],
+          if (data != null)
+            IconButton(
+              icon: Icon(
+                size: 20,
+                data == '0' ? Icons.warning : Icons.verified,
+                color: data == '0' ? Colors.orange : Colors.green,
+              ),
+              onPressed: () {
+                if (data == '0') {
+                  onNotVerifiedTap?.call();
+                } else {
+                  onVerifiedTap?.call();
+                }
+              },
+            ),    ],
       ),
     );
   }
