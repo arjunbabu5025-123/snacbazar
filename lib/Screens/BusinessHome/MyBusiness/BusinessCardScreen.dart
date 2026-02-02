@@ -26,7 +26,7 @@ class BusinessCardScreen extends StatelessWidget {
     try {
       final Uint8List? imageBytes = await screenshotController.capture();
       if (imageBytes == null) {
-        showCustomSnackBar("Ohh No!", 'Failed to capture poster',
+        showCustomSnackBar("ohh_no".tr, 'capture_failed'.tr,
             color: Colors.red.shade700);
         return;
       }
@@ -40,7 +40,7 @@ class BusinessCardScreen extends StatelessWidget {
       await Share.shareXFiles([XFile(filePath)]);
     } catch (e) {
       debugPrint("Error sharing: $e");
-      showCustomSnackBar("Ohh No!", 'Failed to capture poster',
+      showCustomSnackBar("ohh_no".tr, 'capture_failed'.tr,
           color: Colors.red.shade700);
     }
   }
@@ -53,14 +53,14 @@ class BusinessCardScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFFF6F6F6),
       appBar: AppBar(
-        title: const Text('Digital Business Card'),
+        title: Text('digitalBusinessCard'.tr),
         backgroundColor: Colors.teal,
         elevation: 2,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _sharePoster,
         icon: const Icon(Icons.share),
-        label: const Text("Share Card"),
+        label: Text("shareCard".tr),
         backgroundColor: Colors.teal,
       ),
       body: SingleChildScrollView(
@@ -121,16 +121,16 @@ class BusinessCardScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 20),
-                  _sectionTitle("Overview"),
+                  _sectionTitle("overview".tr),
                   const SizedBox(height: 10),
-                  _infoTile("Phone", businessProfile.mobileNumber ?? '',
+                  _infoTile("phone".tr, businessProfile.mobileNumber ?? '',
                       "tel:${businessProfile.mobileNumber}"),
-                  _infoTile("Email", businessProfile.email ?? '',
+                  _infoTile("email".tr, businessProfile.email ?? '',
                       "mailto:${businessProfile.email}"),
-                  _infoTile("Website", businessProfile.website ?? '',
+                  _infoTile("website".tr, businessProfile.website ?? '',
                       businessProfile.website ?? ''),
                   const SizedBox(height: 20),
-                  _sectionTitle("Connect With Us"),
+                  _sectionTitle("connectWithUs".tr),
                   const SizedBox(height: 10),
                   Wrap(
                     alignment: WrapAlignment.center,

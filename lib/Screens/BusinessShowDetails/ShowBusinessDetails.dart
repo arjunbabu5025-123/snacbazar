@@ -213,11 +213,11 @@ Widget _swipable(
   List<BusinessProduct> businessProduct,
 ) {
   List<String> headings = [
-    'About',
-    'Photos',
-    'Services',
-    'Products',
-    'Reviews'
+    'overview',
+    'photos',
+    'services',
+    'products',
+    'reviews'
   ];
 
   return Consumer<TabProvider>(
@@ -253,7 +253,7 @@ Widget _swipable(
                               : BorderRadius.zero,
                     ),
                     child: Text(
-                      headings[index],
+                      headings[index].tr,
                       style: TextStyle(
                         fontSize: 12,
                         color: isSelected ? Colors.white : Colors.green[900],
@@ -659,13 +659,13 @@ Widget _services(BuildContext context, BusinessProfile businessProfile,
 Widget _product(BuildContext context, BusinessProfile businessProfile,
     List<BusinessProduct> businessProduct) {
   if (businessProduct.isEmpty) {
-    return SranKText(TxtName: 'No products available');
+    return SranKText(TxtName: 'no_products_available'.tr);
   }
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      SranKText(TxtName: 'Products'),
+      SranKText(TxtName: 'products'.tr),
       GridView.builder(
         padding: const EdgeInsets.only(top: 8),
         itemCount: businessProduct.length,
@@ -784,7 +784,7 @@ Widget review(BuildContext context) {
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      SranKText(TxtName: 'Reviews'.tr, Txtsize: 18),
+      SranKText(TxtName: 'reviews'.tr, Txtsize: 18),
       const SizedBox(height: 10),
 
       ...List.generate(6, (index) {
@@ -834,7 +834,7 @@ Widget review(BuildContext context) {
 
       // 📝 Review list
       if (reviewModelMess.isEmpty)
-        const Center(child: SranKText(TxtName: "No reviews yet"))
+        Center(child: SranKText(TxtName: "noReviewsYet".tr))
       else
         Column(
           children: [
@@ -951,8 +951,8 @@ Widget review(BuildContext context) {
                         children: [
                           SranKText(
                             TxtName: reviewState.showAllReviews
-                                ? "View Less"
-                                : "View More",
+                                ? "viewLess".tr
+                                : "viewMore".tr,
                             Txtsize: 12,
                           ),
                           const SizedBox(width: 4),
@@ -1020,8 +1020,8 @@ void handleButtonTap(
         UrlHelper.openUrl(context, profile.brochure!);
       } else {
         Get.snackbar(
-          'Brochure Unavailable',
-          'Currently, no brochure is available for this business.',
+          'brochureUnavailable'.tr,
+          'noBrochureMessage'.tr,
           snackPosition: SnackPosition.TOP,
           backgroundColor: Colors.redAccent,
           colorText: Colors.white,
@@ -1068,7 +1068,7 @@ class _FullScreenImageViewerState extends State<FullScreenImageViewer> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Image Preview'),
+        title: Text('imagePreview'.tr),
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
       ),

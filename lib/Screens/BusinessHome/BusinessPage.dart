@@ -37,7 +37,7 @@ class Business extends StatelessWidget {
       appBar: AppBar(
         elevation: 0,
         title: Text(
-          'My Business',
+          'myBusiness'.tr,
           style: subSectionTitleText(theme),
         ),
       ),
@@ -92,8 +92,8 @@ class Business extends StatelessWidget {
             context,
             addBusinessInform(
                 context: context,
-                heading: 'Are you at business location?',
-                about: 'areYouBusinessLocation',
+                heading: 'business_location'.tr,
+                about: 'areYouBusinessLocation'.tr,
                 image: 'assets/lottie/LocationStore.json'));
 
         // showConfirmationDialog(

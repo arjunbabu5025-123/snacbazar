@@ -48,7 +48,7 @@ class _JobhiringState extends State<Jobhiring> {
         context: context,
         message: SranKText(
           textlength: 60,
-          TxtName: 'Hiring Dashboard',
+          TxtName: 'hiring_dashboard'.tr,
           TxtColor: CustomColor.backgroundBar,
           Txtsize: 18,
           Txtfontweight: FontWeight.bold,
@@ -57,7 +57,7 @@ class _JobhiringState extends State<Jobhiring> {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: SranKText(
-              TxtName: 'Easily post, manage, and track Local Candidate.',
+              TxtName: 'hiring_dashboard_subtitle'.tr,
               Txtsize: 13,
               textlength: 100,
               TxtColor: Colors.grey[700]!,
@@ -85,8 +85,8 @@ class _JobhiringState extends State<Jobhiring> {
                               'jobApplications': applications,
                             });
                           } else {
-                            Get.snackbar("No Applications",
-                                "No applicants found for this job.");
+                            Get.snackbar("no_applications".tr,
+                                "no_applicants_found".tr);
                           }
                         },
                         child: JobCardWidget(
@@ -96,8 +96,8 @@ class _JobhiringState extends State<Jobhiring> {
                           salary:
                               '${job.monthlySalaryFrom} - ${job.monthlySalaryTo}',
                           location: job.fullAddress,
-                          experience: 'Edit',
-                          vacancy: "View",
+                          experience: 'edit'.tr,
+                          vacancy: "view".tr,
                           like: false,
                           experienceClick: () => _editPost(job),
                           vacencyClick: () => _view(job),
@@ -125,10 +125,10 @@ class _JobhiringState extends State<Jobhiring> {
             ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Get.toNamed('/jobhiringadd', arguments: {
-          '/title': 'Create Job',
+          '/title': 'create_job'.tr,
         }),
         icon: const Icon(FontAwesomeIcons.add, color: Colors.white),
-        label: const Text("Create Job",
+        label:  Text("create_job".tr,
             style: TextStyle(color: Colors.white, fontSize: 16)),
         backgroundColor: const Color(0xFF0052CC),
         shape: RoundedRectangleBorder(
@@ -145,7 +145,7 @@ class _JobhiringState extends State<Jobhiring> {
   void _editPost(JobModelHire jobHire) {
     Get.toNamed('/jobhiringadd', arguments: {
       '/data': jobHire,
-      '/title': 'Update Job',
+      '/title': 'update_job'.tr,
     });
   }
 }

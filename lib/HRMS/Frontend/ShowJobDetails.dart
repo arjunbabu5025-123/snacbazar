@@ -32,11 +32,11 @@ class Showjobdetails extends StatelessWidget {
     if (job == null) {
       return Scaffold(
         appBar: AppBar(
-          title: const Text("Job Details"),
+          title: Text("job_details".tr),
         ),
-        body: const Center(
+        body: Center(
           child: Text(
-            "⚠️ Job details not available",
+            "job_details_not_available".tr,
             style: TextStyle(fontSize: 16, color: Colors.red),
           ),
         ),
@@ -68,24 +68,24 @@ class Showjobdetails extends StatelessWidget {
             const Divider(height: 32),
 
             /// Basic Job Info
-            _buildInfoRow("Location", "${job.district}, ${job.state}"),
-            _buildInfoRow("Work Type", job.workLocationType),
-            _buildInfoRow("Job Type", job.jobType),
-            _buildInfoRow("Shift", job.nightShift == "Yes" ? "Night" : "Day"),
-            _buildInfoRow("Working Time", job.workingTime),
-            _buildInfoRow("Salary",
+            _buildInfoRow("location".tr, "${job.district}, ${job.state}"),
+            _buildInfoRow("work_type".tr, job.workLocationType),
+            _buildInfoRow("job_type".tr, job.jobType),
+            _buildInfoRow("shift".tr, job.nightShift == "Yes" ? "night".tr : "day".tr),
+            _buildInfoRow("working_time".tr, job.workingTime),
+            _buildInfoRow("salary".tr,
                 "${job.monthlySalaryFrom} - ${job.monthlySalaryTo} / month"),
             _buildInfoRow(
-                "Experience",
+                "experience".tr,
                 job.yearsOfExperience != 0
                     ? "${job.yearsOfExperience} years"
-                    : "Fresher"),
-            _buildInfoRow("Openings", "${job.noOfOpening}"),
+                    : "fresher".tr),
+            _buildInfoRow("openings".tr, "${job.noOfOpening}"),
 
             const Divider(height: 32),
 
             /// Description
-            const Text("Job Description",
+            Text("job_description".tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Text(job.description),
@@ -93,53 +93,53 @@ class Showjobdetails extends StatelessWidget {
             const Divider(height: 32),
 
             /// Requirements
-            const Text("Requirements",
+            Text("requirements".tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            _buildInfoRow("Qualification", job.qualification),
-            _buildInfoRow("Gender", job.gender),
-            _buildInfoRow("Language",
+            _buildInfoRow("qualification".tr, job.qualification),
+            _buildInfoRow("gender".tr, job.gender),
+            _buildInfoRow("language".tr,
                 "${job.language}${job.otherLanguage.isNotEmpty ? " & ${job.otherLanguage}" : ""}"),
-            _buildInfoRow("Skills", job.skills),
+            _buildInfoRow("skills".tr, job.skills),
 
             const Divider(height: 32),
 
             /// Perks & Benefits
-            const Text("Perks & Benefits",
+            Text("perks_and_benefits".tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            _buildInfoRow("Incentive", job.incentiveValue),
-            _buildInfoRow("Other Perks", job.additionalPerks),
-            _buildInfoRow("Extra Info", job.otherPerks),
+            _buildInfoRow("incentive".tr, job.incentiveValue),
+            _buildInfoRow("other_perks".tr, job.additionalPerks),
+            _buildInfoRow("extra_info".tr, job.otherPerks),
 
             const Divider(height: 32),
 
             /// Application Details
-            const Text("Application Info",
+            Text("application_info".tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            _buildInfoRow("Posted At", DateFormat.yMMMd().format(job.postedAt)),
-            _buildInfoRow("Apply Before",
+            _buildInfoRow("posted_at".tr, DateFormat.yMMMd().format(job.postedAt)),
+            _buildInfoRow("apply_before".tr,
                 DateFormat.yMMMd().format(job.applicationDeadline)),
-            _buildInfoRow("Total Applications", "${job.totalApplications}"),
+            _buildInfoRow("total_applications".tr, "${job.totalApplications}"),
 
             const Divider(height: 32),
 
             /// Contact Info
-            const Text("Contact & Company Info",
+            Text("contact_company_info".tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            _buildInfoRow("Contact Person", job.contactPersonName),
-            _buildInfoRow("Phone", job.phoneNumber.toString()),
-            _buildInfoRow("Email", job.companyEmail),
-            _buildInfoRow("WhatsApp", job.companyWhatsappNumber),
-            _buildInfoRow("Website", job.companyWebsite),
+            _buildInfoRow("contact_person".tr, job.contactPersonName),
+            _buildInfoRow("phone".tr, job.phoneNumber.toString()),
+            _buildInfoRow("email".tr, job.companyEmail),
+            _buildInfoRow("whatsapp".tr, job.companyWhatsappNumber),
+            _buildInfoRow("website".tr, job.companyWebsite),
 
             /// Social Media
             const SizedBox(height: 16),
-            const Text("Social Media",
+            Text("social_media".tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-            _buildInfoRow("Facebook", job.companyFacebook),
-            _buildInfoRow("Instagram", job.companyInstagram),
-            _buildInfoRow("LinkedIn", job.companyLinkedin),
-            _buildInfoRow("Twitter", job.companyTwitter),
-            _buildInfoRow("YouTube", job.companyYoutube),
+            _buildInfoRow("facebook".tr, job.companyFacebook),
+            _buildInfoRow("instagram".tr, job.companyInstagram),
+            _buildInfoRow("linkedin".tr, job.companyLinkedin),
+            _buildInfoRow("twitter".tr, job.companyTwitter),
+            _buildInfoRow("youtube".tr, job.companyYoutube),
           ],
         ),
       ),
@@ -156,8 +156,8 @@ class Showjobdetails extends StatelessWidget {
                       if(calculateProfileProgress(userProvider.jobSeekerProfile!)<0.70){
                         Future.delayed(Duration(seconds: 3), () {
                           showCustomSnackBar(
-                            'Ohh No!',
-                            "Please Complete Your Profile Then Apply",
+                            'oh_no'.tr,
+                            "complete_profile_then_apply".tr,
                             color: Colors.red.shade700,
                           );
                           navProvider.setIndex(3);
@@ -178,15 +178,15 @@ class Showjobdetails extends StatelessWidget {
                             showDialog(
                               context: context,
                               builder: (_) => AlertDialog(
-                                title: const Text('🎉 Congratulations!'),
-                                content: const Text(
-                                  'Your job application was submitted successfully.\n\nBest of Luck! 👍',
+                                title: Text('congratulations'.tr),
+                                content: Text(
+                                  'job_application_success_message'.tr,
                                 ),
                                 actions: [
                                   TextButton(
                                     onPressed: () =>
                                         Navigator.of(context).pop(),
-                                    child: const Text('OK'),
+                                    child: Text('ok'.tr),
                                   ),
                                 ],
                               ),
@@ -196,7 +196,7 @@ class Showjobdetails extends StatelessWidget {
                           Navigator.pop(context); // pehle pop karo
                           Future.delayed(Duration(milliseconds: 300), () {
                             showCustomSnackBar(
-                              'Ohh No!',
+                              'oh_no'.tr,
                               responseData['message'],
                               color: Colors.red.shade700,
                             );
@@ -205,7 +205,7 @@ class Showjobdetails extends StatelessWidget {
                         }
                       } catch (e) {}
                     },
-                    text: "Apply Now"),
+                    text: "apply_now".tr),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -232,8 +232,8 @@ class Showjobdetails extends StatelessWidget {
 
                             const SizedBox(height: 20),
 
-                            const Text(
-                              "Contact Seller",
+                            Text(
+                              "contact_seller".tr,
                               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                             ),
 
@@ -247,7 +247,7 @@ class Showjobdetails extends StatelessWidget {
                                 Expanded(
                                   child: _contactButton(
                                     icon: Icons.call,
-                                    label: "Call",
+                                    label: "call".tr,
                                     color: Colors.blue,
                                     onTap:()=>UrlHelper.call(context, job.phoneNumber.toString()),
                                   ),
@@ -259,7 +259,7 @@ class Showjobdetails extends StatelessWidget {
                                 Expanded(
                                   child: _contactButton(
                                     icon: Iconsax.message,
-                                    label: "WhatsApp",
+                                    label: "whatsapp".tr,
                                     color: const Color(0xff25D366),
                                     onTap: ()=>UrlHelper.whatsapp(context, job.phoneNumber.toString()),
                                   ),
@@ -271,7 +271,7 @@ class Showjobdetails extends StatelessWidget {
                       ),
                     ));
                   },
-                  text: 'Contact',
+                  text: 'contact'.tr,
                 ),
               ),
             ],

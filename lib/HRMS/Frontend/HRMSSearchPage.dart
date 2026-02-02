@@ -56,7 +56,7 @@ class _HrmssearchpageState extends State<Hrmssearchpage> {
                   cursorColor: Colors.green,
                   style: const TextStyle(fontSize: 16),
                   decoration: InputDecoration(
-                    hintText: 'Search jobs...',
+                    hintText: 'search_jobs_placeholder'.tr,
                     border: InputBorder.none,
                     contentPadding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
@@ -68,7 +68,7 @@ class _HrmssearchpageState extends State<Hrmssearchpage> {
         ),
       ),
       body: searchResults.isEmpty
-          ? const Center(child: Text("No matching jobs found."))
+          ? Center(child: Text("no_matching_jobs".tr))
           : ListView.builder(
               padding: const EdgeInsets.all(0),
               itemCount: searchResults.length,
@@ -87,7 +87,7 @@ class _HrmssearchpageState extends State<Hrmssearchpage> {
                       companyName: data.companyName,
                       salary: (data.monthlySalaryFrom != null)
                           ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
-                          : 'Not disclosed',
+                          : 'not_disclosed'.tr,
                       location: '${data.district} | ${data.state}',
                       experience:
                           data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',

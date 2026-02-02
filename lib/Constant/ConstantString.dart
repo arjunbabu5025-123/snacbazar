@@ -87,10 +87,10 @@ List<String> homeSearchData = [
   'serviceProvider'
 ];
 List<String> hrmsSearchData = [
-  'Job Tiles..',
-  'Skills..',
-  'Location..',
-  'and More..',
+  'job_tiles',
+  'skills_S',
+  'location_S',
+  'and_more',
 ];
 
 const String appLink =

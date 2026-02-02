@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'dart:io' show Platform;
 import 'package:flutter/cupertino.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:quickalert/models/quickalert_type.dart';
 import 'package:quickalert/widgets/quickalert_dialog.dart';
 
@@ -38,13 +39,13 @@ void showConfirmationDialog({
             CupertinoDialogAction(
               onPressed: onCancel ?? () => Navigator.of(context).pop(),
               isDestructiveAction: true,
-              child: Text(cancelButtonText ?? "Cancel"),
+              child: Text(cancelButtonText ?? "cancel".tr),
             ),
           CupertinoDialogAction(
             onPressed:
                 onConfirm ?? () => Navigator.of(context).pop(), // ✅ default pop
             isDefaultAction: true,
-            child: Text(confirmButtonText ?? "OK"), // ✅ default OK
+            child: Text(confirmButtonText ?? "ok".tr), // ✅ default OK
           ),
         ],
       ),
@@ -52,6 +53,8 @@ void showConfirmationDialog({
   } else {
 
     QuickAlert.show(
+      confirmBtnText: 'ok'.tr,
+      cancelBtnText: 'cancel'.tr,
       customAsset: customAsset,
       autoCloseDuration: Duration(seconds: 10),
       context: context,

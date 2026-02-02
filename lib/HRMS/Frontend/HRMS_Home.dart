@@ -40,7 +40,7 @@ class HrmsHomePage extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     SranKText(
-                      TxtName: 'Location',
+                      TxtName: 'location'.tr,
                       Txtfontweight: FontWeight.bold,
                       Txtsize: 18,
                       TxtColor: CustomColor.backgroundBar,
@@ -52,7 +52,7 @@ class HrmsHomePage extends StatelessWidget {
                         return SranKText(
                           TxtName: home.placemark != null
                               ? "${home.placemark!.subLocality}, ${home.placemark!.locality}"
-                              : "please wait...",
+                              : "please_wait".tr,
                           Txtfontweight: FontWeight.w500,
                           Txtsize: 13,
                           TxtColor: CustomColor.backgroundBar,
@@ -79,9 +79,9 @@ class HrmsHomePage extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SranKText(TxtName: 'Quick Search'),
+                          SranKText(TxtName: 'quick_search'.tr),
                           jobFeatureCardRow(),
-                          SranKText(TxtName: 'Latest Job'),
+                          SranKText(TxtName: 'latest_job'.tr),
                           if (jobSeekerLatest.isNotEmpty)
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -126,7 +126,7 @@ class HrmsHomePage extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               child: SranKText(
-                                TxtName: 'More jobs will appear here soon!',
+                                TxtName: 'more_jobs_soon'.tr,
                                 Txtfontweight: FontWeight.w400,
                                 Txtsize: 14,
                               ),
@@ -139,11 +139,11 @@ class HrmsHomePage extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   SranKText(
-                                      TxtName: 'Apply to these Jobs',
+                                      TxtName: 'apply_to_jobs'.tr,
                                       Txtsize: 16),
                                   SranKText(
                                     TxtName:
-                                        'Top 5 jobs that match your profile',
+                                        'top_5_matching_jobs'.tr,
                                     Txtfontweight: FontWeight.w200,
                                     Txtsize: 13,
                                     textlength: 100,
@@ -164,7 +164,7 @@ class HrmsHomePage extends StatelessWidget {
                                     ),
                                   ),
                                   child: SranKText(
-                                      TxtName: 'View All', Txtsize: 12),
+                                      TxtName: 'viewAll'.tr, Txtsize: 12),
                                 ),
                               ),
                             ],
@@ -185,10 +185,10 @@ class HrmsHomePage extends StatelessWidget {
                                   companyName: job.companyName ?? 'N/A',
                                   salary:
                                       '${job.monthlySalaryFrom}-${job.monthlySalaryTo} per month',
-                                  location: job.state ?? 'Unknown',
+                                  location: job.state ?? 'unknown',
                                   experience: job.yearsOfExperience != 0
                                       ? '${job.yearsOfExperience} years'
-                                      : 'Fresher',
+                                      : 'fresher'.tr,
                                   vacancy: '${job.noOfOpening} vacancy',
                                   jobId: job.jobId.toString(),
                                 ),
@@ -234,8 +234,8 @@ class ProfileRequiredPage extends StatelessWidget {
               const SizedBox(height: 24),
 
               // Title
-              const Text(
-                'Create Your Profile',
+              Text(
+                'create_your_profile'.tr,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 22,
@@ -247,8 +247,8 @@ class ProfileRequiredPage extends StatelessWidget {
               const SizedBox(height: 8),
 
               // Subtitle
-              const Text(
-                'You need to complete your profile to access this feature.',
+              Text(
+                'complete_profile_required'.tr,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 14,
@@ -273,8 +273,8 @@ class ProfileRequiredPage extends StatelessWidget {
                   onPressed: () {
                     Provider.of<HrmsBottomNavBarProvider>(context,listen: false).setIndex(3);
                   },
-                  child: const Text(
-                    'Create Profile',
+                  child: Text(
+                    'create_profile'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w600,
@@ -291,8 +291,8 @@ class ProfileRequiredPage extends StatelessWidget {
                 onPressed: () {
                   Get.back();
                 },
-                child: const Text(
-                  'Maybe later',
+                child: Text(
+                  'maybe_Later'.tr,
                   style: TextStyle(color: Colors.black45),
                 ),
               ),

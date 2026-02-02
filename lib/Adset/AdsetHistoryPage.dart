@@ -15,7 +15,7 @@ class AdsetHistoryPage extends StatefulWidget {
 }
 
 class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
-  String selectedFilter = "All";
+  String selectedFilter = "all";
 
   @override
   void initState() {
@@ -34,13 +34,13 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
         adsetProvider.adsetHistoryPage;
 
     final filteredList = adsetList.where((ad) {
-      if (selectedFilter == "All") return true;
+      if (selectedFilter == "all") return true;
       return ad.status.toLowerCase() == selectedFilter.toLowerCase();
     }).toList();
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Adset History"),
+        title: Text("adset_history".tr),
         backgroundColor: Colors.green,
       ),
       body: SafeArea(
@@ -51,7 +51,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
               child: adsetProvider.adsetHistoryProgress
                   ? const Center(child: PlatformProgress())
                   : filteredList.isEmpty
-                      ? const Center(child: Text("No Adset Found"))
+                      ? Center(child: Text("no_adset_found".tr))
                       : ListView.builder(
                           padding: const EdgeInsets.all(12),
                           itemCount: filteredList.length,
@@ -75,7 +75,13 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
   /// FILTER CHIPS
   ///------------------------------
   Widget _buildFilterChips() {
-    final filters = ["All", "Pending", "Approved", "Published", "Expired"];
+    final filters = [
+      "all",
+      "pending",
+      "approved",
+      "published",
+      "expired"
+    ];
 
     return Wrap(
       spacing: 2,
@@ -84,7 +90,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
 
         return ChoiceChip(
           showCheckmark: false,
-          label: Text(filter),
+          label: Text(filter.tr),
           selected: isSelected,
           selectedColor: Colors.green,
           backgroundColor: Colors.grey.shade200,
@@ -212,14 +218,14 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
         children: [
           const Icon(Icons.check_circle_outline, color: Colors.green, size: 24),
           const SizedBox(width: 10),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Ad Approved",
+                Text("ad_approved".tr,
                     style:
                         TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-                Text("Please complete the payment to publish your ad.",
+                Text("complete_payment_publish".tr,
                     style: TextStyle(fontSize: 12, color: Colors.black54)),
               ],
             ),
@@ -237,8 +243,8 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(30)),
             ),
-            child: const Text(
-              "Pay Now",
+            child: Text(
+              "pay_now".tr,
               style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -266,27 +272,27 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text("Billing Details",
+          Text("billing_details".tr,
               style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
                   color: Colors.green)),
           const Divider(height: 20, thickness: 1.2),
-          _billingRow("Company Name", ad.companyName),
-          _billingRow("Email", ad.email),
-          _billingRow("Mobile", ad.mobile),
-          _billingRow("Ad Type", ad.adsettype),
-          _billingRow("Banner Location", ad.bannerPlace),
-          _billingRow("Duration", "${ad.months} months"),
+          _billingRow("company_name".tr, ad.companyName),
+          _billingRow("email".tr, ad.email),
+          _billingRow("mobile".tr, ad.mobile),
+          _billingRow("ad_type".tr, ad.adsettype),
+          _billingRow("banner_location".tr, ad.bannerPlace),
+          _billingRow("duration".tr, "${ad.months} Months".tr),
           const Divider(height: 24, thickness: 1),
-          _billingRow("Base Price", currency.format(price)),
-          _billingRow("CGST (9%)", currency.format(cgst)),
-          _billingRow("SGST (9%)", currency.format(sgst)),
+          _billingRow("base_price".tr, currency.format(price)),
+          _billingRow("cgst".tr, currency.format(cgst)),
+          _billingRow("sgst".tr, currency.format(sgst)),
           const Divider(height: 24, thickness: 1.2),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text("Total Amount",
+              Text("total_amount".tr,
                   style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
               Text(
                 currency.format(total),
@@ -322,7 +328,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                                   paymentId, orderId),
                         );
 
-                        Get.snackbar("Wow!", "Payment Successful!",
+                        Get.snackbar("wow".tr, "payment_successful".tr,
                             snackPosition: SnackPosition.BOTTOM,
                             backgroundColor: Colors.green.shade100,
                             colorText: Colors.green.shade900);
@@ -330,14 +336,14 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                         adset.adsetHistory();
                       },
                       onFailure: (res) {
-                        Get.snackbar("Payment Failed",
-                            res.message ?? "Something went wrong.",
+                        Get.snackbar("payment_failed".tr,
+                            res.message ?? "something_wrong".tr,
                             snackPosition: SnackPosition.BOTTOM,
                             backgroundColor: Colors.red.shade100,
                             colorText: Colors.red.shade900);
                       },
                       onExternalWallet: (res) {
-                        Get.snackbar("External Wallet Selected",
+                        Get.snackbar("external_wallet_selected".tr,
                             "You selected: ${res.walletName}",
                             snackPosition: SnackPosition.BOTTOM,
                             backgroundColor: Colors.orange.shade100,
@@ -348,7 +354,7 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                 );
               },
               icon: const Icon(Icons.payment),
-              label: const Text("Pay Now"),
+              label: Text("pay_now".tr),
               style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.teal,
                   foregroundColor: Colors.white,

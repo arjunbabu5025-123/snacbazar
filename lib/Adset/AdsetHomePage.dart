@@ -17,7 +17,7 @@ class Adsethomepage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('SrankBazaar Adset'),
+        title: Text('srankbazaar_adset'.tr),
         backgroundColor: greenColor,
         elevation: 2,
       ),
@@ -40,7 +40,7 @@ class Adsethomepage extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Package Details',
+                                  'package_details'.tr,
                                   style: TextStyle(
                                     color: greenColor,
                                     fontSize: 20,
@@ -66,8 +66,8 @@ class Adsethomepage extends StatelessWidget {
                                   ),
                                   label: Text(
                                     provider.dataPac
-                                        ? "View Less"
-                                        : "View More",
+                                        ? "view_less".tr
+                                        : "view_more".tr,
                                     style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w600,
@@ -138,7 +138,7 @@ class Adsethomepage extends StatelessWidget {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Upload Adset',
+                                  'upload_adset'.tr,
                                   style: TextStyle(
                                     color: greenColor,
                                     fontSize: 25,
@@ -163,7 +163,9 @@ class Adsethomepage extends StatelessWidget {
                                     size: 26,
                                   ),
                                   label: Text(
-                                    provider.data ? "View Less" : "View More",
+                                    provider.data
+                                        ? "view_less".tr
+                                        : "view_more".tr,
                                     style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w600,
@@ -187,7 +189,7 @@ class Adsethomepage extends StatelessWidget {
                             Column(
                               children: [
                                 Text(
-                                  '(Advertisement Setup)',
+                                  'advertisement_setup'.tr,
                                   style: TextStyle(
                                     color: greenColor,
                                     fontSize: 32,
@@ -195,8 +197,8 @@ class Adsethomepage extends StatelessWidget {
                                     letterSpacing: 1.1,
                                   ),
                                 ),
-                                const Text(
-                                  '* We are excited to showcase your business to our community.',
+                                Text(
+                                  'excited_to_showcase'.tr,
                                   style: TextStyle(
                                     color: Colors.black87,
                                     fontSize: 20,
@@ -239,10 +241,9 @@ class Adsethomepage extends StatelessWidget {
               context,
               imageUrl: "assets/images/upload-file.png",
               buttonColor: Colors.blue.shade600,
-              buttonText: "Upload New Adset",
+              buttonText: "upload_new_adset".tr,
               buttonIcon: FontAwesomeIcons.briefcase,
-              description:
-                  "Personal & Business promotion by uploading the AdSet Banner.",
+              description: "personal_business_promotion".tr,
               onPressed: () {
                 Provider.of<AdsetProvider>(context, listen: false)
                     .clearAllFields();
@@ -255,10 +256,10 @@ class Adsethomepage extends StatelessWidget {
               context,
               imageUrl: "assets/images/history-36.png",
               buttonColor: Colors.green.shade600,
-              buttonText: "View Adset History",
+              buttonText: "view_adset_history".tr,
               // ignore: deprecated_member_use
               buttonIcon: FontAwesomeIcons.cogs,
-              description: "View your previous adset submission history:",
+              description: "previous_adset_history".tr,
               onPressed: () {
                 Get.toNamed('/adsetHistory');
               },
@@ -281,7 +282,7 @@ class Adsethomepage extends StatelessWidget {
 
           /// Upload Adset Section
           Text(
-            'Want to Upload Adset?',
+            'want_to_upload_adset'.tr,
             style: TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -290,14 +291,14 @@ class Adsethomepage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Post Your Ad in your local Area or any Blocks/Districts/States Digitally to reach more People in Lowest cost.',
+            'post_ad_local_area'.tr,
             style: TextStyle(fontSize: 16, height: 1.4),
           ),
           const SizedBox(height: 24),
 
           /// Key Advantages
           Text(
-            'Key Advantages:',
+            'key_advantages'.tr,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
@@ -309,82 +310,111 @@ class Adsethomepage extends StatelessWidget {
             TextSpan(
               children: [
                 TextSpan(
-                  text:
-                      'Adsets, commonly associated with online advertising platforms like Facebook, have several advantages:',
+                  text: 'adsets_advantages'.tr,
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 TextSpan(
-                  text: '\n\n✔ Budget Control: ',
+                  text: '\n\n✔ ',
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'Adsets enable you to set budgets at a granular level, allowing better control over your advertising expenses for each audience segment.',
-                ),
-                TextSpan(
-                  text: '\n\n✔ Ad Creative Testing: ',
+                  text: 'budget_control'.tr,
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'By creating multiple adsets, you can test different ad creatives, copy, and visuals to identify what resonates best with your target audience.',
+                  text: 'budget_control_desc'.tr,
                 ),
                 TextSpan(
-                  text: '\n\n✔ Placement Optimization: ',
+                  text: '\n\n✔ ',
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'Adsets let you choose where your ads appear, optimizing placements for better performance on various platforms or devices.',
-                ),
-                TextSpan(
-                  text: '\n\n✔ Targeted Audience: ',
+                  text: 'ad_creative_testing'.tr,
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'Adsets allow you to define specific audience segments based on demographics, interests, and behaviors, ensuring your ads reach a relevant audience.',
+                  text: 'ad_creative_testing_desc'.tr,
                 ),
                 TextSpan(
-                  text: '\n\n✔ Scheduling: ',
+                  text: '\n\n✔ ',
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'You can schedule adsets to run at specific times, ensuring your ads are displayed when your target audience is most active.',
-                ),
-                TextSpan(
-                  text: '\n\n✔ Objective Alignment: ',
+                  text: 'placement_optimization'.tr,
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'Adsets align with specific campaign objectives, allowing you to tailor each adset to achieve a particular goal, such as website visits, conversions, or engagement.',
+                  text: 'placement_optimization_desc'.tr,
                 ),
                 TextSpan(
-                  text: '\n\n✔ Performance Monitoring: ',
+                  text: '\n\n✔ ',
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'Managing adsets separately allows you to monitor and analyze the performance of each audience segment, providing insights for ongoing optimization.',
-                ),
-                TextSpan(
-                  text: '\n\n✔ Flexibility: ',
+                  text: 'targeted_audience'.tr,
                   style:
                       TextStyle(fontWeight: FontWeight.bold, color: greenColor),
                 ),
                 TextSpan(
-                  text:
-                      'Adsets provide flexibility to customize targeting options, bid strategies, and ad formats based on the characteristics of each audience segment.',
+                  text: 'targeted_audience_desc'.tr,
                 ),
+                TextSpan(
+                  text: '\n\n✔ ',
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'scheduling'.tr,
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'scheduling_desc'.tr,
+                ),
+                TextSpan(
+                  text: '\n\n✔ ',
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'objective_alignment'.tr,
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'objective_alignment_desc'.tr,
+                ),
+                TextSpan(
+                  text: '\n\n✔ ',
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'performance_monitoring'.tr,
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'performance_monitoring_desc'.tr,
+                ),
+                TextSpan(
+                  text: '\n\n✔ ',
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(
+                  text: 'flexibility'.tr,
+                  style:
+                      TextStyle(fontWeight: FontWeight.bold, color: greenColor),
+                ),
+                TextSpan(text: 'flexibility_desc'.tr),
               ],
             ),
             style: const TextStyle(fontSize: 16, height: 1.5),
@@ -393,7 +423,7 @@ class Adsethomepage extends StatelessWidget {
 
           /// More Business Info Section
           Text(
-            'Enhanced Business Information',
+            'enhanced_business_info'.tr,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
@@ -402,12 +432,12 @@ class Adsethomepage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Srank Bazaar allows you to provide detailed information about your business, such as contact details, business hours, services offered, and customer reviews. This comprehensive information helps potential customers make informed decisions.',
+            'enhanced_business_info_desc'.tr,
             style: TextStyle(fontSize: 17, color: Colors.black87, height: 1.4),
           ),
           const SizedBox(height: 24),
           Text(
-            'More Key Benefits:',
+            'more_key_benefits'.tr,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
@@ -416,10 +446,10 @@ class Adsethomepage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           ...[
-            '* SrankBazaar provides consistent and accurate information about your business.',
-            '* SrankBazaar positively impacts your local search rankings.',
-            '* We allow you to categorize your business appropriately.',
-            '* This targeted approach can lead to more qualified leads.',
+            'benefit1'.tr,
+            'benefit2'.tr,
+            'benefit3'.tr,
+            'benefit4'.tr,
           ].map((text) => Padding(
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
@@ -439,7 +469,7 @@ class Adsethomepage extends StatelessWidget {
               )),
           const SizedBox(height: 24),
           Text(
-            'Customer Reviews and Feedback',
+            'customer_reviews_feedback'.tr,
             style: TextStyle(
               fontSize: 24,
               fontWeight: FontWeight.w800,
@@ -448,7 +478,7 @@ class Adsethomepage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Business directories often include a review and rating system. Positive reviews can attract more customers, while negative feedback can provide valuable insights for improving your products or services.',
+            'customer_reviews_feedback_desc'.tr,
             style: TextStyle(fontSize: 17, color: Colors.black87, height: 1.4),
           ),
         ],

@@ -25,7 +25,7 @@ class _ReportProblemPageState extends State<ReportProblemPage> {
 
     if (text.isEmpty) {
       setState(() {
-        errorText = "Please describe the problem.";
+        errorText = "describe_problem".tr;
       });
       return;
     }
@@ -41,15 +41,15 @@ class _ReportProblemPageState extends State<ReportProblemPage> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text("Report Sent"),
-        content: const Text("Thank you! We have received your problem."),
+        title: Text("report_sent".tr),
+        content: Text("thank_you_report_received".tr),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
               Get.back(); // वापस जाएँ
             },
-            child: const Text("OK"),
+            child: Text("ok".tr),
           ),
         ],
       ),
@@ -63,7 +63,7 @@ class _ReportProblemPageState extends State<ReportProblemPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Report a Problem"),
+        title: Text("report_a_problem".tr),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -72,8 +72,8 @@ class _ReportProblemPageState extends State<ReportProblemPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Please describe the issue you're facing:",
+              Text(
+                "describe_issue".tr,
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
               ),
               const SizedBox(height: 12),
@@ -81,14 +81,14 @@ class _ReportProblemPageState extends State<ReportProblemPage> {
                 maxLines: 6,
                 errorText: errorText,
                 controller: _problemController,
-                hintText: "Write your problem here...",
+                hintText: "write_problem_here".tr,
               ),
               const SizedBox(height: 20),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   icon: const Icon(Icons.send),
-                  label: const Text("Submit Report"),
+                  label: Text("submit_report".tr),
                   onPressed: _submitReport,
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 14),
@@ -98,8 +98,8 @@ class _ReportProblemPageState extends State<ReportProblemPage> {
                 ),
               ),
               const SizedBox(height: 20),
-              const Text(
-                "We value your feedback. Our team will review the issue and get back to you as soon as possible.",
+              Text(
+                "feedback_message".tr,
                 style: TextStyle(fontSize: 14, color: Colors.grey),
               ),
             ],

@@ -20,6 +20,7 @@ import 'package:flutter/material.dart'
         Row,
         CrossAxisAlignment,
         Flexible;
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 import '../Constant/ConstantColor.dart';
 
@@ -118,7 +119,7 @@ class _SranKTextState extends State<SranKText> {
           child: Padding(
             padding: const EdgeInsets.only(left: 4.0),
             child: Text(
-              _expanded ? 'View Less' : 'View More',
+              _expanded ? 'viewLess'.tr : 'viewMore'.tr,
               style: style.copyWith(
                 fontSize: 12,
                 fontWeight: FontWeight.bold,

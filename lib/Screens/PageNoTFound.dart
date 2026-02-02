@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class NotFoundPage extends StatelessWidget {
   const NotFoundPage({super.key});
@@ -8,7 +9,7 @@ class NotFoundPage extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
           child: Center(
-        child: Text('Page Not Found'),
+        child: Text('page_not_found'.tr),
       )),
     );
   }

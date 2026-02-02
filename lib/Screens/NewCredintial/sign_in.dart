@@ -45,12 +45,12 @@ class SignIn extends StatelessWidget {
                       height: Platform.isIOS ? 180 : 250,
                       child: aboutApp(size.height)),
 
-                  richText(mess: 'Login'),
+                  richText(mess: 'login'.tr),
                   const SizedBox(height: 15),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
-                      SranKText(TxtName: 'Email or Phone Number*', Txtsize: 14),
+                      SranKText(TxtName: 'emailOrPhoneRequired'.tr, Txtsize: 14),
                     ],
                   ),
                   // 🔹 TextField
@@ -82,7 +82,7 @@ class SignIn extends StatelessWidget {
                     ? Icons.phone
                     : Icons.perm_identity,
             controller: provider.emailPhoneController,
-            hintText: 'Phone Number or Email',
+            hintText: 'phoneOrEmail'.tr,
             onChanged: (value) {
               provider.updateEmailPhone(value);
             },
@@ -98,13 +98,13 @@ class SignIn extends StatelessWidget {
                     context, provider.emailPhoneController.text, true);
               }
             },
-            text: 'Sign In',
+            text: 'signIn'.tr,
             isEnabled: provider.isValid,
           ),
           const SizedBox(height: 20),
           buildFooter(
-            'Don’t have an account? ',
-            'Sign Up here',
+            'dontHaveAccount'.tr,
+            'signUpHere'.tr,
             onTap: () => Get.offNamed(Routes.registration, arguments: {
               '/data': provider.emailPhoneController.text,
               '/isEmail': provider.isEmail,

@@ -28,7 +28,7 @@ class Progressbar {
     Future.delayed(const Duration(seconds: 3), () {
       if (_isShowing && (Get.isDialogOpen ?? false)) {
         hide();
-        debugPrint("⏱ Progress auto-closed after 5 seconds");
+        debugPrint("message_sec".tr);
       }
     });
   }

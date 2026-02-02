@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:srankbazaar/Constant/ConstantColor.dart';
 import 'package:srankbazaar/CustomWidget/SrankText.dart';
@@ -44,7 +45,7 @@ class DigitVisitingCard extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: CustomColor.topBars,
-        title: const Text('Visiting Card'),
+        title: Text('visitingCard'.tr),
       ),
       body: SafeArea(
         child: ListView.builder(
@@ -104,7 +105,7 @@ class DigitVisitingCard extends StatelessWidget {
               // Share button
               InkWell(
                 onTap: () => ReferHelper.sharePoster(
-                    "My visiting card", context, controller),
+                    "myVisitingCard".tr, context, controller),
                 child: _actionButton(Icons.share),
               ),
               const SizedBox(width: 8),
@@ -113,6 +114,7 @@ class DigitVisitingCard extends StatelessWidget {
                 onTap: () => downloadImage(context, index, controller),
                 child: _actionButton(Icons.download),
               ),
+
             ],
           ),
         ],

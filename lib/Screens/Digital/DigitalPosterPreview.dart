@@ -141,14 +141,14 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                       children: [
                         buildActionButton(
                           icon: Icons.download,
-                          label: "Download",
+                          label: "download".tr,
                           onTap: () =>
                               downloadImage(context, 0, screenshotController),
                         ),
                         const SizedBox(width: 20),
                         buildActionButton(
                           icon: Icons.share,
-                          label: "Share",
+                          label: "share".tr,
                           onTap: () => ReferHelper.sharePoster(
                               postersbusiness.name,
                               context,
@@ -159,7 +159,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: 6),
                       child: Text(
-                        "Tap a color below to change the background",
+                        "tapColorToChangeBackground".tr,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w500,
@@ -267,7 +267,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
-                              busssinessData?.mobileNumber ?? "No mobile",
+                              busssinessData?.mobileNumber ?? "noMobile".tr,
                               style: const TextStyle(
                                   fontSize: 13, fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
@@ -290,7 +290,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                           const SizedBox(width: 6),
                           Flexible(
                             child: Text(
-                              busssinessData?.email ?? "No email",
+                              busssinessData?.email ?? "noEmail".tr,
                               style: const TextStyle(
                                   fontSize: 13, fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
@@ -315,7 +315,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          busssinessData!.fullAddress ?? "No address",
+                          busssinessData!.fullAddress ?? "noAddress".tr,
                           style: const TextStyle(fontSize: 12),
                           overflow: TextOverflow.ellipsis,
                           textAlign: TextAlign.center,
@@ -386,7 +386,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                       child: Row(
                         children: [
                           SranKText(
-                            TxtName: user?.name ?? "No Name",
+                            TxtName: user?.name ?? "noName".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -399,7 +399,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                           SizedBox(width: spacing * 0.5),
                           Expanded(
                             child: SranKText(
-                              TxtName: user?.occupation ?? "No Occupation",
+                              TxtName: user?.occupation ?? "noOccupation".tr,
                               Txtsize: 11,
                               Txtfontweight: FontWeight.w500,
                             ),
@@ -416,7 +416,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                               size: 14, color: Colors.black),
                           SizedBox(width: spacing * 0.5),
                           Text(
-                            user?.mobile ?? "No mobile",
+                            user?.mobile ?? "noMobile".tr,
                             style: const TextStyle(
                                 fontSize: 10, fontWeight: FontWeight.w500),
                           ),
@@ -427,7 +427,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                           ),
                           Expanded(
                             child: Text(
-                              user?.email ?? "No email",
+                              user?.email ?? "noEmail".tr,
                               style: const TextStyle(
                                   fontSize: 10, fontWeight: FontWeight.w500),
                               overflow: TextOverflow.ellipsis,
@@ -451,7 +451,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                         SizedBox(width: spacing * 0.2),
                         Flexible(
                           child: Text(
-                            user?.address ?? "No address",
+                            user?.address ?? "noAddress".tr,
                             style: const TextStyle(fontSize: 11),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
@@ -528,12 +528,12 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SranKText(
-                            TxtName: user?.name ?? "No Name",
+                            TxtName: user?.name ?? "noName".tr,
                             Txtsize: nameSize,
                             Txtfontweight: FontWeight.w600,
                           ),
                           SranKText(
-                            TxtName: user?.occupation ?? "No Occupation",
+                            TxtName: user?.occupation ?? "noOccupation".tr,
                             Txtsize: occupationSize,
                             Txtfontweight: FontWeight.w500,
                           ),
@@ -544,7 +544,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                                   size: 14, color: Colors.black),
                               SizedBox(width: spacing * 0.5),
                               Text(
-                                user?.mobile ?? "No mobile",
+                                user?.mobile ?? "noMobile".tr,
                                 style: TextStyle(
                                   fontSize: contactSize,
                                   fontWeight: FontWeight.w500,
@@ -553,7 +553,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                             ],
                           ),
                           Text(
-                            user?.email ?? "No email",
+                            user?.email ?? "noEmail".tr,
                             style: TextStyle(
                               fontSize: contactSize,
                               fontWeight: FontWeight.w500,
@@ -578,7 +578,7 @@ class _DigitalPosterPreviewState extends State<DigitalPosterPreview> {
                         SizedBox(width: spacing * 0.2),
                         Flexible(
                           child: Text(
-                            user?.address ?? "No address",
+                            user?.address ?? "noAddress".tr,
                             style: const TextStyle(fontSize: 11),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,

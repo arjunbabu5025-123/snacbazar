@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class LotteryInfoCard extends StatelessWidget {
   const LotteryInfoCard({super.key});
@@ -18,9 +19,9 @@ class LotteryInfoCard extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: const [
+        children: [
           Text(
-            "🎁 Grand Gift Lottery Info",
+            "grandGiftLotteryInfo".tr,
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 18,
@@ -29,20 +30,20 @@ class LotteryInfoCard extends StatelessWidget {
           ),
           SizedBox(height: 10),
           Text(
-            "👉 100 successful referrals required.",
+            "hundredReferralsRequired".tr,
             style: TextStyle(color: Colors.black87),
           ),
           Text(
-            "👉 10 winners per state.",
+            "tenWinnersPerState".tr,
             style: TextStyle(color: Colors.black87),
           ),
           Text(
-            "👉 Prizes: TVs, Phones, Watches.",
+            "prizesInfo".tr,
             style: TextStyle(color: Colors.black87),
           ),
           SizedBox(height: 10),
           Text(
-            "Participation managed in the SrankBazaar app.",
+            "lotteryManagedInApp".tr,
             style: TextStyle(
               fontStyle: FontStyle.italic,
               color: Colors.grey,

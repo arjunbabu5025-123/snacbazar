@@ -62,10 +62,10 @@ class _DigitalPosterListState extends State<DigitalPosterList> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: CustomColor.topBars,
-        title: const Text('Digital Posters'),
+        title: Text('digital_poster'.tr),
       ),
       body: allPosters.isEmpty
-          ? const Center(child: Text("No posters found"))
+          ? Center(child: Text("noPostersFound".tr))
           : SafeArea(
               child: Column(
                 children: [
@@ -165,8 +165,8 @@ class _DigitalPosterListState extends State<DigitalPosterList> {
                                                 ),
                                               ),
                                               const SizedBox(width: 6),
-                                              const Text(
-                                                'Preview',
+                                              Text(
+                                                'preview'.tr,
                                                 style: TextStyle(
                                                   color: Colors.black,
                                                   fontSize: 14,

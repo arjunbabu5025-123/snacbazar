@@ -141,8 +141,8 @@ class _SearchScreenState extends State<SearchScreen> {
     ];
 
     return SearchAppBarPage<Map<String, dynamic>>(
-      searchAppBarTitle: const Text("Explore"),
-      searchAppBarHintText: "Search categories or businesses",
+      searchAppBarTitle: Text("explore".tr),
+      searchAppBarHintText: "search_category".tr,
       listFull: allItems,
       stringFilter: (item) => item["title"],
       filtersType: FiltersTypes.contains,
@@ -156,11 +156,11 @@ class _SearchScreenState extends State<SearchScreen> {
         }
 
         if (list.isEmpty) {
-          return const Center(
+          return Center(
             child: Padding(
               padding: EdgeInsets.all(40.0),
               child: Text(
-                "No results found 🚀",
+                "no_results_found".tr,
                 style: TextStyle(fontSize: 18, color: Colors.grey),
               ),
             ),
@@ -221,8 +221,8 @@ class _SearchScreenState extends State<SearchScreen> {
                               Txtsize: 12,
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              "Category",
+                            Text(
+                              "category".tr,
                               style:
                                   TextStyle(fontSize: 12, color: Colors.grey),
                             ),
@@ -293,8 +293,8 @@ class _SearchScreenState extends State<SearchScreen> {
                               Txtsize: 12,
                             ),
                             const SizedBox(height: 4),
-                            const Text(
-                              "Business",
+                            Text(
+                              "business".tr,
                               style:
                                   TextStyle(fontSize: 12, color: Colors.grey),
                             ),

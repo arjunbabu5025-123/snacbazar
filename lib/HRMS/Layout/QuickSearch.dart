@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 Widget jobFeatureCardRow() {
   return SizedBox(
@@ -12,8 +13,8 @@ Widget jobFeatureCardRow() {
             color: Colors.blue.shade50,
             icon: FontAwesomeIcons.suitcase,
             iconColor: Colors.blueAccent,
-            title: 'Job for You',
-            subtitle: 'Top picks for you',
+            title: 'job_for_you'.tr,
+            subtitle: 'top_picks_for_you'.tr,
           ),
         ),
 
@@ -23,8 +24,8 @@ Widget jobFeatureCardRow() {
             color: Colors.green.shade50,
             icon: FontAwesomeIcons.locationDot,
             iconColor: Colors.green,
-            title: 'Nearby Jobs',
-            subtitle: 'Around your area',
+            title: 'nearby_jobs'.tr,
+            subtitle: 'around_your_area'.tr,
           ),
         ),
 
@@ -34,8 +35,8 @@ Widget jobFeatureCardRow() {
             color: Colors.orange.shade50,
             icon: FontAwesomeIcons.moneyBillTrendUp,
             iconColor: Colors.blue,
-            title: 'Well-paying',
-            subtitle: 'Top salary offers',
+            title: 'well_paying'.tr,
+            subtitle: 'top_salary_offers'.tr,
           ),
         ),
       ],

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import 'internet_service.dart';
 
@@ -73,8 +74,8 @@ class _InternetBannerState extends State<InternetBanner> {
           children: [
             const Icon(Icons.wifi_off, color: Colors.white, size: 20),
             const SizedBox(width: 8),
-            const Text(
-              "No internet connection",
+            Text(
+              "no_internet_connection".tr,
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 14,

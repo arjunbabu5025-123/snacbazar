@@ -56,7 +56,7 @@ class _BusinessListCardState extends State<BusinessListCard> {
           Positioned(
             top: 4,
             right: 8,
-            child: buildEditButton(text: 'edit'),
+            child: buildEditButton(),
           ),
 
           // Positioned(
@@ -182,14 +182,14 @@ class _BusinessListCardState extends State<BusinessListCard> {
         future: _channelFuture,
         builder: (context, snapshot) {
           if (!snapshot.hasData) {
-            return const Center(
-                child: Text("Fetching Channel...",
+            return Center(
+                child: Text("fetchingChannel".tr,
                     style: TextStyle(color: Colors.green)));
           }
 
           return channelDetailsCard(
             snapshot.data!,
-            "View",
+            "view".tr,
             UserRepository.getYouTubeID()!,
             (id, detail) {
               Get.toNamed(
@@ -232,10 +232,10 @@ class _BusinessListCardState extends State<BusinessListCard> {
         alignment: Alignment.center,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: const [
+          children: [
             Icon(Icons.play_circle_fill, color: Colors.white, size: 18),
             SizedBox(width: 6),
-            Text("Connect YouTube",
+            Text("connectYouTube".tr,
                 style: TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w600,

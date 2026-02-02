@@ -176,7 +176,7 @@ class SkipButton extends StatelessWidget {
           ],
         ),
         child: Text(
-          "Skip",
+          "skip".tr,
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w600,

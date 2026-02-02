@@ -119,7 +119,7 @@ Future<void> buildResumePdfPreview(
                 mainAxisAlignment: pw.MainAxisAlignment.center,
                 children: [
                   pw.Text(
-                    profile.fullName?.toUpperCase() ?? "NO NAME",
+                    profile.fullName?.toUpperCase() ?? "no_name".tr,
                     style: pw.TextStyle(
                       fontSize: 40,
                       fontWeight: pw.FontWeight.bold,
@@ -127,7 +127,7 @@ Future<void> buildResumePdfPreview(
                   ),
                   pw.SizedBox(height: 8),
                   pw.Text(
-                    '${profile.preferredDistrict ?? "N/A"} | ${profile.preferredState ?? "N/A"}',
+                    '${profile.preferredDistrict ?? 'not_available'.tr} | ${profile.preferredState ?? "N/A"}',
                     style: pw.TextStyle(fontSize: 20),
                   ),
                 ],
@@ -138,7 +138,7 @@ Future<void> buildResumePdfPreview(
           if (profile.whatsappNo != null)
             pw.Text("WhatsApp: ${profile.whatsappNo}"),
           pw.Divider(),
-          pw.Text("Profile Summary",
+          pw.Text("profile_summary".tr,
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
@@ -148,7 +148,7 @@ Future<void> buildResumePdfPreview(
           pw.Text("Experience: ${profile.experience ?? "-"}"),
           pw.Text("Skills: ${profile.candidateSkills ?? "-"}"),
           pw.SizedBox(height: 12),
-          pw.Text("Work Experience",
+          pw.Text("work_experience".tr,
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
@@ -157,7 +157,7 @@ Future<void> buildResumePdfPreview(
           pw.Text("Salary: ${profile.monthlySalary?.toString() ?? "-"}"),
           pw.Text("Currently Working: ${profile.currentlyWorking ?? "-"}"),
           pw.SizedBox(height: 12),
-          pw.Text("Preferred Locations",
+          pw.Text("preferred_locations".tr,
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
@@ -177,7 +177,7 @@ Future<void> buildResumePdfPreview(
     MaterialPageRoute(
       builder: (context) => Scaffold(
         appBar: AppBar(
-          title: const Text("Resume Preview"),
+          title: Text("resume_preview".tr),
           actions: [
             IconButton(
               icon: const Icon(Icons.save),

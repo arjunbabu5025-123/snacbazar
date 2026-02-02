@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../CustomWidget/AlertDialog.dart';
@@ -18,8 +19,8 @@ class UrlHelper {
       context: context,
       title: title,
       message: message,
-      cancelButtonText: 'Cancel',
-      confirmButtonText: 'Continue',
+      cancelButtonText: 'cancel'.tr,
+      confirmButtonText: 'continue'.tr,
       onConfirm: () async {
         await action();
         Navigator.pop(context); // ✅ run only when confirm pressed
@@ -32,7 +33,7 @@ class UrlHelper {
     confirmAndRun(
       customAsset: 'assets/2026A8A4-11B8-4A6C-844F-4FD26E3ADA5B.jpeg',
       context: context,
-      title: "Open Url",
+      title: "openUrl".tr,
       message: url,
       action: () async {
         if (!url.startsWith('http://') && !url.startsWith('https://')) {
@@ -56,8 +57,8 @@ class UrlHelper {
     confirmAndRun(
       customAsset: 'assets/questions.gif',
       context: context,
-      title: "Make a Call",
-      message: "Do you want to call ?",
+      title: "makeCall".tr,
+      message: "callPrompt".tr,
       action: () async {
         final Uri uri = Uri(scheme: 'tel', path: phoneNumber);
         if (await canLaunchUrl(uri)) {
@@ -73,14 +74,14 @@ class UrlHelper {
     confirmAndRun(
       customAsset: 'assets/Whatsapp.gif',
       context: context,
-      title: "Send WhatsApp",
-      message: "Do you want to open WhatsApp?",
+      title: "sendWhatsApp".tr,
+      message: "openWhatsAppPrompt".tr,
       action: () async {
         String cleaned = phoneNumber.replaceAll(RegExp(r'[^\d]'), '');
         if (cleaned.length != 10) {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-                content: Text("Invalid phone number. Must be 10 digits.")),
+             SnackBar(
+                content: Text("invalidPhoneNumber".tr)),
           );
           return;
         }
@@ -97,7 +98,7 @@ class UrlHelper {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text("Could not open WhatsApp")),
+             SnackBar(content: Text("couldNotOpenWhatsApp".tr)),
           );
         }
       },
@@ -110,8 +111,8 @@ class UrlHelper {
     confirmAndRun(
       customAsset: 'assets/Gmail Button.gif',
       context: context,
-      title: "Send Email",
-      message: "Do you want to send email to ?",
+      title: "sendEmail".tr,
+      message: "sendEmailPrompt".tr,
       action: () async {
         final Uri uri = Uri(
           scheme: 'mailto',
@@ -132,8 +133,8 @@ class UrlHelper {
     confirmAndRun(
       customAsset:  Platform.isIOS? "assets/apple_maps.png":"assets/android_maps.png",
       context: context,
-      title: "Open Location",
-      message: "Do you want to open map ?",
+      title: "openLocation".tr,
+      message: "openMapPrompt".tr,
       action: () async {
         final Uri uri = Platform.isIOS
             ? Uri.parse("http://maps.apple.com/?ll=$latitude,$longitude")
@@ -142,7 +143,7 @@ class UrlHelper {
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
         } else {
-          throw 'Could not launch $uri';
+          throw 'couldNotLaunch $uri'.tr;
         }
       },
     );
@@ -153,8 +154,8 @@ class UrlHelper {
     confirmAndRun(
       customAsset:  Platform.isIOS? "assets/apple_maps.png":"assets/android_maps.png",
       context: context,
-      title: "Open Map",
-      message: "Do you want to search in Maps?",
+      title: "openMap".tr,
+      message: "searchInMaps".tr,
       action: () async {
         Uri uri;
         if (Platform.isIOS) {

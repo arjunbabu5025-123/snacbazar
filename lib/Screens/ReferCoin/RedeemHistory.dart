@@ -28,8 +28,8 @@ class _RedeemHistoryPageState extends State<RedeemHistoryPage> {
         iconTheme: const IconThemeData(color: Colors.white),
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: const Text(
-          "📜 Redeem History",
+        title: Text(
+          "redeemHistoryTitle".tr,
           style: TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 20,
@@ -57,9 +57,9 @@ class _RedeemHistoryPageState extends State<RedeemHistoryPage> {
             child: rewardsProvider.isLoading
                 ? const Center(child: PlatformProgress())
                 : rewardsProvider.redeemHistory.isEmpty
-                    ? const Center(
+                    ? Center(
                         child: Text(
-                          "No Redeem History Found 🕊️",
+                          "noRedeemHistory".tr,
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w600,

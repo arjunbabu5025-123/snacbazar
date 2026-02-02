@@ -51,7 +51,7 @@ class _ServicesPageState extends State<ServicesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(capitalizeFirstLetter(str: categories.categoryName)),
+        title: Text(capitalizeFirstLetter(str: categories.categoryName.tr)),
         backgroundColor: Colors.green,
       ),
       body: SingleChildScrollView(
@@ -72,7 +72,7 @@ class _ServicesPageState extends State<ServicesPage> {
                 if (snapshot.connectionState == ConnectionState.waiting) {
                   return Center(child:PlatformProgress());
                 } else if (snapshot.hasError) {
-                  return const Center(child: Text("Something went wrong!"));
+                  return Center(child: Text("something_went_wrong".tr));
                 } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
                   return Center(
                     child: Column(
@@ -232,7 +232,7 @@ class _ServicesPageState extends State<ServicesPage> {
                         value: data['value'],
                         child: Center(
                           child: Text(
-                            data['title']!,
+                            data['title']!.tr,
                             style: const TextStyle(fontSize: 12),
                           ),
                         ),

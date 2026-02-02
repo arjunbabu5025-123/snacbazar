@@ -49,7 +49,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
 
     if (jobSeekerProfile == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text("Profile")),
+        appBar: AppBar(title: Text("profile".tr)),
         body: SizedBox(
           height: 280,
           child: ProfileCard(
@@ -76,8 +76,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
             } else {}
           },
           icon: const Icon(FontAwesomeIcons.add, color: Colors.white),
-          label: const Text(
-            "Create Profile",
+          label: Text(
+            "create_profile".tr,
             style: TextStyle(color: Colors.white, fontSize: 16),
           ),
           backgroundColor: const Color(0xFF0052CC),
@@ -95,7 +95,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
         context: context,
         message: SranKText(
           textlength: 60,
-          TxtName: 'Profile',
+          TxtName: 'profile'.tr,
           TxtColor: CustomColor.backgroundBar,
         ),
         widget: Container(),
@@ -193,7 +193,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                           ),
                           SizedBox(width: 8),
                           SranKText(
-                            TxtName: "Personal Information",
+                            TxtName: "personal_information".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -232,7 +232,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             SranKText(
-                                                TxtName: "Update Information"),
+                                                TxtName: "update_information".tr),
                                             GestureDetector(
                                               onTap: () =>
                                                   Navigator.pop(context),
@@ -246,12 +246,12 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
 
                                         // Email
                                         SranKText(
-                                            TxtName: 'Email',
+                                            TxtName: 'email'.tr,
                                             Txtsize: textSize),
                                         Hrmstextfields(
                                           errorText: profileProvider
                                               .fieldErrors['email'],
-                                          hintText: 'Email',
+                                          hintText: 'email'.tr,
                                           controller: profileProvider
                                               .userEmailController,
                                         ),
@@ -260,7 +260,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                         Material(
                                           color: Colors.transparent,
                                           child: buildMultiSelectChips(
-                                            label: '💰 Gender*',
+                                            label: 'gender_required'.tr,
                                             options: [
                                               'Male',
                                               'Female',
@@ -283,7 +283,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
 
                                         // DOB
                                         SranKText(
-                                            TxtName: 'Birthday',
+                                            TxtName: 'birthday'.tr,
                                             Txtsize: textSize),
                                         Hrmstextfields(
                                           inputFormatters: [
@@ -305,7 +305,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                             height: 40,
                                             width: 100,
                                             child: ModernButton(
-                                              text: 'Update',
+                                              text: 'update'.tr,
                                               onPressed: () async {
                                                 final emailValid =
                                                     profileProvider
@@ -346,16 +346,16 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     response.statusCode ==
                                                         200) {
                                                   showUpdateSnackBar(context,
-                                                      "🎊 Information Updated 🎊");
+                                                      "information_updated".tr);
                                                   jobSeeker
                                                       .fetchSeekerUserData();
                                                   Navigator.pop(context);
                                                 } else {
                                                   ScaffoldMessenger.of(context)
                                                       .showSnackBar(
-                                                    const SnackBar(
+                                                    SnackBar(
                                                       content: Text(
-                                                          '❌ Failed to update profile'),
+                                                          'profile_update_failed'.tr),
                                                     ),
                                                   );
                                                 }
@@ -376,10 +376,10 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                   ),
 
                   /// Info items
-                  InfoItem(label: 'Email', value: '${jobSeekerProfile.email}'),
+                  InfoItem(label: 'email'.tr, value: '${jobSeekerProfile.email}'),
                   InfoItem(
-                      label: 'Gender', value: '${jobSeekerProfile.gender}'),
-                  InfoItem(label: 'Birthday', value: '${jobSeekerProfile.dob}'),
+                      label: 'gender'.tr, value: '${jobSeekerProfile.gender}'),
+                  InfoItem(label: 'birthday'.tr, value: '${jobSeekerProfile.dob}'),
                 ],
               ),
             ),
@@ -402,7 +402,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                           ),
                           SizedBox(width: 8),
                           SranKText(
-                            TxtName: "Language",
+                            TxtName: "language".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -436,7 +436,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             SranKText(
-                                                TxtName: "Update Language"),
+                                                TxtName: "update_language".tr),
                                             GestureDetector(
                                               onTap: () =>
                                                   Navigator.pop(context),
@@ -448,11 +448,11 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           ],
                                         ),
                                         SranKText(
-                                          TxtName: 'Language',
+                                          TxtName: 'language'.tr,
                                           Txtsize: textSize,
                                         ),
                                         Hrmstextfields(
-                                          hintText: 'Eg: Hindi,English',
+                                          hintText: 'language_example'.tr,
                                           controller: profileProvider
                                               .languageController,
                                           errorText:
@@ -477,7 +477,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 height: 40,
                                                 width: 100,
                                                 child: ModernButton(
-                                                  text: 'Update',
+                                                  text: 'update'.tr,
                                                   onPressed: () async {
                                                     // ✅ Validate first
                                                     if (!profileProvider
@@ -521,7 +521,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                           true) {
                                                         showUpdateSnackBar(
                                                           context,
-                                                          "🎊 Language Updated 🎊",
+                                                          "language_updated".tr,
                                                         );
                                                         jobSeeker
                                                             .fetchSeekerUserData();
@@ -531,9 +531,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                       ScaffoldMessenger.of(
                                                               context)
                                                           .showSnackBar(
-                                                        const SnackBar(
+                                                        SnackBar(
                                                           content: Text(
-                                                              '❌ Failed to update profile'),
+                                                              'profile_update_failed'.tr),
                                                         ),
                                                       );
                                                     }
@@ -553,7 +553,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                     ],
                   ),
                   InfoItem(
-                      label: 'Known Languages',
+                      label: 'known_languages'.tr,
                       value: '${jobSeekerProfile.languagesKnown}'),
                   // InfoItem(
                   //     label: 'Others Languages',
@@ -730,7 +730,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                           ),
                           SizedBox(width: 8),
                           SranKText(
-                            TxtName: "Experiences",
+                            TxtName: "experiences".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -772,7 +772,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               MainAxisAlignment.spaceBetween,
                                           children: [
                                             SranKText(
-                                                TxtName: "Update Experiences"),
+                                                TxtName: "update_experiences".tr),
                                             GestureDetector(
                                               onTap: () =>
                                                   Navigator.pop(context),
@@ -786,7 +786,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
 
                                         /// Are you experienced?
                                         SranKText(
-                                            TxtName: 'Are You Experienced?',
+                                            TxtName: 'are_you_experienced'.tr,
                                             Txtsize: textSize,
                                             textlength: 50),
                                         CustomDropdown(
@@ -815,7 +815,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 children: [
                                                   SranKText(
                                                       TxtName:
-                                                          'Total Work Experience',
+                                                          'total_work_experience'.tr,
                                                       Txtsize: textSize,
                                                       textlength: 50),
                                                   Hrmstextfields(
@@ -828,42 +828,42 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     keyboardType:
                                                         TextInputType.number,
                                                     hintText:
-                                                        'Total Work Experience Year',
+                                                        'total_work_experience_year'.tr,
                                                     controller: profileProvider
                                                         .experienceController,
                                                     errorText: profileProvider
                                                         .experienceError,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Company Name',
+                                                      TxtName: 'company_name'.tr,
                                                       Txtsize: textSize,
                                                       textlength: 50),
                                                   Hrmstextfields(
-                                                    hintText: 'Company Name',
+                                                    hintText: 'company_name'.tr,
                                                     controller: profileProvider
                                                         .companyNameController,
                                                     errorText: profileProvider
                                                         .companyNameError,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Job Title',
+                                                      TxtName: 'job_title'.tr,
                                                       Txtsize: textSize,
                                                       textlength: 50),
                                                   Hrmstextfields(
-                                                    hintText: 'Job Title',
+                                                    hintText: 'job_title'.tr,
                                                     controller: profileProvider
                                                         .jobTitleController,
                                                     errorText: profileProvider
                                                         .jobTitleError,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Current Salary',
+                                                      TxtName: 'current_salary'.tr,
                                                       Txtsize: textSize,
                                                       textlength: 50),
                                                   Hrmstextfields(
                                                     keyboardType:
                                                         TextInputType.number,
-                                                    hintText: 'Current Salary',
+                                                    hintText: 'current_salary'.tr,
                                                     controller: profileProvider
                                                         .salaryController,
                                                     errorText: profileProvider
@@ -871,7 +871,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                   ),
                                                   SranKText(
                                                       TxtName:
-                                                          'Current Working',
+                                                          'currently_working'.tr,
                                                       Txtsize: textSize,
                                                       textlength: 50),
                                                   CustomDropdown(
@@ -900,7 +900,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               height: 40,
                                               width: 100,
                                               child: ModernButton(
-                                                text: 'Update',
+                                                text: 'update'.tr,
                                                 onPressed: () async {
                                                   if (!profileProvider
                                                       .validateExperienceSection()) {
@@ -966,7 +966,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                         true) {
                                                       showUpdateSnackBar(
                                                         context,
-                                                        "🎊 Experiences Updated 🎊",
+                                                        "experiences_updated".tr,
                                                       );
                                                       jobSeeker
                                                           .fetchSeekerUserData();
@@ -976,9 +976,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                     ScaffoldMessenger.of(
                                                             context)
                                                         .showSnackBar(
-                                                      const SnackBar(
+                                                      SnackBar(
                                                           content: Text(
-                                                              '❌ Failed to update profile')),
+                                                              'profile_update_failed'.tr)),
                                                     );
                                                   }
                                                 },
@@ -999,17 +999,17 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                   ),
                   jobSeekerProfile.experience?.toLowerCase() == 'yes'
                       ? InfoItem(
-                          label: 'Total Work Experience',
+                          label: 'total_work_experience'.tr,
                           value: '${jobSeekerProfile.yearsExperience} years',
                         )
                       : Container(),
 
                   // Experience Level
                   InfoItem(
-                    label: 'Experience Level',
+                    label: 'experience_level'.tr,
                     value: jobSeekerProfile.experience?.toLowerCase() == 'yes'
-                        ? 'Experienced'
-                        : 'Fresher',
+                        ? 'experienced'.tr
+                        : 'fresher'.tr,
                   ),
 
 // Experience Details - Only if experienced
@@ -1032,10 +1032,10 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 InfoItem(
-                                    label: 'Current Salary',
+                                    label: 'current_salary'.tr,
                                     value: '${jobSeekerProfile.monthlySalary}'),
                                 InfoItem(
-                                  label: 'Current Working',
+                                  label: 'currently_working'.tr,
                                   value: jobSeekerProfile
                                               .currentlyWorking?.isNotEmpty ==
                                           true
@@ -1051,12 +1051,12 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                 if (jobSeekerProfile.companyName?.isNotEmpty ==
                                     true)
                                   InfoItem(
-                                      label: 'Company Name',
+                                      label: 'company_name'.tr,
                                       value: jobSeekerProfile.companyName!),
                                 if (jobSeekerProfile.jobTitle?.isNotEmpty ==
                                     true)
                                   InfoItem(
-                                      label: 'Job Title',
+                                      label: 'job_title'.tr,
                                       value: jobSeekerProfile.jobTitle!),
                               ],
                             ),
@@ -1086,7 +1086,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                           ),
                           SizedBox(width: 8),
                           SranKText(
-                            TxtName: "Skills",
+                            TxtName: "skills".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -1121,8 +1121,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                             color: CustomColor.jobtopBars,
                           ),
                           const SizedBox(width: 8),
-                          const SranKText(
-                            TxtName: "Education",
+                          SranKText(
+                            TxtName: "education".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -1147,8 +1147,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          const SranKText(
-                                              TxtName: "Update Education"),
+                                          SranKText(
+                                              TxtName: "update_education".tr),
                                           GestureDetector(
                                             onTap: () => Navigator.pop(context),
                                             child: SrankIcon(
@@ -1160,8 +1160,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                       const SizedBox(height: 10),
 
                                       /// Dropdown
-                                      const SranKText(
-                                          TxtName: 'Education', Txtsize: 14),
+                                      SranKText(
+                                          TxtName: 'education'.tr, Txtsize: 14),
                                       const SizedBox(height: 6),
                                       CustomDropdown(
                                         value: profileProvider.educationStatus,
@@ -1181,7 +1181,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           height: 40,
                                           width: 100,
                                           child: ModernButton(
-                                            text: 'Update',
+                                            text: 'update'.tr,
                                             onPressed: () async {
                                               final suid =
                                                   UserRepository.getSUID();
@@ -1206,7 +1206,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 final data = jsonDecode(body);
                                                 if (data['status'] == true) {
                                                   showUpdateSnackBar(context,
-                                                      "🎓 Education Updated 🎓");
+                                                      "education_updated".tr);
                                                   Provider.of<UserProvider>(
                                                           context,
                                                           listen: false)
@@ -1216,9 +1216,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               } else {
                                                 ScaffoldMessenger.of(context)
                                                     .showSnackBar(
-                                                  const SnackBar(
+                                                   SnackBar(
                                                       content: Text(
-                                                          '❌ Failed to update education')),
+                                                          'education_update_failed'.tr)),
                                                 );
                                               }
                                             },
@@ -1247,8 +1247,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                         mainAxisAlignment:
                                             MainAxisAlignment.spaceBetween,
                                         children: [
-                                          const SranKText(
-                                              TxtName: "Update Education"),
+                                          SranKText(
+                                              TxtName: "update_education".tr),
                                           GestureDetector(
                                             onTap: () => Navigator.pop(context),
                                             child: SrankIcon(
@@ -1260,8 +1260,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                       const SizedBox(height: 10),
 
                                       /// Dropdown
-                                      const SranKText(
-                                          TxtName: 'Education', Txtsize: 14),
+                                      SranKText(
+                                          TxtName: 'education'.tr, Txtsize: 14),
                                       const SizedBox(height: 6),
                                       CustomDropdown(
                                         value: profileProvider.educationStatus,
@@ -1285,7 +1285,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           height: 40,
                                           width: 100,
                                           child: ModernButton(
-                                            text: 'Update',
+                                            text: 'update'.tr,
                                             onPressed: () async {
                                               if (!profileProvider.validateEducationField()) return;
                                               final suid =
@@ -1311,7 +1311,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                 final data = jsonDecode(body);
                                                 if (data['status'] == true) {
                                                   showUpdateSnackBar(context,
-                                                      "🎓 Education Updated 🎓");
+                                                      "education_updated".tr);
                                                   Provider.of<UserProvider>(
                                                           context,
                                                           listen: false)
@@ -1321,9 +1321,9 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                               } else {
                                                 ScaffoldMessenger.of(context)
                                                     .showSnackBar(
-                                                  const SnackBar(
+                                                  SnackBar(
                                                       content: Text(
-                                                          '❌ Failed to update education')),
+                                                          'education_update_failed'.tr)),
                                                 );
                                               }
                                             },
@@ -1347,7 +1347,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                     child: SranKText(
                       TxtName: jobSeekerProfile.education?.isNotEmpty == true
                           ? jobSeekerProfile.education!
-                          : "No education info provided",
+                          : "no_education_info".tr,
                       Txtsize: 16,
                       Txtfontweight: FontWeight.w500,
                       textlength: 100,
@@ -1376,7 +1376,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                           ),
                           const SizedBox(width: 8),
                           SranKText(
-                            TxtName: "Resume",
+                            TxtName: "resume".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -1403,8 +1403,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
-                                            const SranKText(
-                                                TxtName: "Update Resume"),
+                                            SranKText(
+                                                TxtName: "update_resume".tr),
                                             GestureDetector(
                                               onTap: () =>
                                                   Navigator.pop(context),
@@ -1418,8 +1418,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                         const SizedBox(height: 10),
 
                                         /// Upload Area
-                                        const SranKText(
-                                            TxtName: 'Resume', Txtsize: 14),
+                                        SranKText(
+                                            TxtName: 'resume'.tr, Txtsize: 14),
                                         const SizedBox(height: 6),
                                         GestureDetector(
                                           onTap: () =>
@@ -1448,7 +1448,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                                 .isNotEmpty ==
                                                             true
                                                         ? fileName!
-                                                        : "Upload Resume (PDF/DOC)",
+                                                        : "upload_resume_format".tr,
                                                     style: TextStyle(
                                                       color: fileName
                                                                   ?.trim()
@@ -1489,7 +1489,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                             height: 40,
                                             width: 100,
                                             child: ModernButton(
-                                              text: 'Update',
+                                              text: 'update'.tr,
                                               onPressed: () async {
                                                 // ❌ Stop if resume not uploaded
                                                 if (!profileProvider.validateResume()) return;
@@ -1520,7 +1520,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                                                         200) {
                                                   Navigator.pop(context);
                                                   showUpdateSnackBar(context,
-                                                      "🎊 CV Updated 🎊");
+                                                      "cv_updated".tr);
                                                   Provider.of<UserProvider>(
                                                           context,
                                                           listen: false)
@@ -1565,7 +1565,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       : Padding(
                           padding: const EdgeInsets.all(18.0),
                           child: SranKText(
-                            TxtName: 'Upload Resume',
+                            TxtName: 'upload_resume'.tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w500,
                             TxtColor: CustomColor.jobtopBars,
@@ -1594,7 +1594,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                           ),
                           const SizedBox(width: 8),
                           SranKText(
-                            TxtName: "Create Resume",
+                            TxtName: "create_resume".tr,
                             Txtsize: 16,
                             Txtfontweight: FontWeight.w600,
                           ),
@@ -1610,8 +1610,8 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                             buildResumePdfPreview(context, jobSeekerProfile);
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                  content: Text("⚠️ Profile data not found")),
+                              SnackBar(
+                                  content: Text("profile_data_not_found".tr)),
                             );
                           }
                         },
@@ -1684,12 +1684,12 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
           const Icon(Icons.warning_amber_rounded,
               color: Colors.orange, size: 28),
           const SizedBox(width: 12),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Important!",
+                  "important".tr,
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -1698,7 +1698,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  "Your profile is incomplete. Please upload your resume to continue.",
+                  "profile_incomplete_message".tr,
                   style: TextStyle(fontSize: 14, color: Colors.black87),
                 ),
               ],
@@ -1788,9 +1788,9 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                           mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Center(
+                            Center(
                               child: Text(
-                                "Select Skills",
+                                "select_skills".tr,
                                 style: TextStyle(
                                     fontSize: 18, fontWeight: FontWeight.bold),
                               ),
@@ -1802,7 +1802,7 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                                     child: Hrmstextfields(
                                       onChanged: filterSkills,
                                         controller: searchController,
-                                        hintText: "Enter skills...")),
+                                        hintText: "enter_skills".tr)),
                                 const SizedBox(width: 8),
                                 SizedBox(
                                   width: 100,
@@ -1814,9 +1814,9 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                                       if (userId == null) {
                                         ScaffoldMessenger.of(context)
                                             .showSnackBar(
-                                          const SnackBar(
+                                          SnackBar(
                                               content:
-                                                  Text('User ID not found')),
+                                                  Text('user_id_not_found'.tr)),
                                         );
                                         return;
                                       }
@@ -1840,20 +1840,20 @@ void showSkillSelectorSheet(BuildContext context, UserProvider jobSeeker) {
                                         final data = jsonDecode(body);
                                         if (data['status'] == true) {
                                           showUpdateSnackBar(
-                                              context, "🎊 Skills Updated 🎊");
+                                              context, "skills_updated".tr);
                                           jobSeeker.fetchSeekerUserData();
                                           Navigator.pop(context);
                                         }
                                       } else {
                                         ScaffoldMessenger.of(context)
                                             .showSnackBar(
-                                          const SnackBar(
+                                          SnackBar(
                                               content: Text(
-                                                  '❌ Failed to update profile')),
+                                                  'profile_update_failed'.tr)),
                                         );
                                       }
                                     },
-                                    text: 'Update',
+                                    text: 'update'.tr,
                                   ),
                                 ),
                               ],

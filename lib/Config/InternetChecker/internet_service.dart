@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 import '../../main.dart';
@@ -35,8 +36,8 @@ class InternetService extends ChangeNotifier {
 
   void _onDisconnected() {
     rootScaffoldMessengerKey.currentState?.showSnackBar(
-      const SnackBar(
-        content: Text('❌ No Internet Connection'),
+      SnackBar(
+        content: Text('no_internet_connection_icon'.tr),
         backgroundColor: Colors.red,
         duration: Duration(days: 1),
       ),
@@ -47,8 +48,8 @@ class InternetService extends ChangeNotifier {
     rootScaffoldMessengerKey.currentState?.hideCurrentSnackBar();
 
     rootScaffoldMessengerKey.currentState?.showSnackBar(
-      const SnackBar(
-        content: Text('✅ Internet Connected'),
+      SnackBar(
+        content: Text('internet_connected'.tr),
         backgroundColor: Colors.green,
         duration: Duration(seconds: 2),
       ),
@@ -59,7 +60,7 @@ class InternetService extends ChangeNotifier {
   }
 
   void onInternetRestored() {
-    debugPrint("🌐 Internet restored → API call / Sync start");
+    debugPrint("internet_restored".tr);
     // 🔽 yahan API sync, refresh, retry logic
   }
 

@@ -11,6 +11,6 @@ class TranslationService extends Translations {
   Map<String, Map<String, String>> get keys => {
         'en_US': en_US,
         'hi': hi,
-        'ar': ar,
+        // 'ar': ar,
       };
 }

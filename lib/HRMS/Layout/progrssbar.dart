@@ -23,8 +23,8 @@ class ProfileCompletionWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text(
-                  "Profile Completion",
+                Text(
+                  "profile_completion".tr,
                   style: TextStyle(
                     fontSize: 14, // ↓ smaller
                     fontWeight: FontWeight.w600,

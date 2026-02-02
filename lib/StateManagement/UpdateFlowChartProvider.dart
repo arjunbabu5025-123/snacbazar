@@ -103,9 +103,6 @@ class UpdateFlowProvider with ChangeNotifier {
   bool get emailTextVisible => _emailTextFieldVisible;
   String? _generatedOtp;
 
-  bool _emailVerifiedLator = false;
-  bool get emailVerifiedLator => _emailVerifiedLator;
-
   void showEmailVerificationField() {
     final email = businessEmailController.text.trim();
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
@@ -134,12 +131,6 @@ class UpdateFlowProvider with ChangeNotifier {
     _emailVerified = false;
     emailOtpController.clear();
     _sameAsMobile = false;
-    notifyListeners();
-  }
-
-  void verifyLaterOtp(){
-    _emailVerificationVisible = false;
-    _emailVerifiedLator=true;
     notifyListeners();
   }
 
@@ -242,12 +233,9 @@ class UpdateFlowProvider with ChangeNotifier {
       check(houseNoController, 'house', 'House/Building is required');
       check(roadNameController, 'road', 'Road/Area is required');
       check(descController, 'description', 'Description is required');
-      if(!_emailVerifiedLator){
-        if (emailOtp) {
-          check(emailOtpController, 'otp', "Invalid Otp");
-        }
+      if (emailOtp) {
+        check(emailOtpController, 'otp', "Invalid Otp");
       }
-
     }
     // ✅ Category validation
     if (categoryProvider.selectedCategories.isEmpty) {
@@ -281,8 +269,7 @@ class UpdateFlowProvider with ChangeNotifier {
     } else {
       fieldErrors['subCategory'] = null;
     }
-
-    if (_emailVerified || _emailVerifiedLator) {
+    if (_emailVerified) {
       fieldErrors.remove('otp');
     } else {
       fieldErrors['otp'] = 'Enter Valid Otp';

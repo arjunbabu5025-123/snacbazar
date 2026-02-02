@@ -41,7 +41,7 @@ class Account extends StatelessWidget {
                         padding:
                             const EdgeInsets.only(left: 20, bottom: 5, top: 5),
                         child: Text(
-                          'Account',
+                          'account'.tr,
                           style: theme.textTheme.headlineMedium?.copyWith(
                             fontWeight: FontWeight.w500,
                           ),
@@ -112,22 +112,22 @@ class Account extends StatelessWidget {
 
                             // Expandable sections
                             ExpandableSection(
-                              title: "Help & Support",
+                              title: "helpSupport".tr,
                               icon: Icons.help_outline,
                               items: [
-                                SubItem("Help Center", Icons.help,
+                                SubItem("helpCenter".tr, Icons.help,
                                     onTap: () =>
                                         Get.toNamed(Routes.supportCenter)),
-                                SubItem("Report a Problem", Icons.report,
+                                SubItem("reportProblem".tr, Icons.report,
                                     onTap: () =>
                                         Get.toNamed(Routes.reportProblem)),
                               ],
                             ),
                             ExpandableSection(
-                              title: "Settings & Privacy",
+                              title: "settingsPrivacy".tr,
                               icon: Icons.settings,
                               items: [
-                                SubItem("App Settings", Icons.language,
+                                SubItem("appSettings".tr, Icons.language,
                                     onTap: () =>
                                         Get.toNamed(Routes.appSettings)),
                                 SubItem("termsCondition".tr, Icons.lock_outline,
@@ -171,8 +171,8 @@ class Account extends StatelessWidget {
                                   onPressed: () {
                                     _logout(context);
                                   },
-                                  child: const Text(
-                                    "Log out",
+                                  child: Text(
+                                    "logout".tr,
                                     style: TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
@@ -193,14 +193,14 @@ class Account extends StatelessWidget {
 
   void _accountDelete(context) {
     showConfirmationDialog(
-        context: context, title: 'Account Deletion', message: accountDeletion);
+        context: context, title: 'account_Deletion'.tr, message: accountDeletion);
   }
 
   void _logout(context) {
     showConfirmationDialog(
-      title: 'Logout',
-      message: 'Are You Sure?',
-      confirmButtonText: 'Logout',
+      title: 'logout'.tr,
+      message: 'areYouSure?'.tr,
+      confirmButtonText: 'logout'.tr,
       onConfirm: () async {
         UserRepository.doLogout();
         SrankBazaar.logout();
@@ -208,7 +208,7 @@ class Account extends StatelessWidget {
         Phoenix.rebirth(context);
         Get.offAllNamed('/');
       },
-      cancelButtonText: 'No',
+      cancelButtonText: 'no'.tr,
       context: context,
     );
   }
@@ -221,8 +221,8 @@ Widget digitalInformation(BuildContext context, user) {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        const Text(
-          'Looking for Digital Poster Creation?',
+         Text(
+          'lookingforDigitalPosterCreation?'.tr,
           style: TextStyle(
             fontSize: 22,
             fontWeight: FontWeight.bold,
@@ -234,12 +234,12 @@ Widget digitalInformation(BuildContext context, user) {
         // 🔹 Instruction Path
         RichText(
           textAlign: TextAlign.center,
-          text: const TextSpan(
+          text:  TextSpan(
             style: TextStyle(color: Colors.black, fontSize: 16),
             children: [
-              TextSpan(text: 'Edit Profile Path:\n'),
+              TextSpan(text: 'editProfilePath:\n'.tr),
               TextSpan(
-                text: 'Dashboard ➔ Account ➔ My Profile ➔ Edit Profile.\n',
+                text: 'dashboard ➔ Account ➔ My-Profile ➔ Edit-Profile\n'.tr,
                 style: TextStyle(
                   color: Colors.green,
                   fontWeight: FontWeight.w600,
@@ -250,8 +250,8 @@ Widget digitalInformation(BuildContext context, user) {
         ),
         const SizedBox(height: 12),
 
-        const Text(
-          'Click on Edit Profile Button.',
+         Text(
+          'click_on_Edit_Profile_Button'.tr,
           style: TextStyle(fontSize: 16),
           textAlign: TextAlign.center,
         ),
@@ -259,19 +259,19 @@ Widget digitalInformation(BuildContext context, user) {
 
         RichText(
           textAlign: TextAlign.center,
-          text: const TextSpan(
+          text: TextSpan(
             style: TextStyle(color: Colors.black, fontSize: 16),
             children: [
               TextSpan(
-                  text: 'If you already edited your profile, then click on '),
+                  text: 'if_you_already_edited'.tr),
               TextSpan(
-                text: 'Make Design',
+                text: 'make_Design'.tr,
                 style: TextStyle(
                   color: Colors.green,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              TextSpan(text: ' Button to Create and Share!'),
+              TextSpan(text: 'button_to_Create_and_Share'.tr),
             ],
           ),
         ),
@@ -294,7 +294,7 @@ Widget digitalInformation(BuildContext context, user) {
                   });
                 },
                 icon: const Icon(Iconsax.edit, size: 20),
-                label: const Text('Edit Profile'),
+                label: Text('edit_Profile'.tr),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green,
                   foregroundColor: Colors.white,
@@ -313,7 +313,7 @@ Widget digitalInformation(BuildContext context, user) {
                   Get.toNamed('/digitalPoster');
                 },
                 icon: const Icon(Iconsax.magicpen, size: 20),
-                label: const Text('Make Design'),
+                label: Text('make_Design'.tr),
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.green.shade700,
                   foregroundColor: Colors.white,

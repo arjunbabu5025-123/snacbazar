@@ -34,7 +34,7 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-  final AppRating appRating = AppRating();
+
   bool isDarkMode = false;
   final ScrollController _scrollController = ScrollController();
   int currentIndex = 0;
@@ -43,7 +43,7 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-    appRating.rateApp(context);
+
     _initDataHome();
     autoScrollTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
       if (serviceList.isEmpty) return;
@@ -177,7 +177,7 @@ class _HomeState extends State<Home> {
                                           SranKText(
                                             maxLines: 1,
                                             TxtName:
-                                                '${'Current'.tr} ${'location'.tr}',
+                                                '${'current'.tr} ${'location'.tr}',
                                             Txtfontweight: FontWeight.bold,
                                             Txtsize: 12,
                                             TxtColor: Colors.white,
@@ -473,9 +473,9 @@ class _HomeState extends State<Home> {
           bottomimageSize: 4,
           rightimageSize: 0,
           context: context,
-          title: 'Want to Promote Your Brand?',
+          title: 'want_to_promote'.tr,
           subtitle:
-              'Advertise here with digital banner at your district level\n & reach more people.',
+              'advertise_here'.tr,
           imageUrl: 'assets/lottie/Ads.json',
         ),
       ),
@@ -487,8 +487,8 @@ class _HomeState extends State<Home> {
 
     final List<Map<String, dynamic>> bannerData = [
       {
-        'title': 'Help & Support (24x7)',
-        'subtitle': 'Get assistance for your queries and feedback.',
+        'title': 'help_support'.tr,
+        'subtitle': 'get_assistance'.tr,
         'imageUrl': 'assets/lottie/supportcall.json',
         'backgroundColor': const Color(0xFF263238),
         'bottomImageSize': 3.0,
@@ -503,8 +503,8 @@ class _HomeState extends State<Home> {
         },
       },
       {
-        'title': 'Refer & Earn',
-        'subtitle': 'Invite friends and earn exciting rewards!',
+        'title': 'refer_earn'.tr,
+        'subtitle': 'invite_friends'.tr,
         'imageUrl': 'assets/lottie/Animation - 1748340266077.json',
         'backgroundColor': const Color(0xFF1B1F32),
         'bottomImageSize': 10.0,
@@ -559,7 +559,7 @@ class _HomeState extends State<Home> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               SranKText(
-                TxtName: "${'Highlights'.tr} ",
+                TxtName: "${'highlights'.tr} ",
                 textStyle: AppFonts.raleway(size: 18, weight: FontWeight.w600),
               ),
             ],
@@ -569,8 +569,8 @@ class _HomeState extends State<Home> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             freeHalfToolsCard(
-              header: 'Press & Media',
-              tittle: 'Top News',
+              header: 'press_media'.tr,
+              tittle: 'top_news'.tr,
               imageUrl: 'assets/news-politics.png',
               onTap: () {
                 final subCategoryProvider =
@@ -585,9 +585,9 @@ class _HomeState extends State<Home> {
                   Get.toNamed(
                     Routes.subViewAll,
                     arguments: {
-                      'category': filteredList,
+                      'category'.tr: filteredList,
                       'data': category,
-                      'message': category.categoryName,
+                      'message'.tr: category.categoryName,
                     },
                   );
                 } else {
@@ -606,8 +606,8 @@ class _HomeState extends State<Home> {
               ),
             ),
             freeHalfToolsCard(
-              header: 'Celebrity',
-              tittle: 'Top Stars',
+              header: 'celebrity'.tr,
+              tittle: 'top_stars'.tr,
               imageUrl: 'assets/celebrity.png',
               onTap: () {
                 final subCategoryProvider =
@@ -622,9 +622,9 @@ class _HomeState extends State<Home> {
                   Get.toNamed(
                     Routes.subViewAll,
                     arguments: {
-                      'category': filteredList,
+                      'category'.tr: filteredList,
                       'data': category,
-                      'message': category.categoryName,
+                      'message'.tr: category.categoryName,
                     },
                   );
                 } else {
@@ -648,8 +648,8 @@ class _HomeState extends State<Home> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             freeHalfToolsCard(
-              header: 'Influencer',
-              tittle: 'Top Creators',
+              header: 'influencer'.tr,
+              tittle: 'top_creators'.tr,
               imageUrl: 'assets/influencer.png',
               onTap: () {
                 final subCategoryProvider =
@@ -664,9 +664,9 @@ class _HomeState extends State<Home> {
                   Get.toNamed(
                     Routes.subViewAll,
                     arguments: {
-                      'category': filteredList,
+                      'category'.tr: filteredList,
                       'data': category,
-                      'message': category.categoryName,
+                      'message'.tr: category.categoryName,
                     },
                   );
                 } else {
@@ -685,8 +685,8 @@ class _HomeState extends State<Home> {
               ),
             ),
             freeHalfToolsCard(
-              header: 'Emergency Number',
-              tittle: 'Quick Call',
+              header: 'emergency_number'.tr,
+              tittle: 'quick_call'.tr,
               imageUrl: 'assets/siren.png',
               onTap: () {
                 final subCategoryProvider =
@@ -755,9 +755,9 @@ class _HomeState extends State<Home> {
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  children: const [
+                  children: [
                     Text(
-                      "Update Available",
+                      "update_available".tr,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
@@ -766,14 +766,14 @@ class _HomeState extends State<Home> {
                     ),
                     SizedBox(height: 4),
                     Text(
-                      "Get the latest version now.",
+                      "get_latest_version".tr,
                       style: TextStyle(fontSize: 14, color: Colors.black87),
                     ),
                   ],
                 ),
               ),
               ModernButton(
-                text: 'Update',
+                text: 'update'.tr,
                 onPressed: onUpdatePressed,
                 color: Colors.green.shade700,
               )
@@ -895,7 +895,7 @@ class _HomeState extends State<Home> {
               onViewAll: () {
                 Get.toNamed('/viewAll', arguments: {
                   'category': professionalSkills,
-                  'message': 'homeServices'.tr,
+                  'message': "homeServices".tr,
                 });
               },
             ),
@@ -1008,7 +1008,7 @@ class _HomeState extends State<Home> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               SranKText(
-                TxtName: "${'Our Services'.tr} ",
+                TxtName: "${'our_services'.tr} ",
                 textStyle: AppFonts.raleway(size: 18, weight: FontWeight.w600),
               ),
             ],
@@ -1030,10 +1030,10 @@ class _HomeState extends State<Home> {
             Expanded(
               child: freeToolsCard(
                 gradientColors: gradientColors[4],
-                header: 'List Your Business',
+                header: 'list_your_business'.tr,
                 about:
-                    "List your business for B2B, B2C, traders, Manufacturer & Services Provider.", // shorter about
-                tittle: 'Listing FREE', // new 2-word tag
+                    "list_your_business_desc".tr, // shorter about
+                tittle: 'listing_free'.tr, // new 2-word tag
                 imageUrl: 'assets/lottie/Company.json',
                 right: 7,
                 bottom: 6,
@@ -1046,7 +1046,7 @@ class _HomeState extends State<Home> {
                       context,
                       addBusinessInform(
                           context: context,
-                          heading: 'Are you at business location?',
+                          heading: 'business_location'.tr,
                           about: 'areYouBusinessLocation',
                           image: 'assets/lottie/LocationStore.json'));
                 },
@@ -1054,9 +1054,9 @@ class _HomeState extends State<Home> {
             ),
             Expanded(
               child: freeToolsCard(
-                header: 'Digital Poster',
-                about: "growth-services".tr, // shorter
-                tittle: 'Instant Design', // new tag
+                header: 'digital_poster'.tr,
+                about: "grow_presence".tr, // shorter
+                tittle: 'instant_design'.tr, // new tag
                 imageUrl: 'assets/lottie/Content Manager.json',
                 right: -1,
                 gradientColors: gradientColors[9],
@@ -1084,9 +1084,9 @@ class _HomeState extends State<Home> {
           children: [
             Expanded(
                 child: freeToolsCard(
-              header: 'Human Resources',
-              about: "Connect job seekers with employers.", // shorter
-              tittle: 'Instant Apply', // new tag
+              header: 'human_resources'.tr,
+              about: "connect_job_seekers".tr, // shorter
+              tittle: 'instant_apply'.tr, // new tag
               imageUrl: 'assets/lottie/HRMS.json',
               gradientColors: gradientColors[0],
               width: 70,
@@ -1106,9 +1106,9 @@ class _HomeState extends State<Home> {
               child: freeToolsCard(
                 bottom: 25,
                 right: 15,
-                header: 'Digital Visiting Card',
-                about: "Design visiting cards fast and easily.", // shorter
-                tittle: 'Instant Use', // new tag
+                header: 'digital_visiting_card'.tr,
+                about: "design_visiting_cards".tr, // shorter
+                tittle: 'instant_use'.tr, // new tag
                 imageUrl: 'assets/lottie/contact card.json',
                 width: 80,
                 gradientColors: gradientColors[2],
@@ -1264,12 +1264,12 @@ class _HomeState extends State<Home> {
 
     if (list.isNotEmpty) {
       Get.toNamed(Routes.subViewAll, arguments: {
-        'category': list,
+        'category'.tr: list,
         'data': category,
       });
     } else {
       Get.toNamed(Routes.servicesPage, arguments: {
-        'category': category,
+        'category'.tr: category,
       });
     }
   }
@@ -1290,13 +1290,13 @@ class _HomeState extends State<Home> {
         child: Column(
           children: [
             _sectionHeader(
-              title: 'recentVisit'.tr,
+              title: 'recent_visit'.tr,
               onViewAll: () {
                 Get.toNamed(
                   Routes.viewAll,
                   arguments: {
-                    'category': recomended,
-                    'message': 'recentVisit'.tr,
+                    'category'.tr: recomended,
+                    'message'.tr: 'recent_visit'.tr,
                   },
                 );
               },
@@ -1335,16 +1335,16 @@ class _HomeState extends State<Home> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      "Refer & Earn!",
+                    Text(
+                      "refer_earn".tr,
                       style:
                           TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     SizedBox(
                       height: 15,
                     ),
-                    const Text(
-                      "Invite your friends,family,others and earn rewards.",
+                     Text(
+                      "refer_earn_msg".tr,
                       style: TextStyle(fontSize: 14, color: Colors.black54),
                     ),
                     SizedBox(
@@ -1356,7 +1356,7 @@ class _HomeState extends State<Home> {
                         SrankIcon(
                           icon: Icons.share,
                         ).onTap(() {
-                          ReferHelper.shareRefer(context, "share",
+                          ReferHelper.shareRefer(context, "share".tr,
                               '${user.referCode}'.toUpperCase());
                         })
                       ],
@@ -1385,11 +1385,11 @@ class _HomeState extends State<Home> {
   List<Widget> _buildSocialIcons(String referCode) {
     final List<Widget> icons = [];
 
-    icons.add(_socialIcon(FontAwesomeIcons.facebookF, 'facebook', referCode));
+    icons.add(_socialIcon(FontAwesomeIcons.facebookF, 'facebook'.tr, referCode));
 
-    icons.add(_socialIcon(FontAwesomeIcons.message, 'sms', referCode));
+    icons.add(_socialIcon(FontAwesomeIcons.message, 'sms'.tr, referCode));
 
-    icons.add(_socialIcon(FontAwesomeIcons.whatsapp, 'whatsapp', referCode));
+    icons.add(_socialIcon(FontAwesomeIcons.whatsapp, 'whatsapp'.tr, referCode));
 
     return icons;
   }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:srankbazaar/HRMS/Backend/Model/JobSeekerProfile.dart';
@@ -71,24 +72,24 @@ class _HumanResourceMainPageState extends State<HumanResourceMainPage> {
               icon: Icon(navProvider.selectedIndex == 0
                   ? Iconsax.home5
                   : Iconsax.home_1),
-              label: 'Home',
+              label: 'home'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(navProvider.selectedIndex == 1
                   ? Icons.work
                   : Icons.work_outline),
-              label: 'All Jobs',
+              label: 'all_jobs'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(navProvider.selectedIndex == 2
                   ? Iconsax.activity5
                   : Iconsax.activity),
-              label: 'My Activity',
+              label: 'my_activity'.tr,
             ),
             BottomNavigationBarItem(
               icon: _buildProfileAvatar(jobSeekerProfile, isActive: false),
               activeIcon: _buildProfileAvatar(jobSeekerProfile, isActive: true),
-              label: 'Profile',
+              label: 'profile'.tr,
             ),
           ],
         ),

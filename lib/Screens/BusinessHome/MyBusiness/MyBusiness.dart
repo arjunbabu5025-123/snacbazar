@@ -55,8 +55,8 @@ class MyBusiness extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  const SranKText(
-                    TxtName: "My Business",
+                  SranKText(
+                    TxtName: "my_business".tr,
                     Txtsize: 25,
                     Txtfontweight: FontWeight.bold,
                     textlength: 100,

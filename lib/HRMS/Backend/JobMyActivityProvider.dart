@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:api_caller/api_caller.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:srankbazaar/bittudev.dart';
 import '../../Database/DBHelper.dart';
 import 'Model/JobStatusModel.dart';
@@ -27,15 +28,15 @@ class JobMyActivityProvider with ChangeNotifier {
               .toList();
         } else {
           debugPrint(
-              "Unexpected JSON format — expected a List, got ${decoded.runtimeType}");
+              "error_unexpected_json_format ${decoded.runtimeType}".tr);
           _jobSeekerStatus = [];
         }
       } else {
-        debugPrint("Failed to load job status: HTTP ${response?.statusCode}");
+        debugPrint("error_failed_load_job_status: HTTP ${response?.statusCode}".tr,);
         _jobSeekerStatus = [];
       }
     } catch (e, stackTrace) {
-      debugPrint("Error fetching job status: $e\n$stackTrace");
+      debugPrint("error_fetching_job_status: $e\n$stackTrace".tr);
       _jobSeekerStatus = [];
     }
 

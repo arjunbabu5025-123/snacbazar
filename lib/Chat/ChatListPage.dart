@@ -49,7 +49,7 @@ class _ChatlistpageState extends State<Chatlistpage> {
             Padding(
               padding: const EdgeInsets.only(left: 20, bottom: 5, top: 5),
               child: Text(
-                'Chats',
+                'chats'.tr,
                 style: theme.textTheme.headlineMedium?.copyWith(
                   fontWeight: FontWeight.w500,
                 ),
@@ -59,7 +59,7 @@ class _ChatlistpageState extends State<Chatlistpage> {
             // Chat list
             Expanded(
               child: (chatList.isEmpty)
-                  ? const Center(child: Text('No Chats Found'))
+                  ? Center(child: Text('no_chats_found'.tr))
                   : ListView.builder(
                       itemCount: chatList.length,
                       itemBuilder: (context, index) {
@@ -118,8 +118,8 @@ class _ChatlistpageState extends State<Chatlistpage> {
                 children: [
                   Text(
                     isSelf
-                        ? (chat.businessName ?? "Business")
-                        : (chat.senderName ?? "Unknown"),
+                        ? (chat.businessName ?? "business".tr)
+                        : (chat.senderName ?? "unknown".tr),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(

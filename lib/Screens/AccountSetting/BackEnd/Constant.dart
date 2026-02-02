@@ -6,37 +6,37 @@ import '../../../Model/Static/MenuItems.dart';
 final menuItems = <MenuItem>[
   MenuItem(
     'business',
-    'Manage your business listings',
+    'manage_business_listings',
     FontAwesomeIcons.building,
     const Color(0xFFE7F3FF),
   ),
   MenuItem(
     'humanResource',
-    'Jobs, hiring & profiles',
+    'jobs_hiring_profiles',
     FontAwesomeIcons.userTie,
     const Color(0xFFEDE7F6),
   ),
   MenuItem(
     'digitalPoster',
-    'Create and share posters',
+    'create_share_posters',
     FontAwesomeIcons.fileImage,
     const Color(0xFFEDE7F6),
   ),
   MenuItem(
     'digitalVisitingCard',
-    'Your Digital Identity', // और प्रोफेशनल लगेगा
+    'your_digital_identity', // और प्रोफेशनल लगेगा
     FontAwesomeIcons.idCard, // बेहतर visiting card icon
     const Color(0xFFE3F2FD),
   ),
   MenuItem(
     'adSet',
-    'Grow with Ads', // छोटा, attractive tagline
+    'grow_with_ads', // छोटा, attractive tagline
     FontAwesomeIcons.bullhorn, // promotion/ad campaign feel
     const Color(0xFFFFEBEE),
   ),
   MenuItem(
     'referEarn',
-    'Refer and Earn',
+    'refer_and_earn',
     FontAwesomeIcons.userPlus, // Invite / refer का perfect icon
     const Color(0xFFE7F3FF),
   ),

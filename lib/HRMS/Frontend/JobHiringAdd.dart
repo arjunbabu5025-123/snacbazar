@@ -117,7 +117,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
         context: context,
         message: SranKText(
           textlength: 50,
-          TxtName: stateProvider.pageTitle ?? 'Job Hire',
+          TxtName: stateProvider.pageTitle ?? 'job_hire'.tr,
           TxtColor: CustomColor.backgroundBar,
           Txtsize: 18,
           Txtfontweight: FontWeight.bold,
@@ -125,7 +125,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
         widget: ModerContainer(
           child: SranKText(
             TxtName:
-                'Hire Smarter with SrankBazaar – Post Jobs for Free & Find Local Talent Fast!',
+                'hire_smarter_tagline'.tr,
             Txtsize: 12,
             textlength: 100,
             TxtColor: Colors.grey[700]!,
@@ -142,7 +142,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               children: [
                 ModerContainer(
                     child: SranKText(
-                      TxtName: 'Basic Job Details',
+                      TxtName: 'basic_job_details'.tr,
                       TxtColor: CustomColor.jobbackgroundBar,
                     ),
                     color: CustomColor.jobtopBars)
@@ -151,11 +151,11 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             const SizedBox(
               height: 15,
             ),
-            SranKText(TxtName: 'Job Title*', Txtsize: textSize, textlength: 50),
+            SranKText(TxtName: 'job_title_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.userTag,
               controller: profileProvider.jobTitleController,
-              hintText: 'Job Title',
+              hintText: 'job_title'.tr,
               errorText: profileProvider.jobTitleError,
               keyboardType: TextInputType.text,
               autofillHints: const [
@@ -164,11 +164,11 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
             const SizedBox(height: 10),
             SranKText(
-                TxtName: 'Job Category*', Txtsize: textSize, textlength: 50),
+                TxtName: 'job_category_required'.tr, Txtsize: textSize, textlength: 50),
             _buildBusinessTypeDropdown(),
             if (profileProvider.validateJobCategory)
               SranKText(
-                TxtName: 'Atleast one selected Job Category',
+                TxtName: 'at_least_one_job_category'.tr,
                 Txtfontweight: FontWeight.normal,
                 Txtsize: 12,
                 textlength: 100,
@@ -176,8 +176,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               ),
             const SizedBox(height: 10),
             buildMultiSelectChips(
-              label: 'Job Type*',
-              options: ['Full Time', 'Part Time', 'Internship', 'Freelance'],
+              label: 'job_type_required'.tr,
+              options: ['full_time'.tr, 'part_time'.tr, 'internship'.tr, 'freelance'.tr],
               selectedList: profileProvider.selectedJobType == null
                   ? []
                   : [profileProvider.selectedJobType!],
@@ -186,16 +186,16 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             buildMultiSelectChips(
-              label: 'Shift Type*',
-              options: ['Day', 'Night'],
+              label: 'shift_type_required'.tr,
+              options: ['day'.tr, 'night'.tr],
               selectedList: profileProvider.selectedShiftTypes,
               onToggle: profileProvider.toggleShiftType,
               errorText: profileProvider.shiftTypeError,
             ),
 
             buildMultiSelectChips(
-              label: 'Work Location Type*',
-              options: ['Work From Office', 'Work From Home', 'Field Job'],
+              label: 'work_location_type_required'.tr,
+              options: ['work_from_office'.tr, 'work_from_home'.tr, 'field_job'.tr],
               selectedList: profileProvider.selectedWorkType == null
                   ? []
                   : [profileProvider.selectedWorkType!],
@@ -214,11 +214,11 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                           child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text("Select State*"),
+                          Text("select_state_required".tr),
                           DropdownButtonFormField<String>(
                             isExpanded: true,
                             initialValue: stateProvider.selectedState,
-                            hint: const Text("Choose a state"),
+                            hint: Text("choose_state".tr),
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
                               errorText: stateProvider.stateError,
@@ -240,11 +240,11 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                           child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text("Select District*"),
+                          Text("select_district_required".tr),
                           DropdownButtonFormField<String>(
                             isExpanded: true,
                             initialValue: stateProvider.selectedDistrict,
-                            hint: const Text("Choose a district"),
+                            hint: Text("choose_district".tr),
                             decoration: InputDecoration(
                               border: const OutlineInputBorder(),
                               errorText: stateProvider.districtError,
@@ -267,13 +267,13 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 10,
             ),
             SranKText(
-                TxtName: '🏢Office Address*',
+                TxtName: 'office_address_required'.tr,
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.house,
               controller: profileProvider.officeAddressController,
-              hintText: 'Office Address',
+              hintText: 'office_address'.tr,
               errorText: profileProvider.officeAddressError,
               maxLines: 3,
               keyboardType: TextInputType.streetAddress,
@@ -295,7 +295,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               children: [
                 ModerContainer(
                     child: SranKText(
-                      TxtName: 'Compensation',
+                      TxtName: 'compensation'.tr,
                       TxtColor: CustomColor.jobbackgroundBar,
                     ),
                     color: CustomColor.jobtopBars)
@@ -306,8 +306,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             buildMultiSelectChips(
-              label: '💰Payment Type*',
-              options: ['Fixed Only', 'Incentive', 'Fixed + Incentive'],
+              label: 'payment_type_required'.tr,
+              options: ['fixed_only'.tr, 'incentive'.tr, 'fixed_plus_incentive'.tr],
               selectedList: profileProvider.selectedPayType == null
                   ? []
                   : [profileProvider.selectedPayType!],
@@ -324,7 +324,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                       keyboardType: TextInputType.number,
                       prefixIcon: FontAwesomeIcons.indianRupeeSign,
                       controller: profileProvider.minSalaryController,
-                      hintText: 'Minimum Salary',
+                      hintText: 'minimum_salary'.tr,
                       errorText: profileProvider.minSalaryError,
                     ),
                   ),
@@ -334,7 +334,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                       keyboardType: TextInputType.number,
                       prefixIcon: FontAwesomeIcons.indianRupeeSign,
                       controller: profileProvider.maxSalaryController,
-                      hintText: 'Maximum Salary',
+                      hintText: 'maximum_salary'.tr,
                       errorText: profileProvider.maxSalaryError,
                     ),
                   ),
@@ -346,7 +346,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 keyboardType: TextInputType.number,
                 prefixIcon: FontAwesomeIcons.indianRupeeSign,
                 controller: profileProvider.incentiveController,
-                hintText: 'Incentive',
+                hintText: 'incentive'.tr,
                 errorText: profileProvider.incentiveError,
               ),
 
@@ -357,22 +357,22 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 buildMultiSelectChips(
-                  label: '🎁Additional Perks*',
+                  label: 'additional_perks_required'.tr,
                   options: [
-                    'Annual Bonus',
-                    'PF',
-                    'Mobile Allowance',
-                    'ESI',
-                    'Internet Allowance',
-                    'Health Insurance',
-                    'Food Meals',
-                    'Over Time Pay',
-                    'Travel Allowance',
-                    'Laptop',
-                    'Petrol Allowance',
-                    'Accommadations',
-                    '5 Days Working',
-                    'Other',
+                    'annual_bonus'.tr,
+                    'pf'.tr,
+                    'mobile_allowance'.tr,
+                    'esi'.tr,
+                    'internet_allowance'.tr,
+                    'health_insurance'.tr,
+                    'food_meals'.tr,
+                    'overtime_pay'.tr,
+                    'travel_allowance'.tr,
+                    'laptop'.tr,
+                    'petrol_allowance'.tr,
+                    'accommodations'.tr,
+                    'five_days_working'.tr,
+                    'other'.tr,
                   ],
                   selectedList: profileProvider.selectedPerks,
                   onToggle: profileProvider.togglePerk,
@@ -382,7 +382,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                   Hrmstextfields(
                     prefixIcon: FontAwesomeIcons.trophy,
                     controller: profileProvider.otherPerkController,
-                    hintText: 'Specify Other Perk',
+                    hintText: 'specify_other_perk'.tr,
                     errorText: profileProvider.incentiveError,
                   ),
               ],
@@ -393,11 +393,11 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             buildMultiSelectChips(
-              label: '💰Total Experience*',
+              label: 'total_experience_required'.tr,
               options: [
-                'Any',
-                'Fresher',
-                'Experienced'
+                'any_experience'.tr,
+                'fresher'.tr,
+                'experienced'.tr
               ], // 🔁 Fixed spelling here
               selectedList: profileProvider.selectedExperienceType == null
                   ? []
@@ -410,20 +410,20 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               Hrmstextfields(
                 prefixIcon: FontAwesomeIcons.listNumeric,
                 controller: profileProvider.experienceController,
-                hintText: 'Experience',
+                hintText: 'experience'.tr,
                 errorText: profileProvider.incentiveError,
                 keyboardType: TextInputType.number,
               ),
 
             buildMultiSelectChips(
-              label: '💰Candidate Qualification*',
+              label: 'candidate_qualification_required'.tr,
               options: [
-                'Uneducated',
-                'Below 10th',
-                '10th Pass',
-                '12th Pass',
-                'Under Graduate',
-                'Post Graduate'
+                'uneducated'.tr,
+                'below_10th'.tr,
+                'tenth_pass'.tr,
+                'twelfth_pass'.tr,
+                'under_graduate'.tr,
+                'post_graduate'.tr
               ],
               selectedList: profileProvider.selectedQualification == null
                   ? []
@@ -435,8 +435,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             buildMultiSelectChips(
-              label: '💰Gender*',
-              options: ['Male', 'Female', 'Other'],
+              label: 'gender_required'.tr,
+              options: ['male'.tr, 'female'.tr, 'other'.tr],
               selectedList: profileProvider.selectedGender == null
                   ? []
                   : [profileProvider.selectedGender!], // Single selection
@@ -447,7 +447,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 15,
             ),
             SranKText(
-                TxtName: '🏢No. Of Opening', Txtsize: textSize, textlength: 50),
+                TxtName: 'number_of_openings'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.listOl,
               controller: profileProvider.OpeningApplicationController,
@@ -456,8 +456,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             buildMultiSelectChips(
-              label: '💰Known Language*',
-              options: ['English', 'Hindi', 'Other'],
+              label: 'known_language_required'.tr,
+              options: ['english'.tr, 'hindi'.tr, 'other'.tr],
               selectedList: profileProvider.selectedLanguages,
               onToggle: profileProvider.toggleLanguage,
               errorText: profileProvider.languageError,
@@ -474,7 +474,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 10,
             ),
             SranKText(
-                TxtName: 'Candidate Skills*',
+                TxtName: 'candidate_skills_required'.tr,
                 Txtsize: textSize,
                 textlength: 50),
             Container(
@@ -500,8 +500,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 10,
             ),
             buildMultiSelectChips(
-              label: 'Contact Type*',
-              options: ['Call', 'Message', 'WhatsApp Only'],
+              label: 'contact_type_required'.tr,
+              options: ['call'.tr, 'message'.tr, 'whatsapp_only'.tr],
               selectedList: profileProvider.selectedContactTypes,
               onToggle: profileProvider.toggleContactType,
               errorText: profileProvider.contactTypeError,
@@ -511,11 +511,11 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 15,
             ),
             SranKText(
-                TxtName: 'Job Description*', Txtsize: textSize, textlength: 50),
+                TxtName: 'job_description_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.fileLines,
               controller: profileProvider.jobDescController,
-              hintText: 'Job Description',
+              hintText: 'job_description'.tr,
               errorText: profileProvider.jobDescError,
               maxLines: 2,
             ),
@@ -524,7 +524,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 15,
             ),
             SranKText(
-                TxtName: 'Working Time*', Txtsize: textSize, textlength: 50),
+                TxtName: 'working_time_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.clock,
               controller: profileProvider.workingTimeController,
@@ -536,7 +536,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 15,
             ),
             SranKText(
-                TxtName: 'Interview Time*', Txtsize: textSize, textlength: 50),
+                TxtName: 'interview_time_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.clock,
               controller: profileProvider.interviewTimeController,
@@ -604,7 +604,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               children: [
                 ModerContainer(
                     child: SranKText(
-                      TxtName: 'About Your Company',
+                      TxtName: 'about_company'.tr,
                       TxtColor: CustomColor.jobbackgroundBar,
                     ),
                     color: CustomColor.jobtopBars)
@@ -615,7 +615,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             SranKText(
-                TxtName: 'Company Name*', Txtsize: textSize, textlength: 50),
+                TxtName: 'company_name_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.building,
               controller: profileProvider.officeNameController,
@@ -626,7 +626,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 15,
             ),
             SranKText(
-                TxtName: 'Contact Person Profile*',
+                TxtName: 'contact_person_profile_required'.tr,
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
@@ -641,12 +641,12 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             const SizedBox(
               height: 15,
             ),
-            SranKText(TxtName: '️Email Id*', Txtsize: textSize, textlength: 50),
+            SranKText(TxtName: 'email_id_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.emailAddress,
               prefixIcon: FontAwesomeIcons.envelope,
               controller: profileProvider.emailController,
-              hintText: 'Email Id',
+              hintText: 'email_id'.tr,
               errorText: profileProvider.emailError,
               autofillHints: const [AutofillHints.email],
             ),
@@ -655,12 +655,12 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               height: 15,
             ),
             SranKText(
-                TxtName: 'Phone Number*', Txtsize: textSize, textlength: 50),
+                TxtName: 'phone_number_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.number,
               prefixIcon: FontAwesomeIcons.phone,
               controller: profileProvider.phoneController,
-              hintText: 'Phone Number',
+              hintText: 'phone_number'.tr,
               errorText: profileProvider.phoneError,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(10),
@@ -670,12 +670,12 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
 
             SranKText(
-                TxtName: 'Whatsapp Number*', Txtsize: textSize, textlength: 50),
+                TxtName: 'whatsapp_number_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.number,
               prefixIcon: FontAwesomeIcons.whatsapp,
               controller: profileProvider.whatsappController,
-              hintText: 'Whatsapp Number',
+              hintText: 'whatsapp_number'.tr,
               errorText: profileProvider.whatsappError,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(10),
@@ -684,19 +684,19 @@ class _JobhiringaddState extends State<Jobhiringadd> {
               autofillHints: const [AutofillHints.telephoneNumber],
             ),
             SranKText(
-                TxtName: 'Company Full Address*',
+                TxtName: 'company_full_address_required'.tr,
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
               prefixIcon: FontAwesomeIcons.house,
               controller: profileProvider.companyAddressController,
-              hintText: 'Company Full Address',
+              hintText: 'company_full_address'.tr,
               errorText: profileProvider.companyAddressErrorMess,
               maxLines: 3,
             ),
 
             SranKText(
-                TxtName: 'Company Website Url',
+                TxtName: 'company_website_url'.tr,
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
@@ -724,13 +724,13 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         SranKText(
-                            TxtName: 'Provide Social Media Link',
+                            TxtName: 'social_media_link'.tr,
                             Txtsize: textSize,
                             textlength: 100),
                         Column(
                           children: [
                             SranKText(
-                              TxtName: 'Do You Continue',
+                              TxtName: 'do_you_continue'.tr,
                               Txtsize: 11,
                             ),
                             Checkbox(
@@ -749,33 +749,33 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                           Hrmstextfields(
                             prefixIcon: FontAwesomeIcons.instagram,
                             controller: profileProvider.instagramController,
-                            hintText: 'Instagram profile Link',
+                            hintText: 'instagram_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
                           Hrmstextfields(
                             prefixIcon: FontAwesomeIcons.facebook,
                             controller: profileProvider.facebookController,
-                            hintText: 'Facebook profile Link',
+                            hintText: 'facebook_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
                           Hrmstextfields(
                             prefixIcon: FontAwesomeIcons.linkedinIn,
                             controller: profileProvider.linkedinController,
-                            hintText: 'LinkedIn profile Link',
+                            hintText: 'linkedin_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
                           Hrmstextfields(
                             prefixIcon: FontAwesomeIcons.xTwitter,
                             controller: profileProvider.twitterController,
-                            hintText: 'Twitter profile Link',
+                            hintText: 'twitter_profile_link'.tr,
                           ),
                           Hrmstextfields(
                             prefixIcon: FontAwesomeIcons.youtube,
                             controller: profileProvider.youtubeController,
-                            hintText: 'Youtube profile Link',
+                            hintText: 'youtube_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
@@ -797,8 +797,8 @@ class _JobhiringaddState extends State<Jobhiringadd> {
 
                     if (!isValid || !isValidState) {
                       showCustomSnackBar(
-                        'Oops!',
-                        'All (* marked) fields are required',
+                        'oops'.tr,
+                        'required_fields_note'.tr,
                         color: Colors.red.shade700,
                       );
                       return;
@@ -814,12 +814,12 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                         jobCategory: profileProvider.selectedJobCategory!,
                         nightShift:
                             profileProvider.selectedShiftTypes.contains('Night')
-                                ? "Yes"
-                                : "No",
+                                ? "yes".tr
+                                : "no".tr,
                         dayShift:
                             profileProvider.selectedShiftTypes.contains('Day')
-                                ? "Yes"
-                                : "No",
+                                ? "yes".tr
+                                : "no".tr,
                         workLocationType: profileProvider.selectedWorkType!,
                         paymentType: profileProvider.selectedPayType!,
                         incentiveValue:
@@ -943,7 +943,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                       );
                     }
                   },
-                  text: stateProvider.pageTitle ?? 'Job Post',
+                  text: stateProvider.pageTitle ?? 'job_post'.tr,
                 ),
               ),
             ),
@@ -1037,9 +1037,9 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Center(
+                            Center(
                               child: Text(
-                                "Select Skills",
+                                "select_skills".tr,
                                 style: TextStyle(
                                   fontSize: 18,
                                   fontWeight: FontWeight.bold,
@@ -1054,7 +1054,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                                     controller: searchController,
                                     onChanged: filterSkills,
                                     decoration: InputDecoration(
-                                      hintText: "Enter skills...",
+                                      hintText: "enter_skills".tr,
                                       prefixIcon: const Icon(Icons.search),
                                       filled: true,
                                       fillColor: Colors.grey.shade100,
@@ -1073,7 +1073,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                                       Navigator.of(context).pop();
                                       profileProvider.setSkills(tempSelected);
                                     },
-                                    text: 'Update',
+                                    text: 'update'.tr,
                                   ),
                                 ),
                               ],
@@ -1148,7 +1148,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SranKText(
-            TxtName: 'Application Deadline*', Txtsize: 14, textlength: 50),
+            TxtName: 'application_deadline_required'.tr, Txtsize: 14, textlength: 50),
         GestureDetector(
           onTap: () => _selectDeadline(context, profileProvider),
           child: Container(
@@ -1167,7 +1167,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 Text(
                   profileProvider.applicationDeadline != null
                       ? "${profileProvider.applicationDeadline!.day}/${profileProvider.applicationDeadline!.month}/${profileProvider.applicationDeadline!.year}"
-                      : "📅 Select Application Deadline",
+                      : "select_application_deadline".tr,
                   style: TextStyle(fontSize: 16),
                 ),
                 Icon(Icons.calendar_today, size: 20, color: Colors.blue),
@@ -1208,7 +1208,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<String>(
                     value: provider.selectedJobCategory,
-                    hint: const Text("Choose a category"),
+                    hint: Text("choose_category".tr),
                     isExpanded: true,
                     items: provider.jobCategory.map((cat) {
                       return DropdownMenuItem(

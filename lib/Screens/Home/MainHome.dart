@@ -26,8 +26,8 @@ class MainPage extends StatelessWidget {
             bool exit = await showDialog(
               context: context,
               builder: (context) => AlertDialog(
-                title: const Text('Exit App'),
-                content: const Text('Are you sure you want to exit the app?'),
+                title:  Text('exit_app'.tr),
+                content:  Text('are_you_sure_exit'.tr),
                 actions: <Widget>[
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(false),
@@ -38,7 +38,7 @@ class MainPage extends StatelessWidget {
                         color: Colors.green,
                         borderRadius: BorderRadius.circular(5.0),
                       ),
-                      child: const Text('No',
+                      child: Text('no'.tr,
                           style: TextStyle(color: Colors.white)),
                     ),
                   ),
@@ -51,7 +51,7 @@ class MainPage extends StatelessWidget {
                         color: Colors.red,
                         borderRadius: BorderRadius.circular(5.0),
                       ),
-                      child: const Text('Yes',
+                      child:  Text('yes'.tr,
                           style: TextStyle(color: Colors.white)),
                     ),
                   ),
@@ -129,15 +129,15 @@ class MainPage extends StatelessWidget {
                   : Iconsax.message),
               label: 'chats'.tr,
             ),
-            const BottomNavigationBarItem(
+             BottomNavigationBarItem(
               icon: SizedBox(height: 24, width: 24),
-              label: 'add',
+              label: 'add'.tr,
             ),
             BottomNavigationBarItem(
               icon: Icon(navProvider.selectedIndex == 3
                   ? Iconsax.discount_shape5
                   : Iconsax.discount_shape),
-              label: 'Offers'.tr,
+              label: 'offers'.tr,
             ),
             BottomNavigationBarItem(
               icon: UserRepository.getSUID() != null
@@ -154,7 +154,7 @@ class MainPage extends StatelessWidget {
                       child: profileIcon(user, false),
                     )
                   : const Icon(Icons.person, size: 22),
-              label: UserRepository.getSUID() == null ? "Login" : 'account'.tr,
+              label: UserRepository.getSUID() == null ? "login".tr : 'account'.tr,
             ),
           ],
         ),
@@ -301,8 +301,8 @@ class MainPage extends StatelessWidget {
                 buildMenuItem(
                   const FaIcon(FontAwesomeIcons.briefcase,
                       color: Colors.deepPurple),
-                  "Business",
-                  "For Retailer, Trader, Manufacturer, Services Providers, businesses to get listed.",
+                  "business".tr,
+                  "for_business_listing".tr,
                 ).onTap(() {
                   Navigator.of(context).pop();
                   if (UserRepository.getSUID() == null) {
@@ -314,8 +314,8 @@ class MainPage extends StatelessWidget {
                 buildMenuItem(
                   const FaIcon(FontAwesomeIcons.users,
                       color: Colors.deepPurple),
-                  hasApproved ? "Post Job" : 'Search Job',
-                  "Looking to hire Skilled/Unskilled and passionate professionals to join our growing team",
+                  hasApproved ? "post_job".tr : 'search_job'.tr,
+                  "looking_to_hire".tr,
                 ).onTap(() {
                   Navigator.of(context).pop();
                   if (UserRepository.getSUID() == null) {

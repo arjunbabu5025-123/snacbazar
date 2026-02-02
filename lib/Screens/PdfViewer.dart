@@ -35,11 +35,11 @@ class PdfViewerScreen extends StatelessWidget {
     final path = await _downloadPdf(url, toDownloads: true);
     if (path != null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('PDF saved to Downloads folder')),
+        SnackBar(content: Text('pdf_saved_downloads'.tr)),
       );
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to download PDF')),
+        SnackBar(content: Text('failed_download_pdf'.tr)),
       );
     }
   }
@@ -49,10 +49,10 @@ class PdfViewerScreen extends StatelessWidget {
     if (path != null) {
       // ignore: deprecated_member_use
       await Share.shareXFiles([XFile(path)],
-          text: 'Here is your certificate PDF.');
+          text: 'certificate_pdf_message'.tr);
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to prepare PDF for sharing')),
+        SnackBar(content: Text('failed_prepare_pdf_sharing'.tr)),
       );
     }
   }
@@ -65,13 +65,13 @@ class PdfViewerScreen extends StatelessWidget {
     if (businessId == null || businessId.isEmpty) {
       return Scaffold(
         appBar: AppBar(
-          title: const Text("PDF Viewer"),
+          title: Text("pdf_viewer".tr),
           backgroundColor: CustomColor.topBars,
         ),
-        body: const Padding(
+        body: Padding(
           padding: EdgeInsets.only(top: 20.0, left: 16.0, right: 16.0),
           child: Text(
-            "Not Found Certificate",
+            "not_found_certificate".tr,
             style: TextStyle(color: Colors.red, fontSize: 16),
           ),
         ),
@@ -84,7 +84,7 @@ class PdfViewerScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: CustomColor.backgroundBar,
       appBar: AppBar(
-        title: const Text("PDF Viewer"),
+        title: Text("pdf_viewer".tr),
         backgroundColor: CustomColor.topBars,
       ),
       body: Column(
@@ -99,12 +99,12 @@ class PdfViewerScreen extends StatelessWidget {
                 SizedBox(
                     width: 150,
                     child: SrankButton(
-                        text: "Download",
+                        text: "download".tr,
                         onPressed: () => _downloadAndSavePdf(pdfUrl, context))),
                 SizedBox(
                     width: 150,
                     child: SrankButton(
-                        text: "Share",
+                        text: "share".tr,
                         onPressed: () => _sharePdf(pdfUrl, context))),
               ],
             ),

@@ -34,7 +34,6 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     _updatedProfile = args['userprofile'];
   }
 
-  // ================= IMAGE PICK (SAME AS BEFORE) =================
   Future<void> saveProfilePicture() async {
     final imagePicker = ImagePicker();
     final pickedFile = await showDialog<XFile>(
@@ -52,11 +51,10 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     }
   }
 
-  // ================= IMAGE CROP (SAME) =================
   Future<List<int>?> _cropImage(String filePath) async {
     final CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: filePath,
-      aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
+      aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1), // Square crop
       uiSettings: [
         AndroidUiSettings(
           toolbarTitle: 'Crop Image',
@@ -73,62 +71,30 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     );
 
     if (croppedFile != null) {
-      return await croppedFile.readAsBytes();
+      final bytes = await croppedFile.readAsBytes();
+      return bytes;
     }
     return null;
   }
 
-  // ================= IMAGE PREVIEW (NEW) =================
-  void _showImagePreview() {
-    if ((profilePictureBase64 == null ||
-        profilePictureBase64!.isEmpty) &&
-        _updatedProfile.profilePicture.isEmpty) {
-      return;
-    }
-
-    showDialog(
-      context: context,
-      builder: (_) => Dialog(
-        backgroundColor: Colors.black,
-        insetPadding: const EdgeInsets.all(10),
-        child: InteractiveViewer(
-          child: profilePictureBase64 != null &&
-              profilePictureBase64!.isNotEmpty
-              ? Image.memory(
-            Uint8List.fromList(profilePictureBase64!),
-            fit: BoxFit.contain,
-          )
-              : Image.network(
-            _updatedProfile.profilePicture,
-            fit: BoxFit.contain,
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ================= SUBMIT FORM (SAME) =================
   Future<void> _submitForm() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState?.save();
       final progress = Progressbar();
       progress.show();
-
       final response = await SrankBazaar.editProfile(
-        updatedProfile: UserProfileUpdate(
-          name: _updatedProfile.name,
-          email: _updatedProfile.email,
-          mobile: _updatedProfile.mobile,
-          address: _updatedProfile.address,
-          occupation: _updatedProfile.occupation,
-        ),
-        profilePictureBytes: profilePictureBase64,
-      );
-
+          updatedProfile: UserProfileUpdate(
+            name: _updatedProfile.name,
+            email: _updatedProfile.email,
+            mobile: _updatedProfile.mobile,
+            address: _updatedProfile.address,
+            occupation: _updatedProfile.occupation,
+          ),
+          profilePictureBytes: profilePictureBase64);
+      print(response!.body);
       final data = jsonDecode(response!.body);
-      progress.hide();
-
       if (data['status'] == '200') {
+        progress.hide();
         showCustomSnackBar("✅", "Profile Updated");
         Provider.of<UserProvider>(context, listen: false)
             .fetchUserData(localUpdate: true);
@@ -136,52 +102,44 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
       } else {
         showCustomSnackBar("❌", data['message'] ?? "Update failed");
       }
+      progress.hide();
     }
   }
 
-  // ================= PROFILE PICTURE UI =================
   Widget buildProfilePicture() {
     return Stack(
       alignment: Alignment.bottomRight,
       children: [
-        GestureDetector(
-          onTap: _showImagePreview, // 👈 PREVIEW ON TAP
-          child: profilePictureBase64 != null &&
-              profilePictureBase64!.isNotEmpty
-              ? CircleAvatar(
-            radius: 40,
-            backgroundImage: MemoryImage(
-              Uint8List.fromList(profilePictureBase64!),
-            ),
-          )
-              : (_updatedProfile.profilePicture.isNotEmpty &&
-              Uri.tryParse(_updatedProfile.profilePicture)
-                  ?.hasAbsolutePath ==
-                  true)
-              ? CircleAvatar(
+        if (profilePictureBase64 != null && profilePictureBase64!.isNotEmpty)
+          CircleAvatar(
             radius: 40,
             backgroundImage:
-            NetworkImage(_updatedProfile.profilePicture),
+                MemoryImage(Uint8List.fromList(profilePictureBase64!)),
           )
-              : CircleAvatar(
+        else if (_updatedProfile.profilePicture.isNotEmpty &&
+            Uri.tryParse(_updatedProfile.profilePicture)?.hasAbsolutePath ==
+                true)
+          CircleAvatar(
+            radius: 40,
+            backgroundImage: NetworkImage(_updatedProfile.profilePicture),
+          )
+        else
+          CircleAvatar(
             radius: 40,
             backgroundColor: Colors.grey.shade300,
-            child:
-            const Icon(Icons.camera_alt, size: 40),
+            child: const Icon(Icons.camera_alt, size: 40),
           ),
-        ),
         Positioned(
           bottom: 0,
           right: 0,
           child: GestureDetector(
-            onTap: saveProfilePicture, // 👈 CHANGE IMAGE
+            onTap: saveProfilePicture,
             child: Container(
               padding: const EdgeInsets.all(4.0),
               decoration: BoxDecoration(
                 color: Colors.white,
                 shape: BoxShape.circle,
-                border:
-                Border.all(color: Colors.black, width: 2),
+                border: Border.all(color: Colors.black, width: 2),
               ),
               child: const Icon(
                 Icons.camera_alt,
@@ -195,7 +153,6 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     );
   }
 
-  // ================= UI (SAME) =================
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -211,14 +168,12 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
                     children: [
                       SrankIcon(
                         icon: Icons.arrow_back_ios_new,
-                        onPressed: () =>
-                            Navigator.of(context).pop(false),
+                        onPressed: () => Navigator.of(context).pop(false),
                       ),
                       const Text(
                         "Profile Update",
                         style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.w600),
+                            fontSize: 20, fontWeight: FontWeight.w600),
                       ),
                     ],
                   ),
@@ -227,45 +182,38 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
                     color: Colors.white,
                     elevation: 4,
                     shape: RoundedRectangleBorder(
-                        borderRadius:
-                        BorderRadius.circular(10)),
+                        borderRadius: BorderRadius.circular(10)),
                     child: SizedBox(
-                      width:
-                      MediaQuery.of(context).size.width,
+                      width: MediaQuery.of(context).size.width,
                       child: Row(
                         children: [
                           Padding(
-                            padding:
-                            const EdgeInsets.all(16.0),
-                            child: buildProfilePicture(),
+                            padding: const EdgeInsets.all(16.0),
+                            child: InkWell(
+                              onTap: saveProfilePicture,
+                              child: buildProfilePicture(),
+                            ),
                           ),
                           Column(
-                            crossAxisAlignment:
-                            CrossAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SranKText(
-                                TxtName:
-                                "userEmailId".tr,
+                                TxtName: "userEmailId".tr,
                                 Txtsize: 12,
-                                Txtfontweight:
-                                FontWeight.w400,
+                                Txtfontweight: FontWeight.w400,
                               ),
                               SranKText(
-                                TxtName:
-                                _updatedProfile.email,
+                                TxtName: _updatedProfile.email,
                                 Txtsize: 14,
                               ),
                               const SizedBox(height: 10),
                               SranKText(
-                                TxtName:
-                                "userMobNum".tr,
+                                TxtName: "userMobNum".tr,
                                 Txtsize: 12,
-                                Txtfontweight:
-                                FontWeight.w400,
+                                Txtfontweight: FontWeight.w400,
                               ),
                               SranKText(
-                                TxtName:
-                                _updatedProfile.mobile,
+                                TxtName: _updatedProfile.mobile,
                                 Txtsize: 14,
                               ),
                             ],
@@ -276,43 +224,32 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
                   ),
                   const SizedBox(height: 20),
                   _buildTextField(
-                    initialValue:
-                    _updatedProfile.name,
+                    initialValue: _updatedProfile.name,
                     label: 'name'.tr,
                     icon: Icons.person,
-                    onSaved: (val) =>
-                    _updatedProfile.name = val!,
-                    validator: (val) => val!.isEmpty
-                        ? 'Please enter your name'
-                        : null,
+                    onSaved: (val) => _updatedProfile.name = val!,
+                    validator: (val) =>
+                        val!.isEmpty ? 'Please enter your name' : null,
                   ),
                   _buildTextField(
-                    initialValue:
-                    _updatedProfile.address,
+                    initialValue: _updatedProfile.address,
                     label: 'address'.tr,
                     icon: Icons.home,
-                    onSaved: (val) =>
-                    _updatedProfile.address = val!,
-                    validator: (val) => val!.isEmpty
-                        ? 'Please enter your address'
-                        : null,
+                    onSaved: (val) => _updatedProfile.address = val!,
+                    validator: (val) =>
+                        val!.isEmpty ? 'Please enter your address' : null,
                   ),
                   _buildTextField(
-                    initialValue:
-                    _updatedProfile.occupation,
+                    initialValue: _updatedProfile.occupation,
                     label: 'occupation'.tr,
                     icon: Icons.work,
-                    onSaved: (val) =>
-                    _updatedProfile.occupation =
-                    val!,
-                    validator: (val) => val!.isEmpty
-                        ? 'Please enter your occupation'
-                        : null,
+                    onSaved: (val) => _updatedProfile.occupation = val!,
+                    validator: (val) =>
+                        val!.isEmpty ? 'Please enter your occupation' : null,
                   ),
                   ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                        backgroundColor:
-                        Colors.black),
+                    style:
+                        ElevatedButton.styleFrom(backgroundColor: Colors.black),
                     onPressed: _submitForm,
                     child: Text('update'.tr),
                   ),
@@ -339,9 +276,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
-              color: Colors.green,
-              fontSize: 20,
-              fontWeight: FontWeight.bold),
+              color: Colors.green, fontSize: 20, fontWeight: FontWeight.bold),
           icon: Icon(icon, color: Colors.black),
           border: const OutlineInputBorder(),
         ),
@@ -352,12 +287,10 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
   }
 }
 
-// ================= IMAGE SOURCE DIALOG (SAME) =================
 class CustomImageSourceDialog extends StatelessWidget {
   final ImagePicker imagePicker;
 
-  const CustomImageSourceDialog(this.imagePicker,
-      {super.key});
+  const CustomImageSourceDialog(this.imagePicker, {super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -368,24 +301,20 @@ class CustomImageSourceDialog extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading:
-            const Icon(Icons.image, color: Colors.green),
+            leading: const Icon(Icons.image, color: Colors.green),
             title: const Text('Gallery'),
             onTap: () async {
               final pickedFile =
-              await imagePicker.pickImage(
-                  source: ImageSource.gallery);
+                  await imagePicker.pickImage(source: ImageSource.gallery);
               Navigator.of(context).pop(pickedFile);
             },
           ),
           ListTile(
-            leading: const Icon(Icons.camera_alt,
-                color: Colors.green),
+            leading: const Icon(Icons.camera_alt, color: Colors.green),
             title: const Text('Camera'),
             onTap: () async {
               final pickedFile =
-              await imagePicker.pickImage(
-                  source: ImageSource.camera);
+                  await imagePicker.pickImage(source: ImageSource.camera);
               Navigator.of(context).pop(pickedFile);
             },
           ),
@@ -394,7 +323,6 @@ class CustomImageSourceDialog extends StatelessWidget {
     );
   }
 }
-
 
 class UserProfile {
   String profilePicture;

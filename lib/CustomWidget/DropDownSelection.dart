@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 class CustomDropdown extends StatelessWidget {
   final String? value;
@@ -45,7 +46,7 @@ class CustomDropdown extends StatelessWidget {
                     ),
                   ),
                   CupertinoButton(
-                    child: const Text("Done"),
+                    child:  Text("done".tr),
                     onPressed: () => Navigator.of(context).pop(),
                   ),
                 ],

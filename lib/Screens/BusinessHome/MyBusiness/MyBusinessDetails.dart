@@ -72,10 +72,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   late PageController _pageController;
 
-
-
-
-
   @override
   Widget build(BuildContext context) {
     return AdaptivePage(
@@ -180,7 +176,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                     children: [
                       _titleValue1("Type", business.businessType),
                       _titleValue1("ID", business.businessId),
-                      _titleValue1("Email", business.email,data: business.emailVerifed),
+                      _titleValue1("Email", business.email),
                       _titleValue1("Phone", business.mobileNumber),
                     ],
                   ),
@@ -479,7 +475,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              buttonText:businessHour == null ? 'add':"edit" ,
               title: 'Business Hours'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
@@ -500,7 +495,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
-              buttonText:businessHour == null ? 'add':"edit",
               title: 'Business Images'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
@@ -534,7 +528,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              buttonText: businessServ.isEmpty ?"add":"edit",
               title: 'Business Services'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
@@ -554,19 +547,9 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
-              buttonText: businessPro.isEmpty ?"add":"edit",
+              button: false,
               title: 'Business Products'.tr,
-              onEdit: () {
-                Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
-                  "/business": business,
-                  "/businessHour": businessHour,
-                  "/businessImg": businessImg,
-                  "/businessServ": businessServ,
-                  "/businessPro": businessPro,
-                  "/goto": 3,
-                });
-              },
+              onEdit: () {},
             ),
             CustomDivider(),
             _productsShow(businessPro),
@@ -828,7 +811,6 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   Widget sectionHeader({
     bool button = true,
-    String buttonText ='edit',
     required String title,
     required VoidCallback onEdit,
   }) {
@@ -845,7 +827,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 Txtfontweight: FontWeight.bold,
               ),
               if (button)
-                buildEditButton(text: buttonText).onTap(() {
+                buildEditButton().onTap(() {
                   onEdit();
                 })
             ],
@@ -896,11 +878,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
 
-  Widget _titleValue1(String title, String? value,{
-    String?  data , // 👈 optional + default false
-    VoidCallback? onVerifiedTap,
-    VoidCallback? onNotVerifiedTap,
-  }) {
+  Widget _titleValue1(String title, String? value) {
     if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
       return const SizedBox();
     }
@@ -927,21 +905,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               TxtColor: Colors.black87,
             ),
           ),
-          if (data != null)
-            IconButton(
-              icon: Icon(
-                size: 20,
-                data == '0' ? Icons.warning : Icons.verified,
-                color: data == '0' ? Colors.orange : Colors.green,
-              ),
-              onPressed: () {
-                if (data == '0') {
-                  onNotVerifiedTap?.call();
-                } else {
-                  onVerifiedTap?.call();
-                }
-              },
-            ),    ],
+        ],
       ),
     );
   }
@@ -977,7 +941,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
   Widget businessTimingWidget(BusinessTiming? timing) {
     if (timing == null) {
-      return Center(child: const SranKText(TxtName: "No timing data available"));
+      return const SranKText(TxtName: "No timing data available");
     }
 
     final isCustomTime = timing.customTime?.trim() == "1";

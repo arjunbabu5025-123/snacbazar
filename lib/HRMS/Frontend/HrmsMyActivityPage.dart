@@ -24,7 +24,7 @@ class HrmsMyActivityPage extends StatelessWidget {
         context: context,
         message: SranKText(
           textlength: 60,
-          TxtName: 'My Activity',
+          TxtName: 'my_activity'.tr,
           TxtColor: CustomColor.backgroundBar,
         ),
         widget: Row(
@@ -33,7 +33,7 @@ class HrmsMyActivityPage extends StatelessWidget {
             buildJobStatusCard(
               count:
                   '${Provider.of<JobMyActivityProvider>(context).jobSeekerStatus.length}',
-              label: 'Applied Jobs',
+              label: 'applied_jobs'.tr,
               iconColor: CustomColor.jobtopBars,
               textColor: Colors.blue.shade900,
               circleColor: Colors.blue.shade100,
@@ -41,7 +41,7 @@ class HrmsMyActivityPage extends StatelessWidget {
             buildJobStatusCard(
               count:
                   '${Provider.of<JobMyActivityProvider>(context).savedJobs.length}',
-              label: 'Saved Jobs',
+              label: 'saved_jobs'.tr,
               iconColor: Colors.orange,
               textColor: Colors.orange.shade900,
               circleColor: Colors.orange.shade100,
@@ -63,9 +63,9 @@ class ShortListJob extends StatelessWidget {
     final jobStatus = jobSeeker.shortlistedJobs;
 
     if (jobStatus.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          "No shortlisted jobs",
+          "no_shortlisted_jobs".tr,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
       );
@@ -83,7 +83,7 @@ class ShortListJob extends StatelessWidget {
             companyName: data.companyName,
             salary: (data.monthlySalaryTo != null)
                 ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} Per/M'
-                : 'Not disclosed',
+                : 'not_disclosed'.tr,
             location: '${data.district} | ${data.state}',
             experience:
                 data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',
@@ -105,9 +105,9 @@ class AppliedJobsTab extends StatelessWidget {
     final jobStatus = jobSeeker.jobSeekerStatus;
 
     if (jobStatus.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          "No applied jobs",
+          "no_applied_jobs".tr,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
       );
@@ -125,7 +125,7 @@ class AppliedJobsTab extends StatelessWidget {
             companyName: data.companyName,
             salary: (data.monthlySalaryTo != null)
                 ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
-                : 'Not disclosed',
+                : 'not_disclosed'.tr,
             location: '${data.district} | ${data.state}',
             experience:
                 data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',
@@ -148,9 +148,9 @@ class SavedJobsTab extends StatelessWidget {
     final jobSaved = jobSeeker.savedJobs;
 
     if (jobSaved.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          "No saved jobs",
+          "no_saved_jobs".tr,
           style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
         ),
       );
