@@ -7,6 +7,7 @@ import '../../../CustomHelperClass/CustomWidget.dart';
 import '../../../CustomHelperClass/DecorationFuntion.dart';
 import '../../../CustomWidget/BottomSheets.dart';
 import '../../../CustomWidget/CustomDivider.dart';
+import '../../../core/config.dart';
 import '../../AccountSetting/BackEnd/AccountProvider.dart';
 import '../../../Model/Dynamic/BusinessImage.dart';
 import '../../../Model/Dynamic/BusinessModel.dart';
@@ -89,7 +90,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
       }
 
       if (business != null) {
-        provider.verifyedEmail();
+
+        if(stringToBool(business!.emailVerifed)){
+          provider.verifyedEmail();
+        }
         provider.businessNameController.text = business!.businessName ?? '';
         Provider.of<AddBusinessCategory>(context, listen: false)
             .setBusinessType(business!.businessType ?? '');
@@ -355,7 +359,6 @@ class _AddBusinessListState extends State<AddBusinessList> {
     bool isVali = categoryProvid.validateBusinessType();
     if (isValid && pay.isNotEmpty &&  (provider.emailVerifiedLator||provider.emailVerified) && isVali) {
       progress.show();
-      print(businessData['email_verified']);
       String businessId =
           provider.businessId ?? 'BU_ID${Random().nextInt(999999)}';
       final response = await SrankBazaar.addBusinessList(
