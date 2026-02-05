@@ -139,9 +139,24 @@ class _BusinessListCardState extends State<BusinessListCard> {
                               textAlign: TextAlign.start,
                             ),
                           ),
-                          Text("Type: ${business.businessType}"),
-                          Text("Name: ${business.contactPersonName}"),
-                          Text("Phone: ${business.mobileNumber}"),
+                          Text(
+                            "business_type_label".trParams({
+                              "type": business.businessType.toString(),
+                            }),
+                          ),
+
+                          Text(
+                            "contact_name_label".trParams({
+                              "name": business.contactPersonName.toString(),
+                            }),
+                          ),
+
+                          Text(
+                            "phone_label".trParams({
+                              "phone": business.mobileNumber.toString(),
+                            }),
+                          ),
+
                         ],
                       ),
 

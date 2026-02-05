@@ -84,10 +84,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           pressedColor: CustomColor.hometopBars.withOpacity(0.2),
           groupValue: selectedSegment,
           children: {
-            0: buildSegmentLabel('Overview', 0),
-            1: buildSegmentLabel('Abouts', 1),
-            2: buildSegmentLabel('Services', 2),
-            3: buildSegmentLabel('Lead', 3),
+            0: buildSegmentLabel('overview'.tr, 0),
+            1: buildSegmentLabel('abouts'.tr, 1),
+            2: buildSegmentLabel('services'.tr, 2),
+            3: buildSegmentLabel('lead'.tr, 3),
           },
           onValueChanged: (value) {
             setState(() => selectedSegment = value);
@@ -99,7 +99,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           },
         ),
       ),
-      previousPageTitle: 'My Business',
+      previousPageTitle: 'myBusiness'.tr,
       title: business.businessName!,
       child: PageView(
         controller: _pageController,
@@ -130,10 +130,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              title: 'Business Details'.tr,
+              title: 'BusinessDetails'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -174,17 +174,17 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _titleValue1("Type", business.businessType),
-                      _titleValue1("ID", business.businessId),
-                      _titleValue1("Email", business.email),
-                      _titleValue1("Phone", business.mobileNumber),
+                      _titleValue1("type".tr, business.businessType),
+                      _titleValue1("id".tr, business.businessId),
+                      _titleValue1("email".tr, business.email,data: business.emailVerifed),
+                      _titleValue1("phone".tr, business.mobileNumber),
                     ],
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            _titleValue("Address",
+            _titleValue("address".tr,
                 "${business.fullAddress}, ${business.district}, ${business.state}, ${business.pincode}"),
             Container(
               padding: const EdgeInsets.all(12),
@@ -208,7 +208,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SranKText(
-                          TxtName: 'Business Location',
+                          TxtName: 'business_Location'.tr,
                           Txtsize: 12,
                           Txtfontweight: FontWeight.w600,
                           TxtColor: Colors.green[800],
@@ -223,7 +223,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                         const SizedBox(height: 6),
                         SranKText(
                           TxtName:
-                              'This is the registered location of your business. You can update or verify it as needed.',
+                              'registered_location_info'.tr,
                           Txtsize: 11,
                           textlength: 200,
                           maxLines: 5,
@@ -382,29 +382,29 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 ],
               ),
             ),
-            _titleValue("Category",
+            _titleValue("category".tr,
                 capitalizeFirstLetter(str: business.businessCategoryName!)),
-            _titleValue("Subcategory",
+            _titleValue("subcategory".tr,
                 capitalizeFirstLetter(str: business.businessSubCategoryName!)),
-            _titleValue("WhatsApp", business.whatsappNumber),
-            _titleValue("Contact Person", business.contactPersonName),
-            _titleValue("Tagline", business.tagLine),
-            _titleValue("Description", business.description),
-            _titleValue("Rating", business.rating),
-            _titleValue("Established", business.yearOfEstablishment),
-            _titleValue("Facebook", business.facebookLink),
-            _titleValue("Instagram", business.instagramLink),
-            _titleValue("Twitter", business.twitterLink),
-            _titleValue("LinkedIn", business.linkedinLink),
-            _titleValue("Payment Mode", business.modePayment),
-            _titleValue("GSTIN", business.gstin),
-            _titleValue("Created At", business.createAt),
+            _titleValue("whatsapp".tr, business.whatsappNumber),
+            _titleValue("contact_person".tr, business.contactPersonName),
+            _titleValue("tagline".tr, business.tagLine),
+            _titleValue("description".tr, business.description),
+            _titleValue("rating".tr, business.rating),
+            _titleValue("established".tr, business.yearOfEstablishment),
+            _titleValue("facebook".tr, business.facebookLink),
+            _titleValue("instagram".tr, business.instagramLink),
+            _titleValue("twitter".tr, business.twitterLink),
+            _titleValue("linkedin".tr, business.linkedinLink),
+            _titleValue("payment_mode".tr, business.modePayment),
+            _titleValue("gstin".tr, business.gstin),
+            _titleValue("created_at".tr, business.createAt),
             GestureDetector(
                 onTap: (){
                   UrlHelper.openUrl(
                       context, business.website ?? 'https://www.srankbazaar.com/');
                 },
-                child: _titleValue("Website", business.website,valueColor: Colors.green.shade500)),
+                child: _titleValue("website".tr, business.website,valueColor: Colors.green.shade500)),
             SizedBox(
               height: 25,
             ),
@@ -475,10 +475,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              title: 'Business Hours'.tr,
+              title: 'businessHours'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -495,10 +495,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               height: 25,
             ),
             sectionHeader(
-              title: 'Business Images'.tr,
+              title: 'business_images'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -528,10 +528,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             sectionHeader(
-              title: 'Business Services'.tr,
+              title: 'business_services'.tr,
               onEdit: () {
                 Get.toNamed(Routes.addBusinessList, arguments: {
-                  "/title": "Business Update",
+                  "/title": "business_update".tr,
                   "/business": business,
                   "/businessHour": businessHour,
                   "/businessImg": businessImg,
@@ -548,7 +548,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             ),
             sectionHeader(
               button: false,
-              title: 'Business Products'.tr,
+              title: 'business_products'.tr,
               onEdit: () {},
             ),
             CustomDivider(),
@@ -562,36 +562,58 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     );
   }
 
+  List<String> parseIds(String? jsonString) {
+    if (jsonString == null || jsonString.isEmpty) {
+      return [];
+    }
+
+    try {
+      final decoded = jsonDecode(jsonString);
+
+      if (decoded is List) {
+        return decoded.map((e) => e.toString()).toList();
+      }
+
+      return [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+
   Widget leadSection() {
     return Consumer<ScrollStateProvider>(
       builder: (context, provider, _) {
         if (provider.isLoading) {
           return const Center(child: CircularProgressIndicator());
         }
+
         final campaigns = provider.campaignData?.data.campaigns ?? [];
         final users = provider.campaignData?.data.users ?? [];
+
         return SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ...users.map((user) {
-                List<String> interactions = [];
-                for (var campaign in campaigns) {
-                  List<String> callIds =
-                      jsonDecode(campaign.callSrankId).cast<String>();
-                  List<String> clickedIds =
-                      jsonDecode(campaign.clickedSrankId).cast<String>();
-                  List<String> enquiryIds =
-                      jsonDecode(campaign.enquirySrankId).cast<String>();
+                final List<String> interactions = [];
+
+                for (final campaign in campaigns) {
+                  final callIds = parseIds(campaign.callSrankId);
+                  final clickedIds = parseIds(campaign.clickedSrankId);
+                  final enquiryIds = parseIds(campaign.enquirySrankId);
+
                   if (callIds.contains(user.srankId) &&
                       !interactions.contains("Called")) {
                     interactions.add("Called");
                   }
+
                   if (clickedIds.contains(user.srankId) &&
                       !interactions.contains("Clicked")) {
                     interactions.add("Clicked");
                   }
+
                   if (enquiryIds.contains(user.srankId) &&
                       !interactions.contains("Enquired")) {
                     interactions.add("Enquired");
@@ -601,11 +623,10 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                 return Column(
                   children: [
                     Row(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start, // ensures top alignment
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Padding(
-                          padding: const EdgeInsets.only(top: 12.0),
+                          padding: const EdgeInsets.only(top: 12),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: CachedImage(
@@ -617,18 +638,13 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                         ),
                         const SizedBox(width: 12),
 
-                        // User Details
                         Expanded(
                           child: Column(
-                            crossAxisAlignment:
-                                CrossAxisAlignment.start, // start from top
-                            mainAxisSize:
-                                MainAxisSize.min, // prevents stretching
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // Name + Interaction Icons
                               Row(
                                 mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
+                                MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
                                     child: SranKText(
@@ -640,82 +656,93 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                   if (interactions.isNotEmpty)
                                     Row(
                                       children: interactions
-                                          .map((interaction) => Padding(
-                                                padding: const EdgeInsets.only(
-                                                    left: 5),
-                                                child: interactionIcon(
-                                                    interaction),
-                                              ))
+                                          .map(
+                                            (interaction) => Padding(
+                                          padding:
+                                          const EdgeInsets.only(left: 5),
+                                          child:
+                                          interactionIcon(interaction),
+                                        ),
+                                      )
                                           .toList(),
                                     ),
                                 ],
                               ),
 
-                              // Address
                               SranKText(
-                                TxtName: user.address ?? user.signupAddress,
+                                TxtName:
+                                user.address ?? user.signupAddress,
                                 Txtsize: 12,
                                 TxtColor: Colors.grey,
                               ),
 
                               const SizedBox(height: 6),
 
-                              // Scrollable Contact Options
                               SingleChildScrollView(
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   children: [
                                     buildContactOption(
                                       icon: Icons.email,
-                                      label: 'Email',
+                                      label: 'email'.tr,
                                       color: Colors.blue,
                                       onTap: () =>
-                                          UrlHelper.email(context, user.email),
+                                          UrlHelper.email(
+                                              context, user.email),
                                     ),
                                     buildContactOption(
                                       icon: Icons.call,
-                                      label: 'Call',
+                                      label: 'call'.tr,
                                       color: Colors.green,
                                       onTap: () =>
-                                          UrlHelper.call(context, user.mobile),
+                                          UrlHelper.call(
+                                              context, user.mobile),
                                     ),
                                     buildContactOption(
-                                      iconData: FontAwesomeIcons.message,
-                                      label: 'Chat',
+                                      iconData:
+                                      FontAwesomeIcons.message,
+                                      label: 'chats'.tr,
                                       color: Colors.orange,
                                       onTap: () {
                                         Get.toNamed('/chat', arguments: {
                                           "/chatData": MessageModel(
-                                            senderId: UserRepository.getSUID(),
+                                            senderId:
+                                            UserRepository.getSUID(),
                                             businessId: business.id,
-                                            businessName: business.businessName,
-                                            receiverId: user.srankId,
+                                            businessName:
+                                            business.businessName,
+                                            receiverId:
+                                            user.srankId,
                                           )
                                         });
                                       },
                                     ),
                                     buildContactOption(
-                                      iconData: FontAwesomeIcons.whatsapp,
-                                      label: 'WhatsApp',
+                                      iconData:
+                                      FontAwesomeIcons.whatsapp,
+                                      label: 'whatsapp'.tr,
                                       color: Colors.teal,
-                                      onTap: () => UrlHelper.whatsapp(
-                                          context, user.mobile,
-                                          message:
-                                              "Hello ${user.name}, thank you for contacting ${business.businessName}. How may I assist you?"),
+                                      onTap: () =>
+                                          UrlHelper.whatsapp(
+                                            context,
+                                            user.mobile,
+                                            message:
+                                            "auto_reply_message".trParams({
+                                              "userName": user.name,
+                                              "businessName":
+                                              business.businessName.toString(),
+                                            }),
+                                          ),
                                     ),
                                   ],
                                 ),
                               ),
-                              SizedBox(
-                                height: 8,
-                              )
+                              const SizedBox(height: 8),
                             ],
                           ),
                         ),
                       ],
                     ),
-
-                    // Divider
                     const CustomDivider(),
                   ],
                 );
@@ -878,7 +905,11 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   }
 
 
-  Widget _titleValue1(String title, String? value) {
+  Widget _titleValue1(String title, String? value,{
+    String?  data , // 👈 optional + default false
+    VoidCallback? onVerifiedTap,
+    VoidCallback? onNotVerifiedTap,
+  }) {
     if (value == null || value.trim().isEmpty || value.toLowerCase() == 'na') {
       return const SizedBox();
     }
@@ -905,7 +936,21 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               TxtColor: Colors.black87,
             ),
           ),
-        ],
+          if (data != null)
+            IconButton(
+              icon: Icon(
+                size: 20,
+                data == '0' ? Icons.warning : Icons.verified,
+                color: data == '0' ? Colors.orange : Colors.green,
+              ),
+              onPressed: () {
+                if (data == '0') {
+                  onNotVerifiedTap?.call();
+                } else {
+                  onVerifiedTap?.call();
+                }
+              },
+            ),    ],
       ),
     );
   }
@@ -1038,7 +1083,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     if (businessServ.isEmpty) {
       return Center(
         child: SranKText(
-          TxtName: 'No services available',
+          TxtName: 'no_services_available'.tr,
         ),
       );
     }
@@ -1063,7 +1108,9 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
               ),
               const SizedBox(height: 6),
               SranKText(
-                TxtName: "Price: ₹${service.servicePrice}",
+                TxtName: "price_label".trParams({
+                  "price": service.servicePrice.toString(),
+                }),
                 Txtsize: 16,
                 TxtColor: Colors.green,
                 Txtfontweight: FontWeight.w600,
@@ -1086,7 +1133,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     if (products.isEmpty) {
       return Center(
         child: SranKText(
-          TxtName: 'No products available',
+          TxtName: 'no_products_available'.tr,
         ),
       );
     }
@@ -1157,17 +1204,21 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                             TxtfontStyle: FontStyle.italic,
                           ),
                         const SizedBox(width: 8),
-                        SranKText(
-                          TxtName: "${product.productDiscount}% off",
-                          Txtsize: 14,
-                          Txtfontweight: FontWeight.w500,
-                          TxtColor: Colors.redAccent,
+                        Flexible(
+                          child: SranKText(
+                            TxtName: "${product.productDiscount}% off",
+                            Txtsize: 14,
+                            Txtfontweight: FontWeight.w500,
+                            TxtColor: Colors.redAccent,
+                          ),
                         ),
                       ],
                     ),
                     const SizedBox(height: 6),
                     SranKText(
-                      TxtName: "Qty: ${product.productQuantity}",
+                      TxtName: "qty_label".trParams({
+                        "qty": product.productQuantity.toString(),
+                      }),
                       Txtsize: 13,
                       TxtColor: Colors.grey,
                     ),
@@ -1212,7 +1263,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
           ),
           const SizedBox(height: 12),
           SrankButton1(
-            text: 'Update Your Business Location',
+            text: 'update_business_location'.tr,
             onPressed: () async {
               debugPrint('Final Location: $selectedLat, $selectedLng');
               Map<String, String> businessData = {

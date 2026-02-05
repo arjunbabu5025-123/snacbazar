@@ -87,7 +87,7 @@ class AddBusinessDetails extends StatelessWidget {
                                   ),
                                   SizedBox(height: 10),
                                   Text(
-                                    'Shop Ho Ya Service – SrankBazaar Pe Sabka Business Online FREE!',
+                                    'srankbazaar_tagline'.tr,
                                     style: TextStyle(
                                       color: Colors.green,
                                       fontSize: 30,
@@ -98,7 +98,7 @@ class AddBusinessDetails extends StatelessWidget {
                                   Container(
                                     padding: EdgeInsets.all(8.0),
                                     child: Text(
-                                      '*  We are excited to showcase your business to our community.',
+                                      'showcase_business'.tr,
                                       style: TextStyle(
                                         color: Colors.black,
                                         fontSize: 18,

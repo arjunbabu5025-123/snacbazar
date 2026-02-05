@@ -53,7 +53,7 @@ Widget promoCodeHeader({
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SranKText(
-          TxtName: 'Apply Offer / Coupon',
+          TxtName: 'applyOffer'.tr,
           Txtsize: 14,
         ),
         Container(
@@ -65,8 +65,8 @@ Widget promoCodeHeader({
           ),
           child: Row(
             children: [
-              const Text(
-                "Enter Promo Code",
+              Text(
+                "enterPromoCode".tr,
                 style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -80,7 +80,7 @@ Widget promoCodeHeader({
                 child: Row(
                   children: [
                     Text(
-                      "Apply",
+                      "apply".tr,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
@@ -164,7 +164,7 @@ Widget addBusinessInform(
           children: [
             SrankButton(
               width: 100,
-              text: 'No',
+              text: 'no'.tr,
               onPressed: () {
                 Navigator.of(context).pop();
                 onSheetShowContents(
@@ -172,16 +172,16 @@ Widget addBusinessInform(
                     addBusinessInform(
                         context: context,
                         buttonShow: false,
-                        heading: 'Ohh! Sorry',
+                        heading: 'ohh_sorry'.tr,
                         about:
-                            'Please Move to Your Business Location then Continue!',
+                            'move_to_business_location'.tr,
                         image: 'assets/lottie/WalkOnStores.json'));
               },
               backColor: Colors.red,
             ),
             SrankButton(
               width: 150,
-              text: 'Yes',
+              text: 'yes'.tr,
               onPressed: () {
                 Navigator.of(context).pop();
                 Get.toNamed(Routes.addBusinessDetails);
@@ -192,7 +192,7 @@ Widget addBusinessInform(
       if (!buttonShow)
         SrankButton(
           width: 200,
-          text: 'okay',
+          text: 'okay'.tr,
           onPressed: () {
             Navigator.of(context).pop();
           },
@@ -238,7 +238,7 @@ Widget channelDetailsCard(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-              model.title ?? "No Name",
+              model.title ?? "no_name".tr,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
@@ -276,9 +276,9 @@ Widget channelDetailsCard(
 
 Widget buildServiceHeader({
   required VoidCallback onTap,
-  String title = 'Services',
-  String subtitle = 'Add services you offer',
-  String buttonText = 'Add',
+  String title = 'services',
+  String subtitle = 'add_services_offer',
+  String buttonText = 'add',
   Color themeColor = Colors.green,
 }) {
   return Row(
@@ -288,7 +288,7 @@ Widget buildServiceHeader({
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            title,
+            title.tr,
             style: const TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.bold,
@@ -296,7 +296,7 @@ Widget buildServiceHeader({
           ),
           const SizedBox(height: 4),
           Text(
-            subtitle,
+            subtitle.tr,
             style: const TextStyle(
               fontSize: 12,
               color: Colors.grey,
@@ -325,7 +325,7 @@ Widget buildServiceHeader({
               ),
               const SizedBox(width: 6),
               Text(
-                buttonText,
+                buttonText.tr,
                 style: TextStyle(
                   color: themeColor,
                   fontWeight: FontWeight.w600,

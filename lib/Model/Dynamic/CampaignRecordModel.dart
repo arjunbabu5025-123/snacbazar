@@ -40,30 +40,30 @@ class Campaign {
   String id;
   String campaignId;
   String businessId;
-  String clickedSrankId;
-  String callSrankId;
-  String enquirySrankId;
+  String? clickedSrankId;
+  String? callSrankId;
+  String? enquirySrankId;
   String createdAt;
 
   Campaign({
     required this.id,
     required this.campaignId,
     required this.businessId,
-    required this.clickedSrankId,
-    required this.callSrankId,
-    required this.enquirySrankId,
+    this.clickedSrankId,
+    this.callSrankId,
+    this.enquirySrankId,
     required this.createdAt,
   });
 
   factory Campaign.fromJson(Map<String, dynamic> json) {
     return Campaign(
-      id: json['id'],
-      campaignId: json['campaign_id'],
-      businessId: json['business_id'],
+      id: json['id'] ?? '',
+      campaignId: json['campaign_id'] ?? '',
+      businessId: json['business_id'] ?? '',
       clickedSrankId: json['clicked_srank_id'],
       callSrankId: json['call_srank_id'],
       enquirySrankId: json['enquiry_srank_id'],
-      createdAt: json['created_at'],
+      createdAt: json['created_at'] ?? '',
     );
   }
 }
@@ -123,23 +123,23 @@ class User {
 
   factory User.fromJson(Map<String, dynamic> json) {
     return User(
-      id: json['id'],
-      srankId: json['srank_id'],
-      name: json['name'],
-      mobile: json['mobile'],
-      email: json['email'],
-      password: json['password'],
-      userType: json['user_type'],
-      bussinessOwner: json['bussiness_owner'],
-      activeStatus: json['active_status'],
-      approved: json['approved'],
-      mobileOtp: json['mobile_otp'],
-      emailOtp: json['email_otp'],
-      signupAddress: json['signupAddress'],
-      registerDate: json['register_date'],
-      photo: json['photo'],
-      referCode: json['refer_code'],
-      referPoints: json['refer_points'],
+      id: json['id'] ?? '',
+      srankId: json['srank_id'] ?? '',
+      name: json['name'] ?? '',
+      mobile: json['mobile'] ?? '',
+      email: json['email'] ?? '',
+      password: json['password'] ?? '',
+      userType: json['user_type'] ?? '',
+      bussinessOwner: json['bussiness_owner'] ?? '',
+      activeStatus: json['active_status'] ?? '',
+      approved: json['approved'] ?? '',
+      mobileOtp: json['mobile_otp'] ?? '',
+      emailOtp: json['email_otp'] ?? '',
+      signupAddress: json['signupAddress'] ?? '',
+      registerDate: json['register_date'] ?? '',
+      photo: json['photo'] ?? '',
+      referCode: json['refer_code'] ?? '',
+      referPoints: json['refer_points'] ?? '0',
       address: json['address'],
       occupation: json['occupation'],
       resume: json['resume'],
@@ -149,4 +149,5 @@ class User {
       fcm: json['fcm'],
     );
   }
+
 }

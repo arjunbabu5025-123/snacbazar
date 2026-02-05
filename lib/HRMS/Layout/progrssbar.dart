@@ -33,15 +33,18 @@ class ProfileCompletionWidget extends StatelessWidget {
                 ),
                 const SizedBox(height: 2), // ↓ spacing
                 Text(
-                  "Your profile is $percent% complete",
+                  "profile_complete_percent".trParams({
+                    "percent": percent.toString(),
+                  }),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 12, // ↓ smaller
+                    fontSize: 12,
                     color: Colors.grey.shade600,
                     height: 1.3,
                   ),
                 ),
+
               ],
             ),
           ),

@@ -1153,16 +1153,28 @@ Widget showBusinessList(BuildContext context, BusinessModel business) {
                           Text('${business.businessName}',
                               style: const TextStyle(
                                   fontSize: 18, fontWeight: FontWeight.bold)),
-                          Text('Type: ${business.businessType}',
-                              style: const TextStyle(fontSize: 16)),
+                          Text(
+                            "business_type_label".trParams({
+                              "type": business.businessType.toString(),
+                            }),
+                            style: const TextStyle(fontSize: 14),
+                          ),
+
                           SranKText(
-                            TxtName:
-                                'Category: ${business.businessCategoryName}',
+                            TxtName: "business_category_label".trParams({
+                              "category": business.businessCategoryName.toString(),
+                            }),
                             Txtsize: 14,
                             Txtfontweight: FontWeight.normal,
                           ),
-                          Text('Phone: ${business.mobileNumber}',
-                              style: const TextStyle(fontSize: 14)),
+
+                          Text(
+                            "phone_label".trParams({
+                              "phone": business.mobileNumber.toString(),
+                            }),
+                            style: const TextStyle(fontSize: 14),
+                          ),
+
                         ],
                       ),
                     ),
@@ -1249,14 +1261,19 @@ Widget addBusinessList(BusinessModel business) {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Type: ${business.businessType}',
+                      "business_type_label".trParams({
+                        "type": business.businessType.toString(),
+                      }),
                       style: const TextStyle(fontSize: 13),
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Phone: ${business.mobileNumber}',
+                      "phone_label".trParams({
+                        "phone": business.mobileNumber.toString(),
+                      }),
                       style: const TextStyle(fontSize: 11),
                     ),
+
                   ],
                 ),
               ),
@@ -1291,11 +1308,11 @@ Widget addBusinessList(BusinessModel business) {
               borderRadius: BorderRadius.circular(12),
             ),
             child: Row(
-              children: const [
+              children: [
                 Icon(Icons.edit, size: 18, color: Colors.black87),
                 SizedBox(width: 4),
                 Text(
-                  "Edit",
+                  "edit".tr,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ],

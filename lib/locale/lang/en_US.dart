@@ -56,7 +56,7 @@ const Map<String, String> en_US = {
   "editProfile": "Edit Profile",
   "enterYourOccupation": "Please Enter Occupation",
   "update": "Update",
-  "businessCategory": "Business Services",
+  "businessCategory": "Business Category",
   "businessSubCategory": "Business SubCategory",
   "viewAll": "View All",
   "homeServices": "Professional Services",
@@ -642,7 +642,7 @@ const Map<String, String> en_US = {
   "refer_earn_msg": "Invite your friends,family,others and earn rewards.",
   "facebook": "Facebook",
   "sms": "SMS",
-  "whatsapp": "Whatsapp",
+  "whatsapp": "WhatsApp",
 
   "full_name_required": "Full name is required",
   "mobile_required": "Mobile number is required",
@@ -813,6 +813,10 @@ const Map<String, String> en_US = {
   "enquiry_success": "✅ Enquiry submitted successfully!",
   "enquiry_failure": "❌ Something went wrong. Please try again.",
   "url_error": "Error launching URL",
+  "contact_name_label": "Name: @name",
+  "business_type_label": "Type: @type",
+  "business_category_label": "Category: @category",
+  "phone_label": "Phone: @phone",
   "type": "Type",
   "phone": "Phone",
   "no_photos": "No photos available.",
@@ -841,10 +845,11 @@ const Map<String, String> en_US = {
   "abouts": "Abouts",
   "lead": "Lead",
   "business_update": "Business Update",
+  "business_Location": "Business Location",
   "registered_location_info":
       "This is the registered location of your business. You can update or verify it as needed.",
   "subcategory": "SubCategory",
-  "tagline": "Tagline",
+  "tagline": "Tag Line",
   "description": "Description",
   "established": "Established",
   "instagram": "Instagram",
@@ -858,9 +863,10 @@ const Map<String, String> en_US = {
   "no_services_available": "No services available",
   "no_products_available": "No products available",
   "update_business_location": "Update Your Business Location",
+  "business_services": "Business Services",
   "business_products": "Business Products",
   "business_images": "Business Images",
-
+  "showcase_business": " *We are excited to showcase your business to our community.",
   "srankbazaar_tagline":
       "Shop Ho Ya Service – SrankBazaar Pe Sabka Business Online FREE!",
   "business_showcase_message":
@@ -882,7 +888,7 @@ const Map<String, String> en_US = {
       "* This targeted approach can lead to more qualified leads.",
   "reviews_description":
       "Business directories often include a review and rating system. Positive reviews can attract more customers, while negative feedback can provide valuable insights for improving your products or services.",
-  "add_service": "Add Service",
+  "c": "Add Service",
 
   "productSaveError": "Failed to save products",
   "details_saved_success": "Details saved successfully!",
@@ -942,6 +948,8 @@ const Map<String, String> en_US = {
   "product_name_required": "Product Name*",
   "product_name": "Product Name",
   "price": "Price",
+  "price_label": "Price: ₹@price",
+  "qty_label": "Qty: @qty",
   "discount_percent": "Discount %",
   "product_image_required": "Product Image*",
   "product_updated_success": "Product updated successfully",
@@ -1381,45 +1389,46 @@ const Map<String, String> en_US = {
   "terms_and_conditions": "Terms & Conditions",
   "job_business": "Job Business",
 
-    "job_details_not_available": "⚠️ Job details not available",
+  "job_details_not_available": "⚠️ Job details not available",
 
-    "work_type": "Work Type",
-    "shift": "Shift",
-    "salary": "Salary",
-    "openings": "Openings",
+  "work_type": "Work Type",
+  "shift": "Shift",
+  "salary": "Salary",
+  "openings": "Openings",
 
-    "requirements": "Requirements",
-    "qualification": "Qualification",
+  "requirements": "Requirements",
+  "qualification": "Qualification",
 
-    "perks_and_benefits": "Perks & Benefits",
-    "other_perks": "Other Perks",
-    "extra_info": "Extra Info",
+  "perks_and_benefits": "Perks & Benefits",
+  "other_perks": "Other Perks",
+  "extra_info": "Extra Info",
 
-    "application_info": "Application Info",
-    "posted_at": "Posted At",
-    "apply_before": "Apply Before",
-    "total_applications": "Total Applications",
+  "application_info": "Application Info",
+  "posted_at": "Posted At",
+  "apply_before": "Apply Before",
+  "total_applications": "Total Applications",
 
-    "contact_company_info": "Contact & Company Info",
+  "contact_company_info": "Contact & Company Info",
 
-    "social_media": "Social Media",
-    "youtube": "YouTube",
+  "social_media": "Social Media",
+  "youtube": "YouTube",
 
-    "apply_now": "Apply Now",
-    "contact": "Contact",
-    "contact_seller": "Contact Seller",
+  "apply_now": "Apply Now",
+  "contact": "Contact",
+  "contact_seller": "Contact Seller",
 
-    "oh_no": "Ohh No!",
-    "complete_profile_then_apply": "Please Complete Your Profile Then Apply",
-    "congratulations": "🎉 Congratulations!",
-  "job_application_success_message": "Your job application was submitted successfully.\n\nBest of Luck! 👍",
+  "oh_no": "Ohh No!",
+  "complete_profile_then_apply": "Please Complete Your Profile Then Apply",
+  "congratulations": "🎉 Congratulations!",
+  "job_application_success_message":
+      "Your job application was submitted successfully.\n\nBest of Luck! 👍",
 
-    "resume_preview": "Resume Preview",
-    "no_Name": "NO NAME",
-    "profile_summary": "Profile Summary",
-    "work_experience": "Work Experience",
+  "resume_preview": "Resume Preview",
+  "no_Name": "NO NAME",
+  "profile_summary": "Profile Summary",
+  "work_experience": "Work Experience",
 
-    "preferred_locations": "Preferred Locations",
+  "preferred_locations": "Preferred Locations",
 
   "apply_job": "Apply Job",
   "profile_completion": "Profile Completion",
@@ -1430,12 +1439,15 @@ const Map<String, String> en_US = {
   "well_paying": "Well-paying",
   "top_salary_offers": "Top salary offers",
 
-    // "profile_complete_percent": "Your profile is {{percent}}% complete",
-
+  "profile_complete_percent": "Your profile is @percent% complete",
   "job_tiles": "Job Tiles..",
   "skills_S": "Skills..",
   "location_S": "Location..",
-  "and_more": "and More.."
+  "and_more": "and More..",
 
-
+  "24_hours": "24 Hours",
+  "custom_time": "Custom Time",
+  "otp_not_received": "OTP not received?",
+  "verify_later": "Verify Later",
+    "auto_reply_message": "Hello @userName, thank you for contacting @businessName. How may I assist you?",
 };

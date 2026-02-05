@@ -265,7 +265,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     children: [
                       SranKText(
                         TxtColor: Colors.green,
-                        TxtName: addListBusinessMess[provider.step],
+                        TxtName: addListBusinessMess[provider.step].tr,
                         textlength: 100,
                         Txtsize: 18,
                       ),
@@ -283,7 +283,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
           ),
           persistentFooterButtons: [
             backNextButtons(
-              nextText:'Submit'?? provider.steps[provider.step + 1],
+              nextText:'submit'.tr?? provider.steps[provider.step + 1],
               backText:
               provider.step == 0 ? "" : provider.steps[provider.step - 1],
               backShow: provider.step != 0,
@@ -483,9 +483,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
       progress.hide();
 
       if (serviceResponse?.statusCode == 200) {
-        snackMessage = "Services Updated";
+        snackMessage = "services_updated".tr;
       } else {
-        showCustomSnackBar("Oops!", "Failed to update services",
+        showCustomSnackBar("oops".tr, "failed_update_services".tr,
             color: Colors.red);
         return; // stop if services fail
       }
@@ -503,7 +503,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             ? "Products Updated"
             : "Services & Products Updated";
       } else {
-        showCustomSnackBar("Oops!", "Failed to save products",
+        showCustomSnackBar("oops".tr, "Failed to save products",
             color: Colors.red);
         return; // stop if product save fails
       }
@@ -557,18 +557,18 @@ class _AddBusinessListState extends State<AddBusinessList> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SranKText(
-              TxtName: 'Add Business Name*',
+              TxtName: 'add_business_name_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               controller: provider.businessNameController,
-              hintText: "Add Business Name",
+              hintText: "add_business_name".tr,
               prefixIcon: Icons.business_center_outlined,
               errorText: provider.fieldErrors['businessName'],
             ),
 
             SranKText(
-              TxtName: 'Select Business Type*',
+              TxtName: 'select_business_type_required'.tr,
               Txtsize: textSize,
             ),
             SizedBox(
@@ -579,7 +579,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               height: 10,
             ),
             SranKText(
-              TxtName: 'Select Category*',
+              TxtName: 'select_category_required'.tr,
               Txtsize: textSize,
             ),
             SizedBox(
@@ -606,12 +606,12 @@ class _AddBusinessListState extends State<AddBusinessList> {
               height: 15,
             ),
             SranKText(
-              TxtName: 'Person Name*',
+              TxtName: 'person_name_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               controller: provider.personNameController,
-              hintText: "Person Name",
+              hintText: "person_name".tr,
               prefixIcon: Icons.person_outline,
               errorText: provider.fieldErrors['personName'],
               keyboardType: TextInputType.name,
@@ -621,7 +621,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SranKText(
-                  TxtName: 'Business Email*',
+                  TxtName: 'business_email_required'.tr,
                   Txtsize: textSize,
                 ),
                 Row(
@@ -629,7 +629,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     Expanded(
                       child: FromTextField(
                         controller: provider.businessEmailController,
-                        hintText: "Business Email",
+                        hintText: "business_email".tr,
                         prefixIcon: Icons.email_outlined,
                         errorText: provider.fieldErrors['email'],
                         keyboardType: TextInputType.emailAddress,
@@ -645,8 +645,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       },
                       icon: const Icon(Icons.verified_user,
                           size: 18, color: Colors.white),
-                      label: const Text(
-                        'Verify',
+                      label: Text(
+                        'verify'.tr,
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 12,
@@ -681,7 +681,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           Expanded(
                             child: FromTextField(
                               controller: provider.emailOtpController,
-                              hintText: "Enter Otp",
+                              hintText: "enter_OTP".tr,
                               prefixIcon: Icons.lock_outline,
                               errorText: provider.fieldErrors['otp'],
                               keyboardType: TextInputType.number,
@@ -698,8 +698,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                             },
                             icon: const Icon(Icons.verified_user,
                                 size: 18, color: Colors.white),
-                            label: const Text(
-                              'Validate',
+                            label: Text(
+                              'validate'.tr,
                               style: TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,
@@ -718,8 +718,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       ),
                       Row(
                         children: [
-                          const Text(
-                            "OTP not received?",
+                          Text(
+                            "otp_not_received".tr,
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.grey,
@@ -734,8 +734,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                               provider.verifyLaterOtp();
                             },
                             icon: const Icon(Icons.skip_next, size: 16),
-                            label: const Text(
-                              "Verify Later",
+                            label: Text(
+                              "verify_later".tr,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
@@ -756,12 +756,12 @@ class _AddBusinessListState extends State<AddBusinessList> {
               ],
             ),
             SranKText(
-              TxtName: 'Business Phone*',
+              TxtName: 'business_phone_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               controller: provider.businessPhoneController,
-              hintText: "Business Phone",
+              hintText: "business_phone".tr,
               prefixIcon: Icons.phone_android_outlined,
               errorText: provider.fieldErrors['phone'],
               keyboardType: TextInputType.phone,
@@ -773,7 +773,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             Row(
               children: [
                 SranKText(
-                  TxtName: 'Business Whatapp* (Same as)',
+                  TxtName: 'business_whatsapp_required'.tr,
                   Txtsize: textSize,
                   textlength: 100,
                 ),
@@ -792,7 +792,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
             FromTextField(
               controller: provider.businesswhatAppController,
-              hintText: "Business WhatsApp",
+              hintText: "business_whatsapp".tr,
               prefixIcon: FontAwesomeIcons.whatsapp,
               errorText: provider.fieldErrors['whatapp'],
               keyboardType: TextInputType.phone,
@@ -808,11 +808,11 @@ class _AddBusinessListState extends State<AddBusinessList> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 SranKText(
-                  TxtName: 'Full Address*',
+                  TxtName: 'full_address_required'.tr,
                   Txtsize: textSize,
                 ),
                 SranKText(
-                  TxtName: 'You can change your address.',
+                  TxtName: 'address_change_info'.tr,
                   Txtsize: 13,
                   TxtColor: Colors.orange.shade800,
                   textlength: 100,
@@ -831,7 +831,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       FromTextField(
                         autofillHints: const [AutofillHints.postalCode],
                         controller: provider.pincodeController,
-                        hintText: "Pincode",
+                        hintText: "pincode".tr,
                         prefixIcon: FontAwesomeIcons.mapPin,
                         errorText: provider.fieldErrors['pincode'],
                         keyboardType: TextInputType.number,
@@ -869,7 +869,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         return SranKText(
                           TxtName: home.placemark != null
                               ? "${home.placemark!.subLocality}, ${home.placemark!.locality}"
-                              : "please wait...",
+                              : "please_wait".tr,
                           Txtfontweight: FontWeight.w500,
                           Txtsize: 13,
                           TxtColor: Colors.black,
@@ -902,7 +902,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         children: [
                           FromTextField(
                             controller: provider.stateController,
-                            hintText: "State (required)",
+                            hintText: "state_required".tr,
                             errorText: provider.fieldErrors['state'],
                             autofillHints: const [AutofillHints.addressState],
                           ),
@@ -923,7 +923,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         children: [
                           FromTextField(
                             controller: provider.cityController,
-                            hintText: "City (required)",
+                            hintText: "city_required".tr,
                             errorText: provider.fieldErrors['city'],
                             autofillHints: const [AutofillHints.addressCity],
                           ),
@@ -936,24 +936,24 @@ class _AddBusinessListState extends State<AddBusinessList> {
             ),
             FromTextField(
               controller: provider.houseNoController,
-              hintText: "House No., Building Name (required)",
+              hintText: "house_Required".tr,
               errorText: provider.fieldErrors['house'],
               autofillHints: const [AutofillHints.fullStreetAddress],
             ),
             FromTextField(
               controller: provider.roadNameController,
-              hintText: "Road Name, Area, Clony (required)",
+              hintText: "road_Required".tr,
               errorText: provider.fieldErrors['road'],
               autofillHints: const [AutofillHints.sublocality],
             ),
             SranKText(
-              TxtName: 'Established*',
+              TxtName: 'established_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               enabled: false,
               controller: provider.estdController,
-              hintText: "Established",
+              hintText: "established".tr,
               prefixIcon: FontAwesomeIcons.hourglassStart,
               keyboardType: TextInputType.number,
               inputFormatters: [
@@ -968,40 +968,40 @@ class _AddBusinessListState extends State<AddBusinessList> {
               );
             }),
             SranKText(
-              TxtName: 'Tag Line*',
+              TxtName: 'tagline_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               controller: provider.tagLineController,
-              hintText: "Tag Line",
+              hintText: "tagline".tr,
               prefixIcon: FontAwesomeIcons.bullhorn,
               maxLines: 2,
             ),
             SranKText(
-              TxtName: 'Descriptions*',
+              TxtName: 'descriptions_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               controller: provider.descController,
-              hintText: "Descriptions",
+              hintText: "descriptions".tr,
               prefixIcon: FontAwesomeIcons.fileAlt,
               errorText: provider.fieldErrors['description'],
               maxLines: provider.decSize,
             ),
             SranKText(
-              TxtName: 'have you website Link (optional)',
+              TxtName: 'website_optional'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
               controller: provider.webNameController,
-              hintText: "website Link (Domain ya SubDomain name)",
+              hintText: "website_placeholder".tr,
               prefixIcon: Icons.web,
               errorText: provider.fieldErrors['website'],
               maxLines: 1,
               autofillHints: const [AutofillHints.url],
             ),
             SranKText(
-              TxtName: 'Payment Mode Accepted By Your Business*',
+              TxtName: 'payment_mode_required'.tr,
               Txtsize: textSize,
               textlength: 100,
             ),
@@ -1010,8 +1010,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
             ),
             paymentModeGroupedSelector(context),
 
-            const Text(
-              'Upload Business Logo (Optional)',
+            Text(
+              'upload_logo_optional'.tr,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
@@ -1059,8 +1059,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
               ),
             ),
             const SizedBox(height: 20),
-            const Text(
-              'Upload Business Brochure (Optional)',
+            Text(
+              'upload_brochure_optional'.tr,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 10),
@@ -1075,9 +1075,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   borderRadius: BorderRadius.circular(12),
                   border: Border.all(color: Colors.green),
                 ),
-                child: const Center(
+                child: Center(
                   child: Text(
-                    'Select Brochure',
+                    'select_brochure'.tr,
                     style: TextStyle(
                         color: Colors.green, fontWeight: FontWeight.bold),
                   ),
@@ -1141,7 +1141,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
           children: [
             Expanded(
               child: ChoiceChip(
-                label: const Text("Custom Time"),
+                label: Text("custom_time".tr),
                 selected: provider.timeMode == 'custom',
                 selectedColor: Colors.green.shade300,
                 onSelected: (_) => provider.setTimeMode('custom'),
@@ -1156,7 +1156,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             const SizedBox(width: 10),
             Expanded(
               child: ChoiceChip(
-                label: const Text("24 Hours"),
+                label: Text("24_hours".tr),
                 selected: provider.timeMode == '24hours',
                 selectedColor: Colors.green.shade300,
                 onSelected: (_) => provider.setTimeMode('24hours'),
@@ -1300,8 +1300,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Upload Business Photos*',
+        Text(
+          'upload_photos_required'.tr,
           style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 10),
@@ -1421,8 +1421,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
             children: [
               buildServiceHeader(
                 buttonText: provider.selectedServices.isEmpty
-                    ? 'Add Service'
-                    : 'Add More Services',
+                    ? 'add_service'.tr
+                    : 'add_more_services'.tr,
                 onTap: () => _openServiceSheet(context, provider),
               ),
 
@@ -1450,7 +1450,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         ),
                         subtitle: (service.servicePrice).isNotEmpty
                             ? Text('₹${service.servicePrice}')
-                            : const Text('No Fee'),
+                            : Text('no_fee'.tr),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -1473,29 +1473,29 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                       crossAxisAlignment:
                                       CrossAxisAlignment.start,
                                       children: [
-                                        const Text(
-                                          'Update Service',
+                                        Text(
+                                          'update_service'.tr,
                                           style: TextStyle(
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold),
                                         ),
                                         const SizedBox(height: 16),
                                         SranKText(
-                                            TxtName: 'Service Name*',
+                                            TxtName: 'service_name_required'.tr,
                                             Txtsize: 14),
                                         FromTextField(
                                           controller: nameCtrl,
-                                          hintText: "Service Name",
+                                          hintText: "service_name".tr,
                                           prefixIcon:
                                           FontAwesomeIcons.briefcase,
                                         ),
                                         const SizedBox(height: 14),
                                         SranKText(
-                                            TxtName: 'Service Fee (Optional)',
+                                            TxtName: 'service_fee_optional'.tr,
                                             Txtsize: 14),
                                         FromTextField(
                                           controller: feeCtrl,
-                                          hintText: "Service Fee",
+                                          hintText: "service_fee".tr,
                                           keyboardType: TextInputType.number,
                                           prefixIcon: FontAwesomeIcons.tag,
                                         ),
@@ -1506,13 +1506,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                               child: OutlinedButton(
                                                 onPressed: () =>
                                                     Navigator.pop(context),
-                                                child: const Text('Cancel'),
+                                                child: Text('cancel'.tr),
                                               ),
                                             ),
                                             const SizedBox(width: 12),
                                             Expanded(
                                               child: SrankButton(
-                                                  text: 'Update',
+                                                  text: 'update'.tr,
                                                   onPressed: () async {
                                                     bool success =
                                                     await SrankBazaar
@@ -1541,8 +1541,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                       // 🔥 UPDATED LIST RETURN
 
                                                       showCustomSnackBar(
-                                                        'Success',
-                                                        'Service updated successfully',
+                                                        'success'.tr,
+                                                        'service_updated_success'.tr,
                                                         color: Colors.green,
                                                       );
                                                     }
@@ -1575,21 +1575,21 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                             index); // remove from list
                                       });
                                       showCustomSnackBar(
-                                        'Success',
-                                        'Service deleted successfully',
+                                        'success'.tr,
+                                        'service_deleted_success'.tr,
                                         color: Colors.green,
                                       );
                                     } else {
                                       showCustomSnackBar(
-                                        'Error',
-                                        'Failed to delete service',
+                                        'error'.tr,
+                                        'failed_delete_service'.tr,
                                         color: Colors.red,
                                       );
                                     }
                                   },
-                                  title: "Delete Service", // Dialog title
+                                  title: "delete_service".tr, // Dialog title
                                   message:
-                                  "Are you sure you want to delete this service?", // Dialog message
+                                  "delete_service_confirm".tr, // Dialog message
                                 );
                               },
                             ),
@@ -1608,11 +1608,11 @@ class _AddBusinessListState extends State<AddBusinessList> {
               /// PRODUCTS HEADER
               /// =======================
               buildServiceHeader(
-                title: 'Products',
-                subtitle: 'Add Products you offer',
+                title: 'products'.tr,
+                subtitle: 'add_products_info'.tr,
                 buttonText: provider.products.isEmpty
-                    ? 'Add Product'
-                    : 'Add More Products',
+                    ? 'add_product'.tr
+                    : 'add_more_products'.tr,
                 onTap: () => _openProductSheet(context, provider),
               ),
 
@@ -1695,8 +1695,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                 crossAxisAlignment:
                                                 CrossAxisAlignment.start,
                                                 children: [
-                                                  const Text(
-                                                    'Update Product',
+                                                  Text(
+                                                    'update_product'.tr,
                                                     style: TextStyle(
                                                         fontSize: 18,
                                                         fontWeight:
@@ -1704,34 +1704,34 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                   ),
                                                   const SizedBox(height: 16),
                                                   SranKText(
-                                                      TxtName: 'Product Name*',
+                                                      TxtName: 'product_name_required'.tr,
                                                       Txtsize: 14),
                                                   FromTextField(
                                                     controller: productName,
-                                                    hintText: "Product Name",
+                                                    hintText: "product_name".tr,
                                                     prefixIcon:
                                                     FontAwesomeIcons.briefcase,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Description',
+                                                      TxtName: 'description'.tr,
                                                       Txtsize: 14),
                                                   FromTextField(
                                                     controller: productDesc,
-                                                    hintText: "Description",
+                                                    hintText: "description".tr,
                                                     prefixIcon:
                                                     FontAwesomeIcons.alignLeft,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Price',
+                                                      TxtName: 'price'.tr,
                                                       Txtsize: 14),
                                                   FromTextField(
                                                     controller: productMrp,
-                                                    hintText: "Price",
+                                                    hintText: "price".tr,
                                                     keyboardType:
                                                     TextInputType.number,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Discount %',
+                                                      TxtName: 'discount_percent'.tr,
                                                       Txtsize: 14),
                                                   FromTextField(
                                                     inputFormatters: [
@@ -1743,10 +1743,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                     controller: productDiscount,
                                                     keyboardType:
                                                     TextInputType.number,
-                                                    hintText: 'Discount',
+                                                    hintText: 'discount'.tr,
                                                   ),
                                                   SranKText(
-                                                      TxtName: 'Product Image*',
+                                                      TxtName: 'product_image_required'.tr,
                                                       Txtsize: 14),
                                                   const SizedBox(height: 6),
                                                   Stack(
@@ -1841,13 +1841,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                               Navigator.pop(
                                                                   context),
                                                           child:
-                                                          const Text('Cancel'),
+                                                          Text('cancel'.tr),
                                                         ),
                                                       ),
                                                       const SizedBox(width: 12),
                                                       Expanded(
                                                         child: SrankButton(
-                                                          text: 'Update',
+                                                          text: 'update'.tr,
                                                           onPressed: () async {
                                                             // 🔹 First call API
                                                             bool success =
@@ -1931,14 +1931,14 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                               });
 
                                                               showCustomSnackBar(
-                                                                  'Success',
-                                                                  'Product updated successfully',
+                                                                  'success'.tr,
+                                                                  'product_updated_success'.tr,
                                                                   color:
                                                                   Colors.green);
                                                             } else {
                                                               showCustomSnackBar(
-                                                                  'Error',
-                                                                  'Failed to update product',
+                                                                  'error'.tr,
+                                                                  'Failed to update product'.tr,
                                                                   color:
                                                                   Colors.red);
                                                             }
@@ -1972,21 +1972,21 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                             index); // remove from list
                                       });
                                       showCustomSnackBar(
-                                        'Success',
-                                        'Product deleted successfully',
+                                        'success'.tr,
+                                        'product_deleted_success'.tr,
                                         color: Colors.green,
                                       );
                                     } else {
                                       showCustomSnackBar(
-                                        'Error',
-                                        'Failed to delete Product',
+                                        'error'.tr,
+                                        'failed_delete_product'.tr,
                                         color: Colors.red,
                                       );
                                     }
                                   },
-                                  title: "Delete Product", // Dialog title
+                                  title: "delete_product".tr, // Dialog title
                                   message:
-                                  "Are you sure you want to delete this Product?", // Dialog message
+                                  "delete_product_confirm".tr, // Dialog message
                                 );
                               },
                             ),
@@ -2024,27 +2024,27 @@ class _AddBusinessListState extends State<AddBusinessList> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             /// Header
-            const Text(
-              'Add Service',
+            Text(
+              'add_service'.tr,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
 
             /// Service Name
-            SranKText(TxtName: 'Service Name*', Txtsize: 14),
+            SranKText(TxtName: 'service_name_required'.tr, Txtsize: 14),
             FromTextField(
               controller: provider.businessServicesController,
-              hintText: "Service Name",
+              hintText: "service_name".tr,
               prefixIcon: FontAwesomeIcons.briefcase,
             ),
 
             const SizedBox(height: 14),
 
             /// Service Fee
-            SranKText(TxtName: 'Service Fee (Optional)', Txtsize: 14),
+            SranKText(TxtName: 'service_fee_optional'.tr, Txtsize: 14),
             FromTextField(
               controller: provider.businessFeeController,
-              hintText: "Service Fee",
+              hintText: "service_fee".tr,
               prefixIcon: FontAwesomeIcons.tag,
               keyboardType: TextInputType.number,
             ),
@@ -2057,13 +2057,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('Cancel'),
+                    child:  Text('cancel'.tr),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: SrankButton(
-                    text: 'Add',
+                    text: 'add'.tr,
                     onPressed: () {
                       final name =
                       provider.businessServicesController.text.trim();
@@ -2071,8 +2071,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
                       if (name.isEmpty) {
                         showCustomSnackBar(
-                          'Ohh No!',
-                          'Service name is required',
+                          'ohh_no'.tr,
+                          'service_name_required_error'.tr,
                           color: Colors.red,
                         );
                         return;
@@ -2108,30 +2108,30 @@ class _AddBusinessListState extends State<AddBusinessList> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Add Product',
+              Text(
+                'add_product'.tr,
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 16),
-              SranKText(TxtName: 'Product Name*', Txtsize: 14),
+              SranKText(TxtName: 'product_name_required'.tr, Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductNameController,
-                hintText: "Product Name",
+                hintText: "product_name".tr,
                 prefixIcon: FontAwesomeIcons.briefcase,
               ),
-              SranKText(TxtName: 'Description', Txtsize: 14),
+              SranKText(TxtName: 'description'.tr, Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductDescController,
-                hintText: "Description",
+                hintText: "description".tr,
                 prefixIcon: FontAwesomeIcons.alignLeft,
               ),
-              SranKText(TxtName: 'Price', Txtsize: 14),
+              SranKText(TxtName: 'price'.tr, Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductFeeController,
-                hintText: "Price",
+                hintText: "price".tr,
                 keyboardType: TextInputType.number,
               ),
-              SranKText(TxtName: 'Discount %', Txtsize: 14),
+              SranKText(TxtName: 'discount_percent'.tr, Txtsize: 14),
               FromTextField(
                 inputFormatters: [
                   LengthLimitingTextInputFormatter(2),
@@ -2139,9 +2139,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 ],
                 controller: provider.businessProductDiscountController,
                 keyboardType: TextInputType.number,
-                hintText: 'Discount ',
+                hintText: 'discount'.tr,
               ),
-              SranKText(TxtName: 'Product Image*', Txtsize: 14),
+              SranKText(TxtName: 'product_image_required'.tr, Txtsize: 14),
               Consumer<UpdateFlowProvider>(
                 builder: (context, provider, _) {
                   return GestureDetector(
@@ -2196,21 +2196,21 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   Expanded(
                     child: OutlinedButton(
                       onPressed: () => Navigator.pop(context),
-                      child: const Text('Cancel'),
+                      child: Text('cancel'.tr),
                     ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: SrankButton(
-                      text: 'Add',
+                      text: 'add'.tr,
                       onPressed: () {
                         if (provider.businessProductNameController.text
                             .trim()
                             .isEmpty ||
                             provider.productImage == null) {
                           showCustomSnackBar(
-                            'Ohh No!',
-                            'Product name & image required',
+                            'oh_no'.tr,
+                            'productNameImageRequired'.tr,
                             color: Colors.red,
                           );
                           return;
@@ -2262,7 +2262,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               ratioX: 1, ratioY: 1), // You can adjust to 4/3 if needed
           uiSettings: [
             AndroidUiSettings(
-              toolbarTitle: 'Crop Logo',
+              toolbarTitle: 'cropLogo'.tr,
               toolbarColor: Colors.green,
               toolbarWidgetColor: Colors.white,
               activeControlsWidgetColor: Colors.green,
@@ -2270,7 +2270,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               lockAspectRatio: false,
             ),
             IOSUiSettings(
-              title: 'Crop Logo',
+              title: 'cropLogo'.tr,
               aspectRatioLockEnabled: false,
             ),
           ],
@@ -2284,7 +2284,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
     } catch (e) {
       print('Error picking logo: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to pick or crop image.')),
+        SnackBar(content: Text('imagePickCropFailed'.tr)),
       );
     }
   }
@@ -2305,7 +2305,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 style: const TextStyle(fontWeight: FontWeight.w600)),
             subtitle: service['fee']?.isNotEmpty == true
                 ? Text('₹${service['fee']}')
-                : const Text('No Fee'),
+                : Text('no_fee'.tr),
             trailing: IconButton(
               icon: const Icon(Icons.close, color: Colors.red),
               onPressed: () => provider.removeService(service['name'] ?? ''),
@@ -2371,8 +2371,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   onPressed: () => provider.toggleGroup(items),
                   child: Text(
                     provider.isGroupSelected(items)
-                        ? "Unselect All"
-                        : "Select All",
+                        ? "unselectAll".tr
+                        : "selectAll".tr,
                     style:
                     TextStyle(color: Colors.green.shade500, fontSize: 11),
                   ),
@@ -2420,7 +2420,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             Padding(
               padding: const EdgeInsets.only(left: 8.0, top: 4),
               child: Text(
-                'Please select at least one payment mode',
+                'selectPaymentMode'.tr,
                 style: TextStyle(color: Colors.red.shade700, fontSize: 11),
               ),
             ),
@@ -2443,7 +2443,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
       ),
       icon: Icon(Icons.my_location, size: 18),
       label: Text(
-        "Use Location",
+        "useLocation".tr,
         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500),
       ),
     );
@@ -2552,7 +2552,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               ratioX: 1, ratioY: 1), // Square crop example
           uiSettings: [
             AndroidUiSettings(
-              toolbarTitle: 'Crop Image',
+              toolbarTitle: 'cropImage'.tr,
               toolbarColor: Colors.green,
               toolbarWidgetColor: Colors.white,
               activeControlsWidgetColor: Colors.green,
@@ -2560,7 +2560,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               lockAspectRatio: false,
             ),
             IOSUiSettings(
-              title: 'Crop Image',
+              title: 'cropImage'.tr,
               aspectRatioLockEnabled: false,
             ),
           ],
@@ -2574,7 +2574,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
     } catch (e) {
       print("Image pick/crop error: $e");
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to pick or crop image.')),
+        SnackBar(content: Text('imagePickCropFailed'.tr)),
       );
     }
   }
@@ -2593,7 +2593,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
           const CropAspectRatio(ratioX: 1, ratioY: 1), // Square cropping
           uiSettings: [
             AndroidUiSettings(
-              toolbarTitle: 'Crop Logo',
+              toolbarTitle: 'cropLogo'.tr,
               toolbarColor: Colors.green,
               toolbarWidgetColor: Colors.white,
               activeControlsWidgetColor: Colors.green,
@@ -2601,7 +2601,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               lockAspectRatio: false,
             ),
             IOSUiSettings(
-              title: 'Crop Logo',
+              title: 'cropLogo'.tr,
               aspectRatioLockEnabled: false,
             ),
           ],
@@ -2614,7 +2614,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
     } catch (e) {
       print('Error picking logo: $e');
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Failed to pick or crop logo.')),
+        SnackBar(content: Text('logoPickCropFailed'.tr)),
       );
     }
   }
