@@ -206,7 +206,7 @@ class SelectCategoryWidget extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              capitalizeFirstLetter(str: category.categoryName),
+                               category.categoryName.tr,
                               style: TextStyle(
                                 fontSize: 14,
                                 color: isSelected
@@ -266,7 +266,7 @@ class SelectCategoryWidget extends StatelessWidget {
                   return Chip(
                     backgroundColor: Colors.green.shade100,
                     label: Text(
-                      capitalizeFirstLetter(str: category.categoryName),
+                   category.categoryName.tr,
                       style:
                           TextStyle(color: Colors.green.shade900, fontSize: 13),
                     ),

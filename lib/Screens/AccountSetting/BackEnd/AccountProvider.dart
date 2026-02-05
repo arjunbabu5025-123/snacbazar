@@ -47,7 +47,6 @@ class UserProvider with ChangeNotifier {
         final List<dynamic> categoryList = jsonDecode(response.body);
         _allBusines =
             categoryList.map((json) => BusinessProfile.fromJson(json)).toSet();
-
         notifyListeners();
       } else {
         _allBusines = {};
