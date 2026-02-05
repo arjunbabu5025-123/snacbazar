@@ -1450,4 +1450,7 @@ const Map<String, String> en_US = {
   "otp_not_received": "OTP not received?",
   "verify_later": "Verify Later",
     "auto_reply_message": "Hello @userName, thank you for contacting @businessName. How may I assist you?",
+  "select_categories": "Select Categories",
+  "search_categories": "Search categories...",
+  "select_subcategories": "Select Subcategories",
 };

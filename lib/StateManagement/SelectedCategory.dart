@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import 'package:srankbazaar/CustomFunction.dart';
 import 'package:srankbazaar/CustomWidget/SrankButton.dart';
@@ -116,8 +117,8 @@ class SelectCategoryWidget extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Center(
-                      child: Text("Select Categories",
+                    Center(
+                      child: Text("select_categories".tr,
                           style: TextStyle(
                               fontSize: 18, fontWeight: FontWeight.bold)),
                     ),
@@ -129,7 +130,7 @@ class SelectCategoryWidget extends StatelessWidget {
                           controller: searchController,
                           onChanged: filterCategories,
                           decoration: InputDecoration(
-                            hintText: "Search categories...",
+                            hintText: "search_categories".tr,
                             hintStyle: TextStyle(color: Colors.green.shade600),
                             prefixIcon: Icon(Icons.search,
                                 color: Colors.green.shade600),
@@ -162,7 +163,7 @@ class SelectCategoryWidget extends StatelessWidget {
                                   .join(', ');
                               Navigator.pop(context);
                             },
-                            text: 'Done',
+                            text: 'done'.tr,
                           ),
                         ),
                       ],
@@ -291,8 +292,8 @@ class SelectCategoryWidget extends StatelessWidget {
                         backgroundColor: Colors.green.shade200,
                         avatar: const Icon(Icons.add,
                             size: 18, color: Colors.black87),
-                        label: const Text(
-                          "Add",
+                        label: Text(
+                          "add".tr,
                           style: TextStyle(
                               color: Colors.black87,
                               fontWeight: FontWeight.bold),

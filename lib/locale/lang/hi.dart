@@ -1464,4 +1464,7 @@ const Map<String, String> hi = {
   "otp_not_received": "OTP प्राप्त नहीं हुआ?",
   "verify_later": "बाद में सत्यापित करें",
     "auto_reply_message": "नमस्ते @userName, @businessName से संपर्क करने के लिए धन्यवाद। मैं आपकी कैसे सहायता कर सकता हूँ?",
+  "select_categories": "श्रेणियाँ चुनें",
+  "search_categories": "श्रेणियाँ खोजें...",
+  "select_subcategories": "उप-श्रेणियाँ चुनें"
 };

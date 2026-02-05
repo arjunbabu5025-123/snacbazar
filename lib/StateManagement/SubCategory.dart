@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:provider/provider.dart';
 import '../CustomFunction.dart';
 import '../CustomWidget/SrankText.dart';
@@ -39,7 +40,7 @@ class SelectedSubCategory extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SranKText(TxtName: 'Select SubCategory', Txtsize: 14),
+                    SranKText(TxtName: 'select_subcategory'.tr, Txtsize: 14),
                     SizedBox(height: 6),
                     Container(
                       width: double.infinity,
@@ -75,8 +76,8 @@ class SelectedSubCategory extends StatelessWidget {
                             backgroundColor: Colors.green.shade200,
                             avatar: const Icon(Icons.add,
                                 size: 18, color: Colors.black87),
-                            label: const Text(
-                              "Add",
+                            label: Text(
+                              "add".tr,
                               style: TextStyle(
                                   color: Colors.black87,
                                   fontWeight: FontWeight.bold),
@@ -135,9 +136,9 @@ class SelectedSubCategory extends StatelessWidget {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                const Center(
+                                Center(
                                   child: Text(
-                                    "Select Subcategories",
+                                    "select_subcategories".tr,
                                     style: TextStyle(
                                         fontSize: 18,
                                         fontWeight: FontWeight.bold),
@@ -170,8 +171,8 @@ class SelectedSubCategory extends StatelessWidget {
                                                 .selectedSubCategories,
                                             false);
                                       },
-                                      child: const Text(
-                                        'Done',
+                                      child: Text(
+                                        'done'.tr,
                                         style: TextStyle(
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold),
