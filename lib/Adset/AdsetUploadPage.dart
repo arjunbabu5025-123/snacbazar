@@ -25,7 +25,7 @@ class AdsetUploadPage extends StatelessWidget {
 
     List<Category> filteredSubcategories = provider.selectedCategory != null
         ? subCategoryProvider
-            .subCategoryFilterFun(provider.selectedCategory!.id)
+        .subCategoryFilterFun(provider.selectedCategory!.id)
         : [];
 
     return Scaffold(
@@ -45,13 +45,13 @@ class AdsetUploadPage extends StatelessWidget {
                 provider.nameController,
                 Icons.person_outline,
                 provider.fieldErrors['name'],
-                () => provider.clearError('name')),
+                    () => provider.clearError('name')),
             _buildLabeledField(
                 'mobile_number'.tr,
                 provider.numberController,
                 Icons.phone_android,
                 provider.fieldErrors['number'],
-                () => provider.clearError('number'),
+                    () => provider.clearError('number'),
                 keyboardType: TextInputType.phone),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -64,43 +64,43 @@ class AdsetUploadPage extends StatelessWidget {
                           provider.emailController,
                           Icons.email_outlined,
                           provider.fieldErrors['email'],
-                          () => provider.clearError('email'),
+                              () => provider.clearError('email'),
                           keyboardType: TextInputType.emailAddress,
                           enabled: provider.emailTextVisible),
                     ),
                     const SizedBox(width: 8),
                     provider.emailTextVisible
                         ? ElevatedButton.icon(
-                            onPressed: () {
-                              provider.showEmailVerificationField();
-                            },
-                            icon: const Icon(Icons.verified_user,
-                                size: 18, color: Colors.white),
-                            label: Text(
-                              'verify'.tr,
-                              style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.blueAccent,
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 12),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
-                          )
+                      onPressed: () {
+                        provider.showEmailVerificationField();
+                      },
+                      icon: const Icon(Icons.verified_user,
+                          size: 18, color: Colors.white),
+                      label:  Text(
+                        'verify'.tr,
+                        style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600),
+                      ),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blueAccent,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 12),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                    )
                         : Icon(
-                            provider.emailVerified
-                                ? Icons.verified
-                                : Icons.lock_clock,
-                            color: provider.emailVerified
-                                ? Colors.green
-                                : Colors.orange,
-                            size: 30,
-                          ),
+                      provider.emailVerified
+                          ? Icons.verified
+                          : Icons.lock_clock,
+                      color: provider.emailVerified
+                          ? Colors.green
+                          : Colors.orange,
+                      size: 30,
+                    ),
                   ],
                 ),
 
@@ -154,13 +154,13 @@ class AdsetUploadPage extends StatelessWidget {
                 provider.addressController,
                 Icons.location_on_outlined,
                 provider.fieldErrors['address'],
-                () => provider.clearError('address')),
+                    () => provider.clearError('address')),
             _buildLabeledFieldPin(
                 'pincode'.tr,
                 provider,
                 Icons.pin_drop_outlined,
                 provider.fieldErrors['pincode'],
-                () => provider.clearError('pincode'),
+                    () => provider.clearError('pincode'),
                 keyboardType: TextInputType.number),
             _buildLabeledField(
                 'company_Name'.tr,
@@ -176,7 +176,7 @@ class AdsetUploadPage extends StatelessWidget {
               errorText: provider.fieldErrors['gst'],
               onChanged: (_) => provider.clearError('gst'),
             ),
-            _buildHeader('upload_adset_image'.tr),
+            _buildHeader('Upload Adset Image'),
             GestureDetector(
               onTap: () {
                 if (provider.selectedImage == null) {
@@ -190,7 +190,7 @@ class AdsetUploadPage extends StatelessWidget {
                       children: [
                         ListTile(
                           leading: const Icon(Icons.image),
-                          title: Text("change_image".tr),
+                          title: const Text("Change Image"),
                           onTap: () {
                             Navigator.pop(context);
                             provider.pickImage();
@@ -199,7 +199,7 @@ class AdsetUploadPage extends StatelessWidget {
                         CustomDivider(),
                         ListTile(
                           leading: const Icon(Icons.delete),
-                          title: Text("remove_image".tr),
+                          title: const Text("Remove Image"),
                           onTap: () {
                             Navigator.pop(context);
                             provider.clearImage();
@@ -223,36 +223,36 @@ class AdsetUploadPage extends StatelessWidget {
                   color: Colors.white,
                 ),
                 child: provider.selectedImage == null
-                    ? Center(
-                        child: Text("tap_to_upload_image".tr),
-                      )
+                    ? const Center(
+                  child: Text("Tap to upload image"),
+                )
                     : Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(12),
-                            child: Image.file(
-                              provider.selectedImage!,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          Positioned(
-                            top: 8,
-                            right: 8,
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Colors.black45,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(
-                                Icons.close,
-                                color: Colors.white,
-                                size: 20,
-                              ),
-                            ),
-                          ),
-                        ],
+                  fit: StackFit.expand,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.file(
+                        provider.selectedImage!,
+                        fit: BoxFit.cover,
                       ),
+                    ),
+                    Positioned(
+                      top: 8,
+                      right: 8,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.black45,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.close,
+                          color: Colors.white,
+                          size: 20,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             if (provider.fieldErrors['image'] != null)
@@ -264,17 +264,17 @@ class AdsetUploadPage extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 10),
-            _buildHeader('select_adset_type'.tr),
+            _buildHeader('Select Adset type'),
             const SizedBox(height: 10),
             Row(
-              children: ['dashboard'.tr, 'category'.tr]
+              children: ['Dashboard', 'Category']
                   .map((item) => _buildToggleButton(context, item, provider))
                   .toList(),
             ),
             const SizedBox(height: 10),
-            if (provider.selectedSection == "dashboard".tr)
+            if (provider.selectedSection == "Dashboard")
               _buildDashboardSection(context, provider),
-            if (provider.selectedSection == "category".tr)
+            if (provider.selectedSection == "Category")
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -302,14 +302,14 @@ class AdsetUploadPage extends StatelessWidget {
       children: [SranKText(TxtName: text, Txtsize: 19, textlength: 100)]);
 
   Widget _buildLabeledField(
-    String label,
-    TextEditingController controller,
-    IconData icon,
-    String? error,
-    VoidCallback clearError, {
-    TextInputType keyboardType = TextInputType.text,
-    bool enabled = true, // 👈 optional with default true
-  }) =>
+      String label,
+      TextEditingController controller,
+      IconData icon,
+      String? error,
+      VoidCallback clearError, {
+        TextInputType keyboardType = TextInputType.text,
+        bool enabled = true, // 👈 optional with default true
+      }) =>
       Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -327,8 +327,8 @@ class AdsetUploadPage extends StatelessWidget {
       );
 
   Widget _buildLabeledFieldPin(String label, AdsetProvider provider,
-          IconData icon, String? error, VoidCallback clearError,
-          {TextInputType keyboardType = TextInputType.text}) =>
+      IconData icon, String? error, VoidCallback clearError,
+      {TextInputType keyboardType = TextInputType.text}) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         SranKText(TxtName: label, Txtsize: 14),
         FromTextField(
@@ -455,10 +455,10 @@ class AdsetUploadPage extends StatelessWidget {
       ]);
 
   Widget _buildCategorySection(
-          BuildContext context,
-          AdsetProvider provider,
-          UserProvider categoryProvider,
-          List<Category> filteredSubcategories) =>
+      BuildContext context,
+      AdsetProvider provider,
+      UserProvider categoryProvider,
+      List<Category> filteredSubcategories) =>
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -508,7 +508,7 @@ class AdsetUploadPage extends StatelessWidget {
       ]);
 
   Widget _buildDropdown<T>(
-          List items, T? value, String hint, Function(T?) onChanged) =>
+      List items, T? value, String hint, Function(T?) onChanged) =>
       Container(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
@@ -543,108 +543,130 @@ class AdsetUploadPage extends StatelessWidget {
         ),
       );
 
-  Widget _buildBottomBar(BuildContext context, AdsetProvider adSetProvide) =>
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          boxShadow: [
-            BoxShadow(
-                // ignore: deprecated_member_use
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 8,
-                offset: const Offset(0, -2))
-          ],
-          borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(20), topRight: Radius.circular(20)),
+  Widget _buildBottomBar(
+      BuildContext context, AdsetProvider adSetProvide) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          )
+        ],
+        borderRadius: const BorderRadius.only(
+          topLeft: Radius.circular(20),
+          topRight: Radius.circular(20),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('total_amount'.tr,
-                    style: TextStyle(fontSize: 13, color: Colors.grey)),
-                Text(
-                  '₹ ${adSetProvide.priceAdSet ?? 0}',
-                  style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.black),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Total Amount',
+                style: TextStyle(fontSize: 13, color: Colors.grey),
+              ),
+              Text(
+                '₹ ${adSetProvide.priceAdSet ?? 0}',
+                style: const TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
                 ),
-              ],
-            ),
-            ElevatedButton(
-              onPressed: () async {
-                if (adSetProvide.validateFields() &&
-                    adSetProvide.priceAdSet != null) {
-                  // ✅ Capture read() BEFORE await
-                  final adsetProviderHome = context.read<Adsetproviderhome>();
+              ),
+            ],
+          ),
 
-                  final adSetUpload = AdsetUploadModel(
-                    userId: UserRepository.getSUID()!,
-                    fullname: adSetProvide.nameController.text,
-                    mobile: adSetProvide.numberController.text,
-                    email: adSetProvide.emailController.text,
-                    address: adSetProvide.addressController.text,
-                    pincode: adSetProvide.pincodeController.text,
-                    gstNumber: adSetProvide.gstNumberController.text,
-                    companyName: adSetProvide.businessNameController.text,
-                    bcategory: adSetProvide.selectedCategory?.id ??
-                        getBannerCode(adSetProvide.businessType ?? ''),
-                    state: adSetProvide.stateController.text,
-                    district: adSetProvide.districtController.text,
-                    adsettype: "for ${adSetProvide.selectedSection}".tr,
-                    months: adSetProvide.adsetSelectPlan!,
-                    bannerPlace: adSetProvide.selectedSection == "dashboard".tr
-                        ? adSetProvide.businessType!
-                        : "category".tr,
-                    price: adSetProvide.priceAdSet!,
-                    imagePath: adSetProvide.selectedImage!.path,
-                  );
+          /// ✅ Button
+          ElevatedButton(
+            onPressed: () async {
+              if (!adSetProvide.validateFields()) return;
 
-                  final response =
-                      await SrankBazaar.uploadAdsetWithImage(adSetUpload);
+              if (adSetProvide.priceAdSet == null ||
+                  adSetProvide.selectedImage == null ||
+                  adSetProvide.adsetSelectPlan == null) {
+                Get.snackbar("Error", "Please fill all required fields");
+                return;
+              }
 
-                  if (response != null && response.statusCode == 200) {
-                    if (!context.mounted) return; // ✅ PREVENT CRASH
+              final adsetProviderHome =
+              context.read<Adsetproviderhome>();
 
-                    adSetProvide.clearAllFields();
+              final adSetUpload = AdsetUploadModel(
+                userId: UserRepository.getSUID() ?? "",
+                fullname: adSetProvide.nameController.text.trim(),
+                mobile: adSetProvide.numberController.text.trim(),
+                email: adSetProvide.emailController.text.trim(),
+                address: adSetProvide.addressController.text.trim(),
+                pincode: adSetProvide.pincodeController.text.trim(),
+                gstNumber: adSetProvide.gstNumberController.text.trim(),
+                companyName:
+                adSetProvide.businessNameController.text.trim(),
+                bcategory: adSetProvide.selectedCategory?.id ??
+                    getBannerCode(adSetProvide.businessType ?? ''),
+                state: adSetProvide.stateController.text.trim(),
+                district:
+                adSetProvide.districtController.text.trim(),
+                adsettype: "For ${adSetProvide.selectedSection}",
+                months: adSetProvide.adsetSelectPlan!,
+                bannerPlace:
+                adSetProvide.selectedSection == "Dashboard"
+                    ? adSetProvide.businessType ?? ""
+                    : "Category",
+                price: adSetProvide.priceAdSet!,
+                imagePath:
+                adSetProvide.selectedImage!.path,
+              );
+
+              final response =
+              await SrankBazaar.uploadAdsetWithImage(adSetUpload);
+
+              if (!context.mounted) return;
+
+              if (response != null && response.statusCode == 200) {
+                adSetProvide.clearAllFields();
 
                     Get.snackbar(
                       'banner_ad_request'.tr,
                       'banner_ad_request_success'.tr,
                     );
 
-                    // ❌ NO MORE context.read AFTER await
-                    adsetProviderHome.adsetHistory();
-
-                    Get.offNamed('/adsetHistory');
-                  } else {
-                    if (!context.mounted) return;
-                    Get.snackbar('error'.tr,
-                        '❌ submission_failed: ${response?.statusCode}'.tr);
-                  }
-                }
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
-                shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12)),
+                adsetProviderHome.adsetHistory();
+                Get.offNamed('/adsetHistory');
+              } else {
+                Get.snackbar(
+                    'Error',
+                    'Submission failed: ${response?.statusCode ?? "Unknown error"}');
+              }
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.green,
+              padding: const EdgeInsets.symmetric(
+                  horizontal: 28, vertical: 14),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
               ),
-              child: Text('save_now'.tr,
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white)),
             ),
-          ],
-        ),
-      );
+            child: Text(
+              'save_now'.tr,
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+
 
   String getBannerCode(String banner) {
     switch (banner.trim().toLowerCase()) {

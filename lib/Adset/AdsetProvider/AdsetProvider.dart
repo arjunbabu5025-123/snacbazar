@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:get/get_utils/src/extensions/internacionalization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../../CustomFunction.dart';
 import '../../Model/Dynamic/Category.dart';
 import '../../SrankBazaar.dart';
 import 'AdsetProviderHome.dart';
+import 'package:get/get.dart';
 
 class AdsetProvider with ChangeNotifier {
   // Text Controllers
@@ -36,7 +36,7 @@ class AdsetProvider with ChangeNotifier {
     final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
 
     if (email.isEmpty || !emailRegex.hasMatch(email)) {
-      fieldErrors['email'] = 'enter_valid_email'..tr;
+      fieldErrors['email'] = 'enter_valid_email'.tr;
     } else {
       fieldErrors.remove('email');
       _emailVerificationVisible = true;
@@ -134,7 +134,7 @@ class AdsetProvider with ChangeNotifier {
       fieldErrors['image'] = "upload_image".tr;
       isValid = false;
     }
-    if (_selectedSection == 'dashboard'.tr) {
+    if (_selectedSection == 'Dashboard') {
       if (_businessType == null) {
         fieldErrors['banner'] = "select_banner_place".tr;
         isValid = false;
@@ -146,7 +146,7 @@ class AdsetProvider with ChangeNotifier {
       isValid = false;
     }
 
-    if (_selectedSection != 'dashboard'.tr) {
+    if (_selectedSection != 'Dashboard') {
       if (_selectedCategory == null) {
         fieldErrors['category'] = "select_category".tr;
         isValid = false;
@@ -200,7 +200,7 @@ class AdsetProvider with ChangeNotifier {
   }
 
   // Section Toggle: Dashboard or Category
-  String _selectedSection = 'dashboard'.tr;
+  String _selectedSection = 'Dashboard';
   String get selectedSection => _selectedSection;
   void setSelectedSection(String section) {
     _selectedSection = section;
@@ -217,7 +217,7 @@ class AdsetProvider with ChangeNotifier {
 
   Future<void> pickImage() async {
     final pickedFile =
-        await ImagePicker().pickImage(source: ImageSource.gallery);
+    await ImagePicker().pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
       _selectedImage = File(pickedFile.path);
       notifyListeners();
@@ -242,10 +242,10 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-        {"title": "top_banner".tr, "value": "top_banner".tr},
-        {"title": "middle_banner".tr, "value": "middle_banner".tr},
-        {"title": "bottom_banner".tr, "value": "bottom_banner".tr},
-      ];
+    {"title": "Top Banner", "value": "Top Banner"},
+    {"title": "Middle Banner", "value": "Middle Banner"},
+    {"title": "Bottom Banner", "value": "Bottom Banner"},
+  ];
 
   // Plan Dropdown
   String? _adsetSelectPlan;
@@ -259,9 +259,9 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get adsetSelectList => [
-        {"title": "one_month".tr, "value": "one_month".tr},
-        {"title": "three_months".tr, "value": "three_months".tr},
-      ];
+    {"title": "1 Month", "value": "1 Month"},
+    {"title": "3 Months", "value": "3 Months"},
+  ];
 
   // Category Dropdown
   Category? _selectedCategory;
@@ -290,15 +290,15 @@ class AdsetProvider with ChangeNotifier {
     if (adsetSelectPlan == null || selectedSection.isEmpty) return;
 
     final String target =
-        selectedSection == "dashboard".tr ? (businessType ?? "") : "category".tr;
+    selectedSection == "Dashboard" ? (businessType ?? "") : "Category";
 
     if (target.isEmpty) return;
 
     _priceAdSet = context.read<Adsetproviderhome>().getPrice(
-          adsetSelectPlan!,
-          "for $selectedSection".tr,
-          target,
-        );
+      adsetSelectPlan!,
+      "For $selectedSection",
+      target,
+    );
 
     notifyListeners();
   }
