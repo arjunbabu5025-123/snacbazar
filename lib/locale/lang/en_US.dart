@@ -360,7 +360,6 @@ const Map<String, String> en_US = {
   "wedding-event-management": "Wedding Event Management",
   "x-ray": "X-Ray",
 
-
   //Add English language by Harsh
   'settingsPrivacy': 'Settings & Privacy',
   "helpSupport": "Help & Support",
@@ -520,7 +519,7 @@ const Map<String, String> en_US = {
   "business_category": "Business Category",
   "note_gst": "Note: GST will be applicable as per the Government's norms.",
   "preview": "Preview",
-  "banner_size": "Banner Size",
+  "banner_size": "Banner Size: @size",
   "one_Month": "One Month",
   "three_Months": "Three Months",
   "for_dashboard": "For Dashboard",
@@ -813,8 +812,9 @@ const Map<String, String> en_US = {
   "public": "Public",
   "private": "Private",
   "public_notification": "Public Notification",
-  "from": "From",
-  "status": "Status",
+  "enquiryN": "Enquiry: @value",
+  "from": "From: @value",
+  "status": "Status: @value",
 
   "app_bar_title": "Cancellation & Refund Policy",
   "section1_title": "1. Acceptance of Terms",
@@ -947,7 +947,8 @@ const Map<String, String> en_US = {
   "business_services": "Business Services",
   "business_products": "Business Products",
   "business_images": "Business Images",
-  "showcase_business": " *We are excited to showcase your business to our community.",
+  "showcase_business":
+      " *We are excited to showcase your business to our community.",
   "srankbazaar_tagline":
       "Shop Ho Ya Service – SrankBazaar Pe Sabka Business Online FREE!",
   "business_showcase_message":
@@ -1530,8 +1531,33 @@ const Map<String, String> en_US = {
   "custom_time": "Custom Time",
   "otp_not_received": "OTP not received?",
   "verify_later": "Verify Later",
-    "auto_reply_message": "Hello @userName, thank you for contacting @businessName. How may I assist you?",
+  "auto_reply_message":
+      "Hello @userName, thank you for contacting @businessName. How may I assist you?",
   "select_categories": "Select Categories",
   "search_categories": "Search categories...",
   "select_subcategories": "Select Subcategories",
+
+  "monday": "Monday",
+  "tuesday": "Tuesday",
+  "wednesday": "Wednesday",
+  "thursday": "Thursday",
+  "friday": "Friday",
+  "saturday": "Saturday",
+  "sunday": "Sunday",
+  "open": "Open",
+  "closed": "Closed",
+
+  "classic_gradient": "Classic Gradient",
+  "modern_gradient": "Modern Gradient",
+  "image_overlay": "Image Overlay",
+  "centered_gradient": "Centered Gradient",
+  "diagonal_gradient": "Diagonal Gradient",
+  "color_blocks": "Color Blocks",
+  "sunset_bottom": "Sunset Bottom",
+  "modern_blue": "Modern Blue",
+  "minimal_gradient": "Minimal Gradient",
+  "diagonal_gradient_10": "Diagonal Gradient 10",
+  "years_experience": "@year Years",
+  "vacancy": "@count Vacancy",
+  "vacancy_plural": "@count Vacancies"
 };

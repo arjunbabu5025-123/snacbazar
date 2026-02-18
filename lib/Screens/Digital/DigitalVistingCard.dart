@@ -24,16 +24,16 @@ class DigitVisitingCard extends StatelessWidget {
   ];
 
   final designNames = [
-    "Classic Gradient",
-    "Modern Gradient",
-    "Image Overlay",
-    "Centered Gradient",
-    "Diagonal Gradient",
-    "Color Blocks",
-    "Sunset Bottom",
-    "Modern Blue",
-    "Minimal Gradient",
-    "Diagonal Gradient 10",
+    "classic_gradient",
+    "modern_gradient",
+    "image_overlay",
+    "centered_gradient",
+    "diagonal_gradient",
+    "color_blocks",
+    "sunset_bottom",
+    "modern_blue",
+    "minimal_gradient",
+    "diagonal_gradient_10",
   ];
 
   // One ScreenshotController per card
@@ -99,7 +99,7 @@ class DigitVisitingCard extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          SranKText(TxtName: designNames[index], Txtsize: 15),
+          SranKText(TxtName: designNames[index].tr, Txtsize: 15),
           Row(
             children: [
               // Share button

@@ -132,10 +132,23 @@ class _NotificationPageState extends State<NotificationPage>
                         subtitle: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("enquiry: ${enquiry.enquiry}".tr),
-                            Text("from: ${enquiry.mobile}".tr),
-                            Text("status: ${enquiry.status}".tr,
-                                style: TextStyle(
+                        Text(
+                        'enquiryN'.trParams({
+                        'value': enquiry.enquiry ?? '',
+                        }),
+                      ),
+
+                        Text(
+                          'from'.trParams({
+                            'value': enquiry.mobile ?? '',
+                          }),
+                        ),
+
+                        Text(
+                          'status'.trParams({
+                            'value': enquiry.status ?? '',
+                          }),
+                        style: TextStyle(
                                   color:
                                       enquiry.status.toLowerCase() == "pending"
                                           ? Colors.red

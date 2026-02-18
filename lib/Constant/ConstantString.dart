@@ -41,7 +41,7 @@ const SignupMess =
 const LoginMess =
     'First time logging in? \n\nClick on Login to access your account and view the Dashboard.';
 const int dbVersion = 6;
-const String server = 'https://byte-yz58.onrender.com/legacy.json';
+
 
 class Items {
   final String img;

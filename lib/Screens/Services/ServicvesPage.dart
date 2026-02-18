@@ -8,7 +8,7 @@ import '../../CustomFunction.dart';
 import '../../CustomWidget/ProgressBarCustom.dart';
 import '../../Model/Dynamic/BusinessProfile.dart';
 import '../../Model/Dynamic/Category.dart';
-import '../../RenderWidget/BusibnessCardWidget.dart';
+import '../../RenderWidget/BusinessCardWidget.dart';
 import '../AccountSetting/BackEnd/AccountProvider.dart';
 import '../../StateManagement/AdressProvider.dart';
 import '../../StateManagement/BussinessProfileProvider.dart';

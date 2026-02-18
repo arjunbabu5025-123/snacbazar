@@ -993,43 +993,43 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
     final week = [
       {
-        'label': 'Monday',
+        'label': 'monday'.tr,
         'status': timing.monStatus,
         'open': timing.monOpen,
         'close': timing.monClose,
       },
       {
-        'label': 'Tuesday',
+        'label': 'tuesday'.tr,
         'status': timing.tueStatus,
         'open': timing.tueOpen,
         'close': timing.tueClose,
       },
       {
-        'label': 'Wednesday',
+        'label': 'wednesday'.tr,
         'status': timing.wedStatus,
         'open': timing.wedOpen,
         'close': timing.wedClose,
       },
       {
-        'label': 'Thursday',
+        'label': 'thursday'.tr,
         'status': timing.thurStatus,
         'open': timing.thurOpen,
         'close': timing.thurClose,
       },
       {
-        'label': 'Friday',
+        'label': 'friday'.tr,
         'status': timing.friStatus,
         'open': timing.friOpen,
         'close': timing.friClose,
       },
       {
-        'label': 'Saturday',
+        'label': 'saturday'.tr,
         'status': timing.satStatus,
         'open': timing.satOpen,
         'close': timing.satClose,
       },
       {
-        'label': 'Sunday',
+        'label': 'sunday'.tr,
         'status': timing.sunStatus,
         'open': timing.sunOpen,
         'close': timing.sunClose,
@@ -1048,15 +1048,15 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
 
           String display;
           if (isCustomTime) {
-            display = isOpen ? 'Open' : 'Closed';
+            display = isOpen ? 'open' : 'closed';
           } else {
             display = isOpen && open.isNotEmpty && close.isNotEmpty
                 ? '$open - $close'
-                : 'Closed';
+                : 'closed';
           }
 
           return Padding(
-            padding: EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -1065,15 +1065,33 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                   type: SranKTextType.heading,
                   Txtsize: 16,
                 ),
-                SranKText(
-                  TxtName: display,
-                  type: SranKTextType.about,
-                  Txtsize: 16,
-                  TxtColor: Colors.black87,
+
+                /// Right Side
+                Row(
+                  children: [
+                    if (display.toLowerCase() == "closed") ...[
+                      const Icon(
+                        Icons.cancel,
+                        color: Colors.red,
+                        size: 16,
+                      ),
+                      const SizedBox(width: 6),
+                    ],
+
+                    SranKText(
+                      TxtName: display.tr,
+                      type: SranKTextType.about,
+                      Txtsize: 16,
+                      TxtColor: display.toLowerCase() == "closed"
+                          ? Colors.red
+                          : Colors.black87,
+                    ),
+                  ],
                 ),
               ],
             ),
           );
+
         }),
       ],
     );

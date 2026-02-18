@@ -187,9 +187,11 @@ class HrmsHomePage extends StatelessWidget {
                                       '${job.monthlySalaryFrom}-${job.monthlySalaryTo} per month',
                                   location: job.state ?? 'unknown',
                                   experience: job.yearsOfExperience != 0
-                                      ? '${job.yearsOfExperience} years'
+                                      ?'years_experience'.trParams({
+                                    'year': job.yearsOfExperience.toString(),
+                                  })
                                       : 'fresher'.tr,
-                                  vacancy: '${job.noOfOpening} vacancy',
+                                  vacancy: '${job.noOfOpening} Vacancy',
                                   jobId: job.jobId.toString(),
                                 ),
                               ),

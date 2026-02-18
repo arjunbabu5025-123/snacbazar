@@ -1,6 +1,4 @@
-import 'dart:convert';
 
-import 'package:api_caller/api_caller.dart';
 import 'package:app_links/app_links.dart';
 import 'package:facebook_app_events/facebook_app_events.dart';
 import 'package:flutter/foundation.dart';
@@ -70,28 +68,8 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(seconds: 2));
     final splashScreenState =
         Provider.of<SplashScreenState>(context, listen: false);
-
     if (await splashScreenState.checkLoginStatus()) {
-      try {
-        final response = await ApiHelperBase.get(server);
-
-        if (response != null && response.statusCode == 200) {
-          final decoded = jsonDecode(response.body);
-          final savedByMe = decoded['server'] ?? true;
-
-          if (savedByMe == true) {
-            Get.offAllNamed(Routes.home);
-          } else {
-            Get.offAllNamed(Routes.serverMaintenance);
-          }
-        } else {
-          Get.offAllNamed(Routes.home);
-        }
-      } catch (e) {
-        // Agar exception aaye
-        print("Server check failed: $e");
         Get.offAllNamed(Routes.home);
-      }
     } else {
       final appLinks = AppLinks();
       final initialUri = await appLinks.getInitialLink();

@@ -492,10 +492,10 @@ class Adsethomepage extends StatelessWidget {
         children: [
           adSetPriceCard(
             context: context,
-            title: "AdSet Banner (Top)",
+            title: "adset_banner_top".tr,
             imagePath:
                 'assets/images/AdsetBanner/srankbazaar adset banner 1 jpg.jpg',
-            size: "1000 x 450 pixels",
+            size: "adset_banner_top_size".tr,
             oneMonthPrice:
                 provider.getPrice('1 Month', "For Dashboard", "Top Banner"),
             threeMonthPrice:
@@ -504,10 +504,10 @@ class Adsethomepage extends StatelessWidget {
           ),
           adSetPriceCard(
             context: context,
-            title: "AdSet Banner (Middle)",
+            title: "adset_banner_middle".tr,
             imagePath:
                 'assets/images/AdsetBanner/srankbazaar adset poster 1 psd 07-10-23 jpg.jpg',
-            size: "600 x 600 pixels",
+            size: "adset_banner_middle_size".tr,
             oneMonthPrice:
                 provider.getPrice('1 Month', "For Dashboard", "Middle Banner"),
             threeMonthPrice:
@@ -516,10 +516,10 @@ class Adsethomepage extends StatelessWidget {
           ),
           adSetPriceCard(
             context: context,
-            title: "AdSet Banner (Bottom)",
+            title: "adset_banner_bottom".tr,
             imagePath:
                 'assets/images/AdsetBanner/srankbazaar adset banner 2 jpg.jpg',
-            size: "1000 x 450 pixels",
+            size: "adset_banner_bottom_size".tr,
             oneMonthPrice:
                 provider.getPrice('1 Month', "For Dashboard", "Bottom Banner"),
             threeMonthPrice:
@@ -528,10 +528,10 @@ class Adsethomepage extends StatelessWidget {
           ),
           adSetPriceCard(
             context: context,
-            title: "Business Category",
+            title: "business_category".tr,
             imagePath:
                 'assets/images/AdsetBanner/srankbazaar adset banner 1 jpg.jpg',
-            size: "1000 x 450 pixels",
+            size: "adset_banner_bottom_size".tr,
             oneMonthPrice:
                 provider.getPrice('1 Month', "For Category", "Category"),
             threeMonthPrice:
@@ -539,13 +539,13 @@ class Adsethomepage extends StatelessWidget {
             color: Colors.indigo,
           ),
           const SizedBox(height: 20),
-          const Card(
+           Card(
             color: Colors.white,
             child: Padding(
               padding: EdgeInsets.all(8.0),
               child: Center(
                 child: Text(
-                  "Note: GST will be applicable as per the Government's norms.",
+                  "note_gst".tr,
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
@@ -619,7 +619,7 @@ class Adsethomepage extends StatelessWidget {
                       backgroundColor: color.withOpacity(0.8),
                     ),
                     icon: const Icon(Icons.image, size: 18),
-                    label: const Text("Preview"),
+                    label: Text("preview".tr),
                   ),
                 ],
               ),
@@ -627,7 +627,9 @@ class Adsethomepage extends StatelessWidget {
               const SizedBox(height: 8),
               Center(
                 child: Text(
-                  "Banner Size: $size",
+                  'banner_size'.trParams({
+                    'size': size,
+                  }),
                   style: const TextStyle(
                     fontSize: 16,
                     color: Colors.black87,
@@ -643,9 +645,9 @@ class Adsethomepage extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 6.0),
                 child: Column(
                   children: [
-                    _priceRow("One Month", oneMonthPrice!),
+                    _priceRow("one_Month".tr, oneMonthPrice!),
                     const SizedBox(height: 8),
-                    _priceRow("Three Months", threeMonthPrice!),
+                    _priceRow("three_Months".tr, threeMonthPrice!),
                   ],
                 ),
               ),

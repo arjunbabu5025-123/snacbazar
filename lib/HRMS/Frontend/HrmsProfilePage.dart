@@ -1012,7 +1012,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         : 'fresher'.tr,
                   ),
 
-// Experience Details - Only if experienced
+                  // Experience Details - Only if experienced
                   if (jobSeekerProfile.experience?.toLowerCase() == 'yes')
                     Container(
                       margin: const EdgeInsets.symmetric(

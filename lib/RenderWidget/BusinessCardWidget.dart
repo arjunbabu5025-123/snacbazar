@@ -178,10 +178,10 @@ class BusinessCardWidget extends StatelessWidget {
             ),
           )
               : Row(
-            children: const [
+            children: [
               Icon(Icons.check_circle, size: 18, color: Colors.orange),
               SizedBox(width: 4),
-              Text("Pending",
+              Text("pending".tr,
                   style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
             ],
           ),

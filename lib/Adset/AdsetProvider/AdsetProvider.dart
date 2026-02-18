@@ -242,9 +242,9 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get businessTypeList => [
-    {"title": "Top Banner", "value": "Top Banner"},
-    {"title": "Middle Banner", "value": "Middle Banner"},
-    {"title": "Bottom Banner", "value": "Bottom Banner"},
+    {"title": "top_banner".tr, "value": "Top Banner"},
+    {"title": "middle_banner".tr, "value": "Middle Banner"},
+    {"title": "bottom_banner".tr, "value": "Bottom Banner"},
   ];
 
   // Plan Dropdown
@@ -259,8 +259,8 @@ class AdsetProvider with ChangeNotifier {
   }
 
   List<Map<String, String>> get adsetSelectList => [
-    {"title": "1 Month", "value": "1 Month"},
-    {"title": "3 Months", "value": "3 Months"},
+    {"title": "one_month".tr, "value": "1 Month"},
+    {"title": "three_months".tr, "value": "3 Months"},
   ];
 
   // Category Dropdown
