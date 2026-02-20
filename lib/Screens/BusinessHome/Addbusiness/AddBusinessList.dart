@@ -47,9 +47,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final provider = Provider.of<UpdateFlowProvider>(context, listen: false);
       final categoryProvider =
-      Provider.of<CategoryProvider>(context, listen: false);
+          Provider.of<CategoryProvider>(context, listen: false);
       final SelectType =
-      Provider.of<AddBusinessCategory>(context, listen: false);
+          Provider.of<AddBusinessCategory>(context, listen: false);
       SelectType.unlockBusinessType();
       final args = Get.arguments ?? {};
       categoryProvider.setAddShow();
@@ -62,7 +62,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
         resetAllProviders(context);
         final selectedCategories = List.generate(
           1,
-              (i) => CategoryModel(
+          (i) => CategoryModel(
             id: '147',
             categoryName: 'skilled-professional-services',
           ),
@@ -92,8 +92,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
       }
 
       if (business != null) {
-
-        if(stringToBool(business!.emailVerifed)){
+        if (stringToBool(business!.emailVerifed)) {
           provider.verifyedEmail();
         }
         provider.businessNameController.text = business!.businessName ?? '';
@@ -125,7 +124,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
         final selectedCategories = List.generate(
           rawIds.length,
-              (i) => CategoryModel(
+          (i) => CategoryModel(
             id: rawIds[i],
             categoryName: i < rawNames.length ? rawNames[i] : '',
           ),
@@ -142,7 +141,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             .toList();
 
         final subCategoryProvider =
-        Provider.of<SelectedSubCategoryProvider>(context, listen: false);
+            Provider.of<SelectedSubCategoryProvider>(context, listen: false);
         Provider.of<SelectedSubCategoryProvider>(context, listen: false)
             .clearSelectedSubCategories();
         for (int i = 0; i < idList.length && i < nameList.length; i++) {
@@ -160,7 +159,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
           subCategoryProvider.addSubCategory(category);
         }
         final paymentModeProvider =
-        Provider.of<PaymentModeProvider>(context, listen: false);
+            Provider.of<PaymentModeProvider>(context, listen: false);
         if (business!.modePayment != null &&
             business!.modePayment!.isNotEmpty) {
           paymentModeProvider
@@ -201,7 +200,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           provider.removeBusinessId();
                         },
                         child:
-                        SrankIcon(icon: Icons.arrow_back_ios_new_outlined)),
+                            SrankIcon(icon: Icons.arrow_back_ios_new_outlined)),
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: SranKText(TxtName: provider.pageTitle!),
@@ -212,7 +211,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                   height: 10,
                 ),
                 // Step indicator
-                if(false)
+                if (false)
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Padding(
@@ -223,12 +222,12 @@ class _AddBusinessListState extends State<AddBusinessList> {
                               .min, // Ensures the row doesn't take full width
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children:
-                          List.generate(provider.steps.length - 1, (index) {
+                              List.generate(provider.steps.length - 1, (index) {
                             final color = index == provider.step
                                 ? Colors.green.shade500
                                 : (index < provider.step
-                                ? Colors.grey.shade900
-                                : Colors.black);
+                                    ? Colors.grey.shade900
+                                    : Colors.black);
                             return GestureDetector(
                               onTap: () => provider.jumpToStep(index),
                               child: Padding(
@@ -256,7 +255,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       ),
                     ),
                   ),
-                if(false)
+                if (false)
                   SizedBox(
                     height: 15,
                   ),
@@ -285,9 +284,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
           ),
           persistentFooterButtons: [
             backNextButtons(
-              nextText:'submit'.tr?? provider.steps[provider.step + 1],
+              nextText: 'submit'.tr ?? provider.steps[provider.step + 1],
               backText:
-              provider.step == 0 ? "" : provider.steps[provider.step - 1],
+                  provider.step == 0 ? "" : provider.steps[provider.step - 1],
               backShow: provider.step != 0,
               onBack: () {
                 provider.previousStep();
@@ -331,19 +330,19 @@ class _AddBusinessListState extends State<AddBusinessList> {
     Map<String, String> businessData = {
       "businessName": provider.businessNameController.text,
       "isSelectCategoryId":
-      isSelectedCategory.map((e) => e.id.toString()).join(','),
+          isSelectedCategory.map((e) => e.id.toString()).join(','),
       "isSelectCategoryName":
-      isSelectedCategory.map((e) => e.categoryName).join(','),
+          isSelectedCategory.map((e) => e.categoryName).join(','),
       "isSelectSubCategoryId": isSelectSubCategory.map((e) => e.id).join(','),
       "isSelectSubCategoryName":
-      isSelectSubCategory.map((e) => e.categoryName).join(','),
+          isSelectSubCategory.map((e) => e.categoryName).join(','),
       "businessType":
-      Provider.of<AddBusinessCategory>(context, listen: false).businessType,
+          Provider.of<AddBusinessCategory>(context, listen: false).businessType,
       "personName": provider.personNameController.text,
       "phone": provider.businessPhoneController.text,
       "whatApps": provider.businesswhatAppController.text,
       "email": provider.businessEmailController.text,
-      "email_verified": provider.emailVerified ? "1" :"0",
+      "email_verified": provider.emailVerified ? "1" : "0",
       "address": provider.houseNoController.text,
       "area": provider.roadNameController.text,
       "city": provider.cityController.text,
@@ -357,9 +356,12 @@ class _AddBusinessListState extends State<AddBusinessList> {
     };
     final userProvider = Provider.of<UserProvider>(context, listen: false);
     final categoryProvid =
-    Provider.of<AddBusinessCategory>(context, listen: false);
+        Provider.of<AddBusinessCategory>(context, listen: false);
     bool isVali = categoryProvid.validateBusinessType();
-    if (isValid && pay.isNotEmpty &&  (provider.emailVerifiedLator||provider.emailVerified) && isVali) {
+    if (isValid &&
+        pay.isNotEmpty &&
+        (provider.emailVerifiedLator || provider.emailVerified) &&
+        isVali) {
       progress.show();
       String businessId =
           provider.businessId ?? 'BU_ID${Random().nextInt(999999)}';
@@ -376,13 +378,16 @@ class _AddBusinessListState extends State<AddBusinessList> {
         if (provider.businessId == null || provider.businessId == '') {
           await provider.setBusinessId(businessId);
         }
-        provider.nextStep();
+        // provider.nextStep();
         userProvider.fetchBusinessList();
         progress.hide();
         showCustomSnackBar("Wow ", 'Details saved successfully!');
-        Get.offNamed('/myBusiness');
         if (business == null) {
-          showConfirmationDialog(context: context, title: dialogTitle.tr, message: dialogMessage);
+          showConfirmationDialog(
+            onConfirm: (){
+              Get.offNamed('/myBusiness');
+            },
+              context: context, title: dialogTitle.tr, message: dialogMessage);
         }
       }
     } else {
@@ -548,10 +553,10 @@ class _AddBusinessListState extends State<AddBusinessList> {
         return _BusinessProfileUpload(context, provider);
       case 3:
         return _BusinessServices(context, provider);
-    // case 4:
-    //   return _BusinessProduct(context, provider);
-    // case 5:
-    //   return _buildSummaryStep(provider);
+      // case 4:
+      //   return _BusinessProduct(context, provider);
+      // case 5:
+      //   return _buildSummaryStep(provider);
       default:
         return Center(child: Text("Invalid Step"));
     }
@@ -559,9 +564,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
   // ---------------------_Seteper Page
   Widget _BusinessInfo(
-      BuildContext context,
-      UpdateFlowProvider provider,
-      ) {
+    BuildContext context,
+    UpdateFlowProvider provider,
+  ) {
     double textSize = 14;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
@@ -653,36 +658,36 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     const SizedBox(width: 8),
                     provider.emailTextVisible
                         ? ElevatedButton.icon(
-                      onPressed: () {
-                        provider.showEmailVerificationField();
-                      },
-                      icon: const Icon(Icons.verified_user,
-                          size: 18, color: Colors.white),
-                      label: Text(
-                        'verify'.tr,
-                        style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600),
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: Colors.blueAccent,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                    )
+                            onPressed: () {
+                              provider.showEmailVerificationField();
+                            },
+                            icon: const Icon(Icons.verified_user,
+                                size: 18, color: Colors.white),
+                            label: Text(
+                              'verify'.tr,
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600),
+                            ),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: Colors.blueAccent,
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 12),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                            ),
+                          )
                         : Icon(
-                      provider.emailVerified
-                          ? Icons.verified
-                          : Icons.lock_clock,
-                      color: provider.emailVerified
-                          ? Colors.green
-                          : Colors.orange,
-                      size: 30,
-                    ),
+                            provider.emailVerified
+                                ? Icons.verified
+                                : Icons.lock_clock,
+                            color: provider.emailVerified
+                                ? Colors.green
+                                : Colors.orange,
+                            size: 30,
+                          ),
                   ],
                 ),
                 if (provider.emailVerificationVisible)
@@ -756,9 +761,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
                             ),
                             style: TextButton.styleFrom(
                               foregroundColor:
-                              CustomColor.primaryColor.shade700,
+                                  CustomColor.primaryColor.shade700,
                               padding:
-                              const EdgeInsets.symmetric(horizontal: 6),
+                                  const EdgeInsets.symmetric(horizontal: 6),
                             ),
                           ),
                           // Right side message
@@ -851,7 +856,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         onChanged: (st) async {
                           if (st.length == 6) {
                             final result =
-                            await SrankBazaar.getDistrictState(pinCode: st);
+                                await SrankBazaar.getDistrictState(pinCode: st);
                             if (result != null) {
                               provider.stateController
                                   .setText('${result['state']}');
@@ -1032,44 +1037,44 @@ class _AddBusinessListState extends State<AddBusinessList> {
               onTap: () => _pickLogo(context, provider),
               child: provider.logoImage == null
                   ? Container(
-                width: 100,
-                height: 100,
-                decoration: BoxDecoration(
-                  color: Colors.green.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.green),
-                ),
-                child: const Icon(Icons.add_a_photo,
-                    color: Colors.green, size: 30),
-              )
-                  : Stack(
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.file(
-                      File(provider.logoImage!.path),
                       width: 100,
                       height: 100,
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  Positioned(
-                    top: 0,
-                    right: 0,
-                    child: GestureDetector(
-                      onTap: () => provider.removeLogo(),
-                      child: Container(
-                        decoration: const BoxDecoration(
-                          color: Colors.black54,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Icon(Icons.close,
-                            color: Colors.white, size: 20),
+                      decoration: BoxDecoration(
+                        color: Colors.green.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.green),
                       ),
+                      child: const Icon(Icons.add_a_photo,
+                          color: Colors.green, size: 30),
+                    )
+                  : Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: Image.file(
+                            File(provider.logoImage!.path),
+                            width: 100,
+                            height: 100,
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: GestureDetector(
+                            onTap: () => provider.removeLogo(),
+                            child: Container(
+                              decoration: const BoxDecoration(
+                                color: Colors.black54,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.close,
+                                  color: Colors.white, size: 20),
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                ],
-              ),
             ),
             const SizedBox(height: 20),
             Text(
@@ -1081,48 +1086,48 @@ class _AddBusinessListState extends State<AddBusinessList> {
               onTap: () => _pickBrochure(context, provider),
               child: provider.brochureFile == null
                   ? Container(
-                width: double.infinity,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: Colors.green.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.green),
-                ),
-                child: Center(
-                  child: Text(
-                    'select_brochure'.tr,
-                    style: TextStyle(
-                        color: Colors.green, fontWeight: FontWeight.bold),
-                  ),
-                ),
-              )
+                      width: double.infinity,
+                      height: 60,
+                      decoration: BoxDecoration(
+                        color: Colors.green.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.green),
+                      ),
+                      child: Center(
+                        child: Text(
+                          'select_brochure'.tr,
+                          style: TextStyle(
+                              color: Colors.green, fontWeight: FontWeight.bold),
+                        ),
+                      ),
+                    )
                   : Container(
-                width: double.infinity,
-                height: 60,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                decoration: BoxDecoration(
-                  color: Colors.green.shade50,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.green),
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        provider.brochureFile!.path.split('/').last,
-                        style:
-                        const TextStyle(fontWeight: FontWeight.bold),
-                        overflow: TextOverflow.ellipsis,
+                      width: double.infinity,
+                      height: 60,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      decoration: BoxDecoration(
+                        color: Colors.green.shade50,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: Colors.green),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              provider.brochureFile!.path.split('/').last,
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.bold),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.close, color: Colors.red),
+                            onPressed: () => provider.removeBrochure(),
+                          ),
+                        ],
                       ),
                     ),
-                    IconButton(
-                      icon: const Icon(Icons.close, color: Colors.red),
-                      onPressed: () => provider.removeBrochure(),
-                    ),
-                  ],
-                ),
-              ),
             ),
             const SizedBox(height: 10),
           ],
@@ -1253,7 +1258,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                 color: Colors.green.shade100,
                                 borderRadius: BorderRadius.circular(12),
                                 border:
-                                Border.all(color: Colors.green.shade400),
+                                    Border.all(color: Colors.green.shade400),
                               ),
                               child: Text(
                                 "Open: ${formatTime(openingTime)}",
@@ -1279,7 +1284,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                 color: Colors.green.shade100,
                                 borderRadius: BorderRadius.circular(12),
                                 border:
-                                Border.all(color: Colors.green.shade400),
+                                    Border.all(color: Colors.green.shade400),
                               ),
                               child: Text(
                                 "Close: ${formatTime(closingTime)}",
@@ -1484,7 +1489,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     child: Column(
                                       mainAxisSize: MainAxisSize.min,
                                       crossAxisAlignment:
-                                      CrossAxisAlignment.start,
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           'update_service'.tr,
@@ -1500,7 +1505,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                           controller: nameCtrl,
                                           hintText: "service_name".tr,
                                           prefixIcon:
-                                          FontAwesomeIcons.briefcase,
+                                              FontAwesomeIcons.briefcase,
                                         ),
                                         const SizedBox(height: 14),
                                         SranKText(
@@ -1528,34 +1533,35 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                   text: 'update'.tr,
                                                   onPressed: () async {
                                                     bool success =
-                                                    await SrankBazaar
-                                                        .editBusinessService(
+                                                        await SrankBazaar
+                                                            .editBusinessService(
                                                       serviceId:
-                                                      service.serviceId,
+                                                          service.serviceId,
                                                       serviceName:
-                                                      nameCtrl.text.trim(),
+                                                          nameCtrl.text.trim(),
                                                       servicePrice:
-                                                      feeCtrl.text.trim(),
+                                                          feeCtrl.text.trim(),
                                                     );
 
                                                     if (success) {
                                                       // 🔥 LIST UPDATE
                                                       businessServ![index]
-                                                          .serviceName =
+                                                              .serviceName =
                                                           nameCtrl.text.trim();
                                                       businessServ![index]
-                                                          .servicePrice =
+                                                              .servicePrice =
                                                           feeCtrl.text.trim();
                                                       setState(() {
                                                         Get.back(
                                                             result:
-                                                            businessServ);
+                                                                businessServ);
                                                       });
                                                       // 🔥 UPDATED LIST RETURN
 
                                                       showCustomSnackBar(
                                                         'success'.tr,
-                                                        'service_updated_success'.tr,
+                                                        'service_updated_success'
+                                                            .tr,
                                                         color: Colors.green,
                                                       );
                                                     }
@@ -1580,8 +1586,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                   context: context,
                                   action: () async {
                                     bool success =
-                                    await SrankBazaar.deleteService(
-                                        service.serviceId);
+                                        await SrankBazaar.deleteService(
+                                            service.serviceId);
                                     if (success) {
                                       setState(() {
                                         businessServ!.removeAt(
@@ -1601,8 +1607,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     }
                                   },
                                   title: "delete_service".tr, // Dialog title
-                                  message:
-                                  "delete_service_confirm".tr, // Dialog message
+                                  message: "delete_service_confirm"
+                                      .tr, // Dialog message
                                 );
                               },
                             ),
@@ -1652,19 +1658,19 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           borderRadius: BorderRadius.circular(8),
                           child: (product.productImage).startsWith('http')
                               ? Image.network(
-                            product.productImage,
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) =>
-                                _imagePlaceholder(),
-                          )
+                                  product.productImage,
+                                  width: 45,
+                                  height: 45,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) =>
+                                      _imagePlaceholder(),
+                                )
                               : Image.file(
-                            File(product.productImage),
-                            width: 45,
-                            height: 45,
-                            fit: BoxFit.cover,
-                          ),
+                                  File(product.productImage),
+                                  width: 45,
+                                  height: 45,
+                                  fit: BoxFit.cover,
+                                ),
                         ),
                         title: Text(
                           product.productName,
@@ -1682,289 +1688,295 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     color: Colors.green, size: 20),
                                 onPressed: () {
                                   TextEditingController productName =
-                                  TextEditingController(
-                                      text: product.productName);
+                                      TextEditingController(
+                                          text: product.productName);
                                   TextEditingController productDesc =
-                                  TextEditingController(
-                                      text: product.productDesc);
+                                      TextEditingController(
+                                          text: product.productDesc);
                                   TextEditingController productMrp =
-                                  TextEditingController(
-                                      text: product.productMrp);
+                                      TextEditingController(
+                                          text: product.productMrp);
                                   TextEditingController productDiscount =
-                                  TextEditingController(
-                                      text: product.productDiscount);
+                                      TextEditingController(
+                                          text: product.productDiscount);
 
                                   File?
-                                  selectedImageFile; // user-selected image
+                                      selectedImageFile; // user-selected image
 
                                   onSheetShowContents(
                                     context,
                                     StatefulBuilder(
                                       builder: (context, setModalState) =>
                                           Padding(
-                                            padding: const EdgeInsets.all(16),
-                                            child: SingleChildScrollView(
-                                              child: Column(
-                                                crossAxisAlignment:
+                                        padding: const EdgeInsets.all(16),
+                                        child: SingleChildScrollView(
+                                          child: Column(
+                                            crossAxisAlignment:
                                                 CrossAxisAlignment.start,
-                                                children: [
-                                                  Text(
-                                                    'update_product'.tr,
-                                                    style: TextStyle(
-                                                        fontSize: 18,
-                                                        fontWeight:
+                                            children: [
+                                              Text(
+                                                'update_product'.tr,
+                                                style: TextStyle(
+                                                    fontSize: 18,
+                                                    fontWeight:
                                                         FontWeight.bold),
-                                                  ),
-                                                  const SizedBox(height: 16),
-                                                  SranKText(
-                                                      TxtName: 'product_name_required'.tr,
-                                                      Txtsize: 14),
-                                                  FromTextField(
-                                                    controller: productName,
-                                                    hintText: "product_name".tr,
-                                                    prefixIcon:
+                                              ),
+                                              const SizedBox(height: 16),
+                                              SranKText(
+                                                  TxtName:
+                                                      'product_name_required'
+                                                          .tr,
+                                                  Txtsize: 14),
+                                              FromTextField(
+                                                controller: productName,
+                                                hintText: "product_name".tr,
+                                                prefixIcon:
                                                     FontAwesomeIcons.briefcase,
-                                                  ),
-                                                  SranKText(
-                                                      TxtName: 'description'.tr,
-                                                      Txtsize: 14),
-                                                  FromTextField(
-                                                    controller: productDesc,
-                                                    hintText: "description".tr,
-                                                    prefixIcon:
+                                              ),
+                                              SranKText(
+                                                  TxtName: 'description'.tr,
+                                                  Txtsize: 14),
+                                              FromTextField(
+                                                controller: productDesc,
+                                                hintText: "description".tr,
+                                                prefixIcon:
                                                     FontAwesomeIcons.alignLeft,
-                                                  ),
-                                                  SranKText(
-                                                      TxtName: 'price'.tr,
-                                                      Txtsize: 14),
-                                                  FromTextField(
-                                                    controller: productMrp,
-                                                    hintText: "price".tr,
-                                                    keyboardType:
+                                              ),
+                                              SranKText(
+                                                  TxtName: 'price'.tr,
+                                                  Txtsize: 14),
+                                              FromTextField(
+                                                controller: productMrp,
+                                                hintText: "price".tr,
+                                                keyboardType:
                                                     TextInputType.number,
-                                                  ),
-                                                  SranKText(
-                                                      TxtName: 'discount_percent'.tr,
-                                                      Txtsize: 14),
-                                                  FromTextField(
-                                                    inputFormatters: [
-                                                      LengthLimitingTextInputFormatter(
-                                                          2),
-                                                      FilteringTextInputFormatter
-                                                          .digitsOnly,
-                                                    ],
-                                                    controller: productDiscount,
-                                                    keyboardType:
+                                              ),
+                                              SranKText(
+                                                  TxtName:
+                                                      'discount_percent'.tr,
+                                                  Txtsize: 14),
+                                              FromTextField(
+                                                inputFormatters: [
+                                                  LengthLimitingTextInputFormatter(
+                                                      2),
+                                                  FilteringTextInputFormatter
+                                                      .digitsOnly,
+                                                ],
+                                                controller: productDiscount,
+                                                keyboardType:
                                                     TextInputType.number,
-                                                    hintText: 'discount'.tr,
-                                                  ),
-                                                  SranKText(
-                                                      TxtName: 'product_image_required'.tr,
-                                                      Txtsize: 14),
-                                                  const SizedBox(height: 6),
-                                                  Stack(
-                                                    children: [
-                                                      Container(
-                                                        width: 100,
-                                                        height: 100,
-                                                        decoration: BoxDecoration(
-                                                          borderRadius:
+                                                hintText: 'discount'.tr,
+                                              ),
+                                              SranKText(
+                                                  TxtName:
+                                                      'product_image_required'
+                                                          .tr,
+                                                  Txtsize: 14),
+                                              const SizedBox(height: 6),
+                                              Stack(
+                                                children: [
+                                                  Container(
+                                                    width: 100,
+                                                    height: 100,
+                                                    decoration: BoxDecoration(
+                                                      borderRadius:
                                                           BorderRadius.circular(
                                                               12),
-                                                          border: Border.all(
-                                                              color: Colors.green),
-                                                          image: DecorationImage(
-                                                            image:
+                                                      border: Border.all(
+                                                          color: Colors.green),
+                                                      image: DecorationImage(
+                                                        image:
                                                             getImageProviderFromString(
-                                                              selectedImageFile
+                                                          selectedImageFile
                                                                   ?.path ??
-                                                                  product
-                                                                      .productImage,
-                                                            ),
-                                                            fit: BoxFit.cover,
-                                                          ),
+                                                              product
+                                                                  .productImage,
                                                         ),
-                                                        child: (selectedImageFile ==
-                                                            null &&
+                                                        fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                    child: (selectedImageFile ==
+                                                                null &&
                                                             (product
                                                                 .productImage
                                                                 .isEmpty))
-                                                            ? const Icon(
+                                                        ? const Icon(
                                                             Icons.add_a_photo,
                                                             color: Colors.green,
                                                             size: 30)
-                                                            : null,
-                                                      ),
-                                                      Positioned(
-                                                        top: 0,
-                                                        right: 0,
-                                                        child: Material(
-                                                          color: Colors.transparent,
-                                                          child: InkWell(
-                                                            borderRadius:
+                                                        : null,
+                                                  ),
+                                                  Positioned(
+                                                    top: 0,
+                                                    right: 0,
+                                                    child: Material(
+                                                      color: Colors.transparent,
+                                                      child: InkWell(
+                                                        borderRadius:
                                                             BorderRadius
                                                                 .circular(12),
-                                                            onTap: () async {
-                                                              final pickedFile =
+                                                        onTap: () async {
+                                                          final pickedFile =
                                                               await ImagePicker().pickImage(
                                                                   source:
-                                                                  ImageSource
-                                                                      .gallery,
+                                                                      ImageSource
+                                                                          .gallery,
                                                                   imageQuality:
-                                                                  70);
-                                                              if (pickedFile !=
-                                                                  null) {
-                                                                setModalState(() {
-                                                                  selectedImageFile =
-                                                                      File(pickedFile
-                                                                          .path);
-                                                                });
-                                                              }
-                                                            },
-                                                            child: Container(
-                                                              padding:
+                                                                      70);
+                                                          if (pickedFile !=
+                                                              null) {
+                                                            setModalState(() {
+                                                              selectedImageFile =
+                                                                  File(pickedFile
+                                                                      .path);
+                                                            });
+                                                          }
+                                                        },
+                                                        child: Container(
+                                                          padding:
                                                               const EdgeInsets
                                                                   .all(6),
-                                                              decoration:
+                                                          decoration:
                                                               BoxDecoration(
-                                                                color: Colors.white,
-                                                                shape:
+                                                            color: Colors.white,
+                                                            shape:
                                                                 BoxShape.circle,
-                                                                border: Border.all(
-                                                                    color: Colors
-                                                                        .green),
-                                                              ),
-                                                              child: const Icon(
-                                                                  Icons.edit,
-                                                                  size: 18,
-                                                                  color:
-                                                                  Colors.green),
-                                                            ),
+                                                            border: Border.all(
+                                                                color: Colors
+                                                                    .green),
                                                           ),
+                                                          child: const Icon(
+                                                              Icons.edit,
+                                                              size: 18,
+                                                              color:
+                                                                  Colors.green),
                                                         ),
                                                       ),
-                                                    ],
+                                                    ),
                                                   ),
-                                                  const SizedBox(height: 24),
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        child: OutlinedButton(
-                                                          onPressed: () =>
-                                                              Navigator.pop(
-                                                                  context),
-                                                          child:
-                                                          Text('cancel'.tr),
-                                                        ),
-                                                      ),
-                                                      const SizedBox(width: 12),
-                                                      Expanded(
-                                                        child: SrankButton(
-                                                          text: 'update'.tr,
-                                                          onPressed: () async {
-                                                            // 🔹 First call API
-                                                            bool success =
+                                                ],
+                                              ),
+                                              const SizedBox(height: 24),
+                                              Row(
+                                                children: [
+                                                  Expanded(
+                                                    child: OutlinedButton(
+                                                      onPressed: () =>
+                                                          Navigator.pop(
+                                                              context),
+                                                      child: Text('cancel'.tr),
+                                                    ),
+                                                  ),
+                                                  const SizedBox(width: 12),
+                                                  Expanded(
+                                                    child: SrankButton(
+                                                      text: 'update'.tr,
+                                                      onPressed: () async {
+                                                        // 🔹 First call API
+                                                        bool success =
                                                             await SrankBazaar
                                                                 .editBusinessProduct(
-                                                              productId:
+                                                          productId:
                                                               product.productId,
-                                                              productName:
+                                                          productName:
                                                               productName.text
                                                                   .trim(),
-                                                              productDesc:
+                                                          productDesc:
                                                               productDesc.text
                                                                   .trim(),
-                                                              productMrp:
+                                                          productMrp:
                                                               double.tryParse(
-                                                                  productMrp
-                                                                      .text
-                                                                      .trim()) ??
-                                                                  0,
-                                                              productDiscount:
-                                                              double.tryParse(
-                                                                  productDiscount
-                                                                      .text
-                                                                      .trim()) ??
-                                                                  0,
-                                                              productDprice: ((double.tryParse(
-                                                                  productMrp
-                                                                      .text
-                                                                      .trim()) ??
-                                                                  0) *
-                                                                  (1 -
-                                                                      ((double.tryParse(productDiscount
+                                                                      productMrp
                                                                           .text
                                                                           .trim()) ??
+                                                                  0,
+                                                          productDiscount:
+                                                              double.tryParse(
+                                                                      productDiscount
+                                                                          .text
+                                                                          .trim()) ??
+                                                                  0,
+                                                          productDprice: ((double.tryParse(
+                                                                      productMrp
+                                                                          .text
+                                                                          .trim()) ??
+                                                                  0) *
+                                                              (1 -
+                                                                  ((double.tryParse(productDiscount
+                                                                              .text
+                                                                              .trim()) ??
                                                                           0) /
-                                                                          100))),
-                                                              productQuantity:
+                                                                      100))),
+                                                          productQuantity:
                                                               int.parse(product
                                                                   .productQuantity
                                                                   .trim()),
-                                                              productImage:
+                                                          productImage:
                                                               selectedImageFile,
-                                                              imageUpdate:
+                                                          imageUpdate:
                                                               selectedImageFile !=
-                                                                  null
+                                                                      null
                                                                   ? 1
                                                                   : 0,
-                                                            );
+                                                        );
 
-                                                            // 🔹 Update local only if API succeeds
-                                                            if (success) {
-                                                              businessPro![index]
+                                                        // 🔹 Update local only if API succeeds
+                                                        if (success) {
+                                                          businessPro![index]
                                                                   .productName =
-                                                                  productName.text
-                                                                      .trim();
-                                                              businessPro![index]
+                                                              productName.text
+                                                                  .trim();
+                                                          businessPro![index]
                                                                   .productDesc =
-                                                                  productDesc.text
-                                                                      .trim();
-                                                              businessPro![index]
+                                                              productDesc.text
+                                                                  .trim();
+                                                          businessPro![index]
                                                                   .productMrp =
-                                                                  productMrp.text
-                                                                      .trim();
-                                                              businessPro![index]
+                                                              productMrp.text
+                                                                  .trim();
+                                                          businessPro![index]
                                                                   .productDiscount =
-                                                                  productDiscount
-                                                                      .text
-                                                                      .trim();
-                                                              if (selectedImageFile !=
-                                                                  null) {
-                                                                businessPro![index]
+                                                              productDiscount
+                                                                  .text
+                                                                  .trim();
+                                                          if (selectedImageFile !=
+                                                              null) {
+                                                            businessPro![index]
                                                                     .productImage =
-                                                                    selectedImageFile!
-                                                                        .path;
-                                                              }
+                                                                selectedImageFile!
+                                                                    .path;
+                                                          }
 
-                                                              setState(() {
-                                                                Get.back(
-                                                                    result:
+                                                          setState(() {
+                                                            Get.back(
+                                                                result:
                                                                     businessPro);
-                                                              });
+                                                          });
 
-                                                              showCustomSnackBar(
-                                                                  'success'.tr,
-                                                                  'product_updated_success'.tr,
-                                                                  color:
+                                                          showCustomSnackBar(
+                                                              'success'.tr,
+                                                              'product_updated_success'
+                                                                  .tr,
+                                                              color:
                                                                   Colors.green);
-                                                            } else {
-                                                              showCustomSnackBar(
-                                                                  'error'.tr,
-                                                                  'Failed to update product'.tr,
-                                                                  color:
+                                                        } else {
+                                                          showCustomSnackBar(
+                                                              'error'.tr,
+                                                              'Failed to update product'
+                                                                  .tr,
+                                                              color:
                                                                   Colors.red);
-                                                            }
-                                                          },
-                                                        ),
-                                                      ),
-                                                    ],
+                                                        }
+                                                      },
+                                                    ),
                                                   ),
-                                                  const SizedBox(height: 12),
                                                 ],
                                               ),
-                                            ),
+                                              const SizedBox(height: 12),
+                                            ],
                                           ),
+                                        ),
+                                      ),
                                     ),
                                   );
                                 }),
@@ -1977,8 +1989,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                   context: context,
                                   action: () async {
                                     bool success =
-                                    await SrankBazaar.deleteProduct(
-                                        product.productId);
+                                        await SrankBazaar.deleteProduct(
+                                            product.productId);
                                     if (success) {
                                       setState(() {
                                         businessPro!.removeAt(
@@ -1998,8 +2010,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                     }
                                   },
                                   title: "delete_product".tr, // Dialog title
-                                  message:
-                                  "delete_product_confirm".tr, // Dialog message
+                                  message: "delete_product_confirm"
+                                      .tr, // Dialog message
                                 );
                               },
                             ),
@@ -2070,7 +2082,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: () => Navigator.pop(context),
-                    child:  Text('cancel'.tr),
+                    child: Text('cancel'.tr),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -2079,7 +2091,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                     text: 'add'.tr,
                     onPressed: () {
                       final name =
-                      provider.businessServicesController.text.trim();
+                          provider.businessServicesController.text.trim();
                       final fee = provider.businessFeeController.text.trim();
 
                       if (name.isEmpty) {
@@ -2159,47 +2171,47 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 builder: (context, provider, _) {
                   return GestureDetector(
                     onTap: () async =>
-                    await _pickProductImage(context, provider),
+                        await _pickProductImage(context, provider),
                     child: provider.productImage == null
                         ? Container(
-                      width: 100,
-                      height: 100,
-                      decoration: BoxDecoration(
-                        color: Colors.green.shade50,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: Colors.green),
-                      ),
-                      child: const Icon(Icons.add_a_photo,
-                          color: Colors.green, size: 30),
-                    )
-                        : Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(12),
-                          child: Image.file(
-                            File(provider.productImage!.path),
                             width: 100,
                             height: 100,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: GestureDetector(
-                            onTap: provider.removesetProductImage,
-                            child: Container(
-                              decoration: const BoxDecoration(
-                                color: Colors.black54,
-                                shape: BoxShape.circle,
-                              ),
-                              child: const Icon(Icons.close,
-                                  color: Colors.white, size: 20),
+                            decoration: BoxDecoration(
+                              color: Colors.green.shade50,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: Colors.green),
                             ),
+                            child: const Icon(Icons.add_a_photo,
+                                color: Colors.green, size: 30),
+                          )
+                        : Stack(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.file(
+                                  File(provider.productImage!.path),
+                                  width: 100,
+                                  height: 100,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              Positioned(
+                                top: 0,
+                                right: 0,
+                                child: GestureDetector(
+                                  onTap: provider.removesetProductImage,
+                                  child: Container(
+                                    decoration: const BoxDecoration(
+                                      color: Colors.black54,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: const Icon(Icons.close,
+                                        color: Colors.white, size: 20),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ),
-                      ],
-                    ),
                   );
                 },
               ),
@@ -2218,8 +2230,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       text: 'add'.tr,
                       onPressed: () {
                         if (provider.businessProductNameController.text
-                            .trim()
-                            .isEmpty ||
+                                .trim()
+                                .isEmpty ||
                             provider.productImage == null) {
                           showCustomSnackBar(
                             'oh_no'.tr,
@@ -2231,13 +2243,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
                         provider.addProduct(
                           productName:
-                          provider.businessProductNameController.text,
+                              provider.businessProductNameController.text,
                           productDescription:
-                          provider.businessProductDescController.text,
+                              provider.businessProductDescController.text,
                           productPrice:
-                          provider.businessProductFeeController.text,
+                              provider.businessProductFeeController.text,
                           productDiscount:
-                          provider.businessProductDiscountController.text,
+                              provider.businessProductDiscountController.text,
                           productImagePath: provider.productImage!.path,
                         );
 
@@ -2266,7 +2278,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? pickedFile =
-      await picker.pickImage(source: ImageSource.gallery);
+          await picker.pickImage(source: ImageSource.gallery);
 
       if (pickedFile != null) {
         final CroppedFile? croppedFile = await ImageCropper().cropImage(
@@ -2387,7 +2399,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         ? "unselectAll".tr
                         : "selectAll".tr,
                     style:
-                    TextStyle(color: Colors.green.shade500, fontSize: 11),
+                        TextStyle(color: Colors.green.shade500, fontSize: 11),
                   ),
                 ),
             ],
@@ -2489,7 +2501,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                       color: Colors.black,
                     ),
                     contentPadding:
-                    EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                        EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                     border: InputBorder.none,
                   ),
                   child: DropdownButtonHideUnderline(
@@ -2556,7 +2568,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
     try {
       final XFile? pickedFile =
-      await picker.pickImage(source: ImageSource.gallery);
+          await picker.pickImage(source: ImageSource.gallery);
 
       if (pickedFile != null) {
         final CroppedFile? croppedFile = await ImageCropper().cropImage(
@@ -2597,13 +2609,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
     try {
       final ImagePicker picker = ImagePicker();
       final XFile? pickedFile =
-      await picker.pickImage(source: ImageSource.gallery);
+          await picker.pickImage(source: ImageSource.gallery);
 
       if (pickedFile != null) {
         final CroppedFile? croppedFile = await ImageCropper().cropImage(
           sourcePath: pickedFile.path,
           aspectRatio:
-          const CropAspectRatio(ratioX: 1, ratioY: 1), // Square cropping
+              const CropAspectRatio(ratioX: 1, ratioY: 1), // Square cropping
           uiSettings: [
             AndroidUiSettings(
               toolbarTitle: 'cropLogo'.tr,

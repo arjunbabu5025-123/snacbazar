@@ -85,7 +85,6 @@ class AddressProvider with ChangeNotifier {
       double lng;
 
       if (kDebugMode) {
-        // Debug / dev mode me fixed coordinates
         lat = 28.5222018;
         lng = 77.4004522;
       } else {
