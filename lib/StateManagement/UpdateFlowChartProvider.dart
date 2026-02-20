@@ -34,6 +34,7 @@ class UpdateFlowProvider with ChangeNotifier {
     tagLineController.clear();
     descController.clear();
     personNameController.clear();
+    fieldErrors.remove('otp');
     setPageTitle('addBusiness'.tr);
   }
 
@@ -281,9 +282,9 @@ class UpdateFlowProvider with ChangeNotifier {
     } else {
       fieldErrors['subCategory'] = null;
     }
-
     if (_emailVerified || _emailVerifiedLator) {
       fieldErrors.remove('otp');
+      fieldErrors['otp']=null;
     } else {
       fieldErrors['otp'] = 'enter_valid_otp'.tr;
       isValid = false;

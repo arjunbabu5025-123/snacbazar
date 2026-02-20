@@ -173,6 +173,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
   }
 
   void resetAllProviders(BuildContext context) {
+
     Provider.of<PaymentModeProvider>(context, listen: false)
         .setSelectedModesFromString('COD');
     Provider.of<CategoryProvider>(context, listen: false).DeleteAll();
