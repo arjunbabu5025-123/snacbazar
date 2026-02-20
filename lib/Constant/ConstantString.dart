@@ -109,3 +109,15 @@ const String message = '''
 • 👔 Post & Apply for Jobs via HRMS
 $appLink
 ''';
+
+
+final String dialogTitle = "🎉 Congratulations!";
+final String dialogMessage = """
+Dear Business User,
+
+Your business listing has been successfully submitted! Our team will review your submission within 24–72 working hours. Once the verification is complete, your listing will be approved and live.
+
+Thank you for choosing SrankBazaar as your trusted digital partner.
+
+— The SrankBazaar Team
+""";

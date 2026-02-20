@@ -3,8 +3,10 @@ import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import '../../../Config/number_validation.dart';
+import '../../../Constant/ConstantString.dart';
 import '../../../CustomHelperClass/CustomWidget.dart';
 import '../../../CustomHelperClass/DecorationFuntion.dart';
+import '../../../CustomWidget/AlertDialog.dart';
 import '../../../CustomWidget/BottomSheets.dart';
 import '../../../CustomWidget/CustomDivider.dart';
 import '../../../core/config.dart';
@@ -379,6 +381,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
         progress.hide();
         showCustomSnackBar("Wow ", 'Details saved successfully!');
         Get.offNamed('/myBusiness');
+        if (business == null) {
+          showConfirmationDialog(context: context, title: dialogTitle.tr, message: dialogMessage);
+        }
       }
     } else {
       progress.hide();
