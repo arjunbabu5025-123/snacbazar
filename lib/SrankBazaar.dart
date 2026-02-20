@@ -52,6 +52,30 @@ class SrankBazaar {
     }
     return h;
   }
+  static Future<int> businessCompletion({
+    required String buid,
+  }) async {
+    try {
+      final url = Uri.parse(
+        'https://srankbazaar.com/API/business_profile_completion_check.php?business_id=$buid',
+      );
+
+      final response = await http.get(url);
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+
+        return data["completion_percentage"] ?? 0;
+      } else {
+        print("Error: ${response.statusCode}");
+        return 0;
+      }
+    } catch (e) {
+      print("Exception: $e");
+      return 0;
+    }
+  }
+
 
   // ============================
   // Central 401 Handler

@@ -378,6 +378,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
         userProvider.fetchBusinessList();
         progress.hide();
         showCustomSnackBar("Wow ", 'Details saved successfully!');
+        Get.offNamed('/myBusiness');
       }
     } else {
       progress.hide();
@@ -449,8 +450,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
     final response = await SrankBazaar.addBusinessTime(payload);
     final success = response != null && response.statusCode == 200;
     if (success) {
-      provider.nextStep();
+      // provider.nextStep();
       showCustomSnackBar('Wow!', 'Hours saved successfully!');
+      Get.offNamed('/myBusiness');
     }
   }
 
@@ -464,7 +466,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
       final res = await SrankBazaar.addBusinessImageUpload(provider);
 
       if (res != null && res.statusCode == 200) {
-        provider.nextStep();
+        // provider.nextStep();
+        showCustomSnackBar('Wow!', 'Photos Upload Successfully successfully!');
+        Get.offNamed('/myBusiness');
       }
     } finally {
       progress.hide(); // 🔥 ONLY HERE
@@ -484,6 +488,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
       if (serviceResponse?.statusCode == 200) {
         snackMessage = "services_updated".tr;
+        Get.offNamed('/myBusiness');
       } else {
         showCustomSnackBar("oops".tr, "failed_update_services".tr,
             color: Colors.red);
@@ -502,6 +507,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
         snackMessage = snackMessage.isEmpty
             ? "Products Updated"
             : "Services & Products Updated";
+        Get.offNamed('/myBusiness');
       } else {
         showCustomSnackBar("oops".tr, "Failed to save products",
             color: Colors.red);
@@ -516,13 +522,15 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
     // ======== SHOW MESSAGE AND CLOSE PAGE ========
     if (snackMessage.isNotEmpty) {
+      Get.offNamed('/myBusiness');
       showCustomSnackBar("Wow!", snackMessage);
     }
 
     provider.selectedServices.clear();
     provider.products.clear();
     provider.removeBusinessId();
-    Navigator.of(context).pop();
+    // Navigator.of(context).pop();
+    Get.offNamed('/myBusiness');
   }
 
   Widget _buildStepContent(BuildContext context, UpdateFlowProvider provider) {

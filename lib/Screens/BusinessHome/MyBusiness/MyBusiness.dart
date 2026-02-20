@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import '../../../Constant/ConstantColor.dart';
-// ignore: unused_import
 import '../../../CustomFunction.dart';
 import '../../../CustomWidget/SrankIconsButton.dart';
 import '../../../CustomWidget/SrankText.dart';
@@ -38,6 +37,7 @@ class MyBusiness extends StatelessWidget {
     return Scaffold(
       body: Column(
         children: [
+          // Top Bar
           Container(
             width: MediaQuery.of(context).size.width,
             height: 100,
@@ -65,51 +65,69 @@ class MyBusiness extends StatelessWidget {
               ),
             ),
           ),
+
+          // Business List
           Expanded(
             child: ListView.builder(
               padding: EdgeInsets.zero,
               itemCount: businessList.length,
               itemBuilder: (context, index) {
-
                 final business = businessList[index];
-                return GestureDetector(
-                    onTap: () async {
-                      if (businessnaviget) {
-                        Get.toNamed('/digitalPosterPreview', arguments: {
-                          "/digitalPosterPreview": poster,
-                          "/UserData": userProvider,
-                          "/businessnsDetails": business,
-                        });
-                      } else {
-                        final results = await Future.wait([
-                          SrankBazaar.businessShowImage(business.businessId!),
-                          SrankBazaar.businessViewService(business.businessId!),
-                          SrankBazaar.businessViewProduct(business.businessId!),
-                          SrankBazaar.businessShowHour(business.businessId!),
-                          // SrankBazaar.businessRating(business.businessId!),
-                        ]);
-                        final businessImages = results[0];
-                        final businessServices = results[1];
-                        final businessProduct = results[2];
-                        final businessHours = results[3];
-                        final provider = Provider.of<ScrollStateProvider>(
-                            context,
-                            listen: false);
-                        provider.reviewModelMessFun(business.businessId!);
-                        provider.reviewCountFun(business.businessId!);
-                        provider.fetchCampaignData(business.businessId!);
-                        // final businessRating = results[4];
-                        Get.toNamed('/myBusinessDetails', arguments: {
-                          '/myBusinessInfo': business,
-                          '/myBusinessHours': businessHours,
-                          '/myBusinessImages': businessImages,
-                          '/myBusinessServices': businessServices,
-                          '/myBusinessProduct': businessProduct,
-                          // '/myBusinessRating':businessRating,
-                        });
-                      }
-                    },
-                    child: BusinessListCard(business: business));
+
+                return FutureBuilder<int>(
+                  future: SrankBazaar.businessCompletion(
+                      buid: business.businessId ?? ""),
+                  builder: (context, snapshot) {
+                    final int comp = snapshot.data ?? 0;
+
+                    return GestureDetector(
+                      onTap: () async {
+                        if (businessnaviget) {
+                          Get.toNamed('/digitalPosterPreview', arguments: {
+                            "/digitalPosterPreview": poster,
+                            "/UserData": userProvider,
+                            "/businessnsDetails": business,
+                          });
+                        } else {
+                          final results = await Future.wait([
+                            SrankBazaar.businessShowImage(
+                                business.businessId ?? ""),
+                            SrankBazaar.businessViewService(
+                                business.businessId ?? ""),
+                            SrankBazaar.businessViewProduct(
+                                business.businessId ?? ""),
+                            SrankBazaar.businessShowHour(
+                                business.businessId ?? ""),
+                          ]);
+
+                          final businessImages = results[0];
+                          final businessServices = results[1];
+                          final businessProduct = results[2];
+                          final businessHours = results[3];
+
+                          final provider = Provider.of<ScrollStateProvider>(
+                              context,
+                              listen: false);
+                          provider.reviewModelMessFun(business.businessId!);
+                          provider.reviewCountFun(business.businessId!);
+                          provider.fetchCampaignData(business.businessId!);
+
+                          Get.toNamed('/myBusinessDetails', arguments: {
+                            '/myBusinessInfo': business,
+                            '/myBusinessHours': businessHours,
+                            '/myBusinessImages': businessImages,
+                            '/myBusinessServices': businessServices,
+                            '/myBusinessProduct': businessProduct,
+                          });
+                        }
+                      },
+                      child: BusinessListCard(
+                        business: business,
+                        percentage: comp,
+                      ),
+                    );
+                  },
+                );
               },
             ),
           ),

@@ -1,48 +1,60 @@
 import 'package:flutter/material.dart';
 
 class ProfileCircleProgress extends StatelessWidget {
-  final int completedSteps;
-  final int totalSteps;
+  final int percentage;
 
   const ProfileCircleProgress({
     super.key,
-    required this.completedSteps,
-    required this.totalSteps,
+    required this.percentage,
   });
 
   @override
   Widget build(BuildContext context) {
-    final double progress = completedSteps / totalSteps;
-    final int percent = (progress * 100).toInt();
+    final double progress = percentage / 100;
 
-    final Color progressColor =
-    percent == 100 ? Colors.green : Colors.orange;
+    String message;
+    Color progressColor;
+
+    if (percentage == 100) {
+      message = "Profile Complete";
+      progressColor = Colors.green;
+    } else if (percentage >= 80) {
+      message = "Almost Done";
+      progressColor = Colors.blue;
+    } else if (percentage >= 50) {
+      message = "Keep Going";
+      progressColor = Colors.orange;
+    } else {
+      message = "Incomplete";
+      progressColor = Colors.red;
+    }
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         SizedBox(
-          width: 50,
-          height: 50,
+          width: 60,
+          height: 60,
           child: Stack(
             alignment: Alignment.center,
             children: [
               CircularProgressIndicator(
                 value: progress,
-                strokeWidth: 4,
+                strokeWidth: 5,
                 backgroundColor: Colors.grey.shade300,
                 valueColor: AlwaysStoppedAnimation(progressColor),
               ),
               Text(
-                "$percent%",
+                "$percentage%",
                 style: const TextStyle(
-                  fontSize: 8,
+                  fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
               ),
             ],
           ),
         ),
+
       ],
     );
   }

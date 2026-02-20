@@ -10,7 +10,8 @@ import '../layout/business_list_progress.dart';
 
 class BusinessListCard extends StatefulWidget {
   final BusinessModel business;
-  const BusinessListCard({super.key, required this.business});
+  final int percentage;
+  const BusinessListCard({super.key, required this.business, required this.percentage});
 
   @override
   State<BusinessListCard> createState() => _BusinessListCardState();
@@ -22,6 +23,7 @@ class _BusinessListCardState extends State<BusinessListCard> {
   @override
   void initState() {
     super.initState();
+
     if (UserRepository.getYouTubeID() != null) {
       _channelFuture = YouTubeDetails.getInstance
           .fetchChannelDetails(channelId: UserRepository.getYouTubeID()!);
@@ -164,9 +166,7 @@ class _BusinessListCardState extends State<BusinessListCard> {
                       Positioned(
                         right: -5,
                         bottom: -5,
-                        child: ProfileCircleProgress(
-                          completedSteps: 3,
-                          totalSteps: 3,
+                        child: ProfileCircleProgress(percentage: widget.percentage,
                         ),
                       ),
                     ],

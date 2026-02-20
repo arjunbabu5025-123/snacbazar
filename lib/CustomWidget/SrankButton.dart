@@ -213,28 +213,7 @@ Widget backNextButtons({
     children: [
       // Back Button (iOS style arrow)
       backShow
-          ? OutlinedButton.icon(
-              icon: Icon(CupertinoIcons.back, size: 18, color: primaryColor),
-              label: Text(
-                backText,
-                style: TextStyle(
-                  color: primaryColor,
-                  fontWeight: FontWeight.w600,
-                  fontSize: fontSize,
-                ),
-              ),
-              style: OutlinedButton.styleFrom(
-                backgroundColor: Colors.transparent,
-                side: BorderSide(color: primaryColor),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(6),
-                ),
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                elevation: 0,
-              ),
-              onPressed: onBack,
-            )
+          ? Container()
           : const SizedBox(width: 0),
 
       // Next Button (iOS style arrow)
