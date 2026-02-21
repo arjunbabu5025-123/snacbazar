@@ -41,6 +41,9 @@ class _AddBusinessListState extends State<AddBusinessList> {
   List<BusinessService>? businessServ;
   List<BusinessProduct>? businessPro;
 
+  final FocusNode phoneFocus = FocusNode();
+  final FocusNode otpFocus = FocusNode();
+  final FocusNode tagLineFocus = FocusNode();
   @override
   void initState() {
     super.initState();
@@ -386,9 +389,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
         if (business == null) {
           showConfirmationDialog(
             onConfirm: (){
-              Get.offNamed('/myBusiness');
+              Get.until((route) => Get.currentRoute == '/business');
+              Get.toNamed('/myBusiness');
             },
               context: context, title: dialogTitle.tr, message: dialogMessage);
+        }else{
+          Get.until((route) => Get.currentRoute == '/business');
+          Get.toNamed('/myBusiness');
         }
       }
     } else {
@@ -463,7 +470,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
     if (success) {
       // provider.nextStep();
       showCustomSnackBar('Wow!', 'Hours saved successfully!');
-      Get.offNamed('/myBusiness');
+      Get.until((route) => Get.currentRoute == '/business');
+      Get.toNamed('/myBusiness');
     }
   }
 
@@ -479,7 +487,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
       if (res != null && res.statusCode == 200) {
         // provider.nextStep();
         showCustomSnackBar('Wow!', 'Photos Upload Successfully successfully!');
-        Get.offNamed('/myBusiness');
+        Get.until((route) => Get.currentRoute == '/business');
+        Get.toNamed('/myBusiness');
       }
     } finally {
       progress.hide(); // 🔥 ONLY HERE
@@ -499,7 +508,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
       if (serviceResponse?.statusCode == 200) {
         snackMessage = "services_updated".tr;
-        Get.offNamed('/myBusiness');
+        Get.until((route) => Get.currentRoute == '/business');
+        Get.toNamed('/myBusiness');
       } else {
         showCustomSnackBar("oops".tr, "failed_update_services".tr,
             color: Colors.red);
@@ -518,7 +528,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
         snackMessage = snackMessage.isEmpty
             ? "Products Updated"
             : "Services & Products Updated";
-        Get.offNamed('/myBusiness');
+        Get.until((route) => Get.currentRoute == '/business');
+        Get.toNamed('/myBusiness');
       } else {
         showCustomSnackBar("oops".tr, "Failed to save products",
             color: Colors.red);
@@ -533,7 +544,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
 
     // ======== SHOW MESSAGE AND CLOSE PAGE ========
     if (snackMessage.isNotEmpty) {
-      Get.offNamed('/myBusiness');
+      Get.until((route) => Get.currentRoute == '/business');
+      Get.toNamed('/myBusiness');
       showCustomSnackBar("Wow!", snackMessage);
     }
 
@@ -541,7 +553,8 @@ class _AddBusinessListState extends State<AddBusinessList> {
     provider.products.clear();
     provider.removeBusinessId();
     // Navigator.of(context).pop();
-    Get.offNamed('/myBusiness');
+    Get.until((route) => Get.currentRoute == '/business');
+    Get.toNamed('/myBusiness');
   }
 
   Widget _buildStepContent(BuildContext context, UpdateFlowProvider provider) {
@@ -661,6 +674,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         ? ElevatedButton.icon(
                             onPressed: () {
                               provider.showEmailVerificationField();
+                              otpFocus.requestFocus();
                             },
                             icon: const Icon(Icons.verified_user,
                                 size: 18, color: Colors.white),
@@ -691,87 +705,104 @@ class _AddBusinessListState extends State<AddBusinessList> {
                           ),
                   ],
                 ),
-                if (provider.emailVerificationVisible)
-                  Column(
-                    children: [
-                      Row(
-                        children: [
-                          const SizedBox(height: 8),
-                          Expanded(
-                            child: FromTextField(
-                              controller: provider.emailOtpController,
-                              hintText: "enter_OTP".tr,
-                              prefixIcon: Icons.lock_outline,
-                              errorText: provider.fieldErrors['otp'],
-                              keyboardType: TextInputType.number,
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(4),
-                              ],
+                Consumer<UpdateFlowProvider>(
+                  builder: (context, provider, child) {
+                    if (!provider.emailVerificationVisible) {
+                      return const SizedBox();
+                    }
+
+                    return Column(
+                      children: [
+                        Row(
+                          children: [
+                            const SizedBox(height: 8),
+                            Expanded(
+                              child: FromTextField(
+                                focusNode: otpFocus,
+                                controller: provider.emailOtpController,
+                                hintText: "enter_OTP".tr,
+                                prefixIcon: Icons.lock_outline,
+                                errorText: provider.fieldErrors['otp'],
+                                keyboardType: TextInputType.number,
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(4),
+                                ],
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 8),
-                          ElevatedButton.icon(
-                            onPressed: () {
-                              provider.verifyEmailOtp(
-                                  provider.emailOtpController.text.trim());
-                            },
-                            icon: const Icon(Icons.verified_user,
-                                size: 18, color: Colors.white),
-                            label: Text(
-                              'validate'.tr,
-                              style: TextStyle(
+                            const SizedBox(width: 8),
+                            ElevatedButton.icon(
+                              onPressed: () {
+                                provider.verifyEmailOtp(
+                                  provider.emailOtpController.text.trim(),
+                                );
+                                print(provider.emailVerified);
+                                if(provider.emailVerified)
+                                  {
+                                    phoneFocus.requestFocus();
+                                  }
+                              },
+                              icon: const Icon(
+                                Icons.verified_user,
+                                size: 18,
+                                color: Colors.white,
+                              ),
+                              label: Text(
+                                'validate'.tr,
+                                style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 12,
-                                  fontWeight: FontWeight.w600),
-                            ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.green,
-                              padding: const EdgeInsets.symmetric(
-                                  horizontal: 12, vertical: 12),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.green,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
                               ),
                             ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text(
-                            "otp_not_received".tr,
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                          // Left side button
-
-                          const Spacer(),
-                          TextButton.icon(
-                            onPressed: () {
-                              provider.verifyLaterOtp();
-                            },
-                            icon: const Icon(Icons.skip_next, size: 16),
-                            label: Text(
-                              "verify_later".tr,
-                              style: TextStyle(
+                          ],
+                        ),
+                        Row(
+                          children: [
+                            Text(
+                              "otp_not_received".tr,
+                              style: const TextStyle(
                                 fontSize: 12,
-                                fontWeight: FontWeight.w600,
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w500,
                               ),
                             ),
-                            style: TextButton.styleFrom(
-                              foregroundColor:
-                                  CustomColor.primaryColor.shade700,
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 6),
+                            const Spacer(),
+                            TextButton.icon(
+                              onPressed: () {
+                                provider.verifyLaterOtp();
+                                phoneFocus.requestFocus();
+                              },
+                              icon: const Icon(Icons.skip_next, size: 16),
+                              label: Text(
+                                "verify_later".tr,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              style: TextButton.styleFrom(
+                                foregroundColor: CustomColor.primaryColor.shade700,
+                                padding:
+                                const EdgeInsets.symmetric(horizontal: 6),
+                              ),
                             ),
-                          ),
-                          // Right side message
-                        ],
-                      ),
-                    ],
-                  ),
+                          ],
+                        ),
+                      ],
+                    );
+                  },
+                )
               ],
             ),
             SranKText(
@@ -779,6 +810,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               Txtsize: textSize,
             ),
             FromTextField(
+              focusNode: phoneFocus,
               controller: provider.businessPhoneController,
               hintText: "business_phone".tr,
               prefixIcon: Icons.phone_android_outlined,
@@ -985,12 +1017,14 @@ class _AddBusinessListState extends State<AddBusinessList> {
                 controller: provider.estdController,
                 endYear: 2025, // only up to year 2025
               );
+              tagLineFocus.requestFocus();
             }),
             SranKText(
               TxtName: 'tagline_required'.tr,
               Txtsize: textSize,
             ),
             FromTextField(
+              focusNode: tagLineFocus,
               controller: provider.tagLineController,
               hintText: "tagline".tr,
               prefixIcon: FontAwesomeIcons.bullhorn,

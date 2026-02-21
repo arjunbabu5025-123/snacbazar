@@ -9,7 +9,7 @@ class FromTextField extends StatefulWidget {
   final TextEditingController controller;
   final String hintText;
   final IconData? prefixIcon;
-  final String? prefixText; // 🔥 NEW
+  final String? prefixText;
   final bool? isPassword;
   final TextInputType keyboardType;
   final int maxLines;
@@ -20,12 +20,14 @@ class FromTextField extends StatefulWidget {
   final List<String>? autofillHints;
   final bool autofocus;
 
+  final FocusNode? focusNode; // ✅ NEW
+
   const FromTextField({
     super.key,
     required this.controller,
     required this.hintText,
     this.prefixIcon,
-    this.prefixText, // 🔥 NEW
+    this.prefixText,
     this.isPassword,
     this.keyboardType = TextInputType.text,
     this.maxLines = 1,
@@ -36,6 +38,7 @@ class FromTextField extends StatefulWidget {
     this.autofillHints,
     this.autofocus = false,
     this.onSuffixTap,
+    this.focusNode, // ✅ NEW
   });
 
   @override
@@ -43,18 +46,28 @@ class FromTextField extends StatefulWidget {
 }
 
 class _FromTextFieldState extends State<FromTextField> {
-  final FocusNode _focusNode = FocusNode();
+  late FocusNode _internalFocusNode;
   bool _obscureText = true;
+
+  FocusNode get _effectiveFocusNode =>
+      widget.focusNode ?? _internalFocusNode;
 
   @override
   void initState() {
     super.initState();
-    _focusNode.addListener(() => setState(() {}));
+
+    _internalFocusNode = FocusNode();
+
+    _effectiveFocusNode.addListener(() {
+      if (mounted) setState(() {});
+    });
   }
 
   @override
   void dispose() {
-    _focusNode.dispose();
+    if (widget.focusNode == null) {
+      _internalFocusNode.dispose(); // dispose only if internal
+    }
     super.dispose();
   }
 
@@ -95,7 +108,7 @@ class _FromTextFieldState extends State<FromTextField> {
   }
 
   // ---------------------------------------------------
-  // iOS / Cupertino
+  // Cupertino (iOS)
   // ---------------------------------------------------
   Widget _buildCupertinoField() {
     return Padding(
@@ -104,6 +117,7 @@ class _FromTextFieldState extends State<FromTextField> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           CupertinoTextField(
+            focusNode: _effectiveFocusNode,
             autofocus: widget.autofocus,
             controller: widget.controller,
             placeholder: widget.hintText,
@@ -117,30 +131,33 @@ class _FromTextFieldState extends State<FromTextField> {
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             prefix: widget.prefixText != null
                 ? Padding(
-                    padding: const EdgeInsets.only(left: 12, right: 4),
-                    child: Text(
-                      widget.prefixText!,
-                      style: const TextStyle(
-                        fontSize: 21,
-                        fontWeight: FontWeight.w600,
-                        color: CupertinoColors.systemRed,
-                      ),
-                    ),
-                  )
+              padding: const EdgeInsets.only(left: 12, right: 4),
+              child: Text(
+                widget.prefixText!,
+                style: const TextStyle(
+                  fontSize: 21,
+                  fontWeight: FontWeight.w600,
+                  color: CupertinoColors.systemRed,
+                ),
+              ),
+            )
                 : widget.prefixIcon != null
-                    ? Padding(
-                        padding: const EdgeInsets.only(left: 12),
-                        child: Icon(
-                          widget.prefixIcon,
-                          color: CupertinoColors.systemGrey,
-                        ),
-                      )
-                    : null,
+                ? Padding(
+              padding: const EdgeInsets.only(left: 12),
+              child: Icon(
+                widget.prefixIcon,
+                color: CupertinoColors.systemGrey,
+              ),
+            )
+                : null,
             suffix: _buildSuffixIcon(),
             decoration: BoxDecoration(
               color: CupertinoColors.white,
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: CupertinoColors.separator, width: 1.1),
+              border: Border.all(
+                color: CupertinoColors.separator,
+                width: 1.1,
+              ),
             ),
           ),
           if (widget.errorText != null)
@@ -166,11 +183,11 @@ class _FromTextFieldState extends State<FromTextField> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 10, top: 5),
       child: TextFormField(
+        focusNode: _effectiveFocusNode,
         autofocus: widget.autofocus,
         controller: widget.controller,
         obscureText: widget.isPassword == true ? _obscureText : false,
         keyboardType: widget.keyboardType,
-        focusNode: _focusNode,
         maxLines: widget.isPassword == true ? 1 : widget.maxLines,
         inputFormatters: widget.inputFormatters,
         onChanged: widget.onChanged,
@@ -179,33 +196,34 @@ class _FromTextFieldState extends State<FromTextField> {
         decoration: InputDecoration(
           prefixIcon: widget.prefixText != null
               ? Padding(
-                  padding: const EdgeInsets.only(left: 14, right: 6),
-                  child: Text(
-                    widget.prefixText!,
-                    style: const TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.redAccent,
-                    ),
-                  ),
-                )
+            padding: const EdgeInsets.only(left: 14, right: 6),
+            child: Text(
+              widget.prefixText!,
+              style: const TextStyle(
+                fontSize: 21,
+                fontWeight: FontWeight.w600,
+                color: Colors.redAccent,
+              ),
+            ),
+          )
               : widget.prefixIcon != null
-                  ? Icon(widget.prefixIcon, color: Colors.black, size: 22)
-                  : null,
+              ? Icon(widget.prefixIcon, color: Colors.black, size: 22)
+              : null,
           hintText: widget.hintText,
           filled: true,
           fillColor: Colors.grey.shade50,
           suffixIcon: _buildSuffixIcon(),
           errorText: widget.errorText,
           contentPadding:
-              const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
+          const EdgeInsets.symmetric(vertical: 14, horizontal: 14),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
             borderSide: BorderSide(color: Colors.grey.shade400),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(14),
-            borderSide: BorderSide(color: Colors.blue, width: 1.8),
+            borderSide:
+            const BorderSide(color: Colors.blue, width: 1.8),
           ),
         ),
       ),
