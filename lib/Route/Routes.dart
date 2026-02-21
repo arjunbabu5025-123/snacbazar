@@ -89,7 +89,7 @@ class AppRoutes {
 
     // Adsets
     GetPage(name: Routes.adsetHome, page: () => Adsethomepage()),
-    GetPage(name: Routes.adsetUpload, page: () => const AdsetUploadPage()),
+    GetPage(name: Routes.adsetUpload, page: () =>  AdsetUploadPage()),
     GetPage(name: Routes.adsetHistory, page: () => const AdsetHistoryPage()),
     GetPage(
         name: Routes.showAdSetDetails, page: () => const ShowAdSetDetails()),

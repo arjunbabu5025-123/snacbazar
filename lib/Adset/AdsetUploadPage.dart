@@ -15,7 +15,11 @@ import 'AdsetProvider/AdsetProviderHome.dart';
 import 'Model/AdSetUpload.dart';
 
 class AdsetUploadPage extends StatelessWidget {
-  const AdsetUploadPage({super.key});
+   AdsetUploadPage({super.key});
+
+  final FocusNode addFocus = FocusNode();
+  final FocusNode otpFocus = FocusNode();
+
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +77,7 @@ class AdsetUploadPage extends StatelessWidget {
                         ? ElevatedButton.icon(
                       onPressed: () {
                         provider.showEmailVerificationField();
+                        otpFocus.requestFocus();
                       },
                       icon: const Icon(Icons.verified_user,
                           size: 18, color: Colors.white),
@@ -111,6 +116,7 @@ class AdsetUploadPage extends StatelessWidget {
                       const SizedBox(height: 8),
                       Expanded(
                         child: FromTextField(
+                          focusNode: otpFocus,
                           controller: provider.emailOtpController,
                           hintText: "enter_OTP".tr,
                           prefixIcon: Icons.lock_outline,
@@ -126,6 +132,10 @@ class AdsetUploadPage extends StatelessWidget {
                         onPressed: () {
                           provider.verifyEmailOtp(
                               provider.emailOtpController.text.trim());
+
+                          if(provider.emailVerified){
+                            addFocus.requestFocus();
+                          }
                         },
                         icon: const Icon(Icons.verified_user,
                             size: 18, color: Colors.white),
@@ -150,6 +160,7 @@ class AdsetUploadPage extends StatelessWidget {
               ],
             ),
             _buildLabeledField(
+                 focusNode: addFocus,
                 'address'.tr,
                 provider.addressController,
                 Icons.location_on_outlined,
@@ -301,30 +312,32 @@ class AdsetUploadPage extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [SranKText(TxtName: text, Txtsize: 19, textlength: 100)]);
 
-  Widget _buildLabeledField(
-      String label,
-      TextEditingController controller,
-      IconData icon,
-      String? error,
-      VoidCallback clearError, {
-        TextInputType keyboardType = TextInputType.text,
-        bool enabled = true, // 👈 optional with default true
-      }) =>
-      Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SranKText(TxtName: label, Txtsize: 14),
-          FromTextField(
-            enabled: enabled,
-            controller: controller,
-            hintText: label,
-            prefixIcon: icon,
-            errorText: error,
-            keyboardType: keyboardType,
-            onChanged: (_) => clearError(),
-          ),
-        ],
-      );
+   Widget _buildLabeledField(
+       String label,
+       TextEditingController controller,
+       IconData icon,
+       String? error,
+       VoidCallback clearError, {
+         TextInputType keyboardType = TextInputType.text,
+         bool enabled = true,
+         FocusNode? focusNode, // 👈 ✅ OPTIONAL
+       }) =>
+       Column(
+         crossAxisAlignment: CrossAxisAlignment.start,
+         children: [
+           SranKText(TxtName: label, Txtsize: 14),
+           FromTextField(
+             focusNode: focusNode, // 👈 pass here
+             enabled: enabled,
+             controller: controller,
+             hintText: label,
+             prefixIcon: icon,
+             errorText: error,
+             keyboardType: keyboardType,
+             onChanged: (_) => clearError(),
+           ),
+         ],
+       );
 
   Widget _buildLabeledFieldPin(String label, AdsetProvider provider,
       IconData icon, String? error, VoidCallback clearError,
