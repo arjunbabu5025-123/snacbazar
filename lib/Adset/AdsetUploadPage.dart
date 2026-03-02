@@ -520,41 +520,67 @@ class AdsetUploadPage extends StatelessWidget {
           ),
       ]);
 
-  Widget _buildDropdown<T>(
-      List items, T? value, String hint, Function(T?) onChanged) =>
-      Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(12)),
-        height: 50,
-        width: double.infinity,
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<T>(
-            isExpanded: true,
-            value: value,
-            hint: Text(hint,
-                style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.grey)),
-            items: items.map((item) {
-              if (item is Map<String, String>) {
-                return DropdownMenuItem<T>(
-                    value: item['value'] as T, child: Text(item['title']!));
-              } else if (item is Category) {
-                return DropdownMenuItem<T>(
-                    value: item as T,
-                    child: Text(capitalizeFirstLetter(str: item.categoryName)));
-              }
-              return DropdownMenuItem<T>(
-                value: null,
-                child: Text("invalid".tr),
-              );
-            }).toList(),
-            onChanged: onChanged,
-          ),
-        ),
-      );
+   Widget _buildDropdown<T>(
+       List items, T? value, String hint, Function(T?) onChanged) =>
+       Container(
+         padding: const EdgeInsets.symmetric(horizontal: 12),
+         decoration: BoxDecoration(
+           color: Colors.white,
+           borderRadius: BorderRadius.circular(12),
+         ),
+         height: 50,
+         width: double.infinity,
+         child: DropdownButtonHideUnderline(
+           child: DropdownButton<T>(
+             isExpanded: true,
+
+             // ✅ FIX: Smart value check (Map + Object safe)
+             value: items.any((item) {
+               if (item is Map<String, String> && value is String) {
+                 return item['value'] == value;
+               }
+               return item == value;
+             })
+                 ? value
+                 : null,
+
+             hint: Text(
+               hint,
+               style: const TextStyle(
+                 fontSize: 16,
+                 fontWeight: FontWeight.w600,
+                 color: Colors.grey,
+               ),
+             ),
+
+             items: items.map<DropdownMenuItem<T>>((item) {
+               if (item is Map<String, String>) {
+                 return DropdownMenuItem<T>(
+                   value: item['value'] as T,
+                   child: Text(item['title']!),
+                 );
+               } else if (item is Category) {
+                 return DropdownMenuItem<T>(
+                   value: item as T,
+                   child: Text(
+                     capitalizeFirstLetter(
+                       str: item.categoryName,
+                     ),
+                   ),
+                 );
+               }
+
+               return DropdownMenuItem<T>(
+                 value: null,
+                 enabled: false,
+                 child: const SizedBox.shrink(),
+               );
+             }).toList(),
+
+             onChanged: onChanged,
+           ),
+         ),
+       );
 
   Widget _buildBottomBar(
       BuildContext context, AdsetProvider adSetProvide) {

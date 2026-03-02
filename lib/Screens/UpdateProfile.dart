@@ -30,8 +30,47 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
   @override
   void initState() {
     super.initState();
+
     final args = Get.arguments;
+
+    if (args == null || args['userprofile'] == null) {
+      throw Exception("UserProfile argument missing");
+    }
+
     _updatedProfile = args['userprofile'];
+  }
+
+  // 🔥 FULL SCREEN IMAGE PREVIEW
+  void _showFullScreenImage(ImageProvider imageProvider) {
+    showDialog(
+      context: context,
+      barrierColor: Colors.black,
+      builder: (_) => Scaffold(
+        backgroundColor: Colors.black,
+        body: Stack(
+          children: [
+            Center(
+              child: InteractiveViewer(
+                minScale: 0.5,
+                maxScale: 4,
+                child: Image(
+                  image: imageProvider,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+            Positioned(
+              top: 40,
+              left: 10,
+              child: IconButton(
+                icon: const Icon(Icons.arrow_back, color: Colors.white),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<void> saveProfilePicture() async {
@@ -54,88 +93,72 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
   Future<List<int>?> _cropImage(String filePath) async {
     final CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: filePath,
-      aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1), // Square crop
+      aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
       uiSettings: [
         AndroidUiSettings(
-          toolbarTitle: 'Crop Image',
+          toolbarTitle: 'crop_image'.tr,
           toolbarColor: Colors.green,
           toolbarWidgetColor: Colors.white,
-          initAspectRatio: CropAspectRatioPreset.square,
-          lockAspectRatio: false,
         ),
         IOSUiSettings(
-          title: 'Crop Image',
-          aspectRatioLockEnabled: false,
+          title: 'crop_image'.tr,
         ),
       ],
     );
 
     if (croppedFile != null) {
-      final bytes = await croppedFile.readAsBytes();
-      return bytes;
+      return await croppedFile.readAsBytes();
     }
     return null;
-  }
-
-  Future<void> _submitForm() async {
-    if (_formKey.currentState!.validate()) {
-      _formKey.currentState?.save();
-      final progress = Progressbar();
-      progress.show();
-      final response = await SrankBazaar.editProfile(
-          updatedProfile: UserProfileUpdate(
-            name: _updatedProfile.name,
-            email: _updatedProfile.email,
-            mobile: _updatedProfile.mobile,
-            address: _updatedProfile.address,
-            occupation: _updatedProfile.occupation,
-          ),
-          profilePictureBytes: profilePictureBase64);
-      print(response!.body);
-      final data = jsonDecode(response!.body);
-      if (data['status'] == '200') {
-        progress.hide();
-        showCustomSnackBar("✅", "Profile Updated");
-        Provider.of<UserProvider>(context, listen: false)
-            .fetchUserData(localUpdate: true);
-        Navigator.of(context).pop(false);
-      } else {
-        showCustomSnackBar("❌", data['message'] ?? "Update failed");
-      }
-      progress.hide();
-    }
   }
 
   Widget buildProfilePicture() {
     return Stack(
       alignment: Alignment.bottomRight,
       children: [
-        if (profilePictureBase64 != null && profilePictureBase64!.isNotEmpty)
-          CircleAvatar(
-            radius: 40,
+        InkWell(
+          onTap: () {
+            ImageProvider? imageProvider;
+
+            if (profilePictureBase64 != null &&
+                profilePictureBase64!.isNotEmpty) {
+              imageProvider =
+                  MemoryImage(Uint8List.fromList(profilePictureBase64!));
+            } else if (_updatedProfile.profilePicture.isNotEmpty) {
+              imageProvider =
+                  NetworkImage(_updatedProfile.profilePicture);
+            }
+
+            if (imageProvider != null) {
+              _showFullScreenImage(imageProvider);
+            }
+          },
+          child: profilePictureBase64 != null &&
+              profilePictureBase64!.isNotEmpty
+              ? CircleAvatar(
+            radius: 50,
             backgroundImage:
-                MemoryImage(Uint8List.fromList(profilePictureBase64!)),
+            MemoryImage(Uint8List.fromList(profilePictureBase64!)),
           )
-        else if (_updatedProfile.profilePicture.isNotEmpty &&
-            Uri.tryParse(_updatedProfile.profilePicture)?.hasAbsolutePath ==
-                true)
-          CircleAvatar(
-            radius: 40,
-            backgroundImage: NetworkImage(_updatedProfile.profilePicture),
+              : _updatedProfile.profilePicture.isNotEmpty
+              ? CircleAvatar(
+            radius: 50,
+            backgroundImage:
+            NetworkImage(_updatedProfile.profilePicture),
           )
-        else
-          CircleAvatar(
-            radius: 40,
+              : CircleAvatar(
+            radius: 50,
             backgroundColor: Colors.grey.shade300,
             child: const Icon(Icons.camera_alt, size: 40),
           ),
+        ),
         Positioned(
           bottom: 0,
           right: 0,
           child: GestureDetector(
             onTap: saveProfilePicture,
             child: Container(
-              padding: const EdgeInsets.all(4.0),
+              padding: const EdgeInsets.all(6),
               decoration: BoxDecoration(
                 color: Colors.white,
                 shape: BoxShape.circle,
@@ -144,7 +167,7 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
               child: const Icon(
                 Icons.camera_alt,
                 color: Colors.green,
-                size: 20,
+                size: 22,
               ),
             ),
           ),
@@ -153,113 +176,40 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: SingleChildScrollView(
-            child: Form(
-              key: _formKey,
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      SrankIcon(
-                        icon: Icons.arrow_back_ios_new,
-                        onPressed: () => Navigator.of(context).pop(false),
-                      ),
-                      const Text(
-                        "Profile Update",
-                        style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 10),
-                  Card(
-                    color: Colors.white,
-                    elevation: 4,
-                    shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10)),
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width,
-                      child: Row(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.all(16.0),
-                            child: InkWell(
-                              onTap: saveProfilePicture,
-                              child: buildProfilePicture(),
-                            ),
-                          ),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SranKText(
-                                TxtName: "userEmailId".tr,
-                                Txtsize: 12,
-                                Txtfontweight: FontWeight.w400,
-                              ),
-                              SranKText(
-                                TxtName: _updatedProfile.email,
-                                Txtsize: 14,
-                              ),
-                              const SizedBox(height: 10),
-                              SranKText(
-                                TxtName: "userMobNum".tr,
-                                Txtsize: 12,
-                                Txtfontweight: FontWeight.w400,
-                              ),
-                              SranKText(
-                                TxtName: _updatedProfile.mobile,
-                                Txtsize: 14,
-                              ),
-                            ],
-                          )
-                        ],
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 20),
-                  _buildTextField(
-                    initialValue: _updatedProfile.name,
-                    label: 'name'.tr,
-                    icon: Icons.person,
-                    onSaved: (val) => _updatedProfile.name = val!,
-                    validator: (val) =>
-                        val!.isEmpty ? 'Please enter your name' : null,
-                  ),
-                  _buildTextField(
-                    initialValue: _updatedProfile.address,
-                    label: 'address'.tr,
-                    icon: Icons.home,
-                    onSaved: (val) => _updatedProfile.address = val!,
-                    validator: (val) =>
-                        val!.isEmpty ? 'Please enter your address' : null,
-                  ),
-                  _buildTextField(
-                    initialValue: _updatedProfile.occupation,
-                    label: 'occupation'.tr,
-                    icon: Icons.work,
-                    onSaved: (val) => _updatedProfile.occupation = val!,
-                    validator: (val) =>
-                        val!.isEmpty ? 'Please enter your occupation' : null,
-                  ),
-                  ElevatedButton(
-                    style:
-                        ElevatedButton.styleFrom(backgroundColor: Colors.black),
-                    onPressed: _submitForm,
-                    child: Text('update'.tr),
-                  ),
-                ],
-              ),
-            ),
-          ),
+  Future<void> _submitForm() async {
+    if (_formKey.currentState!.validate()) {
+      _formKey.currentState!.save();
+
+      progress.show();
+
+      final response = await SrankBazaar.editProfile(
+        updatedProfile: UserProfileUpdate(
+          name: _updatedProfile.name,
+          email: _updatedProfile.email,
+          mobile: _updatedProfile.mobile,
+          address: _updatedProfile.address,
+          occupation: _updatedProfile.occupation,
         ),
-      ),
-    );
+        profilePictureBytes: profilePictureBase64,
+      );
+
+      progress.hide();
+
+      if (response != null) {
+        final data = jsonDecode(response.body);
+
+        if (data['status'] == '200') {
+          showCustomSnackBar("✅", "profile_updated".tr);
+
+          Provider.of<UserProvider>(context, listen: false)
+              .fetchUserData(localUpdate: true);
+
+          Navigator.pop(context);
+        } else {
+          showCustomSnackBar("❌", data['message'] ?? "update_failed".tr);
+        }
+      }
+    }
   }
 
   Widget _buildTextField({
@@ -267,7 +217,6 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     required String label,
     required IconData icon,
     required FormFieldSetter<String> onSaved,
-    required FormFieldValidator<String> validator,
   }) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -276,12 +225,71 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
         decoration: InputDecoration(
           labelText: label,
           labelStyle: const TextStyle(
-              color: Colors.green, fontSize: 20, fontWeight: FontWeight.bold),
-          icon: Icon(icon, color: Colors.black),
+            color: Colors.green,
+            fontWeight: FontWeight.w600,
+          ),
+          floatingLabelStyle: const TextStyle(
+            color: Colors.green,
+            fontWeight: FontWeight.bold,
+          ),
+          icon: Icon(icon),
           border: const OutlineInputBorder(),
         ),
-        validator: validator,
+        validator: (val) =>
+        val == null || val.isEmpty ? "required_field".tr : null,
         onSaved: onSaved,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text("profile_update".tr),
+      ),
+      body: SingleChildScrollView(
+        child: Form(
+          key: _formKey,
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
+              buildProfilePicture(),
+              const SizedBox(height: 20),
+              _buildTextField(
+                initialValue: _updatedProfile.name,
+                label: "name".tr,
+                icon: Icons.person,
+                onSaved: (val) => _updatedProfile.name = val!,
+              ),
+              _buildTextField(
+                initialValue: _updatedProfile.address,
+                label: "address".tr,
+                icon: Icons.home,
+                onSaved: (val) => _updatedProfile.address = val!,
+              ),
+              _buildTextField(
+                initialValue: _updatedProfile.occupation,
+                label: "occupation".tr,
+                icon: Icons.work,
+                onSaved: (val) => _updatedProfile.occupation = val!,
+              ),
+              const SizedBox(height: 20),
+              ElevatedButton(
+                style: ButtonStyle(
+                  backgroundColor: MaterialStateProperty.all(Colors.green),
+                  shape: MaterialStateProperty.all(
+                    RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                  )
+                ),
+                onPressed: _submitForm,
+                child: Text("update".tr,style: TextStyle(color: Colors.black),),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -295,26 +303,25 @@ class CustomImageSourceDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Select Upload Type',
-          style: TextStyle(color: Colors.green)),
+      title: Text("select_upload_type".tr,style: TextStyle(color: Colors.green),),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: const Icon(Icons.image, color: Colors.green),
-            title: const Text('Gallery'),
+            leading: const Icon(Icons.image,color: Colors.green),
+            title: Text("gallery".tr,style: TextStyle(color: Colors.green),),
             onTap: () async {
               final pickedFile =
-                  await imagePicker.pickImage(source: ImageSource.gallery);
+              await imagePicker.pickImage(source: ImageSource.gallery);
               Navigator.of(context).pop(pickedFile);
             },
           ),
           ListTile(
-            leading: const Icon(Icons.camera_alt, color: Colors.green),
-            title: const Text('Camera'),
+            leading: const Icon(Icons.camera_alt,color: Colors.green),
+            title: Text("camera".tr,style: TextStyle(color: Colors.green),),
             onTap: () async {
               final pickedFile =
-                  await imagePicker.pickImage(source: ImageSource.camera);
+              await imagePicker.pickImage(source: ImageSource.camera);
               Navigator.of(context).pop(pickedFile);
             },
           ),
@@ -323,7 +330,6 @@ class CustomImageSourceDialog extends StatelessWidget {
     );
   }
 }
-
 class UserProfile {
   String profilePicture;
   String name;

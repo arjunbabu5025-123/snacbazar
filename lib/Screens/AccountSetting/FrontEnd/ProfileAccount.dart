@@ -28,14 +28,38 @@ class _ProfileAccountState extends State<ProfileAccount> {
           padding: const EdgeInsets.fromLTRB(10, 14, 12, 8),
           child: Row(
             children: [
-              CircleAvatar(
-                radius: 22,
-                // ignore: unnecessary_null_comparison
-                backgroundImage: user.profilePicture != null &&
-                        user.profilePicture.isNotEmpty
-                    ? NetworkImage(user.profilePicture)
-                    : const AssetImage("assets/images/7309681.jpg")
-                        as ImageProvider,
+              GestureDetector( // 🔥 ADDED
+                onTap: () {
+                  showDialog(
+                    context: context,
+                    builder: (_) => Dialog(
+                      backgroundColor: Colors.transparent,
+                      child: InteractiveViewer( // 🔥 ADDED (zoom support)
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(12),
+                          child: user.profilePicture != null &&
+                              user.profilePicture.isNotEmpty
+                              ? Image.network(
+                            user.profilePicture,
+                            fit: BoxFit.contain,
+                          )
+                              : Image.asset(
+                            "assets/images/7309681.jpg",
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+                child: CircleAvatar(
+                  radius: 22,
+                  backgroundImage: user.profilePicture != null &&
+                      user.profilePicture.isNotEmpty
+                      ? NetworkImage(user.profilePicture)
+                      : const AssetImage("assets/images/7309681.jpg")
+                  as ImageProvider,
+                ),
               ),
               const SizedBox(width: 12),
               Expanded(

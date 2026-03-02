@@ -61,16 +61,22 @@ class AppSettings extends StatelessWidget {
                       Get.updateLocale(newLocale);
                     }
                   },
-                  items: const ['en', 'hi']
-                      .map<DropdownMenuItem<String>>((String value) {
-                    return DropdownMenuItem<String>(
-                      value: value,
-                      child: Text(
-                        value.toUpperCase(),
-                        style: const TextStyle(fontSize: 16),
+                  items: [
+                    DropdownMenuItem(
+                      value: 'en',
+                      child: const Text(
+                        "English",
+                        style: TextStyle(fontSize: 16),
                       ),
-                    );
-                  }).toList(),
+                    ),
+                    DropdownMenuItem(
+                      value: 'hi',
+                      child: const Text(
+                        "हिन्दी",
+                        style: TextStyle(fontSize: 16),
+                      ),
+                    ),
+                  ],
                 )
               ],
             ),

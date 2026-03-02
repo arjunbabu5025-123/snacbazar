@@ -1559,5 +1559,12 @@ const Map<String, String> en_US = {
   "diagonal_gradient_10": "Diagonal Gradient 10",
   "years_experience": "@year Years",
   "vacancy": "@count Vacancy",
-  "vacancy_plural": "@count Vacancies"
+  "vacancy_plural": "@count Vacancies",
+
+  "congratulations_title": "🎉 Congratulations!",
+  "business_submission_message":
+      "Dear Business User,\n\nYour business listing has been successfully submitted! Our team will review your submission within 24–72 working hours. Once the verification is complete, your listing will be approved and live.\n\nThank you for choosing SrankBazaar as your trusted digital partner.\n\n— The SrankBazaar Team",
+  "account_delete_success_message":
+      "Dear Business User,\n\nYour account delete request completed successfully.\nOur team will verify your request in 24-72 working hours and proceed with deletion once verification is complete.\nThanks for choosing us as a Digital Partner.\n\nTeam SrankBazaar",
+  "required_field": "This field is required!",
 };

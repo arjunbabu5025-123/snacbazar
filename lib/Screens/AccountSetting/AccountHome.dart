@@ -113,9 +113,9 @@ class Account extends StatelessWidget {
                             // Expandable sections
                             ExpandableSection(
                               title: "helpSupport".tr,
-                              icon: Icons.help_outline,
+                              icon: Icons.help,
                               items: [
-                                SubItem("helpCenter".tr, Icons.help,
+                                SubItem("helpCenter".tr, Icons.help_center,
                                     onTap: () =>
                                         Get.toNamed(Routes.supportCenter)),
                                 SubItem("reportProblem".tr, Icons.report,
@@ -130,7 +130,7 @@ class Account extends StatelessWidget {
                                 SubItem("appSettings".tr, Icons.language,
                                     onTap: () =>
                                         Get.toNamed(Routes.appSettings)),
-                                SubItem("termsCondition".tr, Icons.lock_outline,
+                                SubItem("termsCondition".tr, Icons.receipt_long,
                                     onTap: () {
                                   Get.toNamed(Routes.policy, arguments: {
                                     '/url':
@@ -138,14 +138,14 @@ class Account extends StatelessWidget {
                                   });
                                 }),
                                 SubItem("privacyPolicy".tr,
-                                    Icons.devices_other_outlined, onTap: () {
+                                    Icons.lock, onTap: () {
                                   Get.toNamed(Routes.policy, arguments: {
                                     '/url':
                                         "https://srankbazaar.com/privacyPolicy?hide=true"
                                   });
                                 }),
                                 SubItem("refundPolicy".tr,
-                                    Icons.devices_other_outlined, onTap: () {
+                                    Icons.privacy_tip, onTap: () {
                                   Get.toNamed(Routes.policy, arguments: {
                                     '/url':
                                         "https://srankbazaar.com/cancellation&refund?hide=true"
@@ -193,7 +193,7 @@ class Account extends StatelessWidget {
 
   void _accountDelete(context) {
     showConfirmationDialog(
-        context: context, title: 'account_Deletion'.tr, message: accountDeletion);
+        context: context, title: 'account_Deletion'.tr, message: accountDeletion.tr);
   }
 
   void _logout(context) {

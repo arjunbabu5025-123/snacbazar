@@ -392,7 +392,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               Get.until((route) => Get.currentRoute == '/business');
               Get.toNamed('/myBusiness');
             },
-              context: context, title: dialogTitle.tr, message: dialogMessage);
+              context: context, title: dialogTitle.tr, message: dialogMessage.tr);
         }else{
           Get.until((route) => Get.currentRoute == '/business');
           Get.toNamed('/myBusiness');
@@ -783,7 +783,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                 provider.verifyLaterOtp();
                                 phoneFocus.requestFocus();
                               },
-                              icon: const Icon(Icons.skip_next, size: 16),
+                              icon: const Icon(Icons.watch_later, size: 16),
                               label: Text(
                                 "verify_later".tr,
                                 style: const TextStyle(
@@ -1015,7 +1015,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               showYearPickerDialog(
                 context: context,
                 controller: provider.estdController,
-                endYear: 2025, // only up to year 2025
+                endYear: 2026, // only up to year 2026
               );
               tagLineFocus.requestFocus();
             }),
@@ -2445,7 +2445,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               title: Text(mode, style: const TextStyle(fontSize: 12)),
               trailing: isSelected
                   ? const Icon(Icons.check_circle, color: Colors.green)
-                  : null,
+                  : Icon(Icons.circle_outlined),
               onTap: () => provider.toggleMode(mode),
             );
           }),

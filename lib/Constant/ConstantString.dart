@@ -1,3 +1,5 @@
+import 'package:get/get_utils/src/extensions/internacionalization.dart';
+
 const String uatUrl = "https://ps-production.com/API/";
 const String postal = "http://www.postalpincode.in/api/pincode/";
 const String playStore =
@@ -19,7 +21,7 @@ const String otpUrl3 =
 const String OtpCondition =
     "I hereby provide my consent to receive emails, SMS, phone calls, WhatsApp messages, and other communication from Srank Bazaar in order to understand about SrankBazaar services, offerings, promotions, and other related information.";
 const String accountDeletion =
-    'Dear Business User,\n\nYour account delete request completed successfully.\nOur team will verify your request in 24-72 working hours and proceed with deletion once verification is complete.\nThanks for choosing us as a Digital Partner.\n\nTeam SrankBazaar';
+    "account_delete_success_message";
 const String Equiry = 'Enquiry submitted successfully!';
 // ignore: constant_identifier_names
 const SUID = "token";
@@ -111,13 +113,5 @@ $appLink
 ''';
 
 
-final String dialogTitle = "🎉 Congratulations!";
-final String dialogMessage = """
-Dear Business User,
-
-Your business listing has been successfully submitted! Our team will review your submission within 24–72 working hours. Once the verification is complete, your listing will be approved and live.
-
-Thank you for choosing SrankBazaar as your trusted digital partner.
-
-— The SrankBazaar Team
-""";
+final String dialogTitle = 'congratulations_title';
+final String dialogMessage = 'business_submission_message';
