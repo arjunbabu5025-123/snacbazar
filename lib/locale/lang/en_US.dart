@@ -1248,6 +1248,7 @@ const Map<String, String> en_US = {
   "add_services_provide": "💁🏻 Add Services Provide",
   "add_Product": "💁🏻 Add Product",
   "check_your_fill_data": "💁🏻 Check Your Fill Data",
+  "add_service": "Add Service",
 
   "no_photos_available": "No photos available.",
   "app_web_development": "App & Web Development",
@@ -1557,9 +1558,11 @@ const Map<String, String> en_US = {
   "modern_blue": "Modern Blue",
   "minimal_gradient": "Minimal Gradient",
   "diagonal_gradient_10": "Diagonal Gradient 10",
+  "years":"Years",
   "years_experience": "@year Years",
   "vacancy": "@count Vacancy",
   "vacancy_plural": "@count Vacancies",
+  "per_month": "/M",
 
   "congratulations_title": "🎉 Congratulations!",
   "business_submission_message":

@@ -1588,6 +1588,7 @@ const Map<String, String> hi = {
   "years_experience": "@year वर्ष",
   "vacancy": "@count रिक्ति",
   "vacancy_plural": "@count रिक्तियां",
+  "per_month": "/माह",
 
   "congratulations_title": "🎉 बधाई हो!",
   "business_submission_message":

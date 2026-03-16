@@ -11,7 +11,7 @@ import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
 import '../Backend/EditProfielFunction.dart';
 import '../Backend/HRSMProfileUpdate.dart';
 import '../Backend/Model/JobSeekerProfile.dart';
-import '../Layout/AppbarLayout.dart';
+import '../Layout/PdfViewer.dart';
 import '../Layout/CustomLayout.dart';
 import '../Layout/HRMSTextFields.dart';
 import '../Layout/progrssbar.dart';
@@ -169,7 +169,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         jobSeeker.fetchSeekerUserData();
                       },
                     );
-                  },
+                  }, iconData: Icons.edit,
                 ),
               ],
             )),
@@ -1601,17 +1601,20 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         ],
                       ),
                       editButton(
-                        iconData: FontAwesomeIcons.add,
+                        iconData: FontAwesomeIcons.plus,
+                        label: "add", // yaha change
                         onTap: () {
                           final jobSeeker =
-                              Provider.of<UserProvider>(context, listen: false);
+                          Provider.of<UserProvider>(context, listen: false);
                           final jobSeekerProfile = jobSeeker.jobSeekerProfile;
+
                           if (jobSeekerProfile != null) {
                             buildResumePdfPreview(context, jobSeekerProfile);
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                  content: Text("profile_data_not_found".tr)),
+                                content: Text("profile_data_not_found".tr),
+                              ),
                             );
                           }
                         },

@@ -119,7 +119,7 @@ Future<void> buildResumePdfPreview(
                 mainAxisAlignment: pw.MainAxisAlignment.center,
                 children: [
                   pw.Text(
-                    profile.fullName?.toUpperCase() ?? "no_name".tr,
+                    profile.fullName?.toUpperCase() ?? "No Name",
                     style: pw.TextStyle(
                       fontSize: 40,
                       fontWeight: pw.FontWeight.bold,
@@ -127,7 +127,7 @@ Future<void> buildResumePdfPreview(
                   ),
                   pw.SizedBox(height: 8),
                   pw.Text(
-                    '${profile.preferredDistrict ?? 'not_available'.tr} | ${profile.preferredState ?? "N/A"}',
+                    '${profile.preferredDistrict ?? 'Not Available'} | ${profile.preferredState ?? "N/A"}',
                     style: pw.TextStyle(fontSize: 20),
                   ),
                 ],
@@ -138,7 +138,7 @@ Future<void> buildResumePdfPreview(
           if (profile.whatsappNo != null)
             pw.Text("WhatsApp: ${profile.whatsappNo}"),
           pw.Divider(),
-          pw.Text("profile_summary".tr,
+          pw.Text("Profile Summary",
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
@@ -148,7 +148,7 @@ Future<void> buildResumePdfPreview(
           pw.Text("Experience: ${profile.experience ?? "-"}"),
           pw.Text("Skills: ${profile.candidateSkills ?? "-"}"),
           pw.SizedBox(height: 12),
-          pw.Text("work_experience".tr,
+          pw.Text("Work Experience",
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
@@ -157,7 +157,7 @@ Future<void> buildResumePdfPreview(
           pw.Text("Salary: ${profile.monthlySalary?.toString() ?? "-"}"),
           pw.Text("Currently Working: ${profile.currentlyWorking ?? "-"}"),
           pw.SizedBox(height: 12),
-          pw.Text("preferred_locations".tr,
+          pw.Text("Preferred Locations",
               style:
                   pw.TextStyle(fontSize: 18, fontWeight: pw.FontWeight.bold)),
           pw.SizedBox(height: 6),
@@ -195,8 +195,8 @@ Future<void> buildResumePdfPreview(
           canChangePageFormat: false,
           canChangeOrientation: false,
           canDebug: false,
-          allowSharing: false, // disable auto-share option
-          allowPrinting: false, // disable auto-print option
+          allowSharing: true, // disable auto-share option
+          allowPrinting: true, // disable auto-print option
         ),
       ),
     ),

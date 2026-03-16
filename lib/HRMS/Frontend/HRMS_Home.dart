@@ -6,7 +6,7 @@ import 'package:srankbazaar/bittudev.dart';
 import '../../../Constant/ConstantColor.dart';
 import '../../../CustomWidget/SrankText.dart';
 import '../Backend/ToggelProvider.dart';
-import '../Layout/AppbarLayout.dart';
+import '../Layout/PdfViewer.dart';
 import '../Layout/JobList.dart';
 import '../Layout/JobVcard.dart';
 import '../Layout/QuickSearch.dart';
@@ -183,15 +183,26 @@ class HrmsHomePage extends StatelessWidget {
                                 child: JobCardWidget(
                                   jobTitle: job.jobTitle ?? 'N/A',
                                   companyName: job.companyName ?? 'N/A',
+
                                   salary:
-                                      '${job.monthlySalaryFrom}-${job.monthlySalaryTo} per month',
+                                  '${job.monthlySalaryFrom}-${job.monthlySalaryTo} ${'per_month'.tr}',
+
                                   location: job.state ?? 'unknown',
+
                                   experience: job.yearsOfExperience != 0
-                                      ?'years_experience'.trParams({
+                                      ? 'years_experience'.trParams({
                                     'year': job.yearsOfExperience.toString(),
                                   })
                                       : 'fresher'.tr,
-                                  vacancy: '${job.noOfOpening} Vacancy',
+
+                                  vacancy: job.noOfOpening == 1
+                                      ? 'vacancy'.trParams({
+                                    'count': job.noOfOpening.toString(),
+                                  })
+                                      : 'vacancy_plural'.trParams({
+                                    'count': job.noOfOpening.toString(),
+                                  }),
+
                                   jobId: job.jobId.toString(),
                                 ),
                               ),

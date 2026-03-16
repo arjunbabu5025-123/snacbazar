@@ -6,7 +6,7 @@ import '../../RenderWidget/CustomRender.dart';
 import '../../StateManagement/StateProvider.dart';
 import '../Backend/JobHiringAddProfile.dart';
 import '../Backend/Model/JobHiringModel.dart';
-import '../Layout/AppbarLayout.dart';
+import '../Layout/PdfViewer.dart';
 import '../Layout/CustomLayout.dart';
 import '../Layout/HRMSTextFields.dart';
 import 'package:http/http.dart' as http;

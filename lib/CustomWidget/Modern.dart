@@ -83,8 +83,9 @@ Widget modernCloseIcon({VoidCallback? onTap}) {
 }
 
 Widget editButton({
-  VoidCallback? onTap,
-  IconData iconData = Icons.edit, // default icon
+  required IconData iconData,
+  required VoidCallback onTap,
+  String label = 'edit', // default edit
 }) {
   return TextButton.icon(
     onPressed: onTap,
@@ -94,8 +95,11 @@ Widget editButton({
       size: 20,
     ),
     label: Text(
-      'edit'.tr,
-      style: TextStyle(color: CustomColor.jobtopBars, fontSize: 16),
+      label.tr,
+      style: TextStyle(
+        color: CustomColor.jobtopBars,
+        fontSize: 16,
+      ),
     ),
   );
 }

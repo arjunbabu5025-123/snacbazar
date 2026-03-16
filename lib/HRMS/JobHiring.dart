@@ -12,7 +12,7 @@ import 'Backend/JobHiringAddProfile.dart';
 import 'Backend/Model/JobApplicationModel.dart';
 import 'Backend/Model/JobHiringModel.dart';
 import 'Frontend/JobHiringCondition.dart';
-import 'Layout/AppbarLayout.dart';
+import 'Layout/PdfViewer.dart';
 import 'Layout/JobList.dart';
 
 class Jobhiring extends StatefulWidget {

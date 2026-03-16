@@ -65,8 +65,8 @@ class MenuGridSection extends StatelessWidget {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
                               it.title.tr,
@@ -77,18 +77,20 @@ class MenuGridSection extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                             const SizedBox(height: 4),
-                            Text(
-                              it.description.tr,
-                              style: const TextStyle(
-                                fontSize: 13,
-                                color: Colors.black54,
+                            Flexible(
+                              child: Text(
+                                it.description.tr,
+                                style: const TextStyle(
+                                  fontSize: 13,
+                                  color: Colors.black54,
+                                ),
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ],
                         ),
-                      ),
+                      )
                     ],
                   )
                 : Row(

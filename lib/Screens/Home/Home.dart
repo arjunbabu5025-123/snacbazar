@@ -553,6 +553,8 @@ class _HomeState extends State<Home> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+
+        /// Title
         Padding(
           padding: const EdgeInsets.only(right: 8, left: 8, top: 8),
           child: Row(
@@ -565,171 +567,197 @@ class _HomeState extends State<Home> {
             ],
           ),
         ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            freeHalfToolsCard(
-              header: 'press_media'.tr,
-              tittle: 'top_news'.tr,
-              imageUrl: 'assets/news-politics.png',
-              onTap: () {
-                final subCategoryProvider =
-                    Provider.of<SubCategory>(context, listen: false);
-                final List<Category> filteredList =
-                    subCategoryProvider.subCategoryFilterFun('62');
-                final Category? category = userProvider.getCategoryById('62');
 
-                if (category == null) return; // safeguard null
+        const SizedBox(height: 10),
 
-                if (filteredList.isNotEmpty) {
-                  Get.toNamed(
-                    Routes.subViewAll,
-                    arguments: {
-                      'category'.tr: filteredList,
-                      'data': category,
-                      'message'.tr: category.categoryName,
-                    },
-                  );
-                } else {
-                  Get.toNamed(
-                    Routes.servicesPage,
-                    arguments: {
-                      'category': category,
-                    },
-                  );
-                }
-              },
-              gradient: LinearGradient(
-                colors: gradientColors[19],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-            freeHalfToolsCard(
-              header: 'celebrity'.tr,
-              tittle: 'top_stars'.tr,
-              imageUrl: 'assets/celebrity.png',
-              onTap: () {
-                final subCategoryProvider =
-                    Provider.of<SubCategory>(context, listen: false);
-                final List<Category> filteredList =
-                    subCategoryProvider.subCategoryFilterFun('174');
-                final Category? category = userProvider.getCategoryById('174');
+        /// Cards Section
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Column(
+            children: [
 
-                if (category == null) return; // safeguard null
+              /// First Row
+              Row(
+                children: [
 
-                if (filteredList.isNotEmpty) {
-                  Get.toNamed(
-                    Routes.subViewAll,
-                    arguments: {
-                      'category'.tr: filteredList,
-                      'data': category,
-                      'message'.tr: category.categoryName,
-                    },
-                  );
-                } else {
-                  Get.toNamed(
-                    Routes.servicesPage,
-                    arguments: {
-                      'category': category,
-                    },
-                  );
-                }
-              },
-              gradient: LinearGradient(
-                colors: gradientColors[9],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-          ],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            freeHalfToolsCard(
-              header: 'influencer'.tr,
-              tittle: 'top_creators'.tr,
-              imageUrl: 'assets/influencer.png',
-              onTap: () {
-                final subCategoryProvider =
-                    Provider.of<SubCategory>(context, listen: false);
-                final List<Category> filteredList =
-                    subCategoryProvider.subCategoryFilterFun('602');
-                final Category? category = userProvider.getCategoryById('602');
+                  Expanded(
+                    child: freeHalfToolsCard(
+                      header: 'press_media'.tr,
+                      tittle: 'top_news'.tr,
+                      imageUrl: 'assets/news-politics.png',
+                      onTap: () {
+                        final subCategoryProvider =
+                        Provider.of<SubCategory>(context, listen: false);
+                        final List<Category> filteredList =
+                        subCategoryProvider.subCategoryFilterFun('62');
+                        final Category? category =
+                        userProvider.getCategoryById('62');
 
-                if (category == null) return;
+                        if (category == null) return;
 
-                if (filteredList.isNotEmpty) {
-                  Get.toNamed(
-                    Routes.subViewAll,
-                    arguments: {
-                      'category'.tr: filteredList,
-                      'data': category,
-                      'message'.tr: category.categoryName,
-                    },
-                  );
-                } else {
-                  Get.toNamed(
-                    Routes.servicesPage,
-                    arguments: {
-                      'category': category,
-                    },
-                  );
-                }
-              },
-              gradient: LinearGradient(
-                colors: gradientColors[4],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-            ),
-            freeHalfToolsCard(
-              header: 'emergency_number'.tr,
-              tittle: 'quick_call'.tr,
-              imageUrl: 'assets/siren.png',
-              onTap: () {
-                final subCategoryProvider =
-                    Provider.of<SubCategory>(context, listen: false);
-                final List<Category> filteredList =
-                    subCategoryProvider.subCategoryFilterFun('284');
-                final Category? category = userProvider.getCategoryById('284');
+                        if (filteredList.isNotEmpty) {
+                          Get.toNamed(
+                            Routes.subViewAll,
+                            arguments: {
+                              'category'.tr: filteredList,
+                              'data': category,
+                              'message'.tr: category.categoryName,
+                            },
+                          );
+                        } else {
+                          Get.toNamed(
+                            Routes.servicesPage,
+                            arguments: {'category': category},
+                          );
+                        }
+                      },
+                      gradient: LinearGradient(
+                        colors: gradientColors[19],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                  ),
 
-                if (category == null) return; // safeguard null
+                  const SizedBox(width: 10),
 
-                if (filteredList.isNotEmpty) {
-                  Get.toNamed(
-                    Routes.subViewAll,
-                    arguments: {
-                      'category': filteredList,
-                      'data': category,
-                      'message': category.categoryName,
-                    },
-                  );
-                } else {
-                  Get.toNamed(
-                    Routes.servicesPage,
-                    arguments: {
-                      'category': category,
-                    },
-                  );
-                }
-              },
-              gradient: LinearGradient(
-                colors: [
-                  Color(0xFFFF6B6B), // red-orange
-                  Color(0xFFCD9D9D), // deep red
+                  Expanded(
+                    child: freeHalfToolsCard(
+                      header: 'celebrity'.tr,
+                      tittle: 'top_stars'.tr,
+                      imageUrl: 'assets/celebrity.png',
+                      onTap: () {
+                        final subCategoryProvider =
+                        Provider.of<SubCategory>(context, listen: false);
+                        final List<Category> filteredList =
+                        subCategoryProvider.subCategoryFilterFun('174');
+                        final Category? category =
+                        userProvider.getCategoryById('174');
+
+                        if (category == null) return;
+
+                        if (filteredList.isNotEmpty) {
+                          Get.toNamed(
+                            Routes.subViewAll,
+                            arguments: {
+                              'category'.tr: filteredList,
+                              'data': category,
+                              'message'.tr: category.categoryName,
+                            },
+                          );
+                        } else {
+                          Get.toNamed(
+                            Routes.servicesPage,
+                            arguments: {'category': category},
+                          );
+                        }
+                      },
+                      gradient: LinearGradient(
+                        colors: gradientColors[9],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                  ),
                 ],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
               ),
-            ),
-          ],
+
+              const SizedBox(height: 10),
+
+              /// Second Row
+              Row(
+                children: [
+
+                  Expanded(
+                    child: freeHalfToolsCard(
+                      header: 'influencer'.tr,
+                      tittle: 'top_creators'.tr,
+                      imageUrl: 'assets/influencer.png',
+                      onTap: () {
+                        final subCategoryProvider =
+                        Provider.of<SubCategory>(context, listen: false);
+                        final List<Category> filteredList =
+                        subCategoryProvider.subCategoryFilterFun('602');
+                        final Category? category =
+                        userProvider.getCategoryById('602');
+
+                        if (category == null) return;
+
+                        if (filteredList.isNotEmpty) {
+                          Get.toNamed(
+                            Routes.subViewAll,
+                            arguments: {
+                              'category'.tr: filteredList,
+                              'data': category,
+                              'message'.tr: category.categoryName,
+                            },
+                          );
+                        } else {
+                          Get.toNamed(
+                            Routes.servicesPage,
+                            arguments: {'category': category},
+                          );
+                        }
+                      },
+                      gradient: LinearGradient(
+                        colors: gradientColors[4],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(width: 10),
+
+                  Expanded(
+                    child: freeHalfToolsCard(
+                      header: 'emergency_number'.tr,
+                      tittle: 'quick_call'.tr,
+                      imageUrl: 'assets/siren.png',
+                      onTap: () {
+                        final subCategoryProvider =
+                        Provider.of<SubCategory>(context, listen: false);
+                        final List<Category> filteredList =
+                        subCategoryProvider.subCategoryFilterFun('284');
+                        final Category? category =
+                        userProvider.getCategoryById('284');
+
+                        if (category == null) return;
+
+                        if (filteredList.isNotEmpty) {
+                          Get.toNamed(
+                            Routes.subViewAll,
+                            arguments: {
+                              'category': filteredList,
+                              'data': category,
+                              'message': category.categoryName,
+                            },
+                          );
+                        } else {
+                          Get.toNamed(
+                            Routes.servicesPage,
+                            arguments: {'category': category},
+                          );
+                        }
+                      },
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xFFFF6B6B),
+                          Color(0xFFCD9D9D),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
-
   Widget updateBanner({
     required BuildContext context,
     required VoidCallback onUpdatePressed,

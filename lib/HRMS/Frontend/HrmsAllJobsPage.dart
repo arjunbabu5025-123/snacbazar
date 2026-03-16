@@ -5,7 +5,7 @@ import 'package:srankbazaar/Constant/ConstantColor.dart';
 
 import '../../../CustomWidget/SrankText.dart';
 import '../../Screens/AccountSetting/BackEnd/AccountProvider.dart';
-import '../Layout/AppbarLayout.dart';
+import '../Layout/PdfViewer.dart';
 import '../Layout/JobList.dart';
 
 class HrmsAllJobsPage extends StatelessWidget {
@@ -46,15 +46,28 @@ class HrmsAllJobsPage extends StatelessWidget {
               child: JobCardWidget(
                 jobTitle: data.jobTitle,
                 companyName: data.companyName,
-                // ignore: unnecessary_null_comparison
+
                 salary: (data.monthlySalaryTo != null)
-                    ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} /M'
+                    ? '${data.monthlySalaryFrom}-${data.monthlySalaryTo} ${'per_month'.tr}'
                     : 'not_disclosed'.tr,
+
                 location: '${data.district} | ${data.state}',
-                experience:
-                    data.yearsOfExperience != 0 ? '${data.yearsOfExperience} years' : 'Fresher',
-                vacancy: '${data.noOfOpening} vacancy',
+
+                experience: data.yearsOfExperience != 0
+                    ? 'years_experience'.trParams({
+                  'year': data.yearsOfExperience.toString(),
+                })
+                    : 'fresher'.tr,
+
                 jobId: data.jobId.toString(),
+
+                vacancy: data.noOfOpening == 1
+                    ? 'vacancy'.trParams({
+                  'count': data.noOfOpening.toString(),
+                })
+                    : 'vacancy_plural'.trParams({
+                  'count': data.noOfOpening.toString(),
+                }),
               ),
             ),
           );
