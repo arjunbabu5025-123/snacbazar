@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:srankbazaar/CustomFunction.dart';
 import 'package:srankbazaar/CustomWidget/SrankButton.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import '../Constant/ConstantColor.dart';
@@ -16,8 +17,8 @@ class PdfViewerScreen extends StatelessWidget {
     try {
       Directory dir;
       if (Platform.isAndroid && toDownloads) {
-        final status = await Permission.storage.request();
-        if (!status.isGranted) return null;
+        bool isGranted = await requestStoragePermission();
+        if (!isGranted) return null;
         dir = Directory('/storage/emulated/0/Download');
       } else {
         dir = await getTemporaryDirectory();

@@ -24,6 +24,17 @@ import 'Model/Dynamic/BusinessProfile.dart';
 import 'Model/Dynamic/Category.dart';
 import 'StateManagement/CustomProvider.dart';
 import 'UserRepository.dart';
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:file_picker/file_picker.dart';
+import 'package:get/get.dart';
+import 'package:flutter/services.dart';
+import 'package:srankbazaar/SrankBazaar.dart';
+import 'package:srankbazaar/CustomWidget/SrankIconsButton.dart';
+import 'package:srankbazaar/CustomWidget/TextFieldaddBusiness.dart';
+import 'package:srankbazaar/CustomWidget/SrankText.dart';
+import 'package:srankbazaar/Screens/BusinessShowDetails/ShowBusinessDetails.dart';
+import 'package:srankbazaar/Constant/ConstantColor.dart';
 
 bool checkUrlFormat(String url) {
   try {
@@ -237,7 +248,7 @@ Widget enquiryBusiness(BuildContext context, BusinessProfile list) {
                 SrankBazaar.sendNotificationToUser(
                     userId: list.userId!,
                     title: "enquiry".tr,
-                    body: 'dscController.text');
+                    body: dscController.text);
 
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
@@ -345,69 +356,30 @@ ${business.brochure ?? ''}
 
   Share.share(shareText);
 }
-// Show All Week Of Day
-// showWeekOfDay(BuildContext context, BusinessProfile profile) {
-//   final days = [
-//     {'label': 'Mon', 'open': profile.monOpen, 'openTime': profile.monOpenTime, 'closeTime': profile.monCloseTime},
-//     {'label': 'Tue', 'open': profile.tueOpen, 'openTime': profile.tueOpenTime, 'closeTime': profile.tueCloseTime},
-//     {'label': 'Wed', 'open': profile.wedOpen, 'openTime': profile.wedOpenTime, 'closeTime': profile.wedCloseTime},
-//     {'label': 'Thu', 'open': profile.thurOpen, 'openTime': profile.thurOpenTime, 'closeTime': profile.thurCloseTime},
-//     {'label': 'Fri', 'open': profile.friOpen, 'openTime': profile.friOpenTime, 'closeTime': profile.friCloseTime},
-//     {'label': 'Sat', 'open': profile.satOpen, 'openTime': profile.satOpenTime, 'closeTime': profile.satCloseTime},
-//     {'label': 'Sun', 'open': profile.sunOpen, 'openTime': profile.sunOpenTime, 'closeTime': profile.sunCloseTime},
-//   ];
-//
-//   String today = DateFormat('EEE').format(DateTime.now()); // Get short day name (Mon, Tue, Wed, etc.)
-//
-//   int todayIndex = days.indexWhere((day) => day['label'] == today);
-//   List reorderedDays = [];
-//   if (todayIndex != -1) {
-//     // Days after today
-//     reorderedDays = [...days.sublist(todayIndex + 1), ...days.sublist(0, todayIndex)];
-//   }
-//
-//   return Column(
-//     crossAxisAlignment: CrossAxisAlignment.start,
-//     children: reorderedDays.map((day) {
-//       // Form the display text based on open/close status
-//       String statusIcon = day['open'] == "Open" ? "🟢Open" : "🔴Close";
-//       String timeText = profile.customHours == "1"
-//           ? "    24 Hours"
-//           : "    ${day['openTime']} - ${day['closeTime']}";
-//
-//       return Padding(
-//         padding: const EdgeInsets.symmetric(vertical: 4.0),
-//         child: Row(
-//           mainAxisAlignment: MainAxisAlignment.start,
-//           children: [
-//             // Day label
-//             SizedBox(
-//               width: 60,  // Adjust width to create space for day
-//               child: Text(
-//                 "${day['label']}",
-//                 style: TextStyle(fontSize: 13, color: Colors.black),
-//               ),
-//             ),
-//             // Status icon (Open/Close)
-//             SizedBox(
-//               width: 60,  // Adjust space for the icon
-//               child: Text(
-//                 statusIcon,
-//                 style: TextStyle(fontSize: 13, color: Colors.black),
-//               ),
-//             ),
-//             // Time range or 24 Hours
-//             Text(
-//               timeText,
-//               style: TextStyle(fontSize: 13, color: Colors.black),
-//             ),
-//           ],
-//         ),
-//       );
-//     }).toList(),
-//   );
-// }
-// not show close of day
+
+void shareBusinessDetails(BusinessProfile business) {
+  final shareText = '''
+✨ *${business.businessName ?? ''}* ✨
+${business.tagLine != null && business.tagLine!.isNotEmpty ? '_${business.tagLine}_' : ''}
+
+🏷 Category: ${business.businessCategoryName ?? ''}
+🔖 Sub-Category: ${business.businessSubCategoryName ?? ''}
+📍 Address: ${business.fullAddress ?? ''}, ${business.area ?? ''}, ${business.district ?? ''}, ${business.state ?? ''}, ${business.pincode ?? ''}
+
+👤 Contact Person: ${business.contactPersonName ?? ''}
+📞 Phone: ${business.mobileNumber ?? ''}
+📧 Email: ${business.email ?? ''}
+🌐 Website: ${business.website ?? ''}
+
+📝 Description:
+${business.description ?? ''}
+
+📎 Brochure:
+${business.brochure ?? ''}
+''';
+
+  Share.share(shareText);
+}
 
 Column showWeekOfDay(BuildContext context, BusinessProfile profile) {
   final days = [
@@ -639,7 +611,7 @@ Widget _dotContainer({required bool isActive}) {
     height: 5.0,
     width: isActive ? 10.0 : 5.0,
     decoration: BoxDecoration(
-      color: isActive ? color[600] : color[300],
+      color: isActive ? Colors.blue[600] : Colors.blue[300],
       borderRadius: BorderRadius.circular(4.0),
     ),
   );
@@ -701,120 +673,41 @@ Widget bannerTopShow(List<String> imageUrls) {
 }
 
 Widget bannerMiddleShow(List<String> imageUrls) {
-  return Consumer<CarouselProvider>(
-    builder: (context, carouselProvider, child) {
-      return Column(
+  return Column(
+    children: [
+      Stack(
+        alignment: Alignment.bottomCenter,
         children: [
-          Stack(
-            alignment: Alignment.bottomCenter,
-            children: [
-              CarouselSlider.builder(
-                itemCount: imageUrls.length,
-                itemBuilder: (context, index, realIndex) {
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: CachedImage(
-                        imageUrl: imageUrls[index],
-                        fit: BoxFit.fill,
-                        width: double.infinity,
-                      ),
-                    ),
-                  );
-                },
-                options: CarouselOptions(
-                  height: 300,
-                  autoPlay: imageUrls.length > 1,
-                  enlargeCenterPage: true,
-                  viewportFraction: 0.9,
-                  onPageChanged: (index, reason) {
-                    carouselProvider.updateTopIndex(index);
-                  },
+          CarouselSlider.builder(
+            itemCount: imageUrls.length,
+            itemBuilder: (context, index, realIndex) {
+              return Container(
+                margin: const EdgeInsets.symmetric(horizontal: 5),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
                 ),
-              ),
-              Positioned(
-                bottom: 5,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: imageUrls.asMap().entries.map((entry) {
-                    bool isActive =
-                        carouselProvider.currentBottomIndex == entry.key;
-                    return _dotContainer(isActive: isActive);
-                  }).toList(),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: CachedImage(
+                    imageUrl: imageUrls[index],
+                    fit: BoxFit.fill,
+                    width: double.infinity,
+                  ),
                 ),
-              ),
-            ],
+              );
+            },
+            options: CarouselOptions(
+              height: 300,
+              autoPlay: imageUrls.length > 1,
+              enlargeCenterPage: true,
+              viewportFraction: 0.9,
+            ),
           ),
         ],
-      );
-    },
+      ),
+    ],
   );
 }
-
-// Widget bannerMiddleShow(List<String> imageUrls) {
-//   return Consumer<CarouselProvider>(
-//     builder: (context, carouselProvider, child) {
-//       return Stack(
-//         alignment: Alignment.bottomCenter,
-//         children: [
-//           CarouselSlider.builder(
-//             itemCount: imageUrls.length,
-//             itemBuilder: (context, index, realIndex) {
-//               return Container(
-//                 margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-//                 decoration: BoxDecoration(
-//                   borderRadius: BorderRadius.circular(16),
-//                 ),
-//                 child: ClipRRect(
-//                   borderRadius: BorderRadius.circular(16),
-//                   child: CachedImage(
-//                     imageUrl: imageUrls[index],
-//                     fit: BoxFit.fill,
-//                     width: double.infinity,
-//                     height: double.infinity,
-//                   ),
-//                 ),
-//               );
-//             },
-//             options: CarouselOptions(
-//               height: 300,
-//               autoPlay: true,
-//               enlargeCenterPage: true,
-//               aspectRatio: 1,
-//               viewportFraction: 0.8,
-//               onPageChanged: (index, reason) {
-//                 carouselProvider.updateBottomIndex(index);
-//               },
-//             ),
-//           ),
-//           Positioned(
-//             bottom: 5,
-//             child: Row(
-//               mainAxisAlignment: MainAxisAlignment.center,
-//               children: imageUrls.asMap().entries.map((entry) {
-//                 bool isActive = carouselProvider.currentBottomIndex == entry.key;
-//                 return AnimatedContainer(
-//                   duration: const Duration(milliseconds: 300),
-//                   margin: const EdgeInsets.symmetric(horizontal: 4.0),
-//                   height: 4.0,
-//                   width: isActive ? 30.0 : 10.0,
-//                   decoration: BoxDecoration(
-//                     color: isActive ? color[600] : Colors.grey,
-//                     borderRadius: BorderRadius.circular(4.0),
-//                   ),
-//                 );
-//               }).toList(),
-//             ),
-//           ),
-//         ],
-//       );
-//     },
-//   );
-// }
 
 Widget bannerBottomShow(List<String> imageUrls) {
   return Consumer<CarouselProvider>(
@@ -848,7 +741,7 @@ Widget bannerBottomShow(List<String> imageUrls) {
                   enlargeCenterPage: true,
                   viewportFraction: 1,
                   onPageChanged: (index, reason) {
-                    carouselProvider.updateTopIndex(index);
+                    carouselProvider.updateBottomIndex(index);
                   },
                 ),
               ),
@@ -1715,30 +1608,24 @@ String extractFileName(String url) {
 }
 
 Future<bool> requestStoragePermission() async {
-  if (await Permission.storage.isGranted) {
+  // Check if any are already granted to avoid unnecessary dialogs
+  if (await Permission.storage.isGranted ||
+      await Permission.photos.isGranted ||
+      await Permission.mediaLibrary.isGranted) {
     return true;
   }
 
-  if (await Permission.photos.isGranted) {
-    return true;
-  }
+  // Request multiple permissions together to avoid simultaneous request exceptions
+  // and provide a better user experience.
+  final statuses = await [
+    Permission.photos,
+    Permission.mediaLibrary,
+    Permission.storage,
+  ].request();
 
-  if (await Permission.mediaLibrary.isGranted) {
-    return true;
-  }
-
-  // Android 13+ ke liye
-  if (await Permission.photos.request().isGranted ||
-      await Permission.mediaLibrary.request().isGranted) {
-    return true;
-  }
-
-  // Android 10 aur neeche ke liye
-  if (await Permission.storage.request().isGranted) {
-    return true;
-  }
-
-  return false;
+  return statuses[Permission.photos]?.isGranted == true ||
+      statuses[Permission.mediaLibrary]?.isGranted == true ||
+      statuses[Permission.storage]?.isGranted == true;
 }
 
 Future<void> downloadImage(

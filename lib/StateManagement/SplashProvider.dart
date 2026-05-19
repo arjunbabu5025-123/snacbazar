@@ -4,7 +4,7 @@ import 'package:srankbazaar/UserRepository.dart';
 
 class SplashScreenState with ChangeNotifier {
   Future<bool> checkLoginStatus() async {
-    _details();
+    await _details();
     return UserRepository.getSUID() != null;
   }
 

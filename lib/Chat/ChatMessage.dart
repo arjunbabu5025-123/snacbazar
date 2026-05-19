@@ -1,3 +1,5 @@
+// ChatPage.dart (FULL REPLACEMENT)
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,27 +21,50 @@ class ChatPage extends StatefulWidget {
 }
 
 class _ChatPageState extends State<ChatPage> {
-  late MessageModel adSet;
-  bool _initialized = false;
+  MessageModel? adSet;
   Timer? _chatRefreshTimer;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!_initialized) {
-      final arguments = Get.arguments as Map? ?? {};
-      adSet = arguments['/chatData'] as MessageModel;
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final args = Get.arguments as Map? ?? {};
+      final data = args['/chatData'] as MessageModel?;
+      if (data == null) return;
+
+      adSet = data;
 
       final provider = Provider.of<ChatProvider>(context, listen: false);
-      provider
-          .chatMessage(adSet.senderId!, adSet.receiverId!, adSet.businessId!)
-          .then((_) {
-        provider.scrollToBottom();
-      });
-      _startAutoRefresh(provider);
 
-      _initialized = true;
-    }
+      await provider.chatMessage(
+        data.senderId!,
+        data.receiverId!,
+        data.businessId!,
+      );
+
+      provider.scrollToBottom();
+      _startAutoRefresh(provider, data);
+      setState(() {});
+    });
+  }
+
+  void _startAutoRefresh(ChatProvider provider, MessageModel data) {
+    int previousLength = provider.messages.length;
+
+    _chatRefreshTimer?.cancel();
+    _chatRefreshTimer = Timer.periodic(const Duration(seconds: 2), (_) async {
+      await provider.chatMessageUpdate(
+        data.senderId!,
+        data.receiverId!,
+        data.businessId!,
+      );
+
+      if (mounted && provider.messages.length > previousLength) {
+        previousLength = provider.messages.length;
+        provider.scrollToBottom();
+      }
+    });
   }
 
   @override
@@ -48,227 +73,193 @@ class _ChatPageState extends State<ChatPage> {
     super.dispose();
   }
 
-  void _startAutoRefresh(ChatProvider provider) {
-    int previousLength = provider.messages.length;
-
-    _chatRefreshTimer?.cancel();
-    _chatRefreshTimer = Timer.periodic(const Duration(seconds: 2), (_) async {
-      await provider.chatMessageUpdate(
-          adSet.senderId!, adSet.receiverId!, adSet.businessId!);
-
-      // Only scroll if new messages came in
-      if (mounted && provider.messages.length > previousLength) {
-        previousLength = provider.messages.length;
-        provider.scrollToBottom();
-      }
-    });
-  }
-
   String _formatTime(String? timestamp) {
     if (timestamp == null) return '';
-    try {
-      final dt = DateTime.parse(timestamp);
-      return "${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}";
-    } catch (_) {
-      return timestamp;
-    }
+    final dt = DateTime.parse(timestamp);
+    return "${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}";
   }
 
   @override
   Widget build(BuildContext context) {
+    if (adSet == null) {
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
+    }
+
+    final data = adSet!;
     final chatProvider = Provider.of<ChatProvider>(context);
     final myUserId = UserRepository.getSUID();
-    bool head = adSet.senderId == myUserId;
+    final head = data.senderId == myUserId;
+
     return Scaffold(
       appBar: buildChatAppBar(
-          context: context,
-          userName: head
-              ? adSet.businessName.toString()
-              : adSet.senderName.toString()),
+        context: context,
+        userName: head
+            ? data.businessName.toString()
+            : data.senderName.toString(),
+      ),
       body: SafeArea(
         child: Column(
           children: [
             Expanded(
               child: chatProvider.isLoading
                   ? const Center(child: CircularProgressIndicator())
-                  : chatProvider.messages.isEmpty
-                      ? Center(child: Text("no_messages_found".tr))
-                      : ListView.builder(
-                          controller: chatProvider.scrollController,
-                          padding: const EdgeInsets.all(12),
-                          itemCount: chatProvider.messages.length,
-                          itemBuilder: (context, index) {
-                            final msg = chatProvider.messages[index];
-                            final isMe = msg.roleId == myUserId;
+                  : ListView.builder(
+                controller: chatProvider.scrollController,
+                padding: const EdgeInsets.all(12),
+                itemCount: chatProvider.messages.length,
+                itemBuilder: (context, index) {
+                  final msg = chatProvider.messages[index];
+                  final isMe = msg.roleId == myUserId;
 
-                            // Check date change
-                            String currentDate = formatChatDate(msg.timestamp);
-                            String? prevDate;
-                            if (index > 0) {
-                              prevDate = formatChatDate(
-                                  chatProvider.messages[index - 1].timestamp);
-                            }
+                  String currentDate = formatChatDate(msg.timestamp);
+                  String? prevDate;
+                  if (index > 0) {
+                    prevDate = formatChatDate(
+                        chatProvider.messages[index - 1].timestamp);
+                  }
 
-                            bool showHeader = currentDate != prevDate;
+                  bool showHeader = currentDate != prevDate;
 
-                            return Column(
-                              children: [
-                                if (showHeader)
-                                  Padding(
-                                    padding:
-                                        const EdgeInsets.symmetric(vertical: 8),
-                                    child: Center(
-                                      child: Container(
-                                        padding: const EdgeInsets.symmetric(
-                                            horizontal: 12, vertical: 6),
-                                        decoration: BoxDecoration(
-                                          color: Colors.grey.shade400,
-                                          borderRadius:
-                                              BorderRadius.circular(12),
-                                        ),
-                                        child: Text(
-                                          currentDate,
-                                          style: const TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-
-                                // ✅ Actual message bubble
-                                Align(
-                                  alignment: isMe
-                                      ? Alignment.centerRight
-                                      : Alignment.centerLeft,
-                                  child: Container(
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 4),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 12, vertical: 10),
-                                    constraints: BoxConstraints(
-                                      maxWidth:
-                                          MediaQuery.of(context).size.width *
-                                              0.7,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isMe
-                                          ? Colors.blueAccent
-                                          : Colors.grey.shade300,
-                                      borderRadius: BorderRadius.only(
-                                        topLeft: const Radius.circular(16),
-                                        topRight: const Radius.circular(16),
-                                        bottomLeft:
-                                            Radius.circular(isMe ? 16 : 0),
-                                        bottomRight:
-                                            Radius.circular(isMe ? 0 : 16),
-                                      ),
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment: isMe
-                                          ? CrossAxisAlignment.end
-                                          : CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          msg.messageText,
-                                          style: TextStyle(
-                                            color: isMe
-                                                ? Colors.white
-                                                : Colors.black87,
-                                            fontSize: 15,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 4),
-                                        Text(
-                                          _formatTime(msg
-                                              .timestamp), // hh:mm दिखाने वाला function
-                                          style: TextStyle(
-                                            fontSize: 11,
-                                            color: isMe
-                                                ? Colors.white70
-                                                : Colors.black54,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
+                  return Column(
+                    children: [
+                      if (showHeader)
+                        Padding(
+                          padding:
+                          const EdgeInsets.symmetric(vertical: 8),
+                          child: Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 6),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade400,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: Text(
+                                currentDate,
+                                style: const TextStyle(
+                                    color: Colors.white, fontSize: 12),
+                              ),
+                            ),
+                          ),
                         ),
+                      Align(
+                        alignment: isMe
+                            ? Alignment.centerRight
+                            : Alignment.centerLeft,
+                        child: Container(
+                          margin:
+                          const EdgeInsets.symmetric(vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 10),
+                          constraints: BoxConstraints(
+                            maxWidth:
+                            MediaQuery.of(context).size.width * 0.7,
+                          ),
+                          decoration: BoxDecoration(
+                            color: isMe
+                                ? Colors.blueAccent
+                                : Colors.grey.shade300,
+                            borderRadius: BorderRadius.only(
+                              topLeft: const Radius.circular(16),
+                              topRight: const Radius.circular(16),
+                              bottomLeft:
+                              Radius.circular(isMe ? 16 : 0),
+                              bottomRight:
+                              Radius.circular(isMe ? 0 : 16),
+                            ),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: isMe
+                                ? CrossAxisAlignment.end
+                                : CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                msg.messageText,
+                                style: TextStyle(
+                                  color: isMe
+                                      ? Colors.white
+                                      : Colors.black87,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                _formatTime(msg.timestamp),
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: isMe
+                                      ? Colors.white70
+                                      : Colors.black54,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
             ),
-            _buildMessageInput(chatProvider),
+            _buildMessageInput(chatProvider, data),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildMessageInput(ChatProvider chatProvider) {
+  Widget _buildMessageInput(ChatProvider chatProvider, MessageModel data) {
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-        color: Colors.white,
-        child: Row(
-          children: [
-            Expanded(
-              child: TextField(
-                controller: chatProvider.messageController,
-                textInputAction: TextInputAction.send,
-                decoration: InputDecoration(
-                  hintText: 'typeMess'.tr,
-                  border: InputBorder.none,
-                ),
+      child: Row(
+        children: [
+          Expanded(
+            child: TextField(
+              controller: chatProvider.messageController,
+              textInputAction: TextInputAction.send,
+              decoration: InputDecoration(
+                hintText: 'typeMess'.tr,
+                border: InputBorder.none,
               ),
             ),
-            IconButton(
-              icon: const Icon(Icons.send, color: Colors.blueAccent),
-              onPressed: () async {
-                final text = chatProvider.messageController.text.trim();
-                if (text.isEmpty) return;
+          ),
+          IconButton(
+            icon: const Icon(Icons.send, color: Colors.blueAccent),
+            onPressed: () async {
+              final text = chatProvider.messageController.text.trim();
+              if (text.isEmpty) return;
 
-                // ✅ Get current logged-in user's srankId
-                final srankId = UserRepository.getSUID();
+              final srankId = UserRepository.getSUID();
+              final receiverId = (srankId == data.receiverId)
+                  ? data.senderId
+                  : data.receiverId;
 
-                // ✅ Sender = current user
-                final senderId = srankId;
+              final message = ChatMessageModel(
+                businessName: data.businessName!,
+                senderId: srankId!,
+                receiverId: receiverId!,
+                messageText: text,
+                businessId: data.businessId!,
+                roleId: srankId!,
+              );
 
-                // ✅ Receiver logic (same as JS)
-                final receiverId = (srankId == adSet.receiverId)
-                    ? adSet.senderId
-                    : adSet.receiverId;
+              final response = await SrankBazaar.chatSendMessage(message);
 
-                // ✅ roleId = srankId (same as JS function)
-                final roleId = srankId;
-
-                final message = ChatMessageModel(
-                  businessName: adSet.businessName!,
-                  senderId: senderId!,
-                  receiverId: receiverId!,
-                  messageText: text,
-                  businessId: adSet.businessId!,
-                  roleId: roleId!,
+              if (response?.statusCode == 200) {
+                chatProvider.messageController.clear();
+                await chatProvider.chatMessage(
+                  srankId,
+                  receiverId,
+                  data.businessId!,
                 );
-
-                final response = await SrankBazaar.chatSendMessage(message);
-
-                if (response?.statusCode == 200) {
-                  chatProvider.messageController.clear();
-                  await chatProvider.chatMessage(
-                    senderId,
-                    receiverId,
-                    adSet.businessId!,
-                  );
-                  chatProvider.scrollToBottom();
-                  Provider.of<UserProvider>(context, listen: false)
-                      .chatListFun();
-                }
-              },
-            ),
-          ],
-        ),
+                chatProvider.scrollToBottom();
+                Provider.of<UserProvider>(context, listen: false)
+                    .chatListFun();
+              }
+            },
+          ),
+        ],
       ),
     );
   }
@@ -281,13 +272,9 @@ class _ChatPageState extends State<ChatPage> {
     final yesterday = today.subtract(const Duration(days: 1));
     final msgDay = DateTime(msgDate.year, msgDate.month, msgDate.day);
 
-    if (msgDay == today) {
-      return "today".tr;
-    } else if (msgDay == yesterday) {
-      return "yesterday".tr;
-    } else {
-      // ✅ महीने को "Jan, Feb, ..." फॉर्मेट में दिखाना
-      return DateFormat("d MMM yyyy").format(msgDate);
-    }
+    if (msgDay == today) return "today".tr;
+    if (msgDay == yesterday) return "yesterday".tr;
+
+    return DateFormat("d MMM yyyy").format(msgDate);
   }
 }
