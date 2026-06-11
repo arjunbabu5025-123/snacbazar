@@ -918,12 +918,11 @@ String formatTime(TimeOfDay? time) {
   return "$hour:$minute $period";
 }
 
-Widget bannerTextShow(BuildContext context, List<String> data, Color color) {
+Widget bannerTextShow(BuildContext context, List<String> data, Color color, {double fontSize = 12}) {
   return Row(
     crossAxisAlignment: CrossAxisAlignment.center,
     children: [
       Expanded(
-        // <-- Important
         child: CarouselSlider(
           items: data.map((text) {
             return Align(
@@ -931,7 +930,7 @@ Widget bannerTextShow(BuildContext context, List<String> data, Color color) {
               child: Text(
                 text.tr,
                 style: TextStyle(
-                  fontSize: 12,
+                  fontSize: fontSize,
                   fontWeight: FontWeight.bold,
                   color: color,
                 ),

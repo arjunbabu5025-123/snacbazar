@@ -1,28 +1,21 @@
 import 'dart:async';
-import 'dart:io';
-import 'dart:math' as math;
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:custom_refresh_indicator/custom_refresh_indicator.dart';
 import 'package:iconsax/iconsax.dart';
 import 'package:lottie/lottie.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:srankbazaar/Comptech.dart';
-import 'package:srankbazaar/Config/rate_app.dart';
 import 'package:srankbazaar/Constant/AppFonts.dart';
 import 'package:srankbazaar/Constant/ConstantString.dart';
-import 'package:srankbazaar/CustomHelperClass/UrlHelper.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import '../../Constant/ConstList.dart';
 import '../../CustomHelperClass/CustomWidget.dart';
 import '../../CustomHelperClass/DecorationFuntion.dart';
 import '../../CustomWidget/BottomSheets.dart';
-import '../../CustomWidget/Modern.dart';
+
 import '../../CustomWidget/SrankContainer.dart';
-import '../../Database/DBHelper.dart';
 import '../../Model/Dynamic/Category.dart';
 import '../../RenderWidget/CustomRender.dart';
 import '../../Skleton/BannerSkleton.dart';
-import '../../StateManagement/StateProvider.dart';
+
 import 'package:srankbazaar/bittudev.dart';
 import '../ReferCoin/BackEnd/ReferHelper.dart';
 
@@ -34,11 +27,11 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
-
   bool isDarkMode = false;
   final ScrollController _scrollController = ScrollController();
   int currentIndex = 0;
   Timer? autoScrollTimer;
+  double sheetPosition = 0.18;
 
   @override
   void initState() {
@@ -49,10 +42,9 @@ class _HomeState extends State<Home> {
       if (serviceList.isEmpty) return;
       currentIndex += 2;
       if (currentIndex >= serviceList.length) {
-        currentIndex = 0; // वापस start पर
+        currentIndex = 0;
       }
 
-      // scroll karna
       _scrollController.animateTo(
         currentIndex * 170.0,
         duration: const Duration(milliseconds: 600),
@@ -77,32 +69,6 @@ class _HomeState extends State<Home> {
     });
   }
 
-  Future<void> _initData() async {
-    await DBHelper.getInstance.showAllTables();
-    Provider.of<StateProvider>(context, listen: false).loadStatesFromAsset();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      try {
-        final userProvider = Provider.of<UserProvider>(context, listen: false);
-        final addressProvider =
-            Provider.of<AddressProvider>(context, listen: false);
-        final recomended =
-            Provider.of<RecomendedServices>(context, listen: false);
-        final updateProvider =
-            Provider.of<UpdateProvider>(context, listen: false);
-        await Future.wait<void>([
-          addressProvider.updateLocationData(context),
-          userProvider.fetchBanners(),
-          userProvider.fetchCategory(),
-          userProvider.fetchProfessionalSkills(),
-          recomended.RecomenededUpdate(),
-          userProvider.chatListFun(),
-          // userProvider.fetchDataVideo(),
-          updateProvider.checkForUpdate(playStore, AppStoreLink),
-        ]);
-      } catch (e) {}
-    });
-  }
-
   @override
   void dispose() {
     autoScrollTimer?.cancel();
@@ -110,243 +76,162 @@ class _HomeState extends State<Home> {
     super.dispose();
   }
 
-  Future<void> _refreshPage() async {
-    HapticFeedback.heavyImpact();
-    _initData();
-    _initDataHome();
-  }
-
   @override
   Widget build(BuildContext context) {
     final userprofile = context.watch<UserProvider>();
     final user = userprofile.user;
-    return Container(
-      decoration: BoxDecoration(color: Colors.white),
-      child: Scaffold(
-        backgroundColor: Colors.transparent,
-        body: Stack(
+    final size = MediaQuery.of(context).size;
+    final padding = MediaQuery.of(context).padding;
+
+    double searchHeight = 50;
+    double initialSearchTop = padding.top + 34; // Stuck right under Row 1
+    double finalSearchTop = padding.top + 4;
+
+    double progress = ((sheetPosition - 0.18) / (0.8 - 0.18)).clamp(0.0, 1.0);
+    double currentSearchTop =
+        initialSearchTop + (finalSearchTop - initialSearchTop) * progress;
+
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: ScrollConfiguration(
+        behavior: const ScrollBehavior().copyWith(overscroll: false),
+        child: Stack(
           children: [
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        colors: [
-                          CustomColor.hometopBars,
-                          CustomColor.hometopBars,
-                          CustomColor.hometopBars,
-                          Colors.green.shade600,
-                          Colors.green.shade600,
-                        ],
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                      ),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
-                      child: Column(
-                        mainAxisAlignment:
-                            MainAxisAlignment.center, // ✅ left align
-                        children: [
-                          SizedBox(
-                            height: 40,
-                          ),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: GestureDetector(
-                                  onTap: () => Get.toNamed(Routes.location),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment
-                                        .center, // ✅ icon aur text center aligned
-                                    children: [
-                                      SrankIcon(
-                                        color: Colors.white,
-                                      ),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment: MainAxisAlignment
-                                            .center, // ✅ text bhi center ho gaya
-                                        children: [
-                                          SranKText(
-                                            maxLines: 1,
-                                            TxtName:
-                                                '${'current'.tr} ${'location'.tr}',
-                                            Txtfontweight: FontWeight.bold,
-                                            Txtsize: 12,
-                                            TxtColor: Colors.white,
-                                            textlength: 40,
-                                          ),
-                                          Consumer<AddressProvider>(
-                                            builder: (context, home, child) {
-                                              return SranKText(
-                                                TxtName: getFormattedAddress(
-                                                    home.placemark),
-                                                Txtfontweight: FontWeight.w500,
-                                                Txtsize: 11,
-                                                TxtColor: Colors.white,
-                                                textlength: 100,
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                              );
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(top: 9.0),
-                                child: GestureDetector(
-                                  onTap: () => Get.toNamed(Routes.refer,
-                                      arguments: {'/user': user}),
-                                  child: Row(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    mainAxisAlignment: MainAxisAlignment.start,
-                                    children: [
-                                      if (user != null)
-                                        Container(
-                                          padding: const EdgeInsets.symmetric(
-                                              horizontal: 4, vertical: 1),
-                                          decoration: BoxDecoration(
-                                            color: Colors.amber.shade100,
-                                            border: Border.all(
-                                                color: Colors.amber.shade400),
-                                            borderRadius:
-                                                BorderRadius.circular(15),
-                                            boxShadow: const [
-                                              BoxShadow(
-                                                color: Colors.black12,
-                                                blurRadius: 4,
-                                                offset: Offset(2, 2),
-                                              )
-                                            ],
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              Image.asset(
-                                                'assets/images/dollar.png',
-                                                width: 20,
-                                                height: 20,
-                                              ),
-                                              const SizedBox(width: 6),
-                                              Text(
-                                                user.referPoints,
-                                                style: const TextStyle(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.black87,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      const SizedBox(width: 6),
-                                      Icon(
-                                        Iconsax.notification5,
-                                        color: Colors.white,
-                                        size: 34,
-                                      ).onTap(() =>
-                                          Get.toNamed(Routes.notification)),
-                                      const SizedBox(width: 10),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          buildWeatherBar()
-                        ],
-                      ),
-                    ),
-                  ),
+            /// ================= TOP BACKGROUND (STATIC) =================
+            SingleChildScrollView(
+              physics: const NeverScrollableScrollPhysics(),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: MediaQuery.of(context).size.height,
                 ),
-                Expanded(
-                  child: Consumer<UpdateBannerProvider>(
-                    builder: (context, bannerProvider, child) {
-                      return CustomMaterialIndicator(
-                        onRefresh: _refreshPage,
-                        backgroundColor: Colors.white,
-                        indicatorBuilder: (context, controller) {
-                          return Padding(
-                            padding: const EdgeInsets.all(6.0),
-                            child: CircularProgressIndicator(
-                              color: Colors.redAccent,
-                              value: controller.state.isLoading
-                                  ? null
-                                  : math.min(controller.value, 1.0),
+                child: _buildBackground(context, user),
+              ),
+            ),
+
+            /// ================= DRAGGABLE SHEET =================
+            NotificationListener<DraggableScrollableNotification>(
+              onNotification: (notification) {
+                setState(() {
+                  sheetPosition = notification.extent;
+                });
+                return true;
+              },
+              child: DraggableScrollableSheet(
+                initialChildSize: 0.18,
+                minChildSize: 0.18,
+                maxChildSize: 1.0,
+                snap: true,
+                snapSizes: const [0.18, 1.0],
+                builder: (context, scrollController) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(24),
+                        topRight: Radius.circular(24),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 10,
+                          offset: const Offset(0, -2),
+                        ),
+                      ],
+                    ),
+                    child: CustomScrollView(
+                      controller: scrollController,
+                      physics: const ClampingScrollPhysics(),
+                      slivers: [
+                        /// DRAG HANDLE
+                        SliverToBoxAdapter(
+                          child: Center(
+                            child: Container(
+                              margin: EdgeInsets.only(
+                                top: size.height * 0.015,
+                                bottom: size.height * 0.012,
+                              ),
+                              width: size.width * 0.1,
+                              height: 5,
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade300,
+                                borderRadius: BorderRadius.circular(20),
+                              ),
                             ),
-                          );
-                        },
-                        child: SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(),
+                          ),
+                        ),
+                        if (progress > 0.8)
+                          SliverToBoxAdapter(
+                            child: SizedBox(height: searchHeight + 20),
+                          ),
+
+                        /// MAIN CONTENT
+                        SliverToBoxAdapter(
                           child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const SizedBox(height: 8),
-                              if (bannerProvider.showBanner)
-                                Consumer<UpdateProvider>(
-                                  builder: (context, update, child) {
-                                    if (update.isUpdateAvailable) {
-                                      return updateBanner(
-                                        context: context,
-                                        onUpdatePressed: () =>
-                                            UrlHelper.openUrl(
-                                          context,
-                                          Platform.isIOS
-                                              ? AppStore
-                                              : playStoreLink,
-                                        ),
-                                        onClose: () =>
-                                            bannerProvider.hideBanner(),
-                                      );
-                                    }
-                                    return const SizedBox.shrink();
-                                  },
-                                ),
-                              _bannerTopShow(context),
+                              _listYourBusinessBanner(),
                               _category(context),
-                              _homeServices(context),
                               _ourServices(context, userprofile),
                               _AdsetBanneer(context),
                               _highlight(context, userprofile),
                               _helpsAndReferEarn(context, userprofile),
                               _dailyNeeds(context),
-                              const SizedBox(height: 10),
                               _bannerMiddleShow(context),
                               horizontalGradientCardList(),
                               _recomended(context),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 8, top: 8),
-                                child: SranKText(
-                                  TxtName: "${'popularBrands'.tr} ",
-                                  textStyle: AppFonts.raleway(
-                                      size: 18, weight: FontWeight.w600),
-                                ),
-                              ),
-                              const SizedBox(height: 10),
                               _bannerBottomShow(context),
-                              const SizedBox(height: 10),
                               if (userprofile.user != null)
-                                _referContainer(context, userprofile.user),
+                                _referContainer(
+                                  context,
+                                  userprofile.user,
+                                ),
+                              SizedBox(height: size.height * 0.12),
                             ],
                           ),
                         ),
-                      );
-                    },
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+
+            /// ================= DYNAMIC APPBAR =================
+            if (progress > 0.5)
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                height: padding.top + searchHeight + 12,
+                child: Opacity(
+                  opacity: progress,
+                  child: Container(
+                    color: const Color(-13994450),
                   ),
                 ),
-              ],
+              ),
+
+            /// ================= SEARCH BAR & WEATHER =================
+            Positioned(
+              top: currentSearchTop,
+              left: 8,
+              right: 8,
+              height: searchHeight,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Material(
+                      elevation: progress > 0.8 ? 5 : 3,
+                      shadowColor: Colors.black12,
+                      borderRadius: BorderRadius.circular(14),
+                      child: _searchBar(size),
+                    ),
+                  ),
+                  if (progress < 0.5) ...[
+                    const SizedBox(width: 10),
+                    _weatherWidget(),
+                  ],
+                ],
+              ),
             ),
           ],
         ),
@@ -354,102 +239,282 @@ class _HomeState extends State<Home> {
     );
   }
 
-  Widget buildWeatherBar() {
-    final weather = context.watch<AddressProvider>().weather;
-    final bool hasWeather = weather != null;
-
-    String? animationAsset;
-    double? temp;
-    double? wind;
-
-    if (hasWeather) {
-      final current = weather.currentWeather;
-      temp = current.temperature;
-      wind = current.windSpeed;
-      final DateTime now = DateTime.parse(current.time);
-
-      final bool isDayTime = now.hour >= 5 && now.hour < 18;
-      final bool isRain = wind > 15;
-
-      animationAsset = isRain
-          ? 'assets/lottie/rainy.json'
-          : (isDayTime ? 'assets/lottie/day.json' : 'assets/lottie/night.json');
-    }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
-      child: Row(
-        children: [
-          // 🟦 Only show weather info if available
-          if (hasWeather) ...[
-            SizedBox(
-              height: 30,
-              width: 35,
-              child: Lottie.asset(animationAsset!,
-                  repeat: true, fit: BoxFit.cover),
+  Widget _buildBackground(BuildContext context, user) {
+    final size = MediaQuery.of(context).size;
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.only(bottom: 25),
+          decoration: BoxDecoration(
+            borderRadius: const BorderRadius.only(
+              bottomLeft: Radius.circular(18),
+              bottomRight: Radius.circular(18),
             ),
-            const SizedBox(width: 5),
-            SranKText(
-              TxtName:
-                  "${temp!.toStringAsFixed(1)}°C | 💨${wind!.toStringAsFixed(1)} km/h",
-              textStyle: AppFonts.poppins(
-                  size: 13, color: Colors.white, weight: FontWeight.w500),
+            gradient: LinearGradient(
+              colors: [
+                CustomColor.hometopBars,
+                CustomColor.hometopBars,
+                Colors.green.shade600,
+              ],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
-            const SizedBox(width: 5),
-          ],
+          ),
+          child: AnimatedOpacity(
+            duration: const Duration(milliseconds: 200),
+            opacity: sheetPosition > 0.8 ? 0 : 1,
+            child: Column(
+              children: [
+                SizedBox(height: size.height * 0.040),
 
-          // 🔍 Always show search bar
-          Expanded(
-            child: GestureDetector(
-              onTap: () => Get.toNamed(Routes.searchScreen),
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.white.withOpacity(0.25),
-                      Colors.white.withOpacity(0.15),
-                      Colors.white.withOpacity(0.25),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.08),
-                      blurRadius: 12,
-                      offset: const Offset(0, 4),
-                    ),
-                    BoxShadow(
-                      color: Colors.white.withOpacity(0.1),
-                      blurRadius: 6,
-                      offset: const Offset(-2, -2),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 22,
-                        child: bannerTextShow(
-                          context,
-                          homeSearchData,
-                          Colors.black,
+                /// ROW 1: LOCATION, REFER, NOTIFICATION
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: size.width * 0.035),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => Get.toNamed(Routes.location),
+                          child: Row(
+                            children: [
+                              const Icon(Iconsax.location5,
+                                  color: Colors.white, size: 18),
+                              const SizedBox(width: 4),
+                              Expanded(
+                                child: Consumer<AddressProvider>(
+                                  builder: (context, home, child) {
+                                    return SranKText(
+                                      TxtName: getFormattedAddress(
+                                          home.placemark),
+                                      Txtfontweight: FontWeight.w500,
+                                      Txtsize: size.width * 0.03,
+                                      TxtColor: Colors.white,
+                                      textlength: 100,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(width: 10),
-                    SizedBox(
-                      height: 28,
-                      width: 28,
-                      child: Lottie.asset('assets/lottie/search.json'),
-                    ),
-                  ],
+                      Row(
+                        children: [
+                          if (user != null)
+                            GestureDetector(
+                              onTap: () => Get.toNamed(Routes.refer,
+                                  arguments: {'/user': user}),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 8, vertical: 4),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(15),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Image.asset(
+                                      'assets/images/dollar.png',
+                                      width: 18,
+                                      height: 18,
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      user.referPoints,
+                                      style: const TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          const SizedBox(width: 12),
+                          Icon(
+                            Iconsax.notification5,
+                            color: Colors.white,
+                            size: 28,
+                          ).onTap(() => Get.toNamed(Routes.notification)),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 2), // Tighter gap
+
+                /// ROW 2 PLACEHOLDER (Search Bar & Weather float here)
+                const SizedBox(height: 50),
+
+                const SizedBox(height: 2), // Compact area below 2nd row
+              ],
+            ),
+          ),
+        ),
+        AnimatedOpacity(
+          duration: const Duration(milliseconds: 200),
+          opacity: sheetPosition > 0.8 ? 0 : 1,
+          child: Column(
+            children: [
+              const SizedBox(height: 10),
+              _bannerTopShow(context),
+              const SizedBox(height: 10),
+              _homeServices(context, size),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _weatherWidget() {
+    final weather = context.watch<AddressProvider>().weather;
+    if (weather == null) return const SizedBox.shrink();
+
+    final current = weather.currentWeather;
+    final double temp = current.temperature;
+    final double wind = current.windSpeed;
+    final DateTime now = DateTime.parse(current.time);
+
+    final bool isDayTime = now.hour >= 5 && now.hour < 18;
+    final bool isRain = wind > 15;
+
+    final String animationAsset = isRain
+        ? 'assets/lottie/rainy.json'
+        : (isDayTime ? 'assets/lottie/day.json' : 'assets/lottie/night.json');
+
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SizedBox(
+          height: 25,
+          width: 30,
+          child: Lottie.asset(animationAsset, repeat: true, fit: BoxFit.cover),
+        ),
+        const SizedBox(width: 4),
+        SranKText(
+          TxtName: "${temp.toStringAsFixed(0)}°C",
+          textStyle: AppFonts.poppins(
+              size: 13, color: Colors.white, weight: FontWeight.w600),
+        ),
+      ],
+    );
+  }
+
+  Widget _searchBar(Size size) {
+    return GestureDetector(
+      onTap: () => Get.toNamed(Routes.searchScreen),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+            horizontal: size.width * 0.03, vertical: size.height * 0.01),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
+          border: Border.all(color: Colors.grey.shade200),
+        ),
+        child: Row(
+          children: [
+            const Icon(
+              Icons.search,
+              color: Colors.black,
+              size: 28,
+            ),
+            const SizedBox(width: 15),
+            Expanded(
+              child: SizedBox(
+                height: 32,
+                child: bannerTextShow(
+                  context,
+                  homeSearchData,
+                  Colors.black54,
+                  fontSize: 18,
                 ),
               ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _listYourBusinessBanner() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.grey.shade200),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Row(
+            children: [
+              const Text(
+                "List your business",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+              const SizedBox(width: 6),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                decoration: BoxDecoration(
+                  color: Colors.redAccent,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: const Text(
+                  "Free",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          ElevatedButton(
+            onPressed: () {
+              if (UserRepository.getSUID() == null) {
+                Get.toNamed(Routes.login);
+                return;
+              }
+              onSheetShowContents(
+                  context,
+                  addBusinessInform(
+                      context: context,
+                      heading: 'business_location'.tr,
+                      about: 'areYouBusinessLocation',
+                      image: 'assets/lottie/LocationStore.json'));
+            },
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.blue.shade700,
+              foregroundColor: Colors.white,
+              elevation: 0,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+            child: const Text(
+              "Start Now",
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -474,8 +539,7 @@ class _HomeState extends State<Home> {
           rightimageSize: 0,
           context: context,
           title: 'want_to_promote'.tr,
-          subtitle:
-              'advertise_here'.tr,
+          subtitle: 'advertise_here'.tr,
           imageUrl: 'assets/lottie/Ads.json',
         ),
       ),
@@ -553,8 +617,6 @@ class _HomeState extends State<Home> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-
-        /// Title
         Padding(
           padding: const EdgeInsets.only(right: 8, left: 8, top: 8),
           child: Row(
@@ -567,19 +629,13 @@ class _HomeState extends State<Home> {
             ],
           ),
         ),
-
         const SizedBox(height: 10),
-
-        /// Cards Section
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Column(
             children: [
-
-              /// First Row
               Row(
                 children: [
-
                   Expanded(
                     child: freeHalfToolsCard(
                       header: 'press_media'.tr,
@@ -587,14 +643,12 @@ class _HomeState extends State<Home> {
                       imageUrl: 'assets/news-politics.png',
                       onTap: () {
                         final subCategoryProvider =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
                         final List<Category> filteredList =
-                        subCategoryProvider.subCategoryFilterFun('62');
+                            subCategoryProvider.subCategoryFilterFun('62');
                         final Category? category =
-                        userProvider.getCategoryById('62');
-
+                            userProvider.getCategoryById('62');
                         if (category == null) return;
-
                         if (filteredList.isNotEmpty) {
                           Get.toNamed(
                             Routes.subViewAll,
@@ -618,9 +672,7 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                   ),
-
                   const SizedBox(width: 10),
-
                   Expanded(
                     child: freeHalfToolsCard(
                       header: 'celebrity'.tr,
@@ -628,14 +680,12 @@ class _HomeState extends State<Home> {
                       imageUrl: 'assets/celebrity.png',
                       onTap: () {
                         final subCategoryProvider =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
                         final List<Category> filteredList =
-                        subCategoryProvider.subCategoryFilterFun('174');
+                            subCategoryProvider.subCategoryFilterFun('174');
                         final Category? category =
-                        userProvider.getCategoryById('174');
-
+                            userProvider.getCategoryById('174');
                         if (category == null) return;
-
                         if (filteredList.isNotEmpty) {
                           Get.toNamed(
                             Routes.subViewAll,
@@ -661,13 +711,9 @@ class _HomeState extends State<Home> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 10),
-
-              /// Second Row
               Row(
                 children: [
-
                   Expanded(
                     child: freeHalfToolsCard(
                       header: 'influencer'.tr,
@@ -675,14 +721,12 @@ class _HomeState extends State<Home> {
                       imageUrl: 'assets/influencer.png',
                       onTap: () {
                         final subCategoryProvider =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
                         final List<Category> filteredList =
-                        subCategoryProvider.subCategoryFilterFun('602');
+                            subCategoryProvider.subCategoryFilterFun('602');
                         final Category? category =
-                        userProvider.getCategoryById('602');
-
+                            userProvider.getCategoryById('602');
                         if (category == null) return;
-
                         if (filteredList.isNotEmpty) {
                           Get.toNamed(
                             Routes.subViewAll,
@@ -706,9 +750,7 @@ class _HomeState extends State<Home> {
                       ),
                     ),
                   ),
-
                   const SizedBox(width: 10),
-
                   Expanded(
                     child: freeHalfToolsCard(
                       header: 'emergency_number'.tr,
@@ -716,14 +758,12 @@ class _HomeState extends State<Home> {
                       imageUrl: 'assets/siren.png',
                       onTap: () {
                         final subCategoryProvider =
-                        Provider.of<SubCategory>(context, listen: false);
+                            Provider.of<SubCategory>(context, listen: false);
                         final List<Category> filteredList =
-                        subCategoryProvider.subCategoryFilterFun('284');
+                            subCategoryProvider.subCategoryFilterFun('284');
                         final Category? category =
-                        userProvider.getCategoryById('284');
-
+                            userProvider.getCategoryById('284');
                         if (category == null) return;
-
                         if (filteredList.isNotEmpty) {
                           Get.toNamed(
                             Routes.subViewAll,
@@ -758,72 +798,6 @@ class _HomeState extends State<Home> {
       ],
     );
   }
-  Widget updateBanner({
-    required BuildContext context,
-    required VoidCallback onUpdatePressed,
-    required VoidCallback onClose,
-  }) {
-    return Stack(
-      children: [
-        Container(
-          margin: const EdgeInsets.only(bottom: 8, right: 8, left: 8),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          decoration: BoxDecoration(
-            color: Colors.green.shade100,
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              SizedBox(
-                  height: 60,
-                  child: Lottie.asset(
-                      'assets/lottie/Animation - 1747652249812.json')),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "update_available".tr,
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.green,
-                      ),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      "get_latest_version".tr,
-                      style: TextStyle(fontSize: 14, color: Colors.black87),
-                    ),
-                  ],
-                ),
-              ),
-              ModernButton(
-                text: 'update'.tr,
-                onPressed: onUpdatePressed,
-                color: Colors.green.shade700,
-              )
-            ],
-          ),
-        ),
-        Positioned(
-          top: -10,
-          right: 0,
-          child: GestureDetector(
-            onTap: onClose,
-            child: modernCloseIcon(),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Future<void> setDarkMode(bool value) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('notify', value);
-  }
 
   Widget transferIcon(String iconUrl, String label) {
     return Container(
@@ -836,7 +810,7 @@ class _HomeState extends State<Home> {
           BoxShadow(
             color: Colors.black12,
             blurRadius: 4,
-            offset: Offset(2, 2),
+            offset: const Offset(2, 2),
           ),
         ],
       ),
@@ -849,11 +823,11 @@ class _HomeState extends State<Home> {
             height: 60,
             fit: BoxFit.contain,
           ),
-          SizedBox(height: 16),
+          const SizedBox(height: 16),
           Text(
             label,
             textAlign: TextAlign.center,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.w600,
               color: Colors.black87,
@@ -864,17 +838,11 @@ class _HomeState extends State<Home> {
     );
   }
 
-
-
-
-
-  SingleChildRenderObjectWidget _category(BuildContext context) {
+  Widget _category(BuildContext context) {
     final category = Provider.of<UserProvider>(context).category;
-
     if (category.isEmpty) {
       return const Center(child: CategorySkleton());
     }
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Container(
@@ -883,8 +851,7 @@ class _HomeState extends State<Home> {
         child: Column(
           children: [
             _sectionHeader(
-              title:
-              "${'businessCategory'.tr} ${category.length}",
+              title: "${'businessCategory'.tr} ${category.length}",
               onViewAll: () {
                 Get.toNamed('/viewAll', arguments: {
                   'category': category,
@@ -902,42 +869,90 @@ class _HomeState extends State<Home> {
     );
   }
 
-  SingleChildRenderObjectWidget _homeServices(BuildContext context) {
+  Widget _homeServices(BuildContext context, Size size) {
     final professionalSkills =
         Provider.of<UserProvider>(context).professionalSkills;
-
     if (professionalSkills.isEmpty) {
       return const Center(child: CategorySkleton());
     }
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Container(
-        margin: const EdgeInsets.only(top: 6),
-        decoration: serviceItemDecoration,
-        child: Column(
-          children: [
-            _sectionHeader(
-              title:
-              "${'homeServices'.tr} ${professionalSkills.length}",
-              onViewAll: () {
-                Get.toNamed('/viewAll', arguments: {
-                  'category': professionalSkills,
-                  'message': "homeServices".tr,
+    final bool hasMore = professionalSkills.length > 11;
+    final int displayCount = hasMore ? 12 : professionalSkills.length;
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onVerticalDragEnd: (details) {
+        if (details.primaryVelocity! < -200 && hasMore) {
+          Get.toNamed('/viewAll', arguments: {
+            'category': professionalSkills,
+            'message': "homeServices".tr,
+          });
+        }
+      },
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Container(
+          decoration: serviceItemDecoration,
+          child: GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+            ),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              crossAxisSpacing: 18,
+              mainAxisSpacing: 0.10,
+              childAspectRatio: 0.82,
+            ),
+            itemCount: displayCount,
+            itemBuilder: (context, index) {
+              if (hasMore && index == 11) {
+                return _showMoreItem(() {
+                  Get.toNamed('/viewAll', arguments: {
+                    'category': professionalSkills,
+                    'message': "homeServices".tr,
+                  });
                 });
-              },
-            ),
-            _horizontalCategoryList(
-              context: context,
-              list: professionalSkills,
-            ),
-          ],
+              }
+              final category = professionalSkills[index];
+              return InkWell(
+                onTap: () => _onCategoryTap(context, category),
+                child: homeShowContainer(category),
+              );
+            },
+          ),
         ),
       ),
     );
   }
 
-
+  Widget _showMoreItem(VoidCallback onTap) {
+    return InkWell(
+      onTap: onTap,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Container(
+            height: 50,
+            width: 50,
+            decoration: BoxDecoration(
+              color: Colors.blue.shade100,
+              shape: BoxShape.circle,
+            ),
+            child: const Icon(Icons.keyboard_arrow_down,
+                color: Colors.blue, size: 30),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            "Show More",
+            style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w600,
+                color: Colors.black87),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _horizontalCategoryList({
     required BuildContext context,
@@ -945,7 +960,6 @@ class _HomeState extends State<Home> {
   }) {
     final itemWidth = MediaQuery.of(context).size.width * 0.28;
     const itemHeight = 115.0;
-
     return SizedBox(
       height: itemHeight,
       child: ListView.builder(
@@ -966,8 +980,6 @@ class _HomeState extends State<Home> {
       ),
     );
   }
-
-
 
   Widget _sectionHeader({
     required String title,
@@ -1000,14 +1012,10 @@ class _HomeState extends State<Home> {
   }
 
   void _onCategoryTap(BuildContext context, Category category) {
-    final recomended =
-    Provider.of<RecomendedServices>(context, listen: false);
-    final subCategory =
-    Provider.of<SubCategory>(context, listen: false);
-
+    final recomended = Provider.of<RecomendedServices>(context, listen: false);
+    final subCategory = Provider.of<SubCategory>(context, listen: false);
     recomended.RecomendedListCheck(category);
     final list = subCategory.subCategoryFilterFun(category.id);
-
     if (list.isNotEmpty) {
       Get.toNamed(
         Routes.subViewAll,
@@ -1025,9 +1033,7 @@ class _HomeState extends State<Home> {
     }
   }
 
-
-
-  Column _ourServices(BuildContext context, UserProvider userProvider) {
+  Column _ourServices(BuildContext context, UserProvider userprofile) {
     return Column(
       children: [
         Padding(
@@ -1042,8 +1048,8 @@ class _HomeState extends State<Home> {
             ],
           ),
         ),
-        _uniqTools1(userProvider),
-        _uniqTools2(userProvider),
+        _uniqTools1(userprofile),
+        _uniqTools2(userprofile),
       ],
     );
   }
@@ -1059,9 +1065,8 @@ class _HomeState extends State<Home> {
               child: freeToolsCard(
                 gradientColors: gradientColors[4],
                 header: 'list_your_business'.tr,
-                about:
-                    "list_your_business_desc".tr, // shorter about
-                tittle: 'listing_free'.tr, // new 2-word tag
+                about: "list_your_business_desc".tr,
+                tittle: 'listing_free'.tr,
                 imageUrl: 'assets/lottie/Company.json',
                 right: 7,
                 bottom: 6,
@@ -1083,8 +1088,8 @@ class _HomeState extends State<Home> {
             Expanded(
               child: freeToolsCard(
                 header: 'digital_poster'.tr,
-                about: "grow_presence".tr, // shorter
-                tittle: 'instant_design'.tr, // new tag
+                about: "grow_presence".tr,
+                tittle: 'instant_design'.tr,
                 imageUrl: 'assets/lottie/Content Manager.json',
                 right: -1,
                 gradientColors: gradientColors[9],
@@ -1113,8 +1118,8 @@ class _HomeState extends State<Home> {
             Expanded(
                 child: freeToolsCard(
               header: 'human_resources'.tr,
-              about: "connect_job_seekers".tr, // shorter
-              tittle: 'instant_apply'.tr, // new tag
+              about: "connect_job_seekers".tr,
+              tittle: 'instant_apply'.tr,
               imageUrl: 'assets/lottie/HRMS.json',
               gradientColors: gradientColors[0],
               width: 70,
@@ -1135,8 +1140,8 @@ class _HomeState extends State<Home> {
                 bottom: 25,
                 right: 15,
                 header: 'digital_visiting_card'.tr,
-                about: "design_visiting_cards".tr, // shorter
-                tittle: 'instant_use'.tr, // new tag
+                about: "design_visiting_cards".tr,
+                tittle: 'instant_use'.tr,
                 imageUrl: 'assets/lottie/contact card.json',
                 width: 80,
                 gradientColors: gradientColors[2],
@@ -1155,14 +1160,12 @@ class _HomeState extends State<Home> {
     );
   }
 
-  SingleChildRenderObjectWidget _dailyNeeds(BuildContext context) {
+  Widget _dailyNeeds(BuildContext context) {
     final List<Category> categories =
-    convertPopularItemsToCategories(popularItem);
-
+        convertPopularItemsToCategories(popularItem);
     if (categories.isEmpty) {
       return const Center(child: CategorySkleton());
     }
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Container(
@@ -1179,8 +1182,6 @@ class _HomeState extends State<Home> {
                 });
               },
             ),
-
-            // ✅ Responsive horizontal list
             _horizontalCategoryList(
               context: context,
               list: categories,
@@ -1191,10 +1192,8 @@ class _HomeState extends State<Home> {
     );
   }
 
-
   Widget _bannerTopShow(BuildContext context) {
     final imageUrls = Provider.of<UserProvider>(context).purchaseTopBanners;
-
     if (imageUrls.isEmpty) {
       return Center(child: BannerSkleton());
     }
@@ -1206,17 +1205,14 @@ class _HomeState extends State<Home> {
     if (imageUrls.isEmpty) {
       return Center(child: BannerSkleton());
     }
-
     return bannerMiddleShow(imageUrls);
   }
 
   Widget _bannerBottomShow(BuildContext context) {
     final imageUrls = Provider.of<UserProvider>(context).purchaseBottomBanners;
-
     if (imageUrls.isEmpty) {
       return Center(child: BannerSkleton());
     }
-
     return bannerBottomShow(imageUrls);
   }
 
@@ -1229,13 +1225,13 @@ class _HomeState extends State<Home> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               SranKText(
-                TxtName: "${'exploreMore'.tr} ",
+                TxtName: "${'popularBrands'.tr} ",
                 textStyle: AppFonts.raleway(size: 18, weight: FontWeight.w600),
               ),
             ],
           ),
         ),
-        SizedBox(height: 10),
+        const SizedBox(height: 10),
         SizedBox(
           height: 140,
           child: ListView.builder(
@@ -1282,14 +1278,11 @@ class _HomeState extends State<Home> {
     final subCategoryProvider =
         Provider.of<SubCategory>(context, listen: false);
     final userProvider = Provider.of<UserProvider>(context, listen: false);
-
     final list = subCategoryProvider.subCategoryFilterFun(categoryId);
     final category = userProvider.getCategoryById(categoryId);
-
     if (category == null) {
       return;
     }
-
     if (list.isNotEmpty) {
       Get.toNamed(Routes.subViewAll, arguments: {
         'category'.tr: list,
@@ -1302,14 +1295,12 @@ class _HomeState extends State<Home> {
     }
   }
 
-  SingleChildRenderObjectWidget _recomended(BuildContext context) {
+  Widget _recomended(BuildContext context) {
     final recomended =
         Provider.of<RecomendedServices>(context).recomendedServices;
-
     if (recomended.isEmpty) {
       return const SizedBox.shrink();
     }
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
       child: Container(
@@ -1329,8 +1320,6 @@ class _HomeState extends State<Home> {
                 );
               },
             ),
-
-            /// ✅ SAME horizontal pattern (like category, homeServices, dailyNeeds)
             _horizontalCategoryList(
               context: context,
               list: recomended,
@@ -1365,17 +1354,18 @@ class _HomeState extends State<Home> {
                   children: [
                     Text(
                       "refer_earn".tr,
-                      style:
-                          TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 15,
                     ),
-                     Text(
+                    Text(
                       "refer_earn_msg".tr,
-                      style: TextStyle(fontSize: 14, color: Colors.black54),
+                      style:
+                          const TextStyle(fontSize: 14, color: Colors.black54),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 5,
                     ),
                     Row(
@@ -1389,7 +1379,7 @@ class _HomeState extends State<Home> {
                         })
                       ],
                     ),
-                    SizedBox(
+                    const SizedBox(
                       height: 15,
                     ),
                     Wrap(
@@ -1402,7 +1392,7 @@ class _HomeState extends State<Home> {
               )
             ],
           ),
-          SizedBox(
+          const SizedBox(
             height: 40,
           )
         ],
@@ -1412,13 +1402,9 @@ class _HomeState extends State<Home> {
 
   List<Widget> _buildSocialIcons(String referCode) {
     final List<Widget> icons = [];
-
     icons.add(_socialIcon(FontAwesomeIcons.facebookF, 'facebook'.tr, referCode));
-
     icons.add(_socialIcon(FontAwesomeIcons.message, 'sms'.tr, referCode));
-
     icons.add(_socialIcon(FontAwesomeIcons.whatsapp, 'whatsapp'.tr, referCode));
-
     return icons;
   }
 
@@ -1427,7 +1413,7 @@ class _HomeState extends State<Home> {
       onTap: () => ReferHelper.shareRefer(context, platform, referCode),
       child: Container(
         margin: const EdgeInsets.symmetric(horizontal: 8),
-        decoration: BoxDecoration(),
+        decoration: const BoxDecoration(),
         child: Icon(
           icon,
           color: _getPlatformColor(platform),
@@ -1440,11 +1426,11 @@ class _HomeState extends State<Home> {
   Color _getPlatformColor(String platform) {
     switch (platform) {
       case 'facebook':
-        return Color(0xFF3b5998);
+        return const Color(0xFF3b5998);
       case 'message':
-        return Color(0xFF7A6B74);
+        return const Color(0xFF7A6B74);
       case 'whatsapp':
-        return Color(0xFF25D366);
+        return const Color(0xFF25D366);
       default:
         return Colors.black;
     }
