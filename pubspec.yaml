@@ -50,7 +50,7 @@ dependencies:
   screenshot: ^3.0.0
   palette_generator: ^0.3.3+3
   syncfusion_flutter_pdfviewer: ^31.2.18
-  app_links: ^7.0.0
+  app_links: ^6.4.1
   api_caller: ^1.0.6
   cached_network_image: ^3.4.1
   razorpay_flutter: ^1.4.0
