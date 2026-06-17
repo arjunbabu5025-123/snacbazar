@@ -639,7 +639,38 @@ class SrankBazaar {
     }
   }
 
+  static Future<http.Response?> applyConsultation({
+    required String name,
+    required String mobile,
+    required String email,
+    required String city,
+    required String businessType,
+    String? message,
+  }) async {
+    try {
+      final uri = Uri.parse(ApiUrl.applyConsultation);
 
+      final response = await http.post(
+        uri,
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+        },
+        body: jsonEncode({
+          "name": name,
+          "mobile": mobile,
+          "email": email,
+          "city": city,
+          "business_type": businessType,
+          "message": message,
+        }),
+      );
+
+      return response;
+    } catch (e) {
+      return null;
+    }
+  }
 
   static Future<http.StreamedResponse?> verifyOTPRegisterUser(String name,
       String email, String number, String address, String refer) async {

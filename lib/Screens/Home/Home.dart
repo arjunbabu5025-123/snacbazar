@@ -17,6 +17,8 @@ import '../../RenderWidget/CustomRender.dart';
 import '../../Skleton/BannerSkleton.dart';
 
 import 'package:srankbazaar/bittudev.dart';
+import '../BusinessHome/WantToStartBusinessScreen.dart';
+import '../Government_Support/government_support_screen.dart';
 import '../ReferCoin/BackEnd/ReferHelper.dart';
 
 class Home extends StatefulWidget {
@@ -169,6 +171,8 @@ class _HomeState extends State<Home> {
                           child: Column(
                             children: [
                               _listYourBusinessBanner(),
+                              _wantToStartBusiness(),
+                              _governmentSchemesCard(),
                               _category(context),
                               _ourServices(context, userprofile),
                               _AdsetBanneer(context),
@@ -515,6 +519,118 @@ class _HomeState extends State<Home> {
             child: const Text(
               "Start Now",
               style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _wantToStartBusiness() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: Colors.teal,
+          width: 1.2,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          const Text(
+            "Want To Start Business?",
+            style: TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+              color: Colors.black,
+            ),
+          ),
+
+          const SizedBox(height: 12),
+
+          InkWell(
+            onTap: () {
+              Get.to(() => const WantToStartBusinessScreen());
+            },
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "→",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(width: 4),
+                Text(
+                  "Apply Now",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black87,
+                  ),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget _governmentSchemesCard() {
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: Colors.teal,
+          width: 1.2,
+        ),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+           Expanded(
+             child: Text(
+              "Government Schemes & MSMEs",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+              ),
+                       ),
+           ),
+          const SizedBox(height: 12),
+          InkWell(
+            onTap: () {
+              Get.to(() => const GovernmentSupportScreen());
+            },
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  "»",
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(width: 4),
+                Text(
+                  "Read More",
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
