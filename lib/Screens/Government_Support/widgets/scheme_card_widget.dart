@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../government_support_data.dart';
 
 class SchemeCard extends StatefulWidget {
   final GovernmentScheme scheme;
+  final bool isExpanded;
+  final ValueChanged<bool> onExpansionChanged;
 
   const SchemeCard({
     super.key,
     required this.scheme,
+    required this.isExpanded,
+    required this.onExpansionChanged,
   });
 
   @override
@@ -14,7 +19,6 @@ class SchemeCard extends StatefulWidget {
 }
 
 class _SchemeCardState extends State<SchemeCard> {
-  bool isExpanded = false;
 
   Widget buildSection(String title, List<String> items) {
     return Column(
@@ -60,6 +64,7 @@ class _SchemeCardState extends State<SchemeCard> {
   @override
   Widget build(BuildContext context) {
     final scheme = widget.scheme;
+    bool isExpanded = widget.isExpanded;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -131,9 +136,7 @@ class _SchemeCardState extends State<SchemeCard> {
 
               InkWell(
                 onTap: () {
-                  setState(() {
-                    isExpanded = !isExpanded;
-                  });
+                  widget.onExpansionChanged(!widget.isExpanded);
                 },
                 child: Container(
                   width: 52,
@@ -143,14 +146,14 @@ class _SchemeCardState extends State<SchemeCard> {
                     color: const Color(0xff0EA5E9),
                   ),
                   child: Icon(
-                    isExpanded ? Icons.remove : Icons.add,
+                    widget.isExpanded ? Icons.remove : Icons.add,
                     color: Colors.white,
                     size: 30,
                   ),
                 ),
               ),
 
-              if (isExpanded) ...[
+              if (widget.isExpanded) ...[
                 const SizedBox(height: 25),
 
                 buildSection(
@@ -160,17 +163,51 @@ class _SchemeCardState extends State<SchemeCard> {
 
                 const SizedBox(height: 20),
 
+                if (scheme.eligibility != null && scheme.eligibility!.isNotEmpty)
                 buildSection(
                   "Eligibility Criteria",
-                  scheme.eligibility,
+                  scheme.eligibility!,
                 ),
+                const SizedBox(height: 20),
+
+                if (scheme.documents != null && scheme.documents!.isNotEmpty)
+                  buildSection(
+                    "Required Documents",
+                    scheme.documents!,
+                  ),
 
                 const SizedBox(height: 20),
 
-                buildSection(
-                  "Required Documents",
-                  scheme.documents,
-                ),
+                if (scheme.portalUrl != null)
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        await launchUrl(
+                          Uri.parse(scheme.portalUrl!),
+                          mode: LaunchMode.externalApplication,
+                        );
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      icon: const Icon(
+                        Icons.open_in_new,
+                        color: Colors.white,
+                      ),
+                      label: const Text(
+                        "Visit Official Portal",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
               ]
             ],
           ),

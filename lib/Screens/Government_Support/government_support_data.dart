@@ -8,8 +8,9 @@ class GovernmentScheme {
   final String heading;
   final String description;
   final List<String> funding;
-  final List<String> eligibility;
-  final List<String> documents;
+  final List<String>? eligibility;
+  final List<String>? documents;
+  final String? portalUrl;
 
   GovernmentScheme({
      this.icon,
@@ -17,8 +18,9 @@ class GovernmentScheme {
     required this.heading,
     required this.description,
     required this.funding,
-    required this.eligibility,
-    required this.documents,
+     this.eligibility,
+     this.documents,
+     this.portalUrl
   });
 }
 
@@ -53,6 +55,8 @@ List<GovernmentScheme> startupSchemes = [
       "Startup Introduction Video",
       "Bank Account Details",
     ],
+
+    portalUrl: "https://seedfund.startupindia.gov.in/",
   ),
 
   GovernmentScheme(
@@ -77,14 +81,12 @@ List<GovernmentScheme> startupSchemes = [
       "Robotics & Automation",
       "Climate Tech and Emerging Technologies",
     ],
+    portalUrl: "www.startupindia",
 
-    documents: [
-      "Visit Official Portal",
-    ],
   ),
 
   GovernmentScheme(
-    icon: Icons.receipt,
+    icon: CupertinoIcons.shield_lefthalf_fill,
     title: "3. Credit Guarantee Scheme for Startups (CGSS)",
 
     heading:
@@ -108,9 +110,6 @@ List<GovernmentScheme> startupSchemes = [
       "Market penetration and geographic expansion",
     ],
 
-    documents: [
-      "Visit Official Portal",
-    ],
   ),
 
   GovernmentScheme(
@@ -138,9 +137,7 @@ List<GovernmentScheme> startupSchemes = [
       "Eligible businesses under Startup India",
     ],
 
-    documents: [
-      "Visit Official Portal",
-    ],
+
   ),
 
   GovernmentScheme(
@@ -168,9 +165,7 @@ List<GovernmentScheme> startupSchemes = [
       "Digital Solutions and EdTech Providers",
     ],
 
-    documents: [
-      "Visit Official Portal",
-    ],
+      portalUrl: "https://xn--m1bdba5a7gresc7dsa.xn--11b7cb3a6a.xn--h2brj9c/",
   ),
 
   GovernmentScheme(
@@ -197,9 +192,8 @@ List<GovernmentScheme> startupSchemes = [
       "Environmental and Sustainability Solutions",
     ],
 
-    documents: [
-      "Visit Official Portal",
-    ],
+    portalUrl: "https://www.birac.nic.in",
+
   ),
 
   GovernmentScheme(
@@ -222,10 +216,6 @@ List<GovernmentScheme> startupSchemes = [
       "Investor networking and funding opportunities",
       "Business development and marketing support",
       "Legal, IP, and compliance assistance",
-    ],
-
-    documents: [
-      "Visit Official Portal",
     ],
   ),
 
@@ -253,10 +243,6 @@ List<GovernmentScheme> startupSchemes = [
       "Women entrepreneur special schemes",
       "SC/ST business development programs",
       "Minority community enterprise support",
-    ],
-
-    documents: [
-      "Visit Official Portal",
     ],
   ),
 ];
@@ -303,11 +289,8 @@ List<GovernmentScheme> msmeSchemes = [
       "Quick loan processing and approval",
     ],
 
-    eligibility: [],
+    portalUrl: "https://www.cgtmse.in/",
 
-    documents: [
-      "Visit Official Portal",
-    ],
   ),
 
   GovernmentScheme(
@@ -330,7 +313,6 @@ List<GovernmentScheme> msmeSchemes = [
       "Cluster development",
     ],
 
-    documents: [],
   ),
 
   GovernmentScheme(
@@ -349,11 +331,7 @@ List<GovernmentScheme> msmeSchemes = [
       "Pollution control systems",
     ],
 
-    eligibility: [],
-
-    documents: [
-      "Visit Official Portal",
-    ],
+      portalUrl:"https://www.msme.gov.in/",
   ),
 
   GovernmentScheme(
@@ -371,8 +349,6 @@ List<GovernmentScheme> msmeSchemes = [
       "Trade fair participation",
       "Export promotion",
     ],
-
-    eligibility: [],
 
     documents: [],
   ),
@@ -393,8 +369,6 @@ List<GovernmentScheme> msmeSchemes = [
       "Technical training",
     ],
 
-    eligibility: [],
-
     documents: [],
   ),
 
@@ -414,11 +388,7 @@ List<GovernmentScheme> msmeSchemes = [
       "Pollution control",
     ],
 
-    eligibility: [],
-
-    documents: [
-      "Visit Official Portal",
-    ],
+    portalUrl: "https://www.msme.gov.in/",
   ),
 
   GovernmentScheme(
@@ -437,11 +407,7 @@ List<GovernmentScheme> msmeSchemes = [
       "Sustainability consulting",
     ],
 
-    eligibility: [],
-
-    documents: [
-      "Visit Official Portal",
-    ],
+    portalUrl: "https://www.msme.gov.in/",
   ),
 
 ];

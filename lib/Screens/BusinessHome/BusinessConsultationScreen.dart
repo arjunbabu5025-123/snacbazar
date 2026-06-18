@@ -49,145 +49,147 @@ class _BusinessConsultationScreenState
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
-        child: Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(24),
-          ),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              children: [
-                const Text(
-                  "Business Consultation",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 26,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xff1E293B),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  "Fill out the form below and our team will connect with you to help with your business needs.",
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 15,
-                    height: 1.5,
-                    color: Color(0xff64748B),
-                  ),
-                ),
-                const SizedBox(height: 28),
-                _label("Full Name *"),
-                _field(
-                  controller: nameController,
-                  hint: "Enter full name",
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Please enter your name";
-                    }
-                    return null;
-                  },
-                ),
-                _label("Mobile Number *"),
-                _field(
-                  controller: mobileController,
-                  hint: "Enter mobile number",
-                  keyboardType: TextInputType.phone,
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return "Please enter mobile number";
-                    }
-                    if (value.length != 10) {
-                      return "Enter valid mobile number";
-                    }
-                    return null;
-                  },
-                ),
-                _label("Email Address"),
-                _field(
-                  controller: emailController,
-                  hint: "Enter email address",
-                  keyboardType: TextInputType.emailAddress,
-                  validator: (value) {
-                    if (value!.isNotEmpty &&
-                        !RegExp(
-                          r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
-                        ).hasMatch(value)) {
-                      return "Enter valid email";
-                    }
-                    return null;
-                  },
-                ),
-                _label("City *"),
-                _field(
-                  controller: cityController,
-                  hint: "Enter city",
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Please enter city";
-                    }
-                    return null;
-                  },
-                ),
-                _label("Business Type *"),
-                _field(
-                  controller: businessTypeController,
-                  hint: "Enter business type",
-                  validator: (value) {
-                    if (value == null || value.trim().isEmpty) {
-                      return "Please enter business type";
-                    }
-                    return null;
-                  },
-                ),
-                _label("Message"),
-                _field(
-                  controller: messageController,
-                  hint: "Write your message",
-                  maxLines: 5,
-                ),
-                const SizedBox(height: 30),
-                SizedBox(
-                  width: double.infinity,
-                  height: 55,
-                  child: ElevatedButton(
-                    onPressed: isLoading
-                        ? null
-                        : () async {
-                            if (_formKey.currentState!.validate()) {
-                              await submitApplication();
-                            }
-                          },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xff11B5E4),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                children: [
+                  const Text(
+                    "Business Consultation",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 26,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xff1E293B),
                     ),
-                    child: isLoading
-                        ? const SizedBox(
-                            width: 22,
-                            height: 22,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : const Text(
-                            "Submit Application",
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 12),
+                  const Text(
+                    "Fill out the form below and our team will connect with you to help with your business needs.",
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      height: 1.5,
+                      color: Color(0xff64748B),
+                    ),
+                  ),
+                  const SizedBox(height: 28),
+                  _label("Full Name *"),
+                  _field(
+                    controller: nameController,
+                    hint: "Enter full name",
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Please enter your name";
+                      }
+                      return null;
+                    },
+                  ),
+                  _label("Mobile Number *"),
+                  _field(
+                    controller: mobileController,
+                    hint: "Enter mobile number",
+                    keyboardType: TextInputType.phone,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please enter mobile number";
+                      }
+                      if (value.length != 10) {
+                        return "Enter valid mobile number";
+                      }
+                      return null;
+                    },
+                  ),
+                  _label("Email Address"),
+                  _field(
+                    controller: emailController,
+                    hint: "Enter email address",
+                    keyboardType: TextInputType.emailAddress,
+                    validator: (value) {
+                      if (value!.isNotEmpty &&
+                          !RegExp(
+                            r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
+                          ).hasMatch(value)) {
+                        return "Enter valid email";
+                      }
+                      return null;
+                    },
+                  ),
+                  _label("City *"),
+                  _field(
+                    controller: cityController,
+                    hint: "Enter city",
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Please enter city";
+                      }
+                      return null;
+                    },
+                  ),
+                  _label("Business Type *"),
+                  _field(
+                    controller: businessTypeController,
+                    hint: "Enter business type",
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return "Please enter business type";
+                      }
+                      return null;
+                    },
+                  ),
+                  _label("Message"),
+                  _field(
+                    controller: messageController,
+                    hint: "Write your message",
+                    maxLines: 5,
+                  ),
+                  const SizedBox(height: 30),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 55,
+                    child: ElevatedButton(
+                      onPressed: isLoading
+                          ? null
+                          : () async {
+                              if (_formKey.currentState!.validate()) {
+                                await submitApplication();
+                              }
+                            },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xff11B5E4),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: isLoading
+                          ? const SizedBox(
+                              width: 22,
+                              height: 22,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : const Text(
+                              "Submit Application",
+                              style: TextStyle(
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
