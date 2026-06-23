@@ -527,36 +527,35 @@ class _HomeState extends State<Home> {
   }
 
   Widget _wantToStartBusiness() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.teal,
-          width: 1.2,
-        ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          const Text(
-            "Want To Start Business?",
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: FontWeight.w700,
-              color: Colors.black,
-            ),
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () {
+        Get.to(() => const WantToStartBusinessScreen());
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: Colors.teal,
+            width: 1.2,
           ),
+        ),
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              "Want To Start Business?",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w700,
+                color: Colors.black,
+              ),
+            ),
 
-          const SizedBox(height: 12),
-
-          InkWell(
-            onTap: () {
-              Get.to(() => const WantToStartBusinessScreen());
-            },
-            child: const Row(
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
@@ -577,42 +576,43 @@ class _HomeState extends State<Home> {
                 ),
               ],
             ),
-          )
-        ],
+          ],
+        ),
       ),
     );
   }
 
   Widget _governmentSchemesCard() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: Colors.teal,
-          width: 1.2,
+    return InkWell(
+      borderRadius: BorderRadius.circular(14),
+      onTap: () {
+        Get.to(() => const GovernmentSupportScreen());
+      },
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: Colors.teal,
+            width: 1.2,
+          ),
         ),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-           Expanded(
-             child: Text(
-              "Government Schemes & MSMEs",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w700,
+        child: const Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                "Government Schemes & MSMEs",
+                style: TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
               ),
-                       ),
-           ),
-          const SizedBox(height: 12),
-          InkWell(
-            onTap: () {
-              Get.to(() => const GovernmentSupportScreen());
-            },
-            child: const Row(
+            ),
+
+            Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
@@ -632,8 +632,8 @@ class _HomeState extends State<Home> {
                 ),
               ],
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -955,8 +955,8 @@ class _HomeState extends State<Home> {
   }
 
   Widget _category(BuildContext context) {
-    final category = Provider.of<UserProvider>(context).category;
-    if (category.isEmpty) {
+    final professionalSkills = Provider.of<UserProvider>(context).professionalSkills;
+    if (professionalSkills.isEmpty) {
       return const Center(child: CategorySkleton());
     }
     return Padding(
@@ -967,17 +967,17 @@ class _HomeState extends State<Home> {
         child: Column(
           children: [
             _sectionHeader(
-              title: "${'businessCategory'.tr} ${category.length}",
+              title: "${'homeServices'.tr} ${professionalSkills.length}",
               onViewAll: () {
                 Get.toNamed('/viewAll', arguments: {
-                  'category': category,
-                  'message': 'businessCategory'.tr,
+                  'category': professionalSkills,
+                  'message': 'homeServices'.tr,
                 });
               },
             ),
             _horizontalCategoryList(
               context: context,
-              list: category,
+              list: professionalSkills,
             ),
           ],
         ),
@@ -986,20 +986,20 @@ class _HomeState extends State<Home> {
   }
 
   Widget _homeServices(BuildContext context, Size size) {
-    final professionalSkills =
-        Provider.of<UserProvider>(context).professionalSkills;
-    if (professionalSkills.isEmpty) {
+    final categories =
+        Provider.of<UserProvider>(context).category;
+    if (categories.isEmpty) {
       return const Center(child: CategorySkleton());
     }
-    final bool hasMore = professionalSkills.length > 11;
-    final int displayCount = hasMore ? 12 : professionalSkills.length;
+    final bool hasMore = categories.length > 11;
+    final int displayCount = hasMore ? 12 : categories.length;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onVerticalDragEnd: (details) {
         if (details.primaryVelocity! < -200 && hasMore) {
           Get.toNamed('/viewAll', arguments: {
-            'category': professionalSkills,
-            'message': "homeServices".tr,
+            'category': categories,
+            'message': "businessCategory".tr,
           });
         }
       },
@@ -1024,12 +1024,12 @@ class _HomeState extends State<Home> {
               if (hasMore && index == 11) {
                 return _showMoreItem(() {
                   Get.toNamed('/viewAll', arguments: {
-                    'category': professionalSkills,
-                    'message': "homeServices".tr,
+                    'category': categories,
+                    'message': "businessCategory".tr,
                   });
                 });
               }
-              final category = professionalSkills[index];
+              final category = categories[index];
               return InkWell(
                 onTap: () => _onCategoryTap(context, category),
                 child: homeShowContainer(category),

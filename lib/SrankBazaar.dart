@@ -644,6 +644,7 @@ class SrankBazaar {
     required String mobile,
     required String email,
     required String city,
+    required String serviceType,
     required String businessType,
     String? message,
   }) async {
@@ -661,6 +662,7 @@ class SrankBazaar {
           "mobile": mobile,
           "email": email,
           "city": city,
+          "service_type": serviceType,
           "business_type": businessType,
           "message": message,
         }),

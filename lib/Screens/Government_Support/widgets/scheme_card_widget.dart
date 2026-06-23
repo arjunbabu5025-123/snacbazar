@@ -138,27 +138,59 @@ class _SchemeCardState extends State<SchemeCard> {
                 onTap: () {
                   widget.onExpansionChanged(!widget.isExpanded);
                 },
-                child: Container(
-                  width: 52,
-                  height: 52,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: const Color(0xff0EA5E9),
-                  ),
-                  child: Icon(
-                    widget.isExpanded ? Icons.remove : Icons.add,
-                    color: Colors.white,
-                    size: 30,
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const Text(
+                      "Funding Available",
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Container(
+                      width: 32,
+                      height: 32,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        color: const Color(0xff0EA5E9),
+                      ),
+                      child: Icon(
+                        widget.isExpanded ? Icons.remove : Icons.add,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ],
                 ),
               ),
 
               if (widget.isExpanded) ...[
-                const SizedBox(height: 25),
+                const SizedBox(height: 15),
 
-                buildSection(
-                  "Funding Available",
-                  scheme.funding,
+                ...scheme.funding.map(
+                      (e) => Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "• ",
+                          style: TextStyle(fontWeight: FontWeight.bold),
+                        ),
+                        Expanded(
+                          child: Text(
+                            e,
+                            style: const TextStyle(
+                              fontSize: 15,
+                              height: 1.6,
+                              color: Color(0xff475569),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
 
                 const SizedBox(height: 20),

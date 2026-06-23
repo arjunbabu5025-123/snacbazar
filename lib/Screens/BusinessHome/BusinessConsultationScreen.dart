@@ -22,7 +22,26 @@ class _BusinessConsultationScreenState
   final emailController = TextEditingController();
   final cityController = TextEditingController();
   final businessTypeController = TextEditingController();
+  final serviceTypeController = TextEditingController();
   final messageController = TextEditingController();
+
+  final List<String> businessTypes = [
+    "B2B",
+    "B2C",
+    "Service Provider",
+    "Startup",
+    "SSI",
+    "MSMEs",
+    "Others"
+  ];
+
+  final List<String> serviceTypes = [
+    "Company Registration & Consultancy",
+    "Startup & MSME Recognition",
+    "GST & Compliance Support",
+    "Digital Marketing & Promotion",
+    "Business Growth Strategy"
+  ];
 
   @override
   void dispose() {
@@ -31,6 +50,7 @@ class _BusinessConsultationScreenState
     emailController.dispose();
     cityController.dispose();
     businessTypeController.dispose();
+    serviceTypeController.dispose();
     messageController.dispose();
     super.dispose();
   }
@@ -108,14 +128,16 @@ class _BusinessConsultationScreenState
                       return null;
                     },
                   ),
-                  _label("Email Address"),
+                  _label("Email Address *"),
                   _field(
                     controller: emailController,
                     hint: "Enter email address",
                     keyboardType: TextInputType.emailAddress,
                     validator: (value) {
-                      if (value!.isNotEmpty &&
-                          !RegExp(
+                      if (value == null || value.trim().isEmpty) {
+                        return "Please enter email address";
+                      }
+                      if (!RegExp(
                             r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$',
                           ).hasMatch(value)) {
                         return "Enter valid email";
@@ -134,13 +156,26 @@ class _BusinessConsultationScreenState
                       return null;
                     },
                   ),
-                  _label("Business Type *"),
-                  _field(
-                    controller: businessTypeController,
-                    hint: "Enter business type",
+                  _label("Service Type *"),
+                  _dropdownField(
+                    controller: serviceTypeController,
+                    hint: "Select service type",
+                    items: serviceTypes,
                     validator: (value) {
-                      if (value == null || value.trim().isEmpty) {
-                        return "Please enter business type";
+                      if (value == null || value.isEmpty) {
+                        return "Please select service type";
+                      }
+                      return null;
+                    },
+                  ),
+                  _label("Business Type *"),
+                  _dropdownField(
+                    controller: businessTypeController,
+                    hint: "Select business type",
+                    items: businessTypes,
+                    validator: (value) {
+                      if (value == null || value.isEmpty) {
+                        return "Please select business type";
                       }
                       return null;
                     },
@@ -208,7 +243,8 @@ class _BusinessConsultationScreenState
         mobile: mobileController.text.trim(),
         email: emailController.text.trim(),
         city: cityController.text.trim(),
-        businessType: businessTypeController.text.trim(),
+        serviceType: serviceTypeController.text,
+        businessType: businessTypeController.text,
         message: messageController.text.trim(),
       );
 
@@ -236,6 +272,7 @@ class _BusinessConsultationScreenState
         mobileController.clear();
         emailController.clear();
         cityController.clear();
+        serviceTypeController.clear();
         businessTypeController.clear();
         messageController.clear();
       } else {
@@ -287,6 +324,42 @@ class _BusinessConsultationScreenState
       controller: controller,
       keyboardType: keyboardType,
       maxLines: maxLines,
+      validator: validator,
+      decoration: InputDecoration(
+        hintText: hint,
+        contentPadding: const EdgeInsets.all(16),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide(
+            color: Colors.grey.shade300,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _dropdownField({
+    required TextEditingController controller,
+    required String hint,
+    required List<String> items,
+    String? Function(String?)? validator,
+  }) {
+    return DropdownButtonFormField<String>(
+      value: controller.text.isEmpty ? null : controller.text,
+      items: items.map((String value) {
+        return DropdownMenuItem<String>(
+          value: value,
+          child: Text(value),
+        );
+      }).toList(),
+      onChanged: (newValue) {
+        setState(() {
+          controller.text = newValue!;
+        });
+      },
       validator: validator,
       decoration: InputDecoration(
         hintText: hint,
