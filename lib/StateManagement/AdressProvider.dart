@@ -8,6 +8,7 @@ import 'package:intl/intl.dart';
 import '../Model/Dynamic/Weather.dart';
 import '../UserRepository.dart';
 import '../SrankBazaar.dart';
+import '../service/app_permission_service.dart';
 
 class AddressProvider with ChangeNotifier {
   /// ===============================
@@ -53,32 +54,44 @@ class AddressProvider with ChangeNotifier {
   /// ===============================
   /// MAIN LOCATION METHOD
   /// ===============================
-  Future<void> updateLocationData(BuildContext context) async {
+  Future<void> updateLocationData(
+    BuildContext context, {
+    bool requestPermissionIfDenied = false,
+  }) async {
     _isLoading = true;
     notifyListeners();
 
     try {
-      /// 1️⃣ Permission check
+      /// 1️⃣ Location service check
       bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
         _useDefaultLocation();
         return;
       }
 
+      /// 2️⃣ Check existing permission first (never trigger concurrent dialogs at startup)
       LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied ||
-          permission == LocationPermission.deniedForever) {
-        permission = await Geolocator.requestPermission();
-        if (permission == LocationPermission.denied ||
-            permission == LocationPermission.deniedForever) {
-          _useDefaultLocation();
-          return;
-        }
+      if (permission == LocationPermission.denied &&
+          requestPermissionIfDenied) {
+        await AppPermissionService.instance.ensureLocationPermission(
+          requestIfDenied: true,
+        );
+        permission = await Geolocator.checkPermission();
       }
 
-      /// 2️⃣ Try to get user position
+      if (permission == LocationPermission.denied ||
+          permission == LocationPermission.deniedForever ||
+          permission == LocationPermission.unableToDetermine) {
+        _useDefaultLocation();
+        return;
+      }
+
+      /// 3️⃣ Try to get user position with bounded timeout
       _position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 10),
+        ),
       );
 
       double lat;
@@ -128,14 +141,16 @@ class AddressProvider with ChangeNotifier {
         /// 3️⃣ Try PIN → District API
         if (pin != null && pin.isNotEmpty) {
           final res = await SrankBazaar.getDistrict(pinCode: pin);
-          final jsonRes = jsonDecode(res!.body);
+          if (res != null && res.statusCode == 200) {
+            final jsonRes = jsonDecode(res.body);
 
-          if (jsonRes['PostOffice'] != null) {
-            UserRepository.setDistrict(
-                jsonRes['PostOffice'][0]['District']);
-            UserRepository.setState(
-                jsonRes['PostOffice'][0]['State']);
-            return;
+            if (jsonRes['PostOffice'] != null) {
+              UserRepository.setDistrict(
+                  jsonRes['PostOffice'][0]['District']);
+              UserRepository.setState(
+                  jsonRes['PostOffice'][0]['State']);
+              return;
+            }
           }
         }
 

@@ -46,7 +46,7 @@ Adset Home Page And Show Package Deatils Complete-adset Upload in server
 
 
 
-export GOOGLE_API_KEY="AIzaSyBo2VKyp9M4X7Nj1MGCwkWz7hy2l-tki88"
+# Configure GOOGLE_API_KEY in your local environment; do not commit the key.
 
 
 /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --disable-web-security --user-data-dir="/tmp/chrome_cors"

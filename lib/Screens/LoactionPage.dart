@@ -67,7 +67,7 @@ class CurrentLocationScreen extends StatelessWidget {
         children: [
           FloatingActionButton(
             onPressed: () {
-              home.updateLocationData(context);
+              home.updateLocationData(context, requestPermissionIfDenied: true);
             },
             backgroundColor: Colors.green,
             child: const Icon(Icons.my_location),

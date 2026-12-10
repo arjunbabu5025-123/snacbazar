@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:srankbazaar/service/app_permission_service.dart';
 import 'package:srankbazaar/Comptech.dart';
 import 'package:latlong2/latlong.dart' as fm; // 👈 flutter_map LatLng alias
 import 'package:apple_maps_flutter/apple_maps_flutter.dart' as am;
@@ -87,14 +88,24 @@ class _SelectLocationMapState extends State<SelectLocationMap> {
 
       LocationPermission permission = await Geolocator.checkPermission();
       if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
+        await AppPermissionService.instance.ensureLocationPermission(
+          requestIfDenied: true,
+        );
+        permission = await Geolocator.checkPermission();
         if (permission == LocationPermission.denied) return;
       }
 
-      if (permission == LocationPermission.deniedForever) return;
+      if (permission == LocationPermission.deniedForever ||
+          permission == LocationPermission.unableToDetermine) {
+        return;
+      }
 
       final position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high);
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 10),
+        ),
+      );
 
       final lat = position.latitude;
       final lng = position.longitude;

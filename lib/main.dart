@@ -70,9 +70,11 @@ void main() async {
     systemNavigationBarIconBrightness: Brightness.dark,
   ));
   await UserRepository.init();
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  if (Firebase.apps.isEmpty) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+  }
   if (!kDebugMode) {
     // Flutter framework errors
     FlutterError.onError =
@@ -85,7 +87,13 @@ void main() async {
     };
   }
   final notificationService = NotificationServices();
-  notificationService.firebaseInit();
+  try {
+    await notificationService.firebaseInit();
+  } catch (e) {
+    if (kDebugMode) {
+      debugPrint('NotificationServices init error: $e');
+    }
+  }
   LicenseRegistry.addLicense(() async* {
     final license = await rootBundle.loadString('google_fonts/OFL.txt');
     yield LicenseEntryWithLineBreaks(['google_fonts'], license);
@@ -97,16 +105,16 @@ void main() async {
     Phoenix(
       child: MultiProvider(
         providers: [
-          ChangeNotifierProvider(lazy: false, create: (_) => ThemeProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => UserProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => BottomNavBarProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => HomePageStateProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => NotificationProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => MessageCountProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => ChatProvider()),
+          ChangeNotifierProvider(create: (_) => ThemeProvider()),
+          ChangeNotifierProvider(create: (_) => UserProvider()),
+          ChangeNotifierProvider(create: (_) => BottomNavBarProvider()),
+          ChangeNotifierProvider(create: (_) => HomePageStateProvider()),
+          ChangeNotifierProvider(create: (_) => NotificationProvider()),
+          ChangeNotifierProvider(create: (_) => MessageCountProvider()),
+          ChangeNotifierProvider(create: (_) => ChatProvider()),
           ChangeNotifierProvider(lazy: false, create: (_) => LanguageProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => ScrollStateProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => TextCarouselProvider()..startAutoScroll()),
+          ChangeNotifierProvider(create: (_) => ScrollStateProvider()),
+          ChangeNotifierProvider(create: (_) => TextCarouselProvider()..startAutoScroll()),
           ChangeNotifierProvider(create: (_) => SplashScreenState()),
           ChangeNotifierProvider(create: (_) => InternetProvider()),
           ChangeNotifierProvider(create: (_) => Signupprovider()),
@@ -122,7 +130,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => FilteredBusinessProvider()),
           ChangeNotifierProvider(create: (_) => AddressProvider()),
           ChangeNotifierProvider(create: (_) => CustomProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => UpdateFlowProvider()),
+          ChangeNotifierProvider(create: (_) => UpdateFlowProvider()),
           ChangeNotifierProvider(create: (_) => WebViewProvider()),
           ChangeNotifierProvider(create: (_) => WebViewProviderHtml()),
           ChangeNotifierProvider(create: (_) => TabProvider()),
@@ -132,7 +140,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => PaymentModeProvider()),
           ChangeNotifierProvider(create: (_) => CategoryProvider()),
           ChangeNotifierProvider(create: (_) => SelectedSubCategoryProvider()),
-          ChangeNotifierProvider(lazy: false, create: (_) => HrmsBottomNavBarProvider()),
+          ChangeNotifierProvider(create: (_) => HrmsBottomNavBarProvider()),
           ChangeNotifierProvider(create: (_) => CarouselProvider()),
           ChangeNotifierProvider(create: (_) => JobSeekerProfileProvider()),
           ChangeNotifierProvider(create: (_) => JobMyActivityProvider()),
