@@ -844,7 +844,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             FromTextField(
               controller: provider.businesswhatAppController,
               hintText: "business_whatsapp".tr,
-              prefixIcon: FontAwesomeIcons.whatsapp,
+              prefixIcon: FontAwesomeIcons.whatsapp.data,
               errorText: provider.fieldErrors['whatapp'],
               keyboardType: TextInputType.phone,
               autofillHints: const [AutofillHints.telephoneNumber],
@@ -883,7 +883,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                         autofillHints: const [AutofillHints.postalCode],
                         controller: provider.pincodeController,
                         hintText: "pincode".tr,
-                        prefixIcon: FontAwesomeIcons.mapPin,
+                        prefixIcon: FontAwesomeIcons.mapPin.data,
                         errorText: provider.fieldErrors['pincode'],
                         keyboardType: TextInputType.number,
                         onChanged: (st) async {
@@ -1005,7 +1005,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               enabled: false,
               controller: provider.estdController,
               hintText: "established".tr,
-              prefixIcon: FontAwesomeIcons.hourglassStart,
+              prefixIcon: FontAwesomeIcons.hourglassStart.data,
               keyboardType: TextInputType.number,
               inputFormatters: [
                 LengthLimitingTextInputFormatter(4),
@@ -1027,7 +1027,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
               focusNode: tagLineFocus,
               controller: provider.tagLineController,
               hintText: "tagline".tr,
-              prefixIcon: FontAwesomeIcons.bullhorn,
+              prefixIcon: FontAwesomeIcons.bullhorn.data,
               maxLines: 2,
             ),
             SranKText(
@@ -1037,7 +1037,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             FromTextField(
               controller: provider.descController,
               hintText: "descriptions".tr,
-              prefixIcon: FontAwesomeIcons.fileAlt,
+              prefixIcon: FontAwesomeIcons.fileAlt.data,
               errorText: provider.fieldErrors['description'],
               maxLines: provider.decSize,
             ),
@@ -1540,7 +1540,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                           controller: nameCtrl,
                                           hintText: "service_name".tr,
                                           prefixIcon:
-                                              FontAwesomeIcons.briefcase,
+                                              FontAwesomeIcons.briefcase.data,
                                         ),
                                         const SizedBox(height: 14),
                                         SranKText(
@@ -1550,7 +1550,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                           controller: feeCtrl,
                                           hintText: "service_fee".tr,
                                           keyboardType: TextInputType.number,
-                                          prefixIcon: FontAwesomeIcons.tag,
+                                          prefixIcon: FontAwesomeIcons.tag.data,
                                         ),
                                         const SizedBox(height: 24),
                                         Row(
@@ -1766,7 +1766,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                 controller: productName,
                                                 hintText: "product_name".tr,
                                                 prefixIcon:
-                                                    FontAwesomeIcons.briefcase,
+                                                    FontAwesomeIcons.briefcase.data,
                                               ),
                                               SranKText(
                                                   TxtName: 'description'.tr,
@@ -1775,7 +1775,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
                                                 controller: productDesc,
                                                 hintText: "description".tr,
                                                 prefixIcon:
-                                                    FontAwesomeIcons.alignLeft,
+                                                    FontAwesomeIcons.alignLeft.data,
                                               ),
                                               SranKText(
                                                   TxtName: 'price'.tr,
@@ -2095,7 +2095,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             FromTextField(
               controller: provider.businessServicesController,
               hintText: "service_name".tr,
-              prefixIcon: FontAwesomeIcons.briefcase,
+              prefixIcon: FontAwesomeIcons.briefcase.data,
             ),
 
             const SizedBox(height: 14),
@@ -2105,7 +2105,7 @@ class _AddBusinessListState extends State<AddBusinessList> {
             FromTextField(
               controller: provider.businessFeeController,
               hintText: "service_fee".tr,
-              prefixIcon: FontAwesomeIcons.tag,
+              prefixIcon: FontAwesomeIcons.tag.data,
               keyboardType: TextInputType.number,
             ),
 
@@ -2177,13 +2177,13 @@ class _AddBusinessListState extends State<AddBusinessList> {
               FromTextField(
                 controller: provider.businessProductNameController,
                 hintText: "product_name".tr,
-                prefixIcon: FontAwesomeIcons.briefcase,
+                prefixIcon: FontAwesomeIcons.briefcase.data,
               ),
               SranKText(TxtName: 'description'.tr, Txtsize: 14),
               FromTextField(
                 controller: provider.businessProductDescController,
                 hintText: "description".tr,
-                prefixIcon: FontAwesomeIcons.alignLeft,
+                prefixIcon: FontAwesomeIcons.alignLeft.data,
               ),
               SranKText(TxtName: 'price'.tr, Txtsize: 14),
               FromTextField(

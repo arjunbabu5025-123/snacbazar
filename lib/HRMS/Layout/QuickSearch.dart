@@ -11,7 +11,7 @@ Widget jobFeatureCardRow() {
         Expanded(
           child: _jobFeatureCard(
             color: Colors.blue.shade50,
-            icon: FontAwesomeIcons.suitcase,
+            icon: FontAwesomeIcons.suitcase.data,
             iconColor: Colors.blueAccent,
             title: 'job_for_you'.tr,
             subtitle: 'top_picks_for_you'.tr,
@@ -22,7 +22,7 @@ Widget jobFeatureCardRow() {
         Expanded(
           child: _jobFeatureCard(
             color: Colors.green.shade50,
-            icon: FontAwesomeIcons.locationDot,
+            icon: FontAwesomeIcons.locationDot.data,
             iconColor: Colors.green,
             title: 'nearby_jobs'.tr,
             subtitle: 'around_your_area'.tr,
@@ -33,7 +33,7 @@ Widget jobFeatureCardRow() {
         Expanded(
           child: _jobFeatureCard(
             color: Colors.orange.shade50,
-            icon: FontAwesomeIcons.moneyBillTrendUp,
+            icon: FontAwesomeIcons.moneyBillTrendUp.data,
             iconColor: Colors.blue,
             title: 'well_paying'.tr,
             subtitle: 'top_salary_offers'.tr,
@@ -63,7 +63,7 @@ Widget _jobFeatureCard({
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            FaIcon(icon, size: 26, color: iconColor),
+            Icon(icon, size: 26, color: iconColor),
             const SizedBox(height: 10),
             Text(
               title,

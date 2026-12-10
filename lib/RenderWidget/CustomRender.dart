@@ -161,7 +161,7 @@ Widget buildCard(
         const SizedBox(height: 6),
         ElevatedButton.icon(
           onPressed: onPressed,
-          icon: FaIcon(buttonIcon, size: 12),
+          icon: Icon(buttonIcon, size: 12),
           label: Text(
             buttonText,
             style: const TextStyle(fontSize: 11),

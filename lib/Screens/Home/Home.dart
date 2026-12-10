@@ -543,7 +543,7 @@ class _HomeState extends State<Home> {
             width: 1.2,
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
@@ -599,7 +599,7 @@ class _HomeState extends State<Home> {
             width: 1.2,
           ),
         ),
-        child: const Row(
+        child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Expanded(
@@ -1518,9 +1518,9 @@ class _HomeState extends State<Home> {
 
   List<Widget> _buildSocialIcons(String referCode) {
     final List<Widget> icons = [];
-    icons.add(_socialIcon(FontAwesomeIcons.facebookF, 'facebook'.tr, referCode));
-    icons.add(_socialIcon(FontAwesomeIcons.message, 'sms'.tr, referCode));
-    icons.add(_socialIcon(FontAwesomeIcons.whatsapp, 'whatsapp'.tr, referCode));
+    icons.add(_socialIcon(FontAwesomeIcons.facebookF.data, 'facebook'.tr, referCode));
+    icons.add(_socialIcon(FontAwesomeIcons.message.data, 'sms'.tr, referCode));
+    icons.add(_socialIcon(FontAwesomeIcons.whatsapp.data, 'whatsapp'.tr, referCode));
     return icons;
   }
 

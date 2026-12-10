@@ -27,7 +27,7 @@ class ActionButtonsGrid extends StatelessWidget {
     _ActionButtonItem(icon: Icons.info, label: 'enquiry'.tr, path: '/enquiry'),
     _ActionButtonItem(icon: Icons.web, label: 'website'.tr, path: '/website'),
     _ActionButtonItem(
-        icon: FontAwesomeIcons.whatsapp, label: 'whatApp'.tr, path: '/whatApp'),
+        icon: FontAwesomeIcons.whatsapp.data, label: 'whatApp'.tr, path: '/whatApp'),
     _ActionButtonItem(
         icon: Icons.navigation_outlined,
         label: 'navigate'.tr,

@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("kotlin-android")
     id("dev.flutter.flutter-gradle-plugin")
     id("com.google.gms.google-services")
     id("com.google.firebase.crashlytics")
@@ -16,7 +15,7 @@ val keystoreProperties = Properties().apply {
 android {
     namespace = "com.SrankBazaar.BusinessListing"
     compileSdk = 36
-    ndkVersion = "27.0.12077973" // ✅ Latest NDK with 16KB support
+    ndkVersion = flutter.ndkVersion
 
     defaultConfig {
         applicationId = "com.SrankBazaar.BusinessListing"
@@ -66,16 +65,11 @@ android {
     }
 
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
     }
-
-    kotlinOptions {
-        jvmTarget = "11"
-    }
-
-    packagingOptions {
+    packaging {
         jniLibs {
             useLegacyPackaging = false // ✅ 16KB alignment enable
             excludes += listOf("lib/x86/**", "lib/x86_64/**")

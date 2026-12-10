@@ -75,7 +75,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
               jobSeeker.fetchSeekerUserData();
             } else {}
           },
-          icon: const Icon(FontAwesomeIcons.add, color: Colors.white),
+          icon: const FaIcon(FontAwesomeIcons.add, color: Colors.white),
           label: Text(
             "create_profile".tr,
             style: TextStyle(color: Colors.white, fontSize: 16),
@@ -187,7 +187,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.solidAddressBook,
+                            icon: FontAwesomeIcons.solidAddressBook.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -396,7 +396,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.language,
+                            icon: FontAwesomeIcons.language.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -577,7 +577,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
             //               Row(
             //                 children: [
             //                   SrankIcon(
-            //                     icon: FontAwesomeIcons.infoCircle,
+            //                     icon: FontAwesomeIcons.infoCircle.data,
             //                     iconSize: 25,
             //                     color: CustomColor.jobtopBars,
             //                   ),
@@ -724,7 +724,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.briefcase,
+                            icon: FontAwesomeIcons.briefcase.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -1080,7 +1080,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.tools,
+                            icon: FontAwesomeIcons.tools.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -1093,7 +1093,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         ],
                       ),
                       editButton(
-                        iconData: FontAwesomeIcons.solidEdit,
+                        iconData: FontAwesomeIcons.solidEdit.data,
                         onTap: () => showSkillSelectorSheet(context, jobSeeker),
                       ),
                     ],
@@ -1116,7 +1116,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.graduationCap,
+                            icon: FontAwesomeIcons.graduationCap.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -1129,7 +1129,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         ],
                       ),
                       editButton(
-                        iconData: FontAwesomeIcons.solidEdit,
+                        iconData: FontAwesomeIcons.solidEdit.data,
                         onTap: () {
                           Consumer<JobSeekerProfileProvider>(
                             builder: (context, profileProvider, _) {
@@ -1370,7 +1370,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.filePdf,
+                            icon: FontAwesomeIcons.filePdf.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -1383,7 +1383,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         ],
                       ),
                       editButton(
-                        iconData: FontAwesomeIcons.filePen,
+                        iconData: FontAwesomeIcons.filePen.data,
                         onTap: () {
                           onSheetShowContents(
                             context,
@@ -1588,7 +1588,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                       Row(
                         children: [
                           SrankIcon(
-                            icon: FontAwesomeIcons.filePdf,
+                            icon: FontAwesomeIcons.filePdf.data,
                             iconSize: 25,
                             color: CustomColor.jobtopBars,
                           ),
@@ -1601,7 +1601,7 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
                         ],
                       ),
                       editButton(
-                        iconData: FontAwesomeIcons.plus,
+                        iconData: FontAwesomeIcons.plus.data,
                         label: "add", // yaha change
                         onTap: () {
                           final jobSeeker =

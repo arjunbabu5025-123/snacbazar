@@ -15,7 +15,7 @@ class SupportPolicyCard extends StatelessWidget {
           // Heading
           Row(
             children: [
-              Icon(FontAwesomeIcons.lifeRing, color: Colors.grey),
+              Icon(FontAwesomeIcons.lifeRing.data, color: Colors.grey),
               SizedBox(width: 10),
               Text(
                 'support_and_policy'.tr,
@@ -34,19 +34,19 @@ class SupportPolicyCard extends StatelessWidget {
             children: [
               _buildLinkTile(
                 context,
-                icon: FontAwesomeIcons.questionCircle,
+                icon: FontAwesomeIcons.questionCircle.data,
                 title: "help_and_support".tr,
                 url: "https://srankbazaar.com/support",
               ),
               _buildLinkTile(
                 context,
-                icon: FontAwesomeIcons.shieldAlt,
+                icon: FontAwesomeIcons.shieldAlt.data,
                 title: "privacy_policy".tr,
                 url: "https://srankbazaar.com/jobprivacypolicy?hide=true",
               ),
               _buildLinkTile(
                 context,
-                icon: FontAwesomeIcons.fileContract,
+                icon: FontAwesomeIcons.fileContract.data,
                 title: "terms_and_conditions".tr,
                 url: "https://srankbazaar.com/jobtermandcondition?hide=true",
               ),

@@ -221,7 +221,7 @@
 //             SranKText(TxtName: 'Business Whatapp', Txtsize: textSize,),
 //             FromTextField(controller: provider.businesswhatAppController,
 //               hintText: "Business Whatapp",
-//               prefixIcon: FontAwesomeIcons.whatsapp,
+//               prefixIcon: FontAwesomeIcons.whatsapp.data,
 //               errorText: provider.fieldErrors['whatapp'],
 //               keyboardType: TextInputType.phone,
 //               inputFormatters: [
@@ -241,7 +241,7 @@
 //                 child: Column(children: [
 //                   FromTextField(controller: provider.pincodeController,
 //                     hintText: "Pincode",
-//                     prefixIcon: FontAwesomeIcons.mapPin,
+//                     prefixIcon: FontAwesomeIcons.mapPin.data,
 //                     errorText: provider.fieldErrors['pincode'],
 //                     keyboardType: TextInputType.number,
 //                     inputFormatters: [
@@ -331,7 +331,7 @@
 //             SranKText(TxtName: 'Established', Txtsize: textSize,),
 //             FromTextField(controller: provider.estdController,
 //               hintText: "Established",
-//               prefixIcon: FontAwesomeIcons.hourglassStart,
+//               prefixIcon: FontAwesomeIcons.hourglassStart.data,
 //               keyboardType: TextInputType.number,
 //               inputFormatters: [
 //                 LengthLimitingTextInputFormatter(4),
@@ -342,14 +342,14 @@
 //             SranKText(TxtName: 'Tag Line', Txtsize: textSize,),
 //             FromTextField(controller: provider.tagLineController,
 //               hintText: "Tag Line",
-//               prefixIcon: FontAwesomeIcons.bullhorn,
+//               prefixIcon: FontAwesomeIcons.bullhorn.data,
 //               maxLines: 2,
 //             ),
 //             SizedBox(height: 15,),
 //             SranKText(TxtName: 'Descriptions', Txtsize: textSize,),
 //             FromTextField(controller: provider.descController,
 //               hintText: "Descriptions",
-//               prefixIcon: FontAwesomeIcons.fileAlt,
+//               prefixIcon: FontAwesomeIcons.fileAlt.data,
 //               errorText: provider.fieldErrors['description'],
 //               maxLines: 4,
 //             ),
@@ -906,7 +906,7 @@
 //                   FromTextField(
 //                     controller: provider.businessServicesController,
 //                     hintText: "Service Name",
-//                     prefixIcon: FontAwesomeIcons.briefcase,
+//                     prefixIcon: FontAwesomeIcons.briefcase.data,
 //                   ),
 //                   const SizedBox(height: 15),
 //                   SranKText(TxtName: 'Service Fee (optional)', Txtsize: textSize),
@@ -914,7 +914,7 @@
 //                   FromTextField(
 //                     controller: provider.businessFeeController,
 //                     hintText: "Service Fee",
-//                     prefixIcon: FontAwesomeIcons.tag,
+//                     prefixIcon: FontAwesomeIcons.tag.data,
 //                   ),
 //                   const SizedBox(height: 20),
 //
@@ -972,7 +972,7 @@
 //                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
 //                   elevation: 2,
 //                   child: ListTile(
-//                     leading: const Icon(FontAwesomeIcons.briefcase, color: Colors.green),
+//                     leading: const Icon(FontAwesomeIcons.briefcase.data, color: Colors.green),
 //                     title: Text(
 //                       service['name'] ?? '',
 //                       style: const TextStyle(fontWeight: FontWeight.bold),
@@ -1078,28 +1078,28 @@
 //         FromTextField(
 //           controller: provider.businessProductNameController,
 //           hintText: "Product Name",
-//           prefixIcon: FontAwesomeIcons.briefcase,
+//           prefixIcon: FontAwesomeIcons.briefcase.data,
 //         ),
 //         const SizedBox(height: 15),
 //         SranKText(TxtName: 'Enter Product Description', Txtsize: textSize),
 //         FromTextField(
 //           controller: provider.businessProductDescController,
 //           hintText: "Enter Product Description",
-//           prefixIcon: FontAwesomeIcons.tag,
+//           prefixIcon: FontAwesomeIcons.tag.data,
 //         ),
 //         const SizedBox(height: 15),
 //         SranKText(TxtName: 'Product Price', Txtsize: textSize),
 //         FromTextField(
 //           controller: provider.businessProductFeeController,
 //           hintText: "Product Price",
-//           prefixIcon: FontAwesomeIcons.briefcase,
+//           prefixIcon: FontAwesomeIcons.briefcase.data,
 //         ),
 //         const SizedBox(height: 15),
 //         SranKText(TxtName: 'Enter Product Discount', Txtsize: textSize),
 //         FromTextField(
 //           controller: provider.businessProductDiscountController,
 //           hintText: "Enter Product Discount",
-//           prefixIcon: FontAwesomeIcons.tag,
+//           prefixIcon: FontAwesomeIcons.tag.data,
 //         ),
 //         const SizedBox(height: 10),
 //         SranKText(TxtName: 'Product Image', Txtsize: textSize),
@@ -1188,7 +1188,7 @@
 //                     height: 40,
 //                     fit: BoxFit.cover,
 //                   )
-//                       : const Icon(FontAwesomeIcons.briefcase, color: Colors.green),
+//                       : const Icon(FontAwesomeIcons.briefcase.data, color: Colors.green),
 //                   title: Text(
 //                     product['name'] ?? '',
 //                     style: const TextStyle(fontWeight: FontWeight.bold),

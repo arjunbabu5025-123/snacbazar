@@ -222,7 +222,7 @@ class _OtpVerifyState extends State<OtpVerify> {
               ),
 
               // Consent Text
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20, vertical: 30),
                 child: Column(
                   children: [

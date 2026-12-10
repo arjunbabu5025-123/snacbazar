@@ -380,7 +380,7 @@ class AddBusinessDetails extends StatelessWidget {
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4WcXH2_LHfxK9yr9T8Gy2RdSigjafVzlZCA&s",
             buttonColor: Colors.blue.shade600,
             buttonText: "addBusiness".tr,
-            buttonIcon: FontAwesomeIcons.briefcase,
+            buttonIcon: FontAwesomeIcons.briefcase.data,
             description:
                 "shop_business_types".tr,
             onPressed: () {
@@ -397,7 +397,7 @@ class AddBusinessDetails extends StatelessWidget {
                 "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeGN3FnprEhddUxjus_h14cPdpLBXIi3L4hw&s",
             buttonColor: Colors.green.shade600,
             buttonText: "add_service".tr,
-            buttonIcon: FontAwesomeIcons.cogs,
+            buttonIcon: FontAwesomeIcons.cogs.data,
             description:
             'individual_service_types'.tr,
             onPressed: () {

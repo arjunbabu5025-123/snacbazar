@@ -40,7 +40,7 @@ class RewardsPage extends StatelessWidget {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(
+            icon: const FaIcon(
               FontAwesomeIcons.history,
               color: Colors.white,
             ),

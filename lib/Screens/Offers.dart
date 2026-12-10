@@ -228,7 +228,7 @@ class _UserOfferState extends State<UserOffer> {
                       ],
                     ),
                   ),
-                  child: const Row(
+                  child: Row(
                     children: [
                       Icon(Icons.verified, size: 14, color: Colors.greenAccent),
                       SizedBox(width: 4),

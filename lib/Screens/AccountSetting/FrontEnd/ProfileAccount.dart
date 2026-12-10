@@ -138,7 +138,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
                   height: 34,
                   width: 34,
                   child:
-                      Icon(FontAwesomeIcons.contactCard, color: Colors.black),
+                      FaIcon(FontAwesomeIcons.contactCard, color: Colors.black),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
@@ -367,7 +367,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
         Padding(
           padding: const EdgeInsets.only(left: 8.0),
           child: Icon(
-            FontAwesomeIcons.edit,
+            FontAwesomeIcons.edit.data,
             color: Colors.green.shade600,
             size: 16,
           ).onTap(() async {

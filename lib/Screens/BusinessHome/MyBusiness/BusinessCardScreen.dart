@@ -191,7 +191,7 @@ class BusinessCardScreen extends StatelessWidget {
     );
   }
 
-  Widget _socialIcon(BuildContext context, IconData icon, String platform,
+  Widget _socialIcon(BuildContext context, FaIconData icon, String platform,
       BusinessProfile businessProfile) {
     String? link;
     switch (platform) {

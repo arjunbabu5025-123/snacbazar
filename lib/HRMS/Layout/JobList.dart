@@ -58,7 +58,7 @@ class JobCardWidget extends StatelessWidget {
                 Row(
                   children: [
                     SrankIcon(
-                      icon: FontAwesomeIcons.building,
+                      icon: FontAwesomeIcons.building.data,
                       color: Colors.black,
                       iconSize: 30,
                     ),
@@ -102,7 +102,7 @@ class JobCardWidget extends StatelessWidget {
                       Row(
                         children: [
                           Icon(
-                            FontAwesomeIcons.moneyCheckDollar,
+                            FontAwesomeIcons.moneyCheckDollar.data,
                             size: 17,
                             color: Colors.green.shade700,
                           ),
@@ -123,7 +123,7 @@ class JobCardWidget extends StatelessWidget {
                       Row(
                         children: [
                           Icon(
-                            FontAwesomeIcons.locationArrow,
+                            FontAwesomeIcons.locationArrow.data,
                             size: 17,
                             color: Colors.redAccent,
                           ),
@@ -164,8 +164,8 @@ class JobCardWidget extends StatelessWidget {
                         },
                         child: Icon(
                           isSaved
-                              ? FontAwesomeIcons.solidHeart
-                              : FontAwesomeIcons.heart,
+                              ? FontAwesomeIcons.solidHeart.data
+                              : FontAwesomeIcons.heart.data,
                           size: 25,
                           color: isSaved ? Colors.red : CustomColor.jobtopBars,
                         ),

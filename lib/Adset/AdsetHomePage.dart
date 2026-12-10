@@ -242,7 +242,7 @@ class Adsethomepage extends StatelessWidget {
               imageUrl: "assets/images/upload-file.png",
               buttonColor: Colors.blue.shade600,
               buttonText: "upload_new_adset".tr,
-              buttonIcon: FontAwesomeIcons.briefcase,
+              buttonIcon: FontAwesomeIcons.briefcase.data,
               description: "personal_business_promotion".tr,
               onPressed: () {
                 Provider.of<AdsetProvider>(context, listen: false)
@@ -258,7 +258,7 @@ class Adsethomepage extends StatelessWidget {
               buttonColor: Colors.green.shade600,
               buttonText: "view_adset_history".tr,
               // ignore: deprecated_member_use
-              buttonIcon: FontAwesomeIcons.cogs,
+              buttonIcon: FontAwesomeIcons.cogs.data,
               description: "previous_adset_history".tr,
               onPressed: () {
                 Get.toNamed('/adsetHistory');

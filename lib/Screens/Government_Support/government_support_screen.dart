@@ -44,7 +44,7 @@ class _GovernmentSupportScreenState
                     ],
                   ),
                 ),
-                child: const Column(
+                child: Column(
                   children: [
                     Icon(
                       Icons.rocket_launch,

@@ -127,7 +127,7 @@ class _JobhiringState extends State<Jobhiring> {
         onPressed: () => Get.toNamed('/jobhiringadd', arguments: {
           '/title': 'create_job'.tr,
         }),
-        icon: const Icon(FontAwesomeIcons.add, color: Colors.white),
+        icon: const FaIcon(FontAwesomeIcons.add, color: Colors.white),
         label:  Text("create_job".tr,
             style: TextStyle(color: Colors.white, fontSize: 16)),
         backgroundColor: const Color(0xFF0052CC),

@@ -153,7 +153,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             ),
             SranKText(TxtName: 'job_title_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.userTag,
+              prefixIcon: FontAwesomeIcons.userTag.data,
               controller: profileProvider.jobTitleController,
               hintText: 'job_title'.tr,
               errorText: profileProvider.jobTitleError,
@@ -271,7 +271,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.house,
+              prefixIcon: FontAwesomeIcons.house.data,
               controller: profileProvider.officeAddressController,
               hintText: 'office_address'.tr,
               errorText: profileProvider.officeAddressError,
@@ -322,7 +322,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                   Expanded(
                     child: Hrmstextfields(
                       keyboardType: TextInputType.number,
-                      prefixIcon: FontAwesomeIcons.indianRupeeSign,
+                      prefixIcon: FontAwesomeIcons.indianRupeeSign.data,
                       controller: profileProvider.minSalaryController,
                       hintText: 'minimum_salary'.tr,
                       errorText: profileProvider.minSalaryError,
@@ -332,7 +332,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                   Expanded(
                     child: Hrmstextfields(
                       keyboardType: TextInputType.number,
-                      prefixIcon: FontAwesomeIcons.indianRupeeSign,
+                      prefixIcon: FontAwesomeIcons.indianRupeeSign.data,
                       controller: profileProvider.maxSalaryController,
                       hintText: 'maximum_salary'.tr,
                       errorText: profileProvider.maxSalaryError,
@@ -344,7 +344,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 profileProvider.selectedPayType == "Fixed + Incentive")
               Hrmstextfields(
                 keyboardType: TextInputType.number,
-                prefixIcon: FontAwesomeIcons.indianRupeeSign,
+                prefixIcon: FontAwesomeIcons.indianRupeeSign.data,
                 controller: profileProvider.incentiveController,
                 hintText: 'incentive'.tr,
                 errorText: profileProvider.incentiveError,
@@ -380,7 +380,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 ),
                 if (profileProvider.selectedPerks.contains("Other"))
                   Hrmstextfields(
-                    prefixIcon: FontAwesomeIcons.trophy,
+                    prefixIcon: FontAwesomeIcons.trophy.data,
                     controller: profileProvider.otherPerkController,
                     hintText: 'specify_other_perk'.tr,
                     errorText: profileProvider.incentiveError,
@@ -408,7 +408,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             if (profileProvider.selectedExperienceType ==
                 "Experienced") // 🔁 Fixed here too
               Hrmstextfields(
-                prefixIcon: FontAwesomeIcons.listNumeric,
+                prefixIcon: FontAwesomeIcons.listNumeric.data,
                 controller: profileProvider.experienceController,
                 hintText: 'experience'.tr,
                 errorText: profileProvider.incentiveError,
@@ -449,7 +449,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             SranKText(
                 TxtName: 'number_of_openings'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.listOl,
+              prefixIcon: FontAwesomeIcons.listOl.data,
               controller: profileProvider.OpeningApplicationController,
               hintText: 'Eg:-10',
               keyboardType: TextInputType.number,
@@ -465,7 +465,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
 
             if (profileProvider.selectedLanguages.contains("Other"))
               Hrmstextfields(
-                prefixIcon: FontAwesomeIcons.language,
+                prefixIcon: FontAwesomeIcons.language.data,
                 controller: profileProvider.otherLanguageController,
                 hintText: 'Eg:-Punjabi,...',
                 errorText: profileProvider.otherLanguageError,
@@ -513,7 +513,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             SranKText(
                 TxtName: 'job_description_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.fileLines,
+              prefixIcon: FontAwesomeIcons.fileLines.data,
               controller: profileProvider.jobDescController,
               hintText: 'job_description'.tr,
               errorText: profileProvider.jobDescError,
@@ -526,7 +526,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             SranKText(
                 TxtName: 'working_time_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.clock,
+              prefixIcon: FontAwesomeIcons.clock.data,
               controller: profileProvider.workingTimeController,
               hintText: 'E:g-10 AM -06 PM',
               errorText: profileProvider.workTimeError,
@@ -538,7 +538,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             SranKText(
                 TxtName: 'interview_time_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.clock,
+              prefixIcon: FontAwesomeIcons.clock.data,
               controller: profileProvider.interviewTimeController,
               hintText: 'Eg:-11 AM -06 PM',
               errorText: profileProvider.interViewTimeError,
@@ -587,7 +587,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                     ),
                     if (profileProvider.consuyancyFee)
                       Hrmstextfields(
-                        prefixIcon: FontAwesomeIcons.indianRupeeSign,
+                        prefixIcon: FontAwesomeIcons.indianRupeeSign.data,
                         controller: profileProvider.chargesFeeController,
                         hintText: 'Charge Amount',
                         errorText: profileProvider.otherLanguageError,
@@ -617,7 +617,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             SranKText(
                 TxtName: 'company_name_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.building,
+              prefixIcon: FontAwesomeIcons.building.data,
               controller: profileProvider.officeNameController,
               hintText: 'Eg:- xyz Pvt Ltd.',
               errorText: profileProvider.compoanyNameError,
@@ -631,7 +631,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.name,
-              prefixIcon: FontAwesomeIcons.user,
+              prefixIcon: FontAwesomeIcons.user.data,
               controller: profileProvider.contactPersonController,
               hintText: 'eg:- John (HR)',
               errorText: profileProvider.contactPersonError,
@@ -644,7 +644,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
             SranKText(TxtName: 'email_id_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.emailAddress,
-              prefixIcon: FontAwesomeIcons.envelope,
+              prefixIcon: FontAwesomeIcons.envelope.data,
               controller: profileProvider.emailController,
               hintText: 'email_id'.tr,
               errorText: profileProvider.emailError,
@@ -658,7 +658,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 TxtName: 'phone_number_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.number,
-              prefixIcon: FontAwesomeIcons.phone,
+              prefixIcon: FontAwesomeIcons.phone.data,
               controller: profileProvider.phoneController,
               hintText: 'phone_number'.tr,
               errorText: profileProvider.phoneError,
@@ -673,7 +673,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 TxtName: 'whatsapp_number_required'.tr, Txtsize: textSize, textlength: 50),
             Hrmstextfields(
               keyboardType: TextInputType.number,
-              prefixIcon: FontAwesomeIcons.whatsapp,
+              prefixIcon: FontAwesomeIcons.whatsapp.data,
               controller: profileProvider.whatsappController,
               hintText: 'whatsapp_number'.tr,
               errorText: profileProvider.whatsappError,
@@ -688,7 +688,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.house,
+              prefixIcon: FontAwesomeIcons.house.data,
               controller: profileProvider.companyAddressController,
               hintText: 'company_full_address'.tr,
               errorText: profileProvider.companyAddressErrorMess,
@@ -700,7 +700,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                 Txtsize: textSize,
                 textlength: 50),
             Hrmstextfields(
-              prefixIcon: FontAwesomeIcons.globe,
+              prefixIcon: FontAwesomeIcons.globe.data,
               controller: profileProvider.companyUrlController,
               hintText: 'eg:- www.xyz.com',
               keyboardType: TextInputType.url,
@@ -747,33 +747,33 @@ class _JobhiringaddState extends State<Jobhiringadd> {
                       Column(
                         children: [
                           Hrmstextfields(
-                            prefixIcon: FontAwesomeIcons.instagram,
+                            prefixIcon: FontAwesomeIcons.instagram.data,
                             controller: profileProvider.instagramController,
                             hintText: 'instagram_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
                           Hrmstextfields(
-                            prefixIcon: FontAwesomeIcons.facebook,
+                            prefixIcon: FontAwesomeIcons.facebook.data,
                             controller: profileProvider.facebookController,
                             hintText: 'facebook_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
                           Hrmstextfields(
-                            prefixIcon: FontAwesomeIcons.linkedinIn,
+                            prefixIcon: FontAwesomeIcons.linkedinIn.data,
                             controller: profileProvider.linkedinController,
                             hintText: 'linkedin_profile_link'.tr,
                             keyboardType: TextInputType.url,
                             autofillHints: const [AutofillHints.url],
                           ),
                           Hrmstextfields(
-                            prefixIcon: FontAwesomeIcons.xTwitter,
+                            prefixIcon: FontAwesomeIcons.xTwitter.data,
                             controller: profileProvider.twitterController,
                             hintText: 'twitter_profile_link'.tr,
                           ),
                           Hrmstextfields(
-                            prefixIcon: FontAwesomeIcons.youtube,
+                            prefixIcon: FontAwesomeIcons.youtube.data,
                             controller: profileProvider.youtubeController,
                             hintText: 'youtube_profile_link'.tr,
                             keyboardType: TextInputType.url,

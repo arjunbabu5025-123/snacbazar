@@ -700,7 +700,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                     ),
                                     buildContactOption(
                                       iconData:
-                                      FontAwesomeIcons.message,
+                                      FontAwesomeIcons.message.data,
                                       label: 'chats'.tr,
                                       color: Colors.orange,
                                       onTap: () {
@@ -719,7 +719,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
                                     ),
                                     buildContactOption(
                                       iconData:
-                                      FontAwesomeIcons.whatsapp,
+                                      FontAwesomeIcons.whatsapp.data,
                                       label: 'whatsapp'.tr,
                                       color: Colors.teal,
                                       onTap: () =>
@@ -776,7 +776,7 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
             children: [
               icon != null
                   ? Icon(icon, color: color, size: 19)
-                  : FaIcon(iconData!, color: color, size: 19),
+                  : Icon(iconData!, color: color, size: 19),
               const SizedBox(width: 4),
               Flexible(
                 // टेक्स्ट को उपलब्ध जगह में समेटें
@@ -797,25 +797,25 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
     switch (interaction) {
       case "Called":
         return SrankIcon(
-          icon: FontAwesomeIcons.phone,
+          icon: FontAwesomeIcons.phone.data,
           iconSize: 14,
           color: CustomColor.hometopBars,
         );
       case "Clicked":
         return SrankIcon(
-          icon: FontAwesomeIcons.eye,
+          icon: FontAwesomeIcons.eye.data,
           iconSize: 14,
           color: CustomColor.hometopBars,
         );
       case "Enquired":
         return SrankIcon(
-          icon: FontAwesomeIcons.commentDots,
+          icon: FontAwesomeIcons.commentDots.data,
           iconSize: 14,
           color: CustomColor.hometopBars,
         );
       default:
         return SrankIcon(
-          icon: FontAwesomeIcons.infoCircle,
+          icon: FontAwesomeIcons.infoCircle.data,
           iconSize: 14,
           color: CustomColor.hometopBars,
         );
