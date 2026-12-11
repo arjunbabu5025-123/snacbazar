@@ -1,0 +1,10 @@
+Resolving dependencies...
+The current Dart SDK version is 3.9.2.
+
+Because srankbazaar depends on app_links >=7.0.0 which requires SDK version >=3.10.0 <4.0.0, version solving failed.
+
+
+You can try one of the following suggestions to make the pubspec resolve:
+* Try using the Flutter SDK version: 3.44.1. 
+* Consider downgrading your constraint on app_links: flutter pub add app_links:^6.4.1
+Failed to update packages.

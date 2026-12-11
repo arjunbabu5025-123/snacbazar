@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">SrankBazaar</string>
+    <string name="facebook_app_id">1006096797948910</string> <!-- Your App ID -->
+    <string name="facebook_client_token">c09ae9e30cba626247514aaa9609013a</string> <!-- Your Client Token -->
+</resources>
