@@ -17,7 +17,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'Constant/ConstList.dart';
 import 'Constant/ConstantString.dart';
 import 'dart:io' show Platform;
-import 'package:dio/dio.dart';
+import 'service/api_client.dart';
 import 'CustomHelperClass/DecorationFuntion.dart';
 import 'Model/Dynamic/BusinessImage.dart';
 import 'Model/Dynamic/BusinessProfile.dart';
@@ -316,8 +316,7 @@ Future<void> downloadAndOpenPdf(String url) async {
   try {
     final dir = await getTemporaryDirectory();
     final filePath = '${dir.path}/downloaded.pdf';
-    final dio = Dio();
-    await dio.download(url, filePath);
+    await ApiClient.instance.downloadDio.download(url, filePath);
   } catch (e) {}
 }
 
@@ -561,45 +560,47 @@ final List<GradientCardModel> serviceList = [
   ),
 ];
 Widget gradientServiceCard(GradientCardModel model) {
-  return Container(
-    width: 160,
-    margin: const EdgeInsets.symmetric(
-      horizontal: 8,
-    ),
-    padding: const EdgeInsets.all(12),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(16),
-      gradient: LinearGradient(
-        colors: model.gradientColors,
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
+  return RepaintBoundary(
+    child: Container(
+      width: 160,
+      margin: const EdgeInsets.symmetric(
+        horizontal: 8,
       ),
-      boxShadow: [
-        BoxShadow(
-          color: model.gradientColors.last.withOpacity(0.3),
-          blurRadius: 6,
-          offset: const Offset(0, 3),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          colors: model.gradientColors,
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
         ),
-      ],
-    ),
-    child: Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Expanded(
-          child: Lottie.asset(
-            model.path,
-            fit: BoxFit.contain,
-            repeat: true,
+        boxShadow: [
+          BoxShadow(
+            color: model.gradientColors.last.withOpacity(0.3),
+            blurRadius: 6,
+            offset: const Offset(0, 3),
           ),
-        ),
-        const SizedBox(height: 8),
-        SranKText(
-          textAlign: TextAlign.center,
-          TxtName: model.title,
-          Txtsize: 14,
-          Txtfontweight: FontWeight.bold,
-        ),
-      ],
+        ],
+      ),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Expanded(
+            child: Lottie.asset(
+              model.path,
+              fit: BoxFit.contain,
+              repeat: true,
+            ),
+          ),
+          const SizedBox(height: 8),
+          SranKText(
+            textAlign: TextAlign.center,
+            TxtName: model.title,
+            Txtsize: 14,
+            Txtfontweight: FontWeight.bold,
+          ),
+        ],
+      ),
     ),
   );
 }
@@ -618,57 +619,60 @@ Widget _dotContainer({required bool isActive}) {
 }
 
 Widget bannerTopShow(List<String> imageUrls) {
-  return Consumer<CarouselProvider>(
-    builder: (context, carouselProvider, child) {
-      return Column(
-        children: [
-          Stack(
-            alignment: Alignment.bottomCenter,
-            children: [
-              CarouselSlider.builder(
-                itemCount: imageUrls.length,
-                itemBuilder: (context, index, realIndex) {
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
+  return Builder(
+    builder: (context) => Column(
+      children: [
+        Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            CarouselSlider.builder(
+              itemCount: imageUrls.length,
+              itemBuilder: (context, index, realIndex) {
+                return Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: CachedImage(
+                      imageUrl: imageUrls[index],
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                      memCacheWidth: 900,
                     ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: CachedImage(
-                        imageUrl: imageUrls[index],
-                        fit: BoxFit.fill,
-                        width: double.infinity,
-                      ),
-                    ),
+                  ),
+                );
+              },
+              options: CarouselOptions(
+                height: 170,
+                autoPlay: imageUrls.length > 1,
+                enlargeCenterPage: true,
+                viewportFraction: 1,
+                onPageChanged: (index, reason) {
+                  context.read<CarouselProvider>().updateTopIndex(index);
+                },
+              ),
+            ),
+            Positioned(
+              bottom: 3,
+              child: Selector<CarouselProvider, int>(
+                selector: (_, p) => p.currentTopIndex,
+                builder: (context, currentTopIndex, _) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: imageUrls.asMap().entries.map((entry) {
+                      return _dotContainer(
+                          isActive: currentTopIndex == entry.key);
+                    }).toList(),
                   );
                 },
-                options: CarouselOptions(
-                  height: 170,
-                  autoPlay: imageUrls.length > 1,
-                  enlargeCenterPage: true,
-                  viewportFraction: 1,
-                  onPageChanged: (index, reason) {
-                    carouselProvider.updateTopIndex(index);
-                  },
-                ),
               ),
-              Positioned(
-                bottom: 3,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: imageUrls.asMap().entries.map((entry) {
-                    bool isActive =
-                        carouselProvider.currentTopIndex == entry.key;
-                    return _dotContainer(isActive: isActive);
-                  }).toList(),
-                ),
-              ),
-            ],
-          ),
-        ],
-      );
-    },
+            ),
+          ],
+        ),
+      ],
+    ),
   );
 }
 
@@ -692,6 +696,7 @@ Widget bannerMiddleShow(List<String> imageUrls) {
                     imageUrl: imageUrls[index],
                     fit: BoxFit.fill,
                     width: double.infinity,
+                    memCacheWidth: 900,
                   ),
                 ),
               );
@@ -710,194 +715,206 @@ Widget bannerMiddleShow(List<String> imageUrls) {
 }
 
 Widget bannerBottomShow(List<String> imageUrls) {
-  return Consumer<CarouselProvider>(
-    builder: (context, carouselProvider, child) {
-      return Column(
-        children: [
-          Stack(
-            alignment: Alignment.bottomCenter,
-            children: [
-              CarouselSlider.builder(
-                itemCount: imageUrls.length,
-                itemBuilder: (context, index, realIndex) {
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
+  return Builder(
+    builder: (context) => Column(
+      children: [
+        Stack(
+          alignment: Alignment.bottomCenter,
+          children: [
+            CarouselSlider.builder(
+              itemCount: imageUrls.length,
+              itemBuilder: (context, index, realIndex) {
+                return Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 5),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: CachedImage(
+                      imageUrl: imageUrls[index],
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                      memCacheWidth: 900,
                     ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(16),
-                      child: CachedImage(
-                        imageUrl: imageUrls[index],
-                        fit: BoxFit.fill,
-                        width: double.infinity,
-                      ),
-                    ),
+                  ),
+                );
+              },
+              options: CarouselOptions(
+                height: 170,
+                autoPlay: imageUrls.length > 1,
+                enlargeCenterPage: true,
+                viewportFraction: 1,
+                onPageChanged: (index, reason) {
+                  context.read<CarouselProvider>().updateBottomIndex(index);
+                },
+              ),
+            ),
+            Positioned(
+              bottom: 5,
+              child: Selector<CarouselProvider, int>(
+                selector: (_, p) => p.currentBottomIndex,
+                builder: (context, currentBottomIndex, _) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: imageUrls.asMap().entries.map((entry) {
+                      return _dotContainer(
+                          isActive: currentBottomIndex == entry.key);
+                    }).toList(),
                   );
                 },
-                options: CarouselOptions(
-                  height: 170,
-                  autoPlay: imageUrls.length > 1,
-                  enlargeCenterPage: true,
-                  viewportFraction: 1,
-                  onPageChanged: (index, reason) {
-                    carouselProvider.updateBottomIndex(index);
-                  },
-                ),
               ),
-              Positioned(
-                bottom: 5,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: imageUrls.asMap().entries.map((entry) {
-                    bool isActive =
-                        carouselProvider.currentBottomIndex == entry.key;
-                    return _dotContainer(isActive: isActive);
-                  }).toList(),
-                ),
-              ),
-            ],
-          ),
-        ],
-      );
-    },
+            ),
+          ],
+        ),
+      ],
+    ),
   );
 }
 
 Widget bannerServiceShow(List<String> imageUrls) {
-  return Consumer<CarouselProvider>(
-    builder: (context, carouselProvider, child) {
-      return Column(
-        children: [
-          CarouselSlider.builder(
-            itemCount: imageUrls.length,
-            itemBuilder: (context, index, realIndex) {
-              return Container(
-                margin: const EdgeInsets.symmetric(horizontal: 5),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+  return Builder(
+    builder: (context) => Column(
+      children: [
+        CarouselSlider.builder(
+          itemCount: imageUrls.length,
+          itemBuilder: (context, index, realIndex) {
+            return Container(
+              margin: const EdgeInsets.symmetric(horizontal: 5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: CachedImage(
+                  imageUrl: imageUrls[index],
+                  fit: BoxFit.fill,
+                  width: double.infinity,
+                  memCacheWidth: 900,
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: CachedImage(
-                    imageUrl: imageUrls[index],
-                    fit: BoxFit.fill,
-                    width: double.infinity,
-                  ),
-                ),
-              );
+              ),
+            );
+          },
+          options: CarouselOptions(
+            height: 170,
+            autoPlay: imageUrls.length > 1,
+            enlargeCenterPage: true,
+            viewportFraction: 1,
+            onPageChanged: (index, reason) {
+              context.read<CarouselProvider>().updateServicesIndex(index);
             },
-            options: CarouselOptions(
-              height: 170,
-              autoPlay: imageUrls.length > 1,
-              enlargeCenterPage: true,
-              viewportFraction: 1,
-              onPageChanged: (index, reason) {
-                carouselProvider.updateServicesIndex(index);
-              },
-            ),
           ),
-          const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: imageUrls.asMap().entries.map((entry) {
-              bool isActive =
-                  carouselProvider.currentServicesIndex == entry.key;
-              return _dotContainer(isActive: isActive);
-            }).toList(),
-          ),
-        ],
-      );
-    },
+        ),
+        const SizedBox(height: 6),
+        Selector<CarouselProvider, int>(
+          selector: (_, p) => p.currentServicesIndex,
+          builder: (context, currentServicesIndex, _) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: imageUrls.asMap().entries.map((entry) {
+                return _dotContainer(
+                    isActive: currentServicesIndex == entry.key);
+              }).toList(),
+            );
+          },
+        ),
+      ],
+    ),
   );
 }
 
 Widget bannerSubCategoryShow(List<String> imageUrls) {
-  return Consumer<CarouselProvider>(
-    builder: (context, carouselProvider, child) {
-      return Column(
-        children: [
-          CarouselSlider.builder(
-            itemCount: imageUrls.length,
-            itemBuilder: (context, index, realIndex) {
-              return Container(
-                margin: const EdgeInsets.symmetric(horizontal: 5),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
+  return Builder(
+    builder: (context) => Column(
+      children: [
+        CarouselSlider.builder(
+          itemCount: imageUrls.length,
+          itemBuilder: (context, index, realIndex) {
+            return Container(
+              margin: const EdgeInsets.symmetric(horizontal: 5),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: CachedImage(
+                  imageUrl: imageUrls[index],
+                  fit: BoxFit.fill,
+                  width: double.infinity,
+                  memCacheWidth: 900,
                 ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: CachedImage(
-                    imageUrl: imageUrls[index],
-                    fit: BoxFit.fill,
-                    width: double.infinity,
-                  ),
-                ),
-              );
+              ),
+            );
+          },
+          options: CarouselOptions(
+            height: 170,
+            autoPlay: imageUrls.length > 1,
+            enlargeCenterPage: true,
+            viewportFraction: 1,
+            onPageChanged: (index, reason) {
+              context.read<CarouselProvider>().updateSubIndex(index);
             },
-            options: CarouselOptions(
-              height: 170,
-              autoPlay: imageUrls.length > 1,
-              enlargeCenterPage: true,
-              viewportFraction: 1,
-              onPageChanged: (index, reason) {
-                carouselProvider.updateSubIndex(index);
-              },
-            ),
           ),
-          const SizedBox(height: 6),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: imageUrls.asMap().entries.map((entry) {
-              bool isActive = carouselProvider.currentSubIndex == entry.key;
-              return _dotContainer(isActive: isActive);
-            }).toList(),
-          ),
-        ],
-      );
-    },
+        ),
+        const SizedBox(height: 6),
+        Selector<CarouselProvider, int>(
+          selector: (_, p) => p.currentSubIndex,
+          builder: (context, currentSubIndex, _) {
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: imageUrls.asMap().entries.map((entry) {
+                return _dotContainer(isActive: currentSubIndex == entry.key);
+              }).toList(),
+            );
+          },
+        ),
+      ],
+    ),
   );
 }
 
 Widget bannerBusinessShow(List<String> imageUrls) {
-  return Consumer<CarouselProvider>(
-    builder: (context, carouselProvider, child) {
-      return Stack(
-        alignment: Alignment.bottomCenter,
-        children: [
-          CarouselSlider.builder(
-            itemCount: imageUrls.length,
-            itemBuilder: (context, index, realIndex) {
-              return CachedImage(
-                imageUrl: imageUrls[index],
-                fit: BoxFit.fill,
-                width: double.infinity,
+  return Builder(
+    builder: (context) => Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        CarouselSlider.builder(
+          itemCount: imageUrls.length,
+          itemBuilder: (context, index, realIndex) {
+            return CachedImage(
+              imageUrl: imageUrls[index],
+              fit: BoxFit.fill,
+              width: double.infinity,
+              memCacheWidth: 900,
+            );
+          },
+          options: CarouselOptions(
+            autoPlay: imageUrls.length > 1,
+            viewportFraction: 1.0,
+            height: double.infinity,
+            onPageChanged: (index, reason) {
+              context.read<CarouselProvider>().updateBusinessIndex(index);
+            },
+          ),
+        ),
+        // Indicator Positioned at Bottom
+        Positioned(
+          bottom: 4,
+          child: Selector<CarouselProvider, int>(
+            selector: (_, p) => p.currentBusinessIndex,
+            builder: (context, currentBusinessIndex, _) {
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: imageUrls.asMap().entries.map((entry) {
+                  return _dotContainer(
+                      isActive: currentBusinessIndex == entry.key);
+                }).toList(),
               );
             },
-            options: CarouselOptions(
-              autoPlay: imageUrls.length > 1,
-              viewportFraction: 1.0,
-              height: double.infinity,
-              onPageChanged: (index, reason) {
-                carouselProvider.updateBusinessIndex(index);
-              },
-            ),
           ),
-          // Indicator Positioned at Bottom
-          Positioned(
-            bottom: 4,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: imageUrls.asMap().entries.map((entry) {
-                bool isActive =
-                    carouselProvider.currentBusinessIndex == entry.key;
-                return _dotContainer(isActive: isActive);
-              }).toList(),
-            ),
-          ),
-        ],
-      );
-    },
+        ),
+      ],
+    ),
   );
 }
 
@@ -919,37 +936,39 @@ String formatTime(TimeOfDay? time) {
 }
 
 Widget bannerTextShow(BuildContext context, List<String> data, Color color, {double fontSize = 12}) {
-  return Row(
-    crossAxisAlignment: CrossAxisAlignment.center,
-    children: [
-      Expanded(
-        child: CarouselSlider(
-          items: data.map((text) {
-            return Align(
-              alignment: Alignment.centerLeft,
-              child: Text(
-                text.tr,
-                style: TextStyle(
-                  fontSize: fontSize,
-                  fontWeight: FontWeight.bold,
-                  color: color,
+  return RepaintBoundary(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Expanded(
+          child: CarouselSlider(
+            items: data.map((text) {
+              return Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  text.tr,
+                  style: TextStyle(
+                    fontSize: fontSize,
+                    fontWeight: FontWeight.bold,
+                    color: color,
+                  ),
                 ),
-              ),
-            );
-          }).toList(),
-          options: CarouselOptions(
-            height: 30,
-            autoPlay: true,
-            autoPlayInterval: Duration(seconds: 2),
-            viewportFraction: 1.0,
-            enlargeCenterPage: false,
-            scrollDirection: Axis.vertical,
-            disableCenter: true,
-            pauseAutoPlayOnTouch: true,
+              );
+            }).toList(),
+            options: CarouselOptions(
+              height: 30,
+              autoPlay: true,
+              autoPlayInterval: Duration(seconds: 2),
+              viewportFraction: 1.0,
+              enlargeCenterPage: false,
+              scrollDirection: Axis.vertical,
+              disableCenter: true,
+              pauseAutoPlayOnTouch: true,
+            ),
           ),
         ),
-      ),
-    ],
+      ],
+    ),
   );
 }
 
@@ -1023,11 +1042,14 @@ Widget showBusinessList(BuildContext context, BusinessModel business) {
                       bottomLeft: Radius.circular(0),
                     ),
                     image: DecorationImage(
-                      image: NetworkImage(
-                        business.businessImage != null &&
-                                business.businessImage!.isNotEmpty
-                            ? business.businessImage!
-                            : 'https://via.placeholder.com/120',
+                      image: ResizeImage(
+                        NetworkImage(
+                          business.businessImage != null &&
+                                  business.businessImage!.isNotEmpty
+                              ? business.businessImage!
+                              : 'https://via.placeholder.com/120',
+                        ),
+                        width: 360,
                       ),
                       fit: BoxFit.cover,
                     ),
@@ -1127,11 +1149,14 @@ Widget addBusinessList(BusinessModel business) {
                   bottomLeft: Radius.circular(16),
                 ),
                 image: DecorationImage(
-                  image: NetworkImage(
-                    business.businessImage != null &&
-                        business.businessImage!.isNotEmpty
-                        ? business.businessImage!
-                        : 'https://via.placeholder.com/120',
+                  image: ResizeImage(
+                    NetworkImage(
+                      business.businessImage != null &&
+                          business.businessImage!.isNotEmpty
+                          ? business.businessImage!
+                          : 'https://via.placeholder.com/120',
+                    ),
+                    width: 300,
                   ),
                   fit: BoxFit.cover,
                 ),
@@ -1290,10 +1315,12 @@ Widget businessphotoShow(BuildContext context, List<BusinessImage> images) {
                       fit: BoxFit.cover,
                       height: 150,
                       width: double.infinity,
+                      memCacheWidth: 450,
                     )
                   : Image.asset(
                       images[index].businessImage,
                       fit: BoxFit.cover,
+                      cacheWidth: 450,
                     ),
             ),
           );
@@ -1552,7 +1579,10 @@ class ProfileCard extends StatelessWidget {
           children: [
             CircleAvatar(
               radius: 50,
-              backgroundImage: NetworkImage(imageUrl),
+              backgroundImage: ResizeImage(
+                NetworkImage(imageUrl),
+                width: 300,
+              ),
               backgroundColor: Colors.grey.shade200,
             ),
             const SizedBox(height: 16),
@@ -1665,7 +1695,8 @@ Future<void> downloadImage(
 
 String formatChatDate(String timestamp) {
   final now = DateTime.now();
-  final msgDate = DateTime.parse(timestamp);
+  final msgDate = DateTime.tryParse(timestamp);
+  if (msgDate == null) return '';
 
   final today = DateTime(now.year, now.month, now.day);
   final yesterday = today.subtract(const Duration(days: 1));

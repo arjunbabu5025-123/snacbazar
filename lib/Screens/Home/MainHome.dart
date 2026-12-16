@@ -2,15 +2,73 @@ import 'package:srankbazaar/bittudev.dart';
 import '../../Chat/ChatListPage.dart';
 import '../../Comptech.dart';
 import 'package:iconsax/iconsax.dart';
+import '../../service/media_recovery_service.dart';
+import '../../service/payment_recovery_service.dart';
 import 'Home.dart';
 
-class MainPage extends StatelessWidget {
+class MainPage extends StatefulWidget {
   const MainPage({super.key});
+
+  @override
+  State<MainPage> createState() => _MainPageState();
+}
+
+class _MainPageState extends State<MainPage> with WidgetsBindingObserver {
+  final Set<int> _activatedTabs = <int>{0};
+  bool _isAppResumed = true;
+  bool _initialReconciled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final state = WidgetsBinding.instance.lifecycleState;
+    _isAppResumed = state == null || state == AppLifecycleState.resumed;
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      await MediaRecoveryService.instance.recoverAndNavigateFromMain(context);
+      if (!mounted) return;
+      final currentLifecycle = WidgetsBinding.instance.lifecycleState;
+      // If Android recreated CheckoutActivity on top of MainActivity, wait for
+      // AppLifecycleState.resumed when CheckoutActivity finishes before reconciling.
+      if (currentLifecycle == null ||
+          currentLifecycle == AppLifecycleState.resumed) {
+        _initialReconciled = true;
+        await PaymentRecoveryService.instance
+            .reconcilePendingPayments(context, isColdStart: true);
+      }
+    });
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final nextResumed = state == AppLifecycleState.resumed;
+    if (_isAppResumed != nextResumed && mounted) {
+      setState(() {
+        _isAppResumed = nextResumed;
+      });
+    }
+    if (nextResumed && mounted) {
+      final isCold = !_initialReconciled;
+      _initialReconciled = true;
+      PaymentRecoveryService.instance
+          .reconcilePendingPayments(context, isColdStart: isCold);
+    }
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final navProvider = Provider.of<BottomNavBarProvider>(context);
-    final user = context.watch<UserProvider>();
+    final selectedIndex = navProvider.selectedIndex;
+    if (selectedIndex != 2) {
+      _activatedTabs.add(selectedIndex);
+    }
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
@@ -65,18 +123,31 @@ class MainPage extends StatelessWidget {
             bottom: false,
             child: Scaffold(
               body: IndexedStack(
-                index: navProvider.selectedIndex,
-                children: const <Widget>[
-                  Home(),
-                  Chatlistpage(),
-                  SizedBox(),
-                  UserOffer(),
-                  Account(),
+                index: selectedIndex,
+                children: <Widget>[
+                  TickerMode(
+                    enabled: selectedIndex == 0 && _isAppResumed,
+                    child: const Home(),
+                  ),
+                  _activatedTabs.contains(1)
+                      ? const Chatlistpage()
+                      : const SizedBox.shrink(),
+                  const SizedBox.shrink(),
+                  _activatedTabs.contains(3)
+                      ? const UserOffer()
+                      : const SizedBox.shrink(),
+                  _activatedTabs.contains(4)
+                      ? const Account()
+                      : const SizedBox.shrink(),
                 ],
               ),
               bottomNavigationBar:
-                  _buildBottomNavBar(context, navProvider, user),
-              floatingActionButton: _buildFAB(context, user.hasBusiness),
+                  _buildBottomNavBar(context, navProvider),
+              floatingActionButton: Selector<UserProvider, bool>(
+                selector: (_, provider) => provider.hasBusiness,
+                builder: (context, hasBusiness, _) =>
+                    _buildFAB(context, hasBusiness),
+              ),
               floatingActionButtonLocation:
                   FloatingActionButtonLocation.centerDocked,
             ),
@@ -87,8 +158,8 @@ class MainPage extends StatelessWidget {
   }
 
   // ✅ Bottom Navigation Bar
-  Widget _buildBottomNavBar(BuildContext context,
-      BottomNavBarProvider navProvider, UserProvider user) {
+  Widget _buildBottomNavBar(
+      BuildContext context, BottomNavBarProvider navProvider) {
     return ClipRRect(
       borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(18), topRight: Radius.circular(18)),
@@ -144,14 +215,24 @@ class MainPage extends StatelessWidget {
                   ? SizedBox(
                       width: 25,
                       height: 25,
-                      child: profileIcon(user, true),
+                      child: Selector<UserProvider, String>(
+                        selector: (_, provider) =>
+                            provider.user?.profilePicture ?? '',
+                        builder: (context, pictureUrl, _) =>
+                            profileIcon(pictureUrl, true),
+                      ),
                     )
                   : const Icon(Icons.person_outline, size: 22),
               activeIcon: UserRepository.getSUID() != null
                   ? SizedBox(
                       width: 25,
                       height: 25,
-                      child: profileIcon(user, false),
+                      child: Selector<UserProvider, String>(
+                        selector: (_, provider) =>
+                            provider.user?.profilePicture ?? '',
+                        builder: (context, pictureUrl, _) =>
+                            profileIcon(pictureUrl, false),
+                      ),
                     )
                   : const Icon(Icons.person, size: 22),
               label:
@@ -212,9 +293,7 @@ class MainPage extends StatelessWidget {
     );
   }
 
-  Widget profileIcon(UserProvider userProfile, bool active) {
-    final user = userProfile.user;
-
+  Widget profileIcon(String pictureUrl, bool active) {
     return Align(
       alignment: Alignment.bottomCenter,
       child: SizedBox(
@@ -233,11 +312,13 @@ class MainPage extends StatelessWidget {
               child: CircleAvatar(
                 radius: 18,
                 backgroundColor: Colors.grey.shade200,
-                backgroundImage:
-                    (user != null && user.profilePicture.isNotEmpty)
-                        ? NetworkImage(user.profilePicture)
-                        : null,
-                child: (user == null || user.profilePicture.isEmpty)
+                backgroundImage: pictureUrl.isNotEmpty
+                    ? ResizeImage(
+                        NetworkImage(pictureUrl),
+                        width: 100,
+                      )
+                    : null,
+                child: pictureUrl.isEmpty
                     ? const Icon(Icons.person, color: Colors.grey)
                     : null,
               ),

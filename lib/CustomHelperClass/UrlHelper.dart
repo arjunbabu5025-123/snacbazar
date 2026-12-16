@@ -23,7 +23,9 @@ class UrlHelper {
       confirmButtonText: 'continue'.tr,
       onConfirm: () async {
         await action();
-        Navigator.pop(context); // ✅ run only when confirm pressed
+        if (context.mounted) {
+          Navigator.pop(context); // ✅ run only when confirm pressed
+        }
       },
     );
   }
@@ -96,7 +98,7 @@ class UrlHelper {
         }
         if (await canLaunchUrl(uri)) {
           await launchUrl(uri, mode: LaunchMode.externalApplication);
-        } else {
+        } else if (context.mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
              SnackBar(content: Text("couldNotOpenWhatsApp".tr)),
           );

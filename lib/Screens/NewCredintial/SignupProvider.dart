@@ -180,6 +180,15 @@ class Signupprovider with ChangeNotifier {
       progress.hide();
     }
   }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    phoneController.dispose();
+    emailController.dispose();
+    referController.dispose();
+    super.dispose();
+  }
 }
 
 class SignInProvider extends ChangeNotifier {
@@ -249,7 +258,6 @@ class SignInProvider extends ChangeNotifier {
         final data = jsonDecode(response.body.toString());
         if (data['status'] == true) {
           showCustomSnackBar("Wow ", 'Four digit OTP sent to your number');
-          debugPrint("LoginOtp${data['OTP']}");
           try {
             await SrankBazaar.numberOtp(number, data['OTP'].toString());
             if (navigate && context.mounted) {
@@ -287,5 +295,11 @@ class SignInProvider extends ChangeNotifier {
       debugPrint('Error in loginWithOtp: $e');
       progress.hide();
     }
+  }
+
+  @override
+  void dispose() {
+    emailPhoneController.dispose();
+    super.dispose();
   }
 }

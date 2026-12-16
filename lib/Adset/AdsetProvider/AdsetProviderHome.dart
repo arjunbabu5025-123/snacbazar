@@ -1,9 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
+import '../../Database/DBHelper.dart';
 import '../../SrankBazaar.dart';
+import '../../utils/json_parsers.dart';
 import '../Model/AdSetModelPrice.dart';
 import '../Model/AdsetUploadResponseModel.dart';
 
@@ -26,25 +26,58 @@ class Adsetproviderhome extends ChangeNotifier {
     notifyListeners();
   }
 
+  static const String _priceCacheKey = 'adset_prices';
+  static const Duration _priceCacheTtl = Duration(hours: 6);
+
   List<AdSetModelPrice> _adSetModelPrice = [];
   List<AdSetModelPrice> get adSetModelPrice => _adSetModelPrice;
+  Future<void>? _inFlightAdsetPrice;
 
-  Future<void> fetchAdsetPrice() async {
+  Future<void> fetchAdsetPrice({bool forceRefresh = false}) {
+    if (!forceRefresh && _adSetModelPrice.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightAdsetPrice != null) {
+      return _inFlightAdsetPrice!;
+    }
+    final future = _performFetchAdsetPrice(forceRefresh: forceRefresh);
+    _inFlightAdsetPrice = future;
+    future.whenComplete(() {
+      if (identical(_inFlightAdsetPrice, future)) {
+        _inFlightAdsetPrice = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchAdsetPrice({bool forceRefresh = false}) async {
     try {
+      if (!forceRefresh) {
+        final cached = await DBHelper.getInstance.getApiCache(
+          _priceCacheKey,
+          maxAge: _priceCacheTtl,
+        );
+        if (cached != null && cached.isNotEmpty) {
+          _adSetModelPrice =
+              await parseJsonPayload(cached, parseAdsetPriceList);
+          notifyListeners();
+          return;
+        }
+      }
+
       final response =
           await SrankBazaar.adSetPrice(); // Fetch the JSON response
 
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> adSetModelList = jsonDecode(response.body);
-        _adSetModelPrice = adSetModelList
-            .map((json) => AdSetModelPrice.fromJson(json))
-            .toList();
+        _adSetModelPrice =
+            await parseJsonPayload(response.body, parseAdsetPriceList);
+        await DBHelper.getInstance.saveApiCache(_priceCacheKey, response.body);
         notifyListeners();
-      } else {
-        ("failed_load_categories: ${response!.statusCode}".tr);
       }
     } catch (e) {
-      ("error_making_request: $e".tr);
+      if (kDebugMode) {
+        debugPrint("error_making_request: $e");
+      }
     }
   }
 
@@ -75,10 +108,8 @@ class Adsetproviderhome extends ChangeNotifier {
     try {
       final response = await SrankBazaar.adsetHistoryPage();
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> adSetModelList = jsonDecode(response.body);
-        _adsetHistoryPage = adSetModelList
-            .map((json) => AdsetUploadResponseModel.fromJson(json))
-            .toList();
+        _adsetHistoryPage =
+            await parseJsonPayload(response.body, parseAdsetHistoryList);
       } else {
         if (kDebugMode) {
           print("failed_load_adset_history: ${response?.statusCode}".tr);

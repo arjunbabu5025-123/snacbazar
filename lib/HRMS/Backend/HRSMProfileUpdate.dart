@@ -99,8 +99,27 @@ class JobSeekerProfileProvider with ChangeNotifier {
   void dispose() {
     nameController.dispose();
     mobileController.dispose();
+    userEmailController.dispose();
+    dobController.dispose();
+    languageController.dispose();
+    otherLanguageController.dispose();
+    aboutController.dispose();
+    houseNoController.dispose();
+    roadNameController.dispose();
     preferredStateController.dispose();
     preferredDistrictController.dispose();
+    experienceController.dispose();
+    jobTitleController.dispose();
+    companyNameController.dispose();
+    salaryController.dispose();
+    skilssController.dispose();
+    descController.dispose();
+    businessServicesController.dispose();
+    businessFeeController.dispose();
+    businessProductNameController.dispose();
+    businessProductDescController.dispose();
+    businessProductDiscountController.dispose();
+    businessProductFeeController.dispose();
     super.dispose();
   }
   bool validateEmailField() {

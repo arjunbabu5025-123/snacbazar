@@ -20,15 +20,23 @@ class ChatPage extends StatefulWidget {
   State<ChatPage> createState() => _ChatPageState();
 }
 
-class _ChatPageState extends State<ChatPage> {
+class _ChatPageState extends State<ChatPage> with WidgetsBindingObserver {
+  static final DateFormat _dateFormat = DateFormat("d MMM yyyy");
+
   MessageModel? adSet;
   Timer? _chatRefreshTimer;
+  bool _isPolling = false;
+  bool _isAppActive = true;
+  final Map<String, String> _cachedDates = {};
+  final Map<String, String> _cachedTimes = {};
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
       final args = Get.arguments as Map? ?? {};
       final data = args['/chatData'] as MessageModel?;
       if (data == null) return;
@@ -42,6 +50,7 @@ class _ChatPageState extends State<ChatPage> {
         data.receiverId!,
         data.businessId!,
       );
+      if (!mounted) return;
 
       provider.scrollToBottom();
       _startAutoRefresh(provider, data);
@@ -49,34 +58,61 @@ class _ChatPageState extends State<ChatPage> {
     });
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final active = state == AppLifecycleState.resumed;
+    if (_isAppActive == active) return;
+    _isAppActive = active;
+    if (!_isAppActive) {
+      _chatRefreshTimer?.cancel();
+      _chatRefreshTimer = null;
+    } else if (mounted && adSet != null) {
+      final provider = Provider.of<ChatProvider>(context, listen: false);
+      _startAutoRefresh(provider, adSet!);
+    }
+  }
+
   void _startAutoRefresh(ChatProvider provider, MessageModel data) {
     int previousLength = provider.messages.length;
 
     _chatRefreshTimer?.cancel();
-    _chatRefreshTimer = Timer.periodic(const Duration(seconds: 2), (_) async {
-      await provider.chatMessageUpdate(
-        data.senderId!,
-        data.receiverId!,
-        data.businessId!,
-      );
+    _chatRefreshTimer = Timer.periodic(const Duration(seconds: 3), (_) async {
+      if (!mounted || !_isAppActive || _isPolling) return;
+      final isCurrentRoute = ModalRoute.of(context)?.isCurrent ?? true;
+      if (!isCurrentRoute) return;
 
-      if (mounted && provider.messages.length > previousLength) {
-        previousLength = provider.messages.length;
-        provider.scrollToBottom();
+      _isPolling = true;
+      try {
+        await provider.chatMessageUpdate(
+          data.senderId!,
+          data.receiverId!,
+          data.businessId!,
+        );
+
+        if (mounted && provider.messages.length > previousLength) {
+          previousLength = provider.messages.length;
+          provider.scrollToBottom();
+        }
+      } finally {
+        _isPolling = false;
       }
     });
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _chatRefreshTimer?.cancel();
     super.dispose();
   }
 
   String _formatTime(String? timestamp) {
     if (timestamp == null) return '';
-    final dt = DateTime.parse(timestamp);
-    return "${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}";
+    return _cachedTimes.putIfAbsent(timestamp, () {
+      final dt = DateTime.tryParse(timestamp);
+      if (dt == null) return '';
+      return "${dt.hour.toString().padLeft(2, '0')}:${dt.minute.toString().padLeft(2, '0')}";
+    });
   }
 
   @override
@@ -88,7 +124,7 @@ class _ChatPageState extends State<ChatPage> {
     }
 
     final data = adSet!;
-    final chatProvider = Provider.of<ChatProvider>(context);
+    final chatProviderReader = Provider.of<ChatProvider>(context, listen: false);
     final myUserId = UserRepository.getSUID();
     final head = data.senderId == myUserId;
 
@@ -102,61 +138,69 @@ class _ChatPageState extends State<ChatPage> {
         child: Column(
           children: [
             Expanded(
-              child: chatProvider.isLoading
-                  ? const Center(child: CircularProgressIndicator())
-                  : ListView.builder(
-                      controller: chatProvider.scrollController,
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      itemCount: chatProvider.messages.length,
-                      itemBuilder: (context, index) {
-                        final msg = chatProvider.messages[index];
-                        final isMe = msg.roleId == myUserId;
+              child: Consumer<ChatProvider>(
+                builder: (context, chatProvider, _) {
+                  if (chatProvider.isLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+                  return ListView.builder(
+                    controller: chatProvider.scrollController,
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    itemCount: chatProvider.messages.length,
+                    itemBuilder: (context, index) {
+                      final msg = chatProvider.messages[index];
+                      final isMe = msg.roleId == myUserId;
 
-                        String currentDate = formatChatDate(msg.timestamp);
-                        String? prevDate;
-                        if (index > 0) {
-                          prevDate = formatChatDate(chatProvider.messages[index - 1].timestamp);
-                        }
+                      final String currentDate = formatChatDate(msg.timestamp);
+                      String? prevDate;
+                      if (index > 0) {
+                        prevDate =
+                            formatChatDate(chatProvider.messages[index - 1].timestamp);
+                      }
 
-                        bool showHeader = currentDate != prevDate;
+                      final bool showHeader = currentDate != prevDate;
 
-                        return Column(
-                          children: [
-                            if (showHeader)
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 16),
-                                child: Center(
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(10),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: Colors.black.withOpacity(0.05),
-                                          blurRadius: 4,
-                                          offset: const Offset(0, 2),
-                                        ),
-                                      ],
-                                    ),
-                                    child: Text(
-                                      currentDate,
-                                      style: TextStyle(
-                                        color: Colors.grey.shade600,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
+                      return Column(
+                        key: ValueKey('${msg.timestamp}_$index'),
+                        children: [
+                          if (showHeader)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 16),
+                              child: Center(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 14, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(10),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.black.withOpacity(0.05),
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 2),
                                       ),
+                                    ],
+                                  ),
+                                  child: Text(
+                                    currentDate,
+                                    style: TextStyle(
+                                      color: Colors.grey.shade600,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
                                     ),
                                   ),
                                 ),
                               ),
-                            _buildMessageBubble(msg, isMe),
-                          ],
-                        );
-                      },
-                    ),
+                            ),
+                          _buildMessageBubble(msg, isMe),
+                        ],
+                      );
+                    },
+                  );
+                },
+              ),
             ),
-            _buildMessageInput(chatProvider, data),
+            _buildMessageInput(chatProviderReader, data),
           ],
         ),
       ),
@@ -288,7 +332,7 @@ class _ChatPageState extends State<ChatPage> {
                   data.businessId!,
                 );
                 chatProvider.scrollToBottom();
-                if (context.mounted) {
+                if (mounted) {
                   Provider.of<UserProvider>(context, listen: false).chatListFun();
                 }
               }
@@ -308,16 +352,19 @@ class _ChatPageState extends State<ChatPage> {
   }
 
   String formatChatDate(String timestamp) {
-    final now = DateTime.now();
-    final msgDate = DateTime.parse(timestamp);
+    return _cachedDates.putIfAbsent(timestamp, () {
+      final now = DateTime.now();
+      final msgDate = DateTime.tryParse(timestamp);
+      if (msgDate == null) return '';
 
-    final today = DateTime(now.year, now.month, now.day);
-    final yesterday = today.subtract(const Duration(days: 1));
-    final msgDay = DateTime(msgDate.year, msgDate.month, msgDate.day);
+      final today = DateTime(now.year, now.month, now.day);
+      final yesterday = today.subtract(const Duration(days: 1));
+      final msgDay = DateTime(msgDate.year, msgDate.month, msgDate.day);
 
-    if (msgDay == today) return "today".tr;
-    if (msgDay == yesterday) return "yesterday".tr;
+      if (msgDay == today) return "today".tr;
+      if (msgDay == yesterday) return "yesterday".tr;
 
-    return DateFormat("d MMM yyyy").format(msgDate);
+      return _dateFormat.format(msgDate);
+    });
   }
 }

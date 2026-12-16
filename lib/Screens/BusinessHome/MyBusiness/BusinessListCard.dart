@@ -109,10 +109,13 @@ class _BusinessListCardState extends State<BusinessListCard> {
                       topLeft: Radius.circular(18),
                       bottomLeft: Radius.circular(18)),
                   image: DecorationImage(
-                    image: NetworkImage(
-                      business.businessImage?.isNotEmpty == true
-                          ? business.businessImage!
-                          : 'https://via.placeholder.com/120',
+                    image: ResizeImage(
+                      NetworkImage(
+                        business.businessImage?.isNotEmpty == true
+                            ? business.businessImage!
+                            : 'https://via.placeholder.com/120',
+                      ),
+                      width: 330,
                     ),
                     fit: BoxFit.cover,
                   ),

@@ -1,26 +1,57 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
+import '../Database/DBHelper.dart';
 import '../Model/Dynamic/Category.dart';
 import '../SrankBazaar.dart';
+import '../utils/json_parsers.dart';
 
 class SubCategory with ChangeNotifier {
+  static const String _cacheKey = 'subcategories_master';
+  static const Duration _cacheTtl = Duration(hours: 6);
+
   List<Category> _subCategory = [];
   List<Category> get subCategory => _subCategory;
+  Future<void>? _inFlightFetch;
 
-  Future<void> fetchCategory() async {
+  Future<void> fetchCategory({bool forceRefresh = false}) {
+    if (!forceRefresh && _subCategory.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightFetch != null) {
+      return _inFlightFetch!;
+    }
+    final future = _performFetchCategory(forceRefresh: forceRefresh);
+    _inFlightFetch = future;
+    future.whenComplete(() {
+      if (identical(_inFlightFetch, future)) {
+        _inFlightFetch = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchCategory({bool forceRefresh = false}) async {
     try {
+      if (!forceRefresh) {
+        final cached = await DBHelper.getInstance.getApiCache(
+          _cacheKey,
+          maxAge: _cacheTtl,
+        );
+        if (cached != null && cached.isNotEmpty) {
+          _subCategory = await parseJsonPayload(cached, parseSortedCategoryList);
+          notifyListeners();
+          return;
+        }
+      }
+
       final response = await SrankBazaar.subCategory();
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> categoryList = jsonDecode(response.body);
         _subCategory =
-            categoryList.map((json) => Category.fromJson(json)).toList();
-        _subCategory.sort((a, b) => a.categoryName.compareTo(b.categoryName));
+            await parseJsonPayload(response.body, parseSortedCategoryList);
+        await DBHelper.getInstance.saveApiCache(_cacheKey, response.body);
         notifyListeners();
-      } else {
-        ("Failed to load categories: ${response!.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      debugPrint("Error making the request: $e");
     }
   }
 

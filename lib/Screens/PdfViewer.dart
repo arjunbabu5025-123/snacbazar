@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:srankbazaar/CustomFunction.dart';
 import 'package:srankbazaar/CustomWidget/SrankButton.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
-import '../Constant/ConstantColor.dart';
-import 'package:dio/dio.dart';
+import 'package:srankbazaar/Constant/ConstantColor.dart';
+import '../service/api_client.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:share_plus/share_plus.dart';
@@ -25,7 +25,8 @@ class PdfViewerScreen extends StatelessWidget {
       }
 
       final filePath = '${dir.path}/certificate.pdf';
-      final response = await Dio().download(url, filePath);
+      final response =
+          await ApiClient.instance.downloadDio.download(url, filePath);
 
       if (response.statusCode == 200) return filePath;
     } catch (_) {}
@@ -34,6 +35,7 @@ class PdfViewerScreen extends StatelessWidget {
 
   Future<void> _downloadAndSavePdf(String url, BuildContext context) async {
     final path = await _downloadPdf(url, toDownloads: true);
+    if (!context.mounted) return;
     if (path != null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('pdf_saved_downloads'.tr)),
@@ -52,6 +54,7 @@ class PdfViewerScreen extends StatelessWidget {
       await Share.shareXFiles([XFile(path)],
           text: 'certificate_pdf_message'.tr);
     } else {
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('failed_prepare_pdf_sharing'.tr)),
       );

@@ -1,6 +1,9 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 import 'package:srankbazaar/UserRepository.dart';
 
 import '../CustomFunction.dart';
@@ -8,7 +11,10 @@ import '../Model/Dynamic/Category.dart';
 import '../Model/Dynamic/hoursModel.dart';
 import '../SrankBazaar.dart';
 import 'BusinessSubCategory.dart';
+import 'FilterProvider.dart';
+import 'SelecetedPayment.dart';
 import 'SelectedCategory.dart';
+import 'SubCategory.dart';
 
 class UpdateFlowProvider with ChangeNotifier {
   int _descSize = 4;
@@ -21,7 +27,7 @@ class UpdateFlowProvider with ChangeNotifier {
 
   void resetControllers() {
     businessNameController.clear();
-    businessNameController.clear();
+    businessCategoryController.clear();
     businessEmailController.clear();
     businessPhoneController.clear();
     businesswhatAppController.clear();
@@ -33,8 +39,24 @@ class UpdateFlowProvider with ChangeNotifier {
     estdController.clear();
     tagLineController.clear();
     descController.clear();
+    webNameController.clear();
     personNameController.clear();
-    fieldErrors.remove('otp');
+    businessServicesController.clear();
+    businessFeeController.clear();
+    businessProductNameController.clear();
+    businessProductDescController.clear();
+    businessProductDiscountController.clear();
+    businessProductFeeController.clear();
+    logoImage = null;
+    brochureFile = null;
+    productImage = null;
+    selectedImages.clear();
+    selectedServices.clear();
+    products.clear();
+    _draftToken = null;
+    fieldErrors.clear();
+    UserRepository.clearPendingDraftToken();
+    UserRepository.clearPendingBusinessDraftJson();
     setPageTitle('addBusiness'.tr);
   }
 
@@ -49,10 +71,35 @@ class UpdateFlowProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  //  Handel Business Id
+  //  Handel Business Id & Draft Token
   String? _businessId;
+  String? _draftToken;
 
-  String? get businessId => _businessId;
+  String? get businessId =>
+      (_businessId != null && _businessId!.isNotEmpty)
+          ? _businessId
+          : UserRepository.getBusinessIdAdd();
+  String? get draftToken =>
+      (_draftToken != null && _draftToken!.isNotEmpty)
+          ? _draftToken
+          : UserRepository.getPendingDraftToken();
+
+  void setDraftToken(String? token) {
+    _draftToken = token;
+    if (token != null && token.isNotEmpty) {
+      UserRepository.setPendingDraftToken(token);
+    } else {
+      UserRepository.clearPendingDraftToken();
+    }
+    notifyListeners();
+  }
+
+  void clearDraftToken() {
+    _draftToken = null;
+    UserRepository.clearPendingDraftToken();
+    UserRepository.clearPendingBusinessDraftJson();
+    notifyListeners();
+  }
   // Future<void> loadBusinessId() async {
   //   _businessId = UserRepository.getBusinessIdAdd();
   //   notifyListeners();
@@ -68,7 +115,218 @@ class UpdateFlowProvider with ChangeNotifier {
   Future<void> removeBusinessId() async {
     await UserRepository.clearBusinessIdAdd();
     _businessId = UserRepository.getBusinessIdAdd();
+    await UserRepository.clearPendingBusinessDraftJson();
     notifyListeners();
+  }
+
+  /// Persists the in-progress form and selected files so Android process death
+  /// during ImagePicker, ImageCropper, or Google Pay does not lose user input.
+  Future<void> saveDraftSnapshot(BuildContext context) async {
+    try {
+      final categoryProvider =
+          Provider.of<CategoryProvider>(context, listen: false);
+      final subCategoryProvider =
+          Provider.of<SelectedSubCategoryProvider>(context, listen: false);
+      final businessTypeProvider =
+          Provider.of<AddBusinessCategory>(context, listen: false);
+      final paymentModeProvider =
+          Provider.of<PaymentModeProvider>(context, listen: false);
+
+      final snapshot = <String, dynamic>{
+        'step': _step,
+        'pageTitle': _pageTitle,
+        'businessId': businessId,
+        'draftToken': draftToken,
+        'businessName': businessNameController.text,
+        'businessCategory': businessCategoryController.text,
+        'personName': personNameController.text,
+        'businessEmail': businessEmailController.text,
+        'businessPhone': businessPhoneController.text,
+        'businessWhatsapp': businesswhatAppController.text,
+        'pincode': pincodeController.text,
+        'state': stateController.text,
+        'city': cityController.text,
+        'houseNo': houseNoController.text,
+        'roadName': roadNameController.text,
+        'estd': estdController.text,
+        'tagLine': tagLineController.text,
+        'desc': descController.text,
+        'webName': webNameController.text,
+        'emailVerified': _emailVerified,
+        'emailVerifiedLater': _emailVerifiedLator,
+        'sameAsMobile': _sameAsMobile,
+        'businessType': businessTypeProvider.businessType,
+        'isLockedService': businessTypeProvider.isLockedToServiceProvider,
+        'paymentModes': paymentModeProvider.selectedModesString,
+        'categories': categoryProvider.selectedCategories
+            .map((e) => {'id': e.id, 'name': e.categoryName})
+            .toList(),
+        'subCategories': subCategoryProvider.selectedSubCategories
+            .map((e) => {'id': e.id, 'name': e.categoryName})
+            .toList(),
+        'logoPath': logoImage?.path,
+        'brochurePath': brochureFile?.path,
+        'productImagePath': productImage?.path,
+        'selectedImagePaths': selectedImages.map((e) => e.path).toList(),
+        'selectedServices': selectedServices,
+        'products': products,
+      };
+      await UserRepository.setPendingBusinessDraftJson(jsonEncode(snapshot));
+    } catch (e) {
+      debugPrint('saveDraftSnapshot error: $e');
+    }
+  }
+
+  Future<bool> restoreDraftSnapshot(BuildContext context) async {
+    try {
+      final raw = UserRepository.getPendingBusinessDraftJson();
+      if (raw == null || raw.isEmpty) return false;
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map<String, dynamic>) return false;
+
+      _step = (decoded['step'] is int) ? decoded['step'] as int : 0;
+      _pageTitle = decoded['pageTitle']?.toString() ?? 'addBusiness'.tr;
+
+      final savedBusinessId = decoded['businessId']?.toString();
+      if (savedBusinessId != null && savedBusinessId.isNotEmpty) {
+        _businessId = savedBusinessId;
+        await UserRepository.setBusinessIdAdd(savedBusinessId);
+      }
+      final savedDraftToken = decoded['draftToken']?.toString();
+      if (savedDraftToken != null && savedDraftToken.isNotEmpty) {
+        _draftToken = savedDraftToken;
+        await UserRepository.setPendingDraftToken(savedDraftToken);
+      }
+
+      businessNameController.text = decoded['businessName']?.toString() ?? '';
+      businessCategoryController.text =
+          decoded['businessCategory']?.toString() ?? '';
+      personNameController.text = decoded['personName']?.toString() ?? '';
+      businessEmailController.text = decoded['businessEmail']?.toString() ?? '';
+      businessPhoneController.text = decoded['businessPhone']?.toString() ?? '';
+      businesswhatAppController.text =
+          decoded['businessWhatsapp']?.toString() ?? '';
+      pincodeController.text = decoded['pincode']?.toString() ?? '';
+      stateController.text = decoded['state']?.toString() ?? '';
+      cityController.text = decoded['city']?.toString() ?? '';
+      houseNoController.text = decoded['houseNo']?.toString() ?? '';
+      roadNameController.text = decoded['roadName']?.toString() ?? '';
+      estdController.text = decoded['estd']?.toString() ?? '';
+      tagLineController.text = decoded['tagLine']?.toString() ?? '';
+      descController.text = decoded['desc']?.toString() ?? '';
+      webNameController.text = decoded['webName']?.toString() ?? '';
+
+      _emailVerified = decoded['emailVerified'] == true;
+      _emailVerifiedLator = decoded['emailVerifiedLater'] == true;
+      if (_emailVerified) {
+        _emailTextFieldVisible = false;
+        _emailVerificationVisible = false;
+      }
+      _sameAsMobile = decoded['sameAsMobile'] == true;
+
+      if (context.mounted) {
+        final businessTypeProvider =
+            Provider.of<AddBusinessCategory>(context, listen: false);
+        if (decoded['isLockedService'] == true) {
+          businessTypeProvider.lockToServiceProvider();
+        } else {
+          businessTypeProvider.unlockBusinessType();
+          final bType = decoded['businessType']?.toString();
+          if (bType != null && bType.isNotEmpty) {
+            businessTypeProvider.setBusinessType(bType);
+          }
+        }
+
+        final payModes = decoded['paymentModes']?.toString();
+        if (payModes != null && payModes.isNotEmpty) {
+          Provider.of<PaymentModeProvider>(context, listen: false)
+              .setSelectedModesFromString(payModes);
+        }
+
+        final rawCats = decoded['categories'];
+        if (rawCats is List) {
+          final cats = rawCats
+              .whereType<Map>()
+              .map((m) => CategoryModel(
+                    id: m['id']?.toString() ?? '',
+                    categoryName: m['name']?.toString() ?? '',
+                  ))
+              .where((c) => c.id.isNotEmpty)
+              .toList();
+          Provider.of<CategoryProvider>(context, listen: false)
+              .setSelectedCategories(cats);
+        }
+
+        final rawSubCats = decoded['subCategories'];
+        if (rawSubCats is List) {
+          final subProvider = Provider.of<SelectedSubCategoryProvider>(context,
+              listen: false);
+          subProvider.clearSelectedSubCategories();
+          for (final item in rawSubCats.whereType<Map>()) {
+            final id = item['id']?.toString() ?? '';
+            if (id.isEmpty) continue;
+            subProvider.addSubCategory(Category(
+              id: id,
+              categoryName: item['name']?.toString() ?? '',
+              categoryImage: '',
+              parentCategory: '',
+              haveChild: '',
+              searchText: '',
+              metaDescription: '',
+              title: '',
+              alt: '',
+            ));
+          }
+        }
+      }
+
+      final logoPath = decoded['logoPath']?.toString();
+      if (logoPath != null &&
+          logoPath.isNotEmpty &&
+          File(logoPath).existsSync()) {
+        logoImage = XFile(logoPath);
+      }
+      final brochurePath = decoded['brochurePath']?.toString();
+      if (brochurePath != null &&
+          brochurePath.isNotEmpty &&
+          File(brochurePath).existsSync()) {
+        brochureFile = XFile(brochurePath);
+      }
+      final productImagePath = decoded['productImagePath']?.toString();
+      if (productImagePath != null &&
+          productImagePath.isNotEmpty &&
+          File(productImagePath).existsSync()) {
+        productImage = XFile(productImagePath);
+      }
+      final rawSelectedImages = decoded['selectedImagePaths'];
+      if (rawSelectedImages is List) {
+        selectedImages = rawSelectedImages
+            .map((e) => e.toString())
+            .where((p) => p.isNotEmpty && File(p).existsSync())
+            .map((p) => XFile(p))
+            .toList();
+      }
+      final rawServices = decoded['selectedServices'];
+      if (rawServices is List) {
+        selectedServices = rawServices
+            .whereType<Map>()
+            .map((m) => m.map((k, v) => MapEntry(k.toString(), v.toString())))
+            .toList();
+      }
+      final rawProducts = decoded['products'];
+      if (rawProducts is List) {
+        products = rawProducts
+            .whereType<Map>()
+            .map((m) => m.map((k, v) => MapEntry(k.toString(), v)))
+            .toList();
+      }
+
+      notifyListeners();
+      return true;
+    } catch (e) {
+      debugPrint('restoreDraftSnapshot error: $e');
+      return false;
+    }
   }
 
   final businessNameController = TextEditingController();
@@ -133,7 +391,10 @@ class UpdateFlowProvider with ChangeNotifier {
     _emailVerificationVisible = false;
     _emailTextFieldVisible = true;
     _emailVerified = false;
+    _emailVerifiedLator = false;
     emailOtpController.clear();
+    fieldErrors.remove('otp');
+    fieldErrors.remove('email');
     _sameAsMobile = false;
     notifyListeners();
   }
@@ -188,7 +449,8 @@ class UpdateFlowProvider with ChangeNotifier {
       CategoryProvider categoryProvider,
       SubCategory subCategoryProvider,
       List<Category> selectedSubCategoryProvider,
-      bool checked) {
+      bool checked,
+      {bool requireBrochure = false}) {
     bool isValid = true;
     fieldErrors.clear();
 
@@ -207,9 +469,6 @@ class UpdateFlowProvider with ChangeNotifier {
       final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
       if (email.isEmpty || !emailRegex.hasMatch(email)) {
         fieldErrors[key] = message;
-        isValid = false;
-      } else if (_emailTextFieldVisible) {
-        fieldErrors[key] = "enter_valid_email".tr;
         isValid = false;
       } else {
         fieldErrors.remove(key);
@@ -243,12 +502,32 @@ class UpdateFlowProvider with ChangeNotifier {
       check(houseNoController, 'house', 'house_required'.tr);
       check(roadNameController, 'road', 'road_required'.tr);
       check(descController, 'description', 'description_required'.tr);
-      if (!_emailVerifiedLator) {
-        if (emailOtp) {
+      if (!_emailVerifiedLator && !_emailVerified) {
+        if (emailOtp && !_emailTextFieldVisible) {
           check(emailOtpController, 'otp', "invalid_otp".tr);
         }
       }
     }
+
+    if (requireBrochure) {
+      if (brochureFile == null) {
+        fieldErrors['brochure'] = 'Brochure PDF is required (max 10 MB)';
+        isValid = false;
+      } else {
+        final file = File(brochureFile!.path);
+        if (!brochureFile!.path.toLowerCase().endsWith('.pdf') ||
+            !file.existsSync()) {
+          fieldErrors['brochure'] = 'Please select a valid PDF file';
+          isValid = false;
+        } else if (file.lengthSync() > 10 * 1024 * 1024) {
+          fieldErrors['brochure'] = 'Brochure PDF must be 10 MB or less';
+          isValid = false;
+        } else {
+          fieldErrors.remove('brochure');
+        }
+      }
+    }
+
     // ✅ Category validation
     if (categoryProvider.selectedCategories.isEmpty) {
       fieldErrors['category'] = 'select_at_least_one_category'.tr;
@@ -285,7 +564,9 @@ class UpdateFlowProvider with ChangeNotifier {
       fieldErrors.remove('otp');
       fieldErrors['otp'] = null;
     } else {
-      fieldErrors['otp'] = 'enter_valid_otp'.tr;
+      fieldErrors['otp'] = _emailTextFieldVisible
+          ? 'Please verify email or click Verify Later'
+          : 'enter_valid_otp'.tr;
       isValid = false;
     }
 
@@ -621,6 +902,33 @@ class UpdateFlowProvider with ChangeNotifier {
       _step = index;
       notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    businessNameController.dispose();
+    businessCategoryController.dispose();
+    personNameController.dispose();
+    businessEmailController.dispose();
+    businessPhoneController.dispose();
+    businesswhatAppController.dispose();
+    pincodeController.dispose();
+    stateController.dispose();
+    cityController.dispose();
+    houseNoController.dispose();
+    roadNameController.dispose();
+    estdController.dispose();
+    tagLineController.dispose();
+    descController.dispose();
+    webNameController.dispose();
+    businessServicesController.dispose();
+    businessFeeController.dispose();
+    businessProductNameController.dispose();
+    businessProductDescController.dispose();
+    businessProductDiscountController.dispose();
+    businessProductFeeController.dispose();
+    emailOtpController.dispose();
+    super.dispose();
   }
 }
 

@@ -35,9 +35,11 @@ class ScheduledVideo {
       stateName: json['state_name'],
       districtId: json['district_id'],
       districtName: json['district_name'],
-      scheduleTime: DateTime.parse(json['schedule_time']),
+      scheduleTime: DateTime.tryParse(json['schedule_time']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
       scheduleLimit: json['schedule_limit'],
-      createdAt: DateTime.parse(json['created_at']),
+      createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 }
@@ -80,10 +82,11 @@ class NormalVideo {
       districtId: json['district_id'],
       districtName: json['district_name'],
       scheduleTime: json['schedule_time'] != null
-          ? DateTime.parse(json['schedule_time'])
+          ? DateTime.tryParse(json['schedule_time'].toString())
           : null,
       scheduleLimit: json['schedule_limit'],
-      createdAt: DateTime.parse(json['created_at']),
+      createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 }

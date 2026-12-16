@@ -108,11 +108,10 @@ class FilteredBusinessProvider with ChangeNotifier {
     // Filter by Rating
     if (filter.rating != 'All') {
       double selectedRating = double.tryParse(filter.rating) ?? 0.0;
-      tempList = tempList
-          .where((item) =>
-              double.tryParse(item.rating ?? '0.0') != null &&
-              double.parse(item.rating ?? '0.0') >= selectedRating)
-          .toList();
+      tempList = tempList.where((item) {
+        final parsed = double.tryParse(item.rating ?? '0.0');
+        return parsed != null && parsed >= selectedRating;
+      }).toList();
     }
 
     // Sort by

@@ -17,7 +17,7 @@ class ScrollStateProvider extends ChangeNotifier {
     try {
       final response = await SrankBazaar.campaignRecord(businessId);
 
-      if (response!.statusCode == 200) {
+      if (response != null && response.statusCode == 200) {
         final data = json.decode(response.body);
         campaignData = CampaignRecordResponse.fromJson(data);
       } else {

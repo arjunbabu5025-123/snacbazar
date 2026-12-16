@@ -73,6 +73,12 @@ class _MyBusinessDetailsState extends State<MyBusinessDetails> {
   late PageController _pageController;
 
   @override
+  void dispose() {
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return AdaptivePage(
       bottomNavigationBar: PreferredSize(

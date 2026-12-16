@@ -1,7 +1,7 @@
 import 'package:get/get_utils/src/extensions/internacionalization.dart';
 
 const String uatUrl = "https://ps-production.com/API/";
-const String postal = "http://www.postalpincode.in/api/pincode/";
+const String postal = "https://api.postalpincode.in/pincode/";
 const String playStore =
     "https://play.rajkumaar.co.in/json?id=com.SrankBazaar.BusinessListing";
 const String playStoreLink =
@@ -37,11 +37,17 @@ const GETJOBABOUT = "getjobabout";
 const YOUTUBE = "youtube";
 const DEFAULTAPP = "defaultapp";
 const PREF_URL = "url";
+const PENDING_DRAFT_TOKEN = "pending_draft_token";
+const PENDING_BUSINESS_DRAFT = "pending_business_draft";
+const PENDING_MEDIA_CONTEXT = "pending_media_context";
+const PENDING_ADSET_DRAFT = "pending_adset_draft";
+const PENDING_BUSINESS_SUCCESS_ORDER = "pending_business_success_order";
+const PENDING_RZP_NATIVE_REPLY = "rzp_native_pending_reply";
 const SignupMess =
     'First time here? \n\nClick on SignUp to create an account and get started with the Dashboard.';
 const LoginMess =
     'First time logging in? \n\nClick on Login to access your account and view the Dashboard.';
-const int dbVersion = 6;
+const int dbVersion = 8;
 
 class Items {
   final String img;

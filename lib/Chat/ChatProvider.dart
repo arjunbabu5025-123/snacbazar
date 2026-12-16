@@ -15,6 +15,8 @@ class ChatProvider extends ChangeNotifier {
   List<ChatMessage> get messages => _messages;
 
   bool isLoading = false;
+  String? _lastResponseBody;
+  bool _isUpdating = false;
 
   Future<void> chatMessage(
       String senderId, String receiverId, String businessId) async {
@@ -23,10 +25,11 @@ class ChatProvider extends ChangeNotifier {
       notifyListeners();
       final response =
           await SrankBazaar.chatMessageApi(senderId, receiverId, businessId);
-      final data = jsonDecode(response!.body);
+      if (response == null || response.statusCode != 200) return;
+      _lastResponseBody = response.body;
+      final data = jsonDecode(response.body);
       final List messagesJson = data['messages'];
       _messages = messagesJson.map((e) => ChatMessage.fromJson(e)).toList();
-      notifyListeners();
     } catch (e) {
       if (kDebugMode) {
         print("Error loading chat: $e");
@@ -39,22 +42,26 @@ class ChatProvider extends ChangeNotifier {
 
   Future<void> chatMessageUpdate(
       String senderId, String receiverId, String businessId) async {
+    if (_isUpdating) return;
+    _isUpdating = true;
     try {
       final response =
           await SrankBazaar.chatMessageApi(senderId, receiverId, businessId);
-      final data = jsonDecode(response!.body);
+      if (response == null || response.statusCode != 200) return;
+      if (response.body == _lastResponseBody) return;
+      _lastResponseBody = response.body;
+      final data = jsonDecode(response.body);
       final List messagesJson = data['messages'];
-      final previousLength = _messages.length;
       final newMessages =
           messagesJson.map((e) => ChatMessage.fromJson(e)).toList();
-      if (newMessages.length != previousLength) {
-        _messages = newMessages;
-        notifyListeners();
-      }
+      _messages = newMessages;
+      notifyListeners();
     } catch (e) {
       if (kDebugMode) {
         print("Error loading chat: $e");
       }
+    } finally {
+      _isUpdating = false;
     }
   }
 
@@ -70,5 +77,12 @@ class ChatProvider extends ChangeNotifier {
         );
       }
     });
+  }
+
+  @override
+  void dispose() {
+    messageController.dispose();
+    scrollController.dispose();
+    super.dispose();
   }
 }

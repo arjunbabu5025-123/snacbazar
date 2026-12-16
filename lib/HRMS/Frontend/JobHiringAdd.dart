@@ -78,7 +78,7 @@ class _JobhiringaddState extends State<Jobhiringadd> {
         profileProvider.workingTimeController.setText(jobData!.jobTime);
         profileProvider.interviewTimeController.setText(jobData!.interviewTime);
         profileProvider.setApplicationDeadline(
-            DateTime.parse(jobData!.applicationDeadline));
+            DateTime.tryParse(jobData!.applicationDeadline) ?? DateTime.now());
         profileProvider.consuyancyFeeFunc(parseYesNo(jobData!.chargeFees));
         profileProvider.chargesFeeController.setText(jobData!.chargeFeeAmount);
         profileProvider.officeNameController.setText(jobData!.companyName);

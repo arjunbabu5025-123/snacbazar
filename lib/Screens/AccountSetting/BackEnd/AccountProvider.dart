@@ -1,10 +1,12 @@
+import 'dart:async';
+import 'dart:convert';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:srankbazaar/Model/Dynamic/BusinessModel.dart';
 import 'package:srankbazaar/Model/Dynamic/User.dart'; // Ensure this is the correct path for your User model
-import 'dart:convert';
 import 'package:srankbazaar/SrankBazaar.dart';
 import 'package:srankbazaar/bittudev.dart';
+import 'package:srankbazaar/utils/json_parsers.dart';
 import '../../../Chat/Model/chatModel.dart';
 import '../../../CustomFunction.dart';
 import '../../../Database/DBHelper.dart';
@@ -17,15 +19,52 @@ import '../../../Model/Dynamic/DigitalPosterModel.dart';
 import '../../../Model/Dynamic/YoutubeVideo.dart';
 
 class UserProvider with ChangeNotifier {
+  static const String _skillsCacheKey = 'skills_all';
+  static const String _defaultBannersCacheKey = 'default_banners';
+  static const String _categoriesCacheKey = 'categories_master';
+  static const String _professionalSkillsCacheKey = 'professional_skills';
+  static const Duration _masterCacheTtl = Duration(hours: 6);
+  static const Duration _bannerCacheTtl = Duration(hours: 2);
+
   List<String> _allSkills = [];
   List<String> get allSkills => _allSkills;
+  Future<void>? _inFlightAllSkills;
 
-  Future<void> fetchAllSkills() async {
+  Future<void> fetchAllSkills({bool forceRefresh = false}) {
+    if (!forceRefresh && _allSkills.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightAllSkills != null) {
+      return _inFlightAllSkills!;
+    }
+    final future = _performFetchAllSkills(forceRefresh: forceRefresh);
+    _inFlightAllSkills = future;
+    future.whenComplete(() {
+      if (identical(_inFlightAllSkills, future)) {
+        _inFlightAllSkills = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchAllSkills({bool forceRefresh = false}) async {
     try {
+      if (!forceRefresh) {
+        final cached = await DBHelper.getInstance.getApiCache(
+          _skillsCacheKey,
+          maxAge: _masterCacheTtl,
+        );
+        if (cached != null && cached.isNotEmpty) {
+          _allSkills = await parseJsonPayload(cached, parseStringList);
+          notifyListeners();
+          return;
+        }
+      }
+
       final response = await SrankBazaar.allSkills();
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> categoryList = jsonDecode(response.body);
-        _allSkills = List<String>.from(categoryList);
+        _allSkills = await parseJsonPayload(response.body, parseStringList);
+        await DBHelper.getInstance.saveApiCache(_skillsCacheKey, response.body);
         notifyListeners(); // Notify UI to rebuild
       } else {
         _allSkills = [];
@@ -39,14 +78,38 @@ class UserProvider with ChangeNotifier {
 
   Set<BusinessProfile> _allBusines = {};
   Set<BusinessProfile> get allBusines => _allBusines;
+  Future<void>? _inFlightAllBusiness;
+  Future<void>? _inFlightBanners;
+  Future<void>? _inFlightChats;
+  Future<void>? _inFlightBusinessList;
+  Future<void>? _inFlightUserData;
+  Future<void>? _inFlightCategory;
+  Future<void>? _inFlightProfessionalSkills;
+  Future<void>? _inFlightCategoryWise;
 
-  Future<void> fetchAllBusinessList() async {
+  Future<void> fetchAllBusinessList({bool forceRefresh = false}) {
+    if (!forceRefresh && _allBusines.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightAllBusiness != null) {
+      return _inFlightAllBusiness!;
+    }
+    final future = _performFetchAllBusinessList();
+    _inFlightAllBusiness = future;
+    future.whenComplete(() {
+      if (identical(_inFlightAllBusiness, future)) {
+        _inFlightAllBusiness = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchAllBusinessList() async {
     try {
       final response = await SrankBazaar.AllBusiness();
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> categoryList = jsonDecode(response.body);
         _allBusines =
-            categoryList.map((json) => BusinessProfile.fromJson(json)).toSet();
+            await parseJsonPayload(response.body, parseBusinessProfileSet);
         notifyListeners();
       } else {
         _allBusines = {};
@@ -59,6 +122,9 @@ class UserProvider with ChangeNotifier {
   }
 
   Future<BusinessProfile?> fetchBusinessProfile(String businessId) async {
+    if (_allBusines.isEmpty) {
+      await fetchAllBusinessList();
+    }
     try {
       return _allBusines.firstWhere(
         (b) => b.businessId == businessId,
@@ -74,26 +140,43 @@ class UserProvider with ChangeNotifier {
   List<BusinessModel> get businessList => _businessList;
   List<BusinessModel> get businessListAprroved => _businessListAprroved;
 
-  Future<void> fetchBusinessList() async {
+  Future<void> fetchBusinessList({bool forceRefresh = false}) {
+    if (!forceRefresh && _inFlightBusinessList != null) {
+      return _inFlightBusinessList!;
+    }
+    final future = _performFetchBusinessList();
+    _inFlightBusinessList = future;
+    future.whenComplete(() {
+      if (identical(_inFlightBusinessList, future)) {
+        _inFlightBusinessList = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchBusinessList() async {
     try {
-      final response = await SrankBazaar.businessModel(user!.srankId);
+      final srankId = user?.srankId ?? UserRepository.getSUID();
+      if (srankId == null || srankId.isEmpty) return;
+
+      final response = await SrankBazaar.businessModel(srankId);
       if (response != null && response.statusCode == 200) {
-        print(response.body);
         final List<dynamic> data = jsonDecode(response.body);
-        _businessList = data
-            .map((item) => BusinessModel.fromJson(item))
+        final allModels =
+            data.map((item) => BusinessModel.fromJson(item)).toList();
+        _businessList = allModels
             .where((business) => business.status != 'deleted')
             .toList();
-        _businessListAprroved = data
-            .map((item) => BusinessModel.fromJson(item))
+        _businessListAprroved = allModels
             .where((business) => business.status == 'approved')
             .toList();
 
-        updateHasBusiness(_businessListAprroved);
-        print(businessList[0].emailVerifed);
+        _hasBusiness = _businessListAprroved.any(
+          (element) => (element.status ?? '').toLowerCase() == 'approved',
+        );
         notifyListeners();
-      } else {}
-    } catch (e) {}
+      }
+    } catch (_) {}
   }
 
   bool _hasBusiness = false;
@@ -102,18 +185,39 @@ class UserProvider with ChangeNotifier {
 
   // call this once after you update businessListApproved
   void updateHasBusiness(List<BusinessModel> businessListApproved) {
-    _hasBusiness = businessListApproved.any(
+    final nextHasBusiness = businessListApproved.any(
       (element) => (element.status ?? '').toLowerCase() == 'approved',
     );
-    notifyListeners();
+    if (_hasBusiness != nextHasBusiness) {
+      _hasBusiness = nextHasBusiness;
+      notifyListeners();
+    }
   }
 
   User? _user;
   User? get user => _user;
 
-  Future<void> fetchUserData({bool localUpdate = true}) async {
+  Future<void> fetchUserData({bool localUpdate = true}) {
+    if (_inFlightUserData != null) {
+      return _inFlightUserData!;
+    }
+    final future = _performFetchUserData(localUpdate: localUpdate);
+    _inFlightUserData = future;
+    future.whenComplete(() {
+      if (identical(_inFlightUserData, future)) {
+        _inFlightUserData = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchUserData({bool localUpdate = true}) async {
     try {
       final savedUser = await DBHelper.getInstance.getUserDetails();
+      if (savedUser != null && _user == null) {
+        _user = savedUser;
+        notifyListeners();
+      }
 
       if (localUpdate) {
         final response = await SrankBazaar.userDetails();
@@ -161,13 +265,13 @@ class UserProvider with ChangeNotifier {
     }
   }
 
-  final FirebaseMessaging _fcm = FirebaseMessaging.instance;
+  FirebaseMessaging get _fcm => FirebaseMessaging.instance;
+  StreamSubscription<String>? _tokenRefreshSub;
 
   /// ✅ Get current FCM token
   Future<String?> getDeviceToken() async {
     try {
       final newToken = await _fcm.getToken();
-      debugPrint("📲 Current FCM token: $newToken");
       return newToken;
     } catch (e) {
       debugPrint("❌ Error getting device token: $e");
@@ -177,8 +281,7 @@ class UserProvider with ChangeNotifier {
 
   /// ✅ Listen to token refresh and update server
   Future<void> listenTokenRefresh() async {
-    _fcm.onTokenRefresh.listen((String newToken) async {
-      debugPrint("🔄 Token refreshed: $newToken");
+    _tokenRefreshSub ??= _fcm.onTokenRefresh.listen((String newToken) async {
       if (_user != null && _user!.fcm != newToken) {
         await SrankBazaar.editProfile(
           fcmToken: newToken,
@@ -187,6 +290,12 @@ class UserProvider with ChangeNotifier {
         notifyListeners();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _tokenRefreshSub?.cancel();
+    super.dispose();
   }
 
   Future<void> initFCMToken() async {
@@ -242,12 +351,8 @@ class UserProvider with ChangeNotifier {
       final response = await SrankBazaar.JobSeeeker(user!.srankId);
 
       if (response != null && response.statusCode == 200) {
-        final Map<String, dynamic> decoded = jsonDecode(response.body);
-
-        if (decoded['status'] == true && decoded['data'] is List) {
-          final List<JobModel> jobList = (decoded['data'] as List)
-              .map((item) => JobModel.fromJson(item))
-              .toList();
+        final List<JobModel> jobList =
+            await parseJsonPayload(response.body, parseJobList);
 
           _jobSeeker = jobList;
 
@@ -257,9 +362,6 @@ class UserProvider with ChangeNotifier {
               final bDate = b.createdAt;
               return bDate.compareTo(aDate); // Latest first
             });
-        } else {
-          _jobSeekerLatest = [];
-        }
       } else {
         debugPrint("Failed to load job data: ${response?.statusCode}");
         _jobSeekerLatest = [];
@@ -321,48 +423,85 @@ class UserProvider with ChangeNotifier {
   List<String> get defaultBottomBanners => _defaultBottomBanners;
   List<String> get serviceTopBanner => _serviceTopBanner;
 
-  Future<void> fetchBanners() async {
+  Future<void> fetchBanners({bool forceRefresh = false}) {
+    if (!forceRefresh && _defaultBanners.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightBanners != null) {
+      return _inFlightBanners!;
+    }
+    final future = _performFetchBanners(forceRefresh: forceRefresh);
+    _inFlightBanners = future;
+    future.whenComplete(() {
+      if (identical(_inFlightBanners, future)) {
+        _inFlightBanners = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _applyDefaultBanners(List<DefaultBanner> parsed) async {
+    _defaultTopBanners.clear();
+    _defaultMiddleBanners.clear();
+    _defaultBottomBanners.clear();
+    _serviceTopBanner.clear();
+    _defaultBanners = parsed;
+    for (var item in _defaultBanners) {
+      if (item.adsettype == 'For Category Default') {
+        switch (item.bcategory) {
+          case '147':
+            serviceTopBanner.add(item.link.toString());
+            break;
+        }
+      }
+
+      if (item.adsettype == 'For Dashboard Default') {
+        switch (item.bcategory) {
+          case '1':
+            _defaultTopBanners.add(item.link.toString());
+            break;
+          case '2':
+            _defaultMiddleBanners.add(item.link.toString());
+            break;
+          case '3':
+            _defaultBottomBanners.add(item.link.toString());
+            break;
+        }
+      }
+    }
+    await fetchPurchaseBanners(
+      UserRepository.getDistrict() ?? 'New Delhi',
+      UserRepository.getState() ?? 'Delhi',
+    );
+    notifyListeners();
+  }
+
+  Future<void> _performFetchBanners({bool forceRefresh = false}) async {
     try {
+      if (!forceRefresh) {
+        final cached = await DBHelper.getInstance.getApiCache(
+          _defaultBannersCacheKey,
+          maxAge: _bannerCacheTtl,
+        );
+        if (cached != null && cached.isNotEmpty) {
+          final parsed =
+              await parseJsonPayload(cached, parseDefaultBannerList);
+          await _applyDefaultBanners(parsed);
+          return;
+        }
+      }
+
       final response =
           await SrankBazaar.defaultBanner(); // Fetch the JSON response
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> bannerList = jsonDecode(response.body);
-        _defaultTopBanners.clear();
-        _defaultMiddleBanners.clear();
-        _defaultBottomBanners.clear();
-        _defaultBanners =
-            bannerList.map((json) => DefaultBanner.fromJson(json)).toList();
-        for (var item in _defaultBanners) {
-          if (item.adsettype == 'For Category Default') {
-            switch (item.bcategory) {
-              case '147':
-                serviceTopBanner.add(item.link.toString());
-                break;
-            }
-          }
-
-          if (item.adsettype == 'For Dashboard Default') {
-            switch (item.bcategory) {
-              case '1':
-                _defaultTopBanners.add(item.link.toString());
-                break;
-              case '2':
-                _defaultMiddleBanners.add(item.link.toString());
-                break;
-              case '3':
-                _defaultBottomBanners.add(item.link.toString());
-                break;
-            }
-          }
-        }
-        fetchPurchaseBanners(
-            UserRepository.getDistrict()!, UserRepository.getState()!);
-        notifyListeners();
-      } else {
-        ("Failed to load banners: ${response!.statusCode}");
+        final parsed =
+            await parseJsonPayload(response.body, parseDefaultBannerList);
+        await DBHelper.getInstance
+            .saveApiCache(_defaultBannersCacheKey, response.body);
+        await _applyDefaultBanners(parsed);
       }
     } catch (e) {
-      ("Error making the request: $e");
+      debugPrint("Error fetching banners: $e");
     }
   }
 
@@ -462,8 +601,6 @@ class UserProvider with ChangeNotifier {
     try {
       final response = await SrankBazaar.purchaseBanner(city, state);
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> bannerList = jsonDecode(response.body);
-
         // Clear old data
         _purchaseTopBanners.clear();
         _purchaseMiddleBanners.clear();
@@ -472,7 +609,7 @@ class UserProvider with ChangeNotifier {
 
         // Parse banners
         _purchaseBanners =
-            bannerList.map((json) => DefaultBanner.fromJson(json)).toList();
+            await parseJsonPayload(response.body, parseDefaultBannerList);
 
         for (var item in _purchaseBanners) {
           if (item.adsettype == 'For Category') {
@@ -542,20 +679,43 @@ class UserProvider with ChangeNotifier {
   List<Category> _category = [];
   List<Category> get category => _category;
 
-  Future<void> fetchCategory() async {
+  Future<void> fetchCategory({bool forceRefresh = false}) {
+    if (!forceRefresh && _category.isNotEmpty) return Future<void>.value();
+    if (_inFlightCategory != null) return _inFlightCategory!;
+    final future = _performFetchCategory(forceRefresh: forceRefresh);
+    _inFlightCategory = future;
+    future.whenComplete(() {
+      if (identical(_inFlightCategory, future)) {
+        _inFlightCategory = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchCategory({bool forceRefresh = false}) async {
     try {
+      if (!forceRefresh) {
+        final cached = await DBHelper.getInstance.getApiCache(
+          _categoriesCacheKey,
+          maxAge: _masterCacheTtl,
+        );
+        if (cached != null && cached.isNotEmpty) {
+          _category = await parseJsonPayload(cached, parseSortedCategoryList);
+          notifyListeners();
+          return;
+        }
+      }
+
       final response = await SrankBazaar.category(); // Fetch the JSON response
 
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> categoryList = jsonDecode(response.body);
-
         _category =
-            categoryList.map((json) => Category.fromJson(json)).toList();
-        _category.sort((a, b) => a.categoryName.compareTo(b.categoryName));
-
+            await parseJsonPayload(response.body, parseSortedCategoryList);
+        await DBHelper.getInstance
+            .saveApiCache(_categoriesCacheKey, response.body);
         notifyListeners();
-      } else {}
-    } catch (e) {}
+      }
+    } catch (_) {}
   }
 
   Category? getCategoryById(String id) {
@@ -568,44 +728,81 @@ class UserProvider with ChangeNotifier {
 
   List<Category> _professionalSkills = [];
   List<Category> get professionalSkills => _professionalSkills;
-  Future<void> fetchProfessionalSkills() async {
+  Future<void> fetchProfessionalSkills({bool forceRefresh = false}) {
+    if (!forceRefresh && _professionalSkills.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightProfessionalSkills != null) {
+      return _inFlightProfessionalSkills!;
+    }
+    final future = _performFetchProfessionalSkills(forceRefresh: forceRefresh);
+    _inFlightProfessionalSkills = future;
+    future.whenComplete(() {
+      if (identical(_inFlightProfessionalSkills, future)) {
+        _inFlightProfessionalSkills = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchProfessionalSkills(
+      {bool forceRefresh = false}) async {
     try {
+      if (!forceRefresh) {
+        final cached = await DBHelper.getInstance.getApiCache(
+          _professionalSkillsCacheKey,
+          maxAge: _masterCacheTtl,
+        );
+        if (cached != null && cached.isNotEmpty) {
+          _professionalSkills =
+              await parseJsonPayload(cached, parseSortedCategoryList);
+          notifyListeners();
+          return;
+        }
+      }
+
       final response =
           await SrankBazaar.professional(); // Fetch the JSON response
 
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> professional = jsonDecode(response.body);
         _professionalSkills =
-            professional.map((json) => Category.fromJson(json)).toList();
-        _professionalSkills
-            .sort((a, b) => a.categoryName.compareTo(b.categoryName));
+            await parseJsonPayload(response.body, parseSortedCategoryList);
+        await DBHelper.getInstance
+            .saveApiCache(_professionalSkillsCacheKey, response.body);
         notifyListeners();
-      } else {
-        ("Failed to load categories: ${response!.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      debugPrint("Error fetching professional skills: $e");
     }
   }
 
   List<Category> _categoryWise = [];
   List<Category> get categoryWise => _categoryWise;
-  Future<void> fetchCategoryWise() async {
+  Future<void> fetchCategoryWise({bool forceRefresh = false}) {
+    if (!forceRefresh && _categoryWise.isNotEmpty) return Future<void>.value();
+    if (_inFlightCategoryWise != null) return _inFlightCategoryWise!;
+    final future = _performFetchCategoryWise();
+    _inFlightCategoryWise = future;
+    future.whenComplete(() {
+      if (identical(_inFlightCategoryWise, future)) {
+        _inFlightCategoryWise = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performFetchCategoryWise() async {
     try {
       final response =
           await SrankBazaar.categoryWise(); // Fetch the JSON response
 
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> categoryWise = jsonDecode(response.body);
         _categoryWise =
-            categoryWise.map((json) => Category.fromJson(json)).toList();
-
+            await parseJsonPayload(response.body, parseCategoryList);
         notifyListeners();
-      } else {
-        ("Failed to load categories: ${response!.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      debugPrint("Error fetching category-wise items: $e");
     }
   }
 
@@ -672,14 +869,37 @@ class UserProvider with ChangeNotifier {
   List<MessageModel> _chatList = [];
   List<MessageModel> get chatList => _chatList;
 
-  Future<void> chatListFun() async {
+  Future<void> chatListFun({bool forceRefresh = false}) {
+    if (!forceRefresh && _chatList.isNotEmpty) {
+      return Future<void>.value();
+    }
+    if (_inFlightChats != null) {
+      return _inFlightChats!;
+    }
+    final future = _performChatListFun();
+    _inFlightChats = future;
+    future.whenComplete(() {
+      if (identical(_inFlightChats, future)) {
+        _inFlightChats = null;
+      }
+    });
+    return future;
+  }
+
+  Future<void> _performChatListFun() async {
     try {
       final response = await SrankBazaar.chatList();
 
       if (response != null && response.statusCode == 200) {
         final List<dynamic> chatlist = jsonDecode(response.body);
-        _chatList =
+        final parsed =
             chatlist.map((json) => MessageModel.fromJson(json)).toList();
+        parsed.sort((a, b) {
+          final aDate = DateTime.tryParse(a.timestamp ?? "") ?? DateTime(1970);
+          final bDate = DateTime.tryParse(b.timestamp ?? "") ?? DateTime(1970);
+          return bDate.compareTo(aDate);
+        });
+        _chatList = parsed;
         notifyListeners();
       } else {
         debugPrint("Failed to load digital posters: ${response?.statusCode}");

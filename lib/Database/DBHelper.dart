@@ -81,9 +81,11 @@ class DBHelper {
       ''');
 
         await _createUserDetailsTable(db);
+        await _createPendingPaymentsTable(db);
+        await _createApiCacheTable(db);
       },
       onUpgrade: (db, oldVersion, newVersion) async {
-        if (oldVersion < dbVersion) {
+        if (oldVersion < 6) {
           try {
             await db.execute(
                 "ALTER TABLE $_tableUserDetails ADD COLUMN email_verified_at TEXT;");
@@ -91,6 +93,12 @@ class DBHelper {
           } catch (e) {
             print("⚠️ Column might already exist or failed to add: $e");
           }
+        }
+        if (oldVersion < 7) {
+          await _createPendingPaymentsTable(db);
+        }
+        if (oldVersion < 8) {
+          await _createApiCacheTable(db);
         }
       },
     );
@@ -361,5 +369,191 @@ class DBHelper {
   Future<void> clearUserDetails() async {
     final db = await getDB();
     await db.delete(_tableUserDetails);
+  }
+
+  // ============================
+  // Pending Payments Table (Process-Death Recovery)
+  // ============================
+  static const String _tablePendingPayments = "pending_payments";
+
+  Future<void> _createPendingPaymentsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $_tablePendingPayments (
+        local_key TEXT PRIMARY KEY,
+        payment_type TEXT NOT NULL,
+        order_id TEXT,
+        draft_token TEXT,
+        business_id TEXT,
+        adset_id TEXT,
+        user_id TEXT,
+        payer_name TEXT,
+        amount TEXT,
+        currency TEXT,
+        razorpay_key TEXT,
+        payment_id TEXT,
+        signature TEXT,
+        status TEXT NOT NULL,
+        failure_reason TEXT,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL
+      )
+    ''');
+  }
+
+  Future<void> upsertPendingPayment(Map<String, dynamic> payment) async {
+    final db = await getDB();
+    await _createPendingPaymentsTable(db);
+    await db.insert(
+      _tablePendingPayments,
+      payment,
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<Map<String, dynamic>?> getPendingPaymentByKey(String localKey) async {
+    final db = await getDB();
+    await _createPendingPaymentsTable(db);
+    final rows = await db.query(
+      _tablePendingPayments,
+      where: 'local_key = ?',
+      whereArgs: [localKey],
+      limit: 1,
+    );
+    return rows.isNotEmpty ? rows.first : null;
+  }
+
+  Future<Map<String, dynamic>?> getLatestPendingPaymentByDraftToken(
+    String draftToken,
+  ) async {
+    if (draftToken.isEmpty) return null;
+    final db = await getDB();
+    await _createPendingPaymentsTable(db);
+    final rows = await db.query(
+      _tablePendingPayments,
+      where: 'payment_type = ? AND draft_token = ?',
+      whereArgs: ['business_listing', draftToken],
+      orderBy: 'updated_at DESC',
+      limit: 1,
+    );
+    return rows.isNotEmpty ? rows.first : null;
+  }
+
+  Future<List<Map<String, dynamic>>> getActivePendingPayments() async {
+    final db = await getDB();
+    await _createPendingPaymentsTable(db);
+    return await db.query(
+      _tablePendingPayments,
+      where: "status IN ('pending', 'verifying', 'pending_verification')",
+      orderBy: 'updated_at DESC',
+    );
+  }
+
+  Future<void> updatePendingPaymentStatus(
+    String localKey, {
+    required String status,
+    String? orderId,
+    String? paymentId,
+    String? signature,
+    String? failureReason,
+  }) async {
+    final db = await getDB();
+    await _createPendingPaymentsTable(db);
+    final updates = <String, dynamic>{
+      'status': status,
+      'updated_at': DateTime.now().toIso8601String(),
+    };
+    if (orderId != null) updates['order_id'] = orderId;
+    if (paymentId != null) updates['payment_id'] = paymentId;
+    if (signature != null) updates['signature'] = signature;
+    if (failureReason != null) updates['failure_reason'] = failureReason;
+
+    await db.update(
+      _tablePendingPayments,
+      updates,
+      where: 'local_key = ?',
+      whereArgs: [localKey],
+    );
+  }
+
+  Future<void> deletePendingPayment(String localKey) async {
+    final db = await getDB();
+    await _createPendingPaymentsTable(db);
+    await db.delete(
+      _tablePendingPayments,
+      where: 'local_key = ?',
+      whereArgs: [localKey],
+    );
+  }
+
+  // ============================
+  // Master Data API Cache Table (TTL Caching)
+  // ============================
+  static const String _tableApiCache = "api_cache";
+
+  Future<void> _createApiCacheTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS $_tableApiCache (
+        cache_key TEXT PRIMARY KEY,
+        payload TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )
+    ''');
+  }
+
+  Future<void> saveApiCache(String cacheKey, String payload) async {
+    try {
+      final db = await getDB();
+      await _createApiCacheTable(db);
+      await db.insert(
+        _tableApiCache,
+        {
+          'cache_key': cacheKey,
+          'payload': payload,
+          'updated_at': DateTime.now().millisecondsSinceEpoch,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    } catch (_) {}
+  }
+
+  Future<String?> getApiCache(
+    String cacheKey, {
+    required Duration maxAge,
+  }) async {
+    try {
+      final db = await getDB();
+      await _createApiCacheTable(db);
+      final rows = await db.query(
+        _tableApiCache,
+        where: 'cache_key = ?',
+        whereArgs: [cacheKey],
+        limit: 1,
+      );
+      if (rows.isEmpty) return null;
+      final updatedAtMs = rows.first['updated_at'] as int? ?? 0;
+      final ageMs = DateTime.now().millisecondsSinceEpoch - updatedAtMs;
+      if (ageMs < 0 || ageMs > maxAge.inMilliseconds) {
+        return null;
+      }
+      return rows.first['payload'] as String?;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> clearApiCache([String? cacheKey]) async {
+    try {
+      final db = await getDB();
+      await _createApiCacheTable(db);
+      if (cacheKey != null) {
+        await db.delete(
+          _tableApiCache,
+          where: 'cache_key = ?',
+          whereArgs: [cacheKey],
+        );
+      } else {
+        await db.delete(_tableApiCache);
+      }
+    } catch (_) {}
   }
 }

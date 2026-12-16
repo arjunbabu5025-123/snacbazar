@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
@@ -62,6 +63,8 @@ void main() async {
 
   GoogleFonts.config.allowRuntimeFetching = true;
   WidgetsFlutterBinding.ensureInitialized();
+  PaintingBinding.instance.imageCache.maximumSize = 150;
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 40 << 20;
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: Colors.transparent,
@@ -87,13 +90,6 @@ void main() async {
     };
   }
   final notificationService = NotificationServices();
-  try {
-    await notificationService.firebaseInit();
-  } catch (e) {
-    if (kDebugMode) {
-      debugPrint('NotificationServices init error: $e');
-    }
-  }
   LicenseRegistry.addLicense(() async* {
     final license = await rootBundle.loadString('google_fonts/OFL.txt');
     yield LicenseEntryWithLineBreaks(['google_fonts'], license);
@@ -114,7 +110,7 @@ void main() async {
           ChangeNotifierProvider(create: (_) => ChatProvider()),
           ChangeNotifierProvider(lazy: false, create: (_) => LanguageProvider()),
           ChangeNotifierProvider(create: (_) => ScrollStateProvider()),
-          ChangeNotifierProvider(create: (_) => TextCarouselProvider()..startAutoScroll()),
+          ChangeNotifierProvider(create: (_) => TextCarouselProvider()),
           ChangeNotifierProvider(create: (_) => SplashScreenState()),
           ChangeNotifierProvider(create: (_) => InternetProvider()),
           ChangeNotifierProvider(create: (_) => Signupprovider()),
@@ -157,6 +153,13 @@ void main() async {
         child: const MyApp(),
       ),
     ),
+  );
+  unawaited(
+    notificationService.firebaseInit().catchError((Object e) {
+      if (kDebugMode) {
+        debugPrint('NotificationServices init error: $e');
+      }
+    }),
   );
 }
 

@@ -26,6 +26,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   bool _hasNavigated = false;
+  bool _isFastRecovery = false;
 
   @override
   void initState() {
@@ -43,14 +44,20 @@ class _SplashScreenState extends State<SplashScreen> {
       }
     }
 
-    _initData();
-    _navigateNext(); // ✅ Centralized navigation flow
+    _bootstrapAndNavigate();
   }
 
   void _navigateOnce(String routeName, {dynamic arguments}) {
     if (!mounted || _hasNavigated) return;
     _hasNavigated = true;
     Get.offAllNamed(routeName, arguments: arguments);
+  }
+
+  Future<void> _bootstrapAndNavigate() async {
+    await _navigateNext();
+    if (!_isFastRecovery && mounted) {
+      unawaited(_initData());
+    }
   }
 
   Future<void> _initData() async {
@@ -68,7 +75,7 @@ class _SplashScreenState extends State<SplashScreen> {
     }
 
     WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (!mounted) return;
+      if (!mounted || _isFastRecovery) return;
       try {
         final userProvider = Provider.of<UserProvider>(context, listen: false);
         final addressProvider =
@@ -98,13 +105,44 @@ class _SplashScreenState extends State<SplashScreen> {
     });
   }
 
+  Future<bool> _hasPendingRecoveryTask() async {
+    try {
+      await UserRepository.reloadPrefs();
+      if ((UserRepository.getPendingRazorpayNativeReply() ?? '').isNotEmpty) {
+        return true;
+      }
+      if ((UserRepository.getPendingBusinessSuccessOrder() ?? '').isNotEmpty) {
+        return true;
+      }
+      if ((UserRepository.getPendingMediaContextJson() ?? '').isNotEmpty) {
+        return true;
+      }
+      final pending = await DBHelper.getInstance.getActivePendingPayments();
+      return pending.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
+  }
+
   Future<void> _navigateNext() async {
     try {
+      final splashScreenState =
+          Provider.of<SplashScreenState>(context, listen: false);
+      final isLoggedInAlready = splashScreenState.checkLoginStatus();
+      final fastRecovery = isLoggedInAlready && await _hasPendingRecoveryTask();
+      _isFastRecovery = fastRecovery;
+
+      if (fastRecovery) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          _navigateOnce(Routes.home);
+        });
+        return;
+      }
+
+      unawaited(_initData());
       await Future.delayed(const Duration(seconds: 2));
       if (!mounted || _hasNavigated) return;
 
-      final splashScreenState =
-          Provider.of<SplashScreenState>(context, listen: false);
       final addressProvider =
           Provider.of<AddressProvider>(context, listen: false);
 
@@ -113,9 +151,11 @@ class _SplashScreenState extends State<SplashScreen> {
       await splashScreenState.requestPermissionsSafely();
       if (!mounted || _hasNavigated) return;
 
-      // If location permission is granted, refresh location in the background
-      // without blocking navigation.
-      if (await AppPermissionService.instance.isLocationGranted() && mounted) {
+      // If location permission is granted and not already resolved on splash frame 1,
+      // refresh location in the background without blocking navigation.
+      if (addressProvider.placemark == null &&
+          await AppPermissionService.instance.isLocationGranted() &&
+          mounted) {
         unawaited(
           addressProvider.updateLocationData(
             context,
@@ -176,10 +216,13 @@ class _SplashScreenState extends State<SplashScreen> {
       body: Container(
         height: double.infinity,
         width: double.infinity,
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(
-                "assets/images/logo/WhatsApp Image 2025-07-12 at 4.00.27 PM.jpeg"),
+            image: ResizeImage(
+              const AssetImage(
+                  "assets/images/logo/WhatsApp Image 2025-07-12 at 4.00.27 PM.jpeg"),
+              width: 720,
+            ),
             fit: BoxFit.fill,
           ),
         ),

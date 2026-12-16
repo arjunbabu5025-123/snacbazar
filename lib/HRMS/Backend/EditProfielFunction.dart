@@ -3,6 +3,7 @@ import 'dart:io';
 
 import '../../../CustomWidget/Modern.dart';
 import '../../../UserRepository.dart';
+import '../../../service/media_recovery_service.dart';
 import '../../Comptech.dart';
 import '../../CustomWidget/BottomSheets.dart';
 import '../Layout/CustomLayout.dart';
@@ -183,8 +184,22 @@ void showEditProfileSheet({
 
 
 Future<String?> pickProfileImage() async {
-  final picker = ImagePicker();
-  final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-  return pickedFile?.path;
+  await MediaRecoveryService.instance
+      .markPendingMediaContext(MediaRecoveryContext.hrmsEditProfile);
+  try {
+    final picker = ImagePicker();
+    final pickedFile = await picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 75,
+      maxWidth: 1024,
+      maxHeight: 1024,
+    );
+    return pickedFile?.path;
+  } catch (e) {
+    debugPrint('HRMS pickProfileImage error: $e');
+    return null;
+  } finally {
+    await MediaRecoveryService.instance.clearPendingMediaContext();
+    await MediaRecoveryService.instance.discardNativePickerCache();
+  }
 }

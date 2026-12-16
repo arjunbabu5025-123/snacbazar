@@ -52,22 +52,31 @@ class _FromTextFieldState extends State<FromTextField> {
   FocusNode get _effectiveFocusNode =>
       widget.focusNode ?? _internalFocusNode;
 
+  void _onFocusChange() {
+    if (mounted) setState(() {});
+  }
+
   @override
   void initState() {
     super.initState();
 
     _internalFocusNode = FocusNode();
+    _effectiveFocusNode.addListener(_onFocusChange);
+  }
 
-    _effectiveFocusNode.addListener(() {
-      if (mounted) setState(() {});
-    });
+  @override
+  void didUpdateWidget(covariant FromTextField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.focusNode != widget.focusNode) {
+      (oldWidget.focusNode ?? _internalFocusNode).removeListener(_onFocusChange);
+      _effectiveFocusNode.addListener(_onFocusChange);
+    }
   }
 
   @override
   void dispose() {
-    if (widget.focusNode == null) {
-      _internalFocusNode.dispose(); // dispose only if internal
-    }
+    _effectiveFocusNode.removeListener(_onFocusChange);
+    _internalFocusNode.dispose();
     super.dispose();
   }
 

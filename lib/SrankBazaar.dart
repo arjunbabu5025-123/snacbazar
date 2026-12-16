@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
 import 'dart:io';
@@ -13,6 +14,8 @@ import 'package:provider/provider.dart';
 import 'package:srankbazaar/Constant/url_endpint.dart';
 import 'package:srankbazaar/Model/Dynamic/BusinessImage.dart';
 import 'package:srankbazaar/UserRepository.dart';
+import 'service/api_client.dart';
+import 'utils/json_parsers.dart';
 import 'Adset/Model/AdSetUpload.dart';
 import 'Chat/Model/InserChat.dart';
 import 'Config/Validation.dart';
@@ -41,40 +44,151 @@ class AuthStore {
   static String? token; // login ke baad set karo
 }
 
+class BusinessDraftResponse {
+  final bool success;
+  final int statusCode;
+  final String? draftToken;
+  final String? businessId;
+  final String? message;
+
+  const BusinessDraftResponse({
+    required this.success,
+    required this.statusCode,
+    this.draftToken,
+    this.businessId,
+    this.message,
+  });
+}
+
+class BusinessPaymentOrderResponse {
+  final bool success;
+  final int statusCode;
+  final String? key;
+  final String? orderId;
+  final int? amount;
+  final String currency;
+  final String? businessId;
+  final String? message;
+
+  const BusinessPaymentOrderResponse({
+    required this.success,
+    required this.statusCode,
+    this.key,
+    this.orderId,
+    this.amount,
+    this.currency = 'INR',
+    this.businessId,
+    this.message,
+  });
+}
+
+class BusinessPaymentVerifyResponse {
+  final bool success;
+  final int statusCode;
+  final String? message;
+  final String? businessId;
+
+  const BusinessPaymentVerifyResponse({
+    required this.success,
+    required this.statusCode,
+    this.message,
+    this.businessId,
+  });
+}
+
+class _CompletionCacheEntry {
+  final int value;
+  final DateTime fetchedAt;
+
+  const _CompletionCacheEntry(this.value, this.fetchedAt);
+}
+
 class SrankBazaar {
+  static String? get accessToken {
+    if (AuthStore.token != null && AuthStore.token!.isNotEmpty) {
+      return AuthStore.token;
+    }
+    final stored = UserRepository.getToken();
+    if (stored != null && stored.isNotEmpty) {
+      AuthStore.token = stored;
+    }
+    return AuthStore.token;
+  }
+
   static Map<String, String> get headers {
     final h = {
       "Content-Type": "application/json",
       "Accept": "application/json",
     };
-    if (AuthStore.token != null && AuthStore.token!.isNotEmpty) {
-      h["Authorization"] = "Bearer ${AuthStore.token}";
+    final token = accessToken;
+    if (token != null && token.isNotEmpty) {
+      h["Authorization"] = "Bearer $token";
     }
     return h;
   }
 
+  static final Map<String, Future<int>> _completionInFlight = {};
+  static final Map<String, _CompletionCacheEntry> _completionCache = {};
+  static final Map<String, Future<http.Response?>> _pincodeInFlight = {};
+  static final Map<String, http.Response> _pincodeMemoryCache = {};
+  static final Expando<bool> _uploadedBatchItem = Expando<bool>('uploaded');
+
+  static void invalidateBusinessCompletionCache([String? businessId]) {
+    if (businessId != null) {
+      _completionCache.remove(businessId);
+      _completionInFlight.remove(businessId);
+    } else {
+      _completionCache.clear();
+      _completionInFlight.clear();
+    }
+  }
+
   static Future<int> businessCompletion({
     required String buid,
+    bool forceRefresh = false,
   }) async {
-    try {
-      final url = Uri.parse(
-        'https://srankbazaar.com/API/business_profile_completion_check.php?business_id=$buid',
-      );
-
-      final response = await http.get(url);
-
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-
-        return data["completion_percentage"] ?? 0;
-      } else {
-        print("Error: ${response.statusCode}");
-        return 0;
-      }
-    } catch (e) {
-      print("Exception: $e");
-      return 0;
+    if (buid.isEmpty) return 0;
+    final cached = _completionCache[buid];
+    if (!forceRefresh &&
+        cached != null &&
+        DateTime.now().difference(cached.fetchedAt) <
+            const Duration(minutes: 2)) {
+      return cached.value;
     }
+    final inFlight = _completionInFlight[buid];
+    if (!forceRefresh && inFlight != null) {
+      return inFlight;
+    }
+
+    final future = () async {
+      try {
+        final url = Uri.parse(
+          'https://srankbazaar.com/API/business_profile_completion_check.php?business_id=$buid',
+        );
+
+        final response = await ApiClient.instance.get(url);
+
+        if (response.statusCode == 200) {
+          final data = jsonDecode(response.body);
+          final pct = (data["completion_percentage"] as num?)?.toInt() ?? 0;
+          _completionCache[buid] = _CompletionCacheEntry(pct, DateTime.now());
+          return pct;
+        } else {
+          if (kDebugMode) {
+            debugPrint("businessCompletion HTTP Error: ${response.statusCode}");
+          }
+          return 0;
+        }
+      } catch (e) {
+        ApiClient.instance.logError('businessCompletion', e);
+        return 0;
+      } finally {
+        _completionInFlight.remove(buid);
+      }
+    }();
+
+    _completionInFlight[buid] = future;
+    return future;
   }
 
   // ============================
@@ -97,12 +211,10 @@ class SrankBazaar {
     String imageUrl, {
     int width = 100,
   }) async {
-    final response = await http.get(
+    final response = await ApiClient.instance.get(
       Uri.parse(imageUrl),
-      headers: headers, // 🔥 Bearer added
+      timeout: ApiClient.externalTimeout,
     );
-
-    _handleResponse(response);
 
     if (response.statusCode != 200) {
       throw Exception('Failed to load image');
@@ -131,10 +243,11 @@ class SrankBazaar {
     );
 
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         url,
         headers: const {"Accept": "application/json"},
-      ).timeout(const Duration(seconds: 10));
+        timeout: ApiClient.externalTimeout,
+      );
 
       if (response.statusCode == 200) {
         return response;
@@ -163,13 +276,11 @@ class SrankBazaar {
       if (callSrankId != null) body["call_srank_id"] = callSrankId;
       if (enquirySrankId != null) body["enquiry_srank_id"] = enquirySrankId;
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}campaign.php'),
         headers: headers,
         body: jsonEncode(body),
       );
-
-      _handleResponse(response);
 
       if (response.statusCode == 200 && response.body.isNotEmpty) {
         return response;
@@ -190,7 +301,7 @@ class SrankBazaar {
         "srank_id": UserRepository.getSUID(),
       };
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}save_business_api.php'),
         body: jsonEncode(body),
         headers: headers,
@@ -216,7 +327,7 @@ class SrankBazaar {
         if (mode) "mode": "status", // सिर्फ तब जाएगा जब mode true हो
       };
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}like_api.php'),
         body: jsonEncode(body),
         headers: headers,
@@ -236,7 +347,7 @@ class SrankBazaar {
   // Leading ------------------
   static Future<http.Response?> campaignRecord(String bussinesId) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}campaign_record.php'),
         body: jsonEncode({"business_id": bussinesId}),
         headers: headers,
@@ -259,7 +370,7 @@ class SrankBazaar {
   static Future<http.Response?> redeemPoints(
       String srankId, String referBonaz) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}redeem.php'),
         body: jsonEncode({"srank_id": srankId, "purpose": referBonaz}),
         headers: headers,
@@ -279,7 +390,7 @@ class SrankBazaar {
 
   static Future<http.Response?> redeemRecord() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}redeem_record.php'),
         body:
             jsonEncode(<String, dynamic>{"srank_id": UserRepository.getSUID()}),
@@ -305,7 +416,7 @@ class SrankBazaar {
   }) async {
     try {
       // 🔹 Step 1: User ke FCM Token ko fetch karo
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}details.php'),
         headers: headers,
         body: jsonEncode(<String, dynamic>{"id": userId}),
@@ -326,7 +437,7 @@ class SrankBazaar {
       }
 
       // 🔹 Step 2: Firebase Access Token fetch karo
-      final tokenResponse = await http.get(
+      final tokenResponse = await ApiClient.instance.get(
         Uri.parse('https://srankbazaar.com/API/v1/get_firebase_token.php'),
       );
 
@@ -349,8 +460,8 @@ class SrankBazaar {
         }
       };
 
-      final response2 =
-          await http.post(firebaseUrl, body: jsonEncode(data), headers: {
+      final response2 = await ApiClient.instance
+          .post(firebaseUrl, body: jsonEncode(data), headers: {
         "Content-Type": "application/json; charset=UTF-8",
         "Authorization": "Bearer $accessToken",
       });
@@ -411,11 +522,7 @@ class SrankBazaar {
       }
 
       // SEND
-      final streamedResponse = await request.send();
-      final response = await http.Response.fromStream(streamedResponse);
-
-      // Handle once
-      _handleResponse(response);
+      final response = await ApiClient.instance.sendAndRead(request);
 
       if (response.statusCode == 200) {
         return response;
@@ -432,7 +539,7 @@ class SrankBazaar {
     }
   }
 
-  static Future<void> savePayment({
+  static Future<bool> savePayment({
     required String adsetId,
     required String userId,
     required String name,
@@ -443,16 +550,7 @@ class SrankBazaar {
         sendConfirmationEmail,
   }) async {
     try {
-      var url = Uri.parse('https://srankbazaar.com/API/save_payment.php');
-
-      HttpClient client = HttpClient()
-        ..badCertificateCallback =
-            ((X509Certificate cert, String host, int port) => true);
-
-      HttpClientRequest request = await client.postUrl(url);
-      request.headers.set('Content-Type', 'application/json');
-      request.headers.set('Accept', 'application/json');
-
+      final url = Uri.parse('https://srankbazaar.com/API/save_payment.php');
       final payload = {
         "adsetId": adsetId,
         "userId": userId,
@@ -465,17 +563,26 @@ class SrankBazaar {
         "updated_at": DateTime.now().toIso8601String(),
       };
 
-      request.write(jsonEncode(payload));
-
-      HttpClientResponse response = await request.close();
+      final response = await ApiClient.instance.post(
+        url,
+        headers: const {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json',
+        },
+        body: jsonEncode(payload),
+        timeout: const Duration(seconds: 25),
+      );
 
       if (response.statusCode == 200) {
         await sendConfirmationEmail(paymentId, razorpayId);
+        return true;
       } else {
         log('Failed to save payment. Status Code: ${response.statusCode}');
+        return false;
       }
     } catch (e) {
       log('Error saving payment: ${e.toString()}');
+      return false;
     }
   }
 
@@ -489,7 +596,11 @@ class SrankBazaar {
         "paymentId": paymentId,
         "orderId": orderId,
       };
-      final response = await http.post(url, body: data);
+      final response = await ApiClient.instance.post(
+        url,
+        body: data,
+        timeout: ApiClient.defaultTimeout,
+      );
       if (response.statusCode == 200) {
       } else {}
     } catch (e) {}
@@ -500,7 +611,7 @@ class SrankBazaar {
     email,
   ) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
           Uri.parse(
               'https://srankbazaar.com/api/email/verification-notification'),
           body: jsonEncode(<String, String>{
@@ -523,7 +634,6 @@ class SrankBazaar {
     required String otp,
     required String message,
   }) async {
-    debugPrint(otp);
     final url = Uri.parse('https://srankbazaar.com/API/v1/email_verify.php');
 
     final headers = {
@@ -541,8 +651,11 @@ class SrankBazaar {
       ..body = body;
 
     try {
-      final response = await request.send();
-      final responseBody = await response.stream.bytesToString();
+      final response = await ApiClient.instance.sendAndRead(
+        request,
+        timeout: ApiClient.defaultTimeout,
+      );
+      final responseBody = response.body;
       if (response.statusCode == 200) {
         return {
           'success': true,
@@ -564,7 +677,8 @@ class SrankBazaar {
 
   static Future<http.Response?> registerUser(name, email, number) async {
     try {
-      final response = await http.post(Uri.parse(ApiUrl.registerSendOtp),
+      final response = await ApiClient.instance.post(
+          Uri.parse(ApiUrl.registerSendOtp),
           body: jsonEncode(<String, String>{
             "username": email,
             "mobile": number,
@@ -588,7 +702,7 @@ class SrankBazaar {
     try {
       final uri = Uri.parse(ApiUrl.registerVerifyOtp);
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         uri,
         headers: {
           "Content-Type": "application/json",
@@ -617,7 +731,7 @@ class SrankBazaar {
     try {
       final uri = Uri.parse(ApiUrl.completeRegister);
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         uri,
         headers: {
           "Content-Type": "application/json",
@@ -651,7 +765,7 @@ class SrankBazaar {
     try {
       final uri = Uri.parse(ApiUrl.applyConsultation);
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         uri,
         headers: {
           "Content-Type": "application/json",
@@ -684,7 +798,10 @@ class SrankBazaar {
     request.fields['signupAddress'] = address;
     request.fields['refer_code'] = refer;
     try {
-      var response = await request.send();
+      var response = await ApiClient.instance.send(
+        request,
+        timeout: ApiClient.defaultTimeout,
+      );
       if (response.statusCode == 200) {
         return response;
       } else {
@@ -698,7 +815,8 @@ class SrankBazaar {
   // Number Login Api
   static Future<http.Response?> loginNum(number) async {
     try {
-      final response = await http.post(Uri.parse(ApiUrl.loginSendOtp),
+      final response = await ApiClient.instance.post(
+          Uri.parse(ApiUrl.loginSendOtp),
           body: jsonEncode(<String, dynamic>{
             "username": number,
           }),
@@ -720,7 +838,8 @@ class SrankBazaar {
       "otp": otp,
     }));
     try {
-      final response = await http.post(Uri.parse(ApiUrl.loginVerifyOtp),
+      final response = await ApiClient.instance.post(
+          Uri.parse(ApiUrl.loginVerifyOtp),
           body: jsonEncode(<String, String>{
             "id": number,
             "otp": otp,
@@ -739,7 +858,7 @@ class SrankBazaar {
 
   static Future<void> logout() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse(ApiUrl.logout),
         headers: headers,
       );
@@ -753,8 +872,10 @@ class SrankBazaar {
       String number, String otp) async {
     List<Map<String, String>> dataList = [];
     try {
-      final response = await http
-          .get(Uri.parse(otpUrl(number: number, otp: otp)), headers: headers);
+      final response = await ApiClient.instance.get(
+          Uri.parse(otpUrl(number: number, otp: otp)),
+          headers: headers,
+          timeout: ApiClient.externalTimeout);
       if (response.statusCode == 200) {
         dataList.add({"number": number.toString(), "otp": otp.toString()});
         return dataList;
@@ -776,11 +897,10 @@ class SrankBazaar {
         return null;
       }
 
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}details.php'),
         headers: headers,
       );
-      _handleResponse(response);
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseBody = jsonDecode(response.body);
 
@@ -804,7 +924,7 @@ class SrankBazaar {
   static Future<List<Product>> fetchProducts() async {
     final Uri uri = Uri.parse('${serverURL}offerlist.php');
 
-    final response = await http.post(
+    final response = await ApiClient.instance.post(
       uri,
       headers: headers,
       body: jsonEncode(<String, dynamic>{
@@ -812,11 +932,7 @@ class SrankBazaar {
       }),
     );
     if (response.statusCode == 200) {
-      final List<dynamic> data = json.decode(response.body);
-      List<Product> products =
-          data.map((productJson) => Product.fromJson(productJson)).toList();
-      products.sort((a, b) => b.productDiscount.compareTo(a.productDiscount));
-      return products;
+      return await parseJsonPayload(response.body, parseOfferProducts);
     } else {
       throw Exception('Failed to load products');
     }
@@ -824,7 +940,7 @@ class SrankBazaar {
 
   static Future<http.Response?> defaultBanner() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}defaultSlider.php'),
         headers: headers,
       );
@@ -835,7 +951,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('defaultBanner', e);
       return null;
     }
     return null;
@@ -843,7 +959,7 @@ class SrankBazaar {
 
   static Future<http.Response?> allSkills() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}skills.json'),
         headers: headers,
       );
@@ -854,7 +970,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('allSkills', e);
       return null;
     }
     return null;
@@ -863,7 +979,7 @@ class SrankBazaar {
   static Future<http.Response?> purchaseBanner(
       String dist, String state) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
           Uri.parse('${serverURL}businessSlider.php'),
           headers: headers,
           body: jsonEncode({"district": dist, "state": state}));
@@ -874,7 +990,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('purchaseBanner', e);
       return null;
     }
     return null;
@@ -882,7 +998,7 @@ class SrankBazaar {
 
   static Future<http.Response?> districtWiseBannerPOST() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}businessSlider.php'),
         headers: headers,
       );
@@ -893,57 +1009,97 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('districtWiseBannerPOST', e);
       return null;
     }
     return null;
   }
 
   static Future<http.Response?> getDistrict({required String pinCode}) async {
-    try {
-      final response = await http.get(
-        Uri.parse('http://www.postalpincode.in/api/pincode/$pinCode'),
-        headers: headers,
-      );
+    final normalizedPin = pinCode.trim();
+    if (normalizedPin.isEmpty) return null;
 
-      if (response.statusCode == 200) {
-        return response;
-      } else {
-        ("Failed to load data: ${response.statusCode}");
-      }
-    } catch (e) {
-      ("Error making the request: $e");
+    final memoryCached = _pincodeMemoryCache[normalizedPin];
+    if (memoryCached != null) {
+      return memoryCached;
     }
-    return null;
+
+    final dbCached = await DBHelper.getInstance.getApiCache(
+      'pincode_$normalizedPin',
+      maxAge: const Duration(hours: 24),
+    );
+    if (dbCached != null && dbCached.isNotEmpty) {
+      final cachedResponse = http.Response(dbCached, 200);
+      _pincodeMemoryCache[normalizedPin] = cachedResponse;
+      return cachedResponse;
+    }
+
+    final inFlight = _pincodeInFlight[normalizedPin];
+    if (inFlight != null) {
+      return inFlight;
+    }
+
+    final future = () async {
+      try {
+        final response = await ApiClient.instance.get(
+          Uri.parse('https://api.postalpincode.in/pincode/$normalizedPin'),
+          headers: const {'Accept': 'application/json'},
+          timeout: ApiClient.externalTimeout,
+        );
+
+        if (response.statusCode == 200) {
+          _pincodeMemoryCache[normalizedPin] = response;
+          await DBHelper.getInstance.saveApiCache(
+            'pincode_$normalizedPin',
+            response.body,
+          );
+          return response;
+        }
+        ApiClient.instance
+            .logError('getDistrict', 'status=${response.statusCode}');
+      } catch (e) {
+        ApiClient.instance.logError('getDistrict', e);
+      } finally {
+        _pincodeInFlight.remove(normalizedPin);
+      }
+      return null;
+    }();
+
+    _pincodeInFlight[normalizedPin] = future;
+    return future;
   }
 
   static Future<Map<String, String>?> getDistrictState(
       {required String pinCode}) async {
     try {
-      final response = await http.get(
-        Uri.parse('http://www.postalpincode.in/api/pincode/$pinCode'),
-        headers: headers,
-      );
+      final response = await getDistrict(pinCode: pinCode);
+      if (response != null && response.statusCode == 200) {
+        final dynamic decoded = jsonDecode(response.body);
+        final Map<String, dynamic>? root = decoded is List && decoded.isNotEmpty
+            ? (decoded.first is Map<String, dynamic>
+                ? decoded.first as Map<String, dynamic>
+                : null)
+            : (decoded is Map<String, dynamic> ? decoded : null);
 
-      if (response.statusCode == 200) {
-        var jsonResponse = jsonDecode(response.body);
-        if (jsonResponse['PostOffice'] != null &&
-            jsonResponse['PostOffice'].isNotEmpty) {
-          var postOffice = jsonResponse['PostOffice'][0];
-          final district = postOffice['District'];
-          final state = postOffice['State'];
-          return {
-            'district': district,
-            'state': state,
-          };
+        final postOffices = root?['PostOffice'];
+        if (postOffices is List && postOffices.isNotEmpty) {
+          final firstOffice = postOffices.first;
+          if (firstOffice is Map) {
+            final district = firstOffice['District']?.toString() ?? '';
+            final state = firstOffice['State']?.toString() ?? '';
+            if (district.isNotEmpty || state.isNotEmpty) {
+              return {
+                'district': district,
+                'state': state,
+              };
+            }
+          }
         } else {
           debugPrint("No post offices found for this pinCode.");
         }
-      } else {
-        debugPrint("Failed to load data: ${response.statusCode}");
       }
     } catch (e) {
-      debugPrint("Error making the request: $e");
+      ApiClient.instance.logError('getDistrictState', e);
     }
 
     return null; // In case of error or no data
@@ -951,7 +1107,7 @@ class SrankBazaar {
 
   static Future<http.Response?> category() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}categories.php'),
         headers: headers,
       );
@@ -962,7 +1118,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('category', e);
       return null;
     }
     return null;
@@ -970,7 +1126,7 @@ class SrankBazaar {
 
   static Future<http.Response?> professional() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}professionalskill.php'),
         headers: headers,
       );
@@ -981,7 +1137,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('professional', e);
       return null;
     }
     return null;
@@ -989,9 +1145,10 @@ class SrankBazaar {
 
   static Future<http.Response?> AllBusiness() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}v1/b_detail_hour.php'),
         headers: headers,
+        timeout: const Duration(seconds: 25),
       );
 
       if (response.statusCode == 200) {
@@ -1000,7 +1157,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('AllBusiness', e);
       return null;
     }
     return null;
@@ -1008,7 +1165,7 @@ class SrankBazaar {
 
   static Future<http.Response?> categoryWise() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}categorywisebusiness.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1022,7 +1179,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('categoryWise', e);
       return null;
     }
     return null;
@@ -1031,7 +1188,7 @@ class SrankBazaar {
   static Future<http.Response?> SearchByCategory(
       String latitude, String longitude) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}businessSlider.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1045,7 +1202,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('SearchByCategory', e);
       return null;
     }
     return null;
@@ -1053,7 +1210,7 @@ class SrankBazaar {
 
   static Future<http.Response?> YoutubeVideo() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}get_videos.php'),
         headers: headers,
       );
@@ -1064,7 +1221,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('YoutubeVideo', e);
       return null;
     }
     return null;
@@ -1072,7 +1229,7 @@ class SrankBazaar {
 
   static Future<http.Response?> subCategoryPost({required String id}) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}categorywisebusiness.php'),
         body: jsonEncode(<String, dynamic>{"id": id}),
         headers: headers,
@@ -1084,7 +1241,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('subCategoryPost', e);
       return null;
     }
     return null;
@@ -1092,7 +1249,7 @@ class SrankBazaar {
 
   static Future<http.Response?> subCategory() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}v1/business_subcategory.php'),
         headers: headers,
       );
@@ -1103,7 +1260,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('subCategory', e);
       return null;
     }
     return null;
@@ -1111,7 +1268,7 @@ class SrankBazaar {
 
   static Future<http.Response?> digitslPopster(User? user) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}poster_categorie.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1125,7 +1282,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('digitslPopster', e);
       return null;
     }
     return null;
@@ -1134,7 +1291,7 @@ class SrankBazaar {
   static Future<PosterResponse?> fetchDigitalPosterList(
       User? user, String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}v1/poster.php'),
         headers: headers,
         body: jsonEncode({
@@ -1149,6 +1306,7 @@ class SrankBazaar {
         return null;
       }
     } catch (e) {
+      ApiClient.instance.logError('fetchDigitalPosterList', e);
       return null;
     }
   }
@@ -1158,16 +1316,11 @@ class SrankBazaar {
     try {
       final lat = position?.latitude ?? AddressProvider.defaultLat;
       final long = position?.longitude ?? AddressProvider.defaultLng;
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}categorywisebusinesslist.php'),
         headers: headers,
         body: jsonEncode(
             <String, String>{"id": id, "lat": "$lat", "long": "$long"}),
-        // body: jsonEncode(<String, String>{
-        //   "id": id,
-        //   "lat": "28.58439",
-        //   "long": "77.3187265"
-        // }),
       );
 
       if (response.statusCode == 200) {
@@ -1176,7 +1329,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('categorywisebusinesslist', e);
       return null;
     }
     return null;
@@ -1184,7 +1337,7 @@ class SrankBazaar {
 
   static Future<BusinessTiming?> businessShowHour(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}businesshours.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1205,7 +1358,7 @@ class SrankBazaar {
 
   static Future<List<BusinessImage>> businessShowImage(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}businessImages.php'),
         headers: headers,
         body: jsonEncode({"id": id}),
@@ -1224,7 +1377,7 @@ class SrankBazaar {
 
   static Future<List<BusinessService>> businessViewService(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}ViewService.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1245,7 +1398,7 @@ class SrankBazaar {
 
   static Future<List<BusinessProduct>> businessViewProduct(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}ViewProduct.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1265,7 +1418,7 @@ class SrankBazaar {
 
   static Future<http.Response?> businessRating(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}review_ratingCount.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1285,7 +1438,7 @@ class SrankBazaar {
 
   static Future<http.Response?> businessRatingMessage(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}reviewlist.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1310,7 +1463,7 @@ class SrankBazaar {
     final userProvider = context.read<UserProvider>().user;
 
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}enquiryraised.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1331,7 +1484,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('enquiryRaised', e);
       return null;
     }
     return null;
@@ -1351,7 +1504,7 @@ class SrankBazaar {
       "username": user.name,
     };
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}addreview.php'),
         headers: headers,
         body: jsonEncode(feedbackData),
@@ -1362,7 +1515,7 @@ class SrankBazaar {
         ("Failed to load user data: ${response.statusCode}");
       }
     } catch (e) {
-      ("Error making the request: $e");
+      ApiClient.instance.logError('sendFeedback', e);
       return null;
     }
     return null;
@@ -1373,9 +1526,10 @@ class SrankBazaar {
       required String desc,
       required BuildContext context}) async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse(playStore),
         headers: headers,
+        timeout: ApiClient.externalTimeout,
       );
       if (response.statusCode == 200) {
         return response;
@@ -1393,7 +1547,10 @@ class SrankBazaar {
     try {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
       String currentVersion = packageInfo.version; // e.g., "1.2.3"
-      final response = await http.get(Uri.parse(playStore));
+      final response = await ApiClient.instance.get(
+        Uri.parse(playStore),
+        timeout: ApiClient.externalTimeout,
+      );
       if (response.statusCode == 200) {
         final jsonData = json.decode(response.body);
         String latestVersion = jsonData['version'] ?? "0.0.0";
@@ -1419,6 +1576,426 @@ class SrankBazaar {
     return double.tryParse(combined) ?? 0.0;
   }
 
+  static Map<String, dynamic> _tryDecodeJsonMap(String body) {
+    try {
+      final parsed = jsonDecode(body);
+      if (parsed is Map<String, dynamic>) {
+        return parsed;
+      }
+    } catch (_) {}
+    return <String, dynamic>{};
+  }
+
+  static String? _extractApiMessage(Map<String, dynamic> decoded) {
+    final direct = decoded['message'] ?? decoded['error'];
+    if (direct != null && direct.toString().trim().isNotEmpty) {
+      return direct.toString().trim();
+    }
+    final errors = decoded['errors'];
+    if (errors is Map) {
+      for (final value in errors.values) {
+        if (value is List && value.isNotEmpty) {
+          return value.first.toString();
+        }
+        if (value != null && value.toString().trim().isNotEmpty) {
+          return value.toString().trim();
+        }
+      }
+    }
+    return null;
+  }
+
+  static Future<BusinessDraftResponse> createBusinessDraft({
+    required UpdateFlowProvider file,
+    required Map<String, String> data,
+    required AddressProvider addressProvider,
+    required User user,
+    String? overrideToken,
+  }) async {
+    try {
+      final token = (overrideToken != null && overrideToken.isNotEmpty)
+          ? overrideToken
+          : accessToken;
+      if (token == null || token.isEmpty) {
+        return const BusinessDraftResponse(
+          success: false,
+          statusCode: 401,
+          message: 'Session expired. Please login again.',
+        );
+      }
+
+      if (file.brochureFile == null) {
+        return const BusinessDraftResponse(
+          success: false,
+          statusCode: 400,
+          message: 'Brochure PDF is required.',
+        );
+      }
+
+      final brochure = File(file.brochureFile!.path);
+      if (!await brochure.exists()) {
+        return const BusinessDraftResponse(
+          success: false,
+          statusCode: 400,
+          message: 'Selected brochure PDF file could not be read.',
+        );
+      }
+
+      final sizeInBytes = await brochure.length();
+      if (sizeInBytes > 10 * 1024 * 1024) {
+        return const BusinessDraftResponse(
+          success: false,
+          statusCode: 400,
+          message: 'Brochure PDF must be 10 MB or less.',
+        );
+      }
+
+      if (file.logoImage != null) {
+        final logoFile = File(file.logoImage!.path);
+        if (await logoFile.exists()) {
+          final logoSize = await logoFile.length();
+          if (logoSize > 5 * 1024 * 1024) {
+            return const BusinessDraftResponse(
+              success: false,
+              statusCode: 400,
+              message: 'Logo image must be 5 MB or less.',
+            );
+          }
+        }
+      }
+
+      final placemark = addressProvider.placemark;
+      final gpsAddress = [
+        placemark?.subLocality,
+        placemark?.locality,
+        placemark?.administrativeArea,
+        placemark?.postalCode
+      ].where((e) => e != null && e.isNotEmpty).map((e) => e!).join(', ');
+
+      final request = http.MultipartRequest(
+        'POST',
+        Uri.parse('https://srankbazaar.com/api/business-listing/draft'),
+      );
+      request.headers.addAll({
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      });
+
+      request.fields.addAll({
+        if (file.draftToken != null && file.draftToken!.isNotEmpty)
+          'draft_token': file.draftToken!,
+        'businessName': data['businessName'] ?? '',
+        'email': data['email'] ?? '',
+        'pincode': data['pinCode'] ?? '',
+        'mobileNumber': data['phone'] ?? '',
+        'whatsappNumber': data['whatApps'] ?? '',
+        'contactpersonname': data['personName'] ?? '',
+        'fullAddress': data['address'] ?? '',
+        'Description': data['description'] ?? '',
+        'businessCategoryId': data['isSelectCategoryId'] ?? '',
+        'businessCategoryName': data['isSelectCategoryName'] ?? '',
+        'userId': user.srankId,
+        'business_type': data['businessType'] ?? '',
+        'businesssubCategoryId': data['isSelectSubCategoryId'] ?? '',
+        'businessSubCategoryName': data['isSelectSubCategoryName'] ?? '',
+        'email_verified': data['email_verified'] ?? '0',
+        'tagLine': data['tagLine'] ?? '',
+        'website': data['website'] ?? '',
+        'deviceId': getCurrentPlatform(),
+        'yearofeastablished': data['establish'] ?? '',
+        'gpslatitude': '${addressProvider.latitude}',
+        'gpslongitude': '${addressProvider.longitude}',
+        'gpsaddress': gpsAddress,
+        'modePayment': data['payments'] ?? '',
+        'area': data['area'] ?? '',
+        'city': data['city'] ?? '',
+        'state': data['state'] ?? '',
+      });
+
+      request.files.add(
+        await http.MultipartFile.fromPath(
+          'brouchre',
+          brochure.path,
+          contentType: MediaType('application', 'pdf'),
+        ),
+      );
+
+      if (file.logoImage != null && File(file.logoImage!.path).existsSync()) {
+        request.files.add(
+          await http.MultipartFile.fromPath('logo', file.logoImage!.path),
+        );
+      }
+
+      final httpResponse = await ApiClient.instance.sendAndRead(
+        request,
+        timeout: const Duration(seconds: 45),
+      );
+      debugPrint(
+          'createBusinessDraft status=${httpResponse.statusCode}');
+
+      final decoded = _tryDecodeJsonMap(httpResponse.body);
+      final message = _extractApiMessage(decoded);
+
+      if (httpResponse.statusCode == 401) {
+        return BusinessDraftResponse(
+          success: false,
+          statusCode: 401,
+          message: message ?? 'Session expired. Please login again.',
+        );
+      }
+
+      final statusVal = decoded['status']?.toString().toLowerCase();
+      final successField = decoded['success'];
+      final hasError = decoded['error'] != null ||
+          (successField is bool && !successField);
+      final draftToken =
+          (decoded['Draft_token'] ?? decoded['draft_token'])?.toString();
+      final businessId =
+          (decoded['Business_id'] ?? decoded['business_id'])?.toString();
+
+      final isSuccess = httpResponse.statusCode == 200 &&
+          !hasError &&
+          (statusVal == 'success' ||
+              statusVal == 'true' ||
+              successField == true) &&
+          draftToken != null &&
+          draftToken.isNotEmpty;
+
+      return BusinessDraftResponse(
+        success: isSuccess,
+        statusCode: httpResponse.statusCode,
+        draftToken: draftToken,
+        businessId: businessId,
+        message: message,
+      );
+    } catch (e) {
+      debugPrint('createBusinessDraft error: $e');
+      return BusinessDraftResponse(
+        success: false,
+        statusCode: 0,
+        message: 'Failed to save business draft: $e',
+      );
+    }
+  }
+
+  static Future<BusinessPaymentOrderResponse> createBusinessPaymentOrder({
+    required String draftToken,
+    String? overrideToken,
+  }) async {
+    try {
+      final token = (overrideToken != null && overrideToken.isNotEmpty)
+          ? overrideToken
+          : accessToken;
+      if (token == null || token.isEmpty) {
+        return const BusinessPaymentOrderResponse(
+          success: false,
+          statusCode: 401,
+          message: 'Session expired. Please login again.',
+        );
+      }
+
+      final response = await ApiClient.instance.post(
+        Uri.parse('https://srankbazaar.com/api/business-listing/payment/order'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {'draft_token': draftToken},
+        timeout: const Duration(seconds: 25),
+      );
+
+      debugPrint(
+          'createBusinessPaymentOrder status=${response.statusCode}');
+
+      final decoded = _tryDecodeJsonMap(response.body);
+      final message = _extractApiMessage(decoded);
+
+      if (response.statusCode == 401) {
+        return BusinessPaymentOrderResponse(
+          success: false,
+          statusCode: 401,
+          message: message ?? 'Session expired. Please login again.',
+        );
+      }
+
+      final statusVal = decoded['status']?.toString().toLowerCase();
+      final successField = decoded['success'];
+      final hasError = decoded['error'] != null ||
+          (successField is bool && !successField);
+      final key = decoded['key']?.toString();
+      final orderId = decoded['order_id']?.toString();
+      final amountRaw = decoded['amount'];
+      final amount = amountRaw is int
+          ? amountRaw
+          : int.tryParse(amountRaw?.toString() ?? '');
+      final currency = (decoded['currency']?.toString().isNotEmpty ?? false)
+          ? decoded['currency'].toString()
+          : 'INR';
+      final businessId =
+          (decoded['business_id'] ?? decoded['Business_id'])?.toString();
+
+      final isSuccess = response.statusCode == 200 &&
+          !hasError &&
+          (statusVal == 'success' ||
+              statusVal == 'true' ||
+              successField == true) &&
+          key != null &&
+          key.isNotEmpty &&
+          orderId != null &&
+          orderId.isNotEmpty &&
+          amount != null &&
+          amount > 0;
+
+      return BusinessPaymentOrderResponse(
+        success: isSuccess,
+        statusCode: response.statusCode,
+        key: key,
+        orderId: orderId,
+        amount: amount,
+        currency: currency,
+        businessId: businessId,
+        message: message,
+      );
+    } catch (e) {
+      debugPrint('createBusinessPaymentOrder error: $e');
+      return BusinessPaymentOrderResponse(
+        success: false,
+        statusCode: 0,
+        message: 'Failed to create payment order: $e',
+      );
+    }
+  }
+
+  static Future<BusinessPaymentVerifyResponse> verifyBusinessListingPayment({
+    required String razorpayOrderId,
+    required String razorpayPaymentId,
+    required String razorpaySignature,
+    String? overrideToken,
+  }) async {
+    try {
+      final token = (overrideToken != null && overrideToken.isNotEmpty)
+          ? overrideToken
+          : accessToken;
+      if (token == null || token.isEmpty) {
+        return const BusinessPaymentVerifyResponse(
+          success: false,
+          statusCode: 401,
+          message: 'Session expired. Please login again.',
+        );
+      }
+
+      if (razorpayOrderId.trim().isEmpty ||
+          razorpayPaymentId.trim().isEmpty ||
+          razorpaySignature.trim().isEmpty) {
+        return const BusinessPaymentVerifyResponse(
+          success: false,
+          statusCode: 400,
+          message: 'Missing payment verification details.',
+        );
+      }
+
+      debugPrint(
+        'verifyBusinessListingPayment tokenLen=${token.length} orderId=$razorpayOrderId paymentId=$razorpayPaymentId',
+      );
+
+      final response = await ApiClient.instance.post(
+        Uri.parse(
+            'https://srankbazaar.com/api/business-listing/payment/verify'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          'razorpay_order_id': razorpayOrderId,
+          'razorpay_payment_id': razorpayPaymentId,
+          'razorpay_signature': razorpaySignature,
+        },
+        timeout: const Duration(seconds: 25),
+      );
+
+      debugPrint(
+          'verifyBusinessListingPayment status=${response.statusCode}');
+
+      final decoded = _tryDecodeJsonMap(response.body);
+      final message = _extractApiMessage(decoded);
+
+      if (response.statusCode == 401) {
+        return BusinessPaymentVerifyResponse(
+          success: false,
+          statusCode: 401,
+          message: message ?? 'Session expired. Please login again.',
+        );
+      }
+
+      final statusVal = decoded['status']?.toString().toLowerCase();
+      final successField = decoded['success'];
+      final alreadyVerified =
+          message?.toLowerCase().contains('already verified') ?? false;
+      final hasError = decoded['error'] != null ||
+          (successField is bool && !successField);
+      final isSuccess = alreadyVerified ||
+          (response.statusCode == 200 &&
+              (!hasError &&
+                  (statusVal == 'success' ||
+                      statusVal == 'already_verified' ||
+                      statusVal == 'verified' ||
+                      statusVal == 'ok' ||
+                      statusVal == 'true' ||
+                      statusVal == '1' ||
+                      successField == true ||
+                      decoded['verified'] == true ||
+                      response.body.trim().toLowerCase() == 'success')));
+
+      return BusinessPaymentVerifyResponse(
+        success: isSuccess,
+        statusCode: response.statusCode,
+        message: message,
+        businessId:
+            (decoded['business_id'] ?? decoded['Business_id'])?.toString(),
+      );
+    } catch (e) {
+      debugPrint('verifyBusinessListingPayment error: $e');
+      return BusinessPaymentVerifyResponse(
+        success: false,
+        statusCode: 0,
+        message: 'Failed to verify payment: $e',
+      );
+    }
+  }
+
+  static Future<void> recordBusinessPaymentFailure({
+    required String orderId,
+    String? failureReason,
+    String? overrideToken,
+  }) async {
+    try {
+      final token = (overrideToken != null && overrideToken.isNotEmpty)
+          ? overrideToken
+          : accessToken;
+      if (token == null || token.isEmpty) return;
+
+      final response = await ApiClient.instance.post(
+        Uri.parse(
+            'https://srankbazaar.com/api/business-listing/payment/failed'),
+        headers: {
+          'Accept': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: {
+          'order_id': orderId,
+          if (failureReason != null && failureReason.trim().isNotEmpty)
+            'failure_reason': failureReason.trim(),
+        },
+        timeout: const Duration(seconds: 15),
+      );
+
+      debugPrint(
+          'recordBusinessPaymentFailure status=${response.statusCode}');
+    } catch (e) {
+      debugPrint('recordBusinessPaymentFailure error: $e');
+    }
+  }
+
   static Future<http.Response?> addBusinessList(
       UpdateFlowProvider file,
       String id,
@@ -1439,31 +2016,31 @@ class SrankBazaar {
       request.fields.addAll({
         "userId": user.srankId,
         "businessId": id, // This seems to be a placeholder
-        "business_type": data['businessType']!,
-        "businessCategoryId": data['isSelectCategoryId']!,
-        "businessCategoryName": data['isSelectCategoryName']!,
-        "businesssubCategoryId": data['isSelectSubCategoryId']!,
-        "businessSubCategoryName": data['isSelectSubCategoryName']!,
-        "businessName": data['businessName']!,
-        "email": data['email']!,
-        "email_verified": data['email_verified']!,
-        "pincode": data['pinCode']!,
-        "mobileNumber": data['phone']!,
-        "contactpersonname": data['personName']!,
-        "whatsappNumber": data['whatApps']!,
-        "fullAddress": data['address']!,
-        "tagLine": data['tagLine']!,
-        "Description": data['description']!,
-        "website": data['website']!,
+        "business_type": data['businessType'] ?? '',
+        "businessCategoryId": data['isSelectCategoryId'] ?? '',
+        "businessCategoryName": data['isSelectCategoryName'] ?? '',
+        "businesssubCategoryId": data['isSelectSubCategoryId'] ?? '',
+        "businessSubCategoryName": data['isSelectSubCategoryName'] ?? '',
+        "businessName": data['businessName'] ?? '',
+        "email": data['email'] ?? '',
+        "email_verified": data['email_verified'] ?? '0',
+        "pincode": data['pinCode'] ?? '',
+        "mobileNumber": data['phone'] ?? '',
+        "contactpersonname": data['personName'] ?? '',
+        "whatsappNumber": data['whatApps'] ?? '',
+        "fullAddress": data['address'] ?? '',
+        "tagLine": data['tagLine'] ?? '',
+        "Description": data['description'] ?? '',
+        "website": data['website'] ?? '',
         "deviceId": getCurrentPlatform(),
-        "yearofeastablished": data['establish']!,
-        "gpslatitude": "${addressProvider.latitude}",
-        "gpslongitude": "${addressProvider.longitude}",
+        "yearofeastablished": data['establish'] ?? '',
+        "gpslatitude": data['gpslatitude'] ?? "${addressProvider.latitude}",
+        "gpslongitude": data['gpslongitude'] ?? "${addressProvider.longitude}",
         "gpsaddress": address,
-        "modePayment": data['payments']!,
-        "area": data['area']!,
-        "city": data['city']!,
-        "state": data['state']!,
+        "modePayment": data['payments'] ?? '',
+        "area": data['area'] ?? '',
+        "city": data['city'] ?? '',
+        "state": data['state'] ?? '',
       });
       if (file.logoImage != null) {
         request.files.add(
@@ -1478,12 +2055,12 @@ class SrankBazaar {
         ));
       }
 
-      http.StreamedResponse response = await request.send();
-      final httpResponse = await http.Response.fromStream(response);
+      final httpResponse = await ApiClient.instance.sendAndRead(request);
       debugPrint(
           'addBusiness status=${httpResponse.statusCode} body=${httpResponse.body}');
 
       if (httpResponse.statusCode == 200) {
+        invalidateBusinessCompletionCache(id);
         return httpResponse;
       } else {
         await _handleResponse(httpResponse);
@@ -1497,12 +2074,15 @@ class SrankBazaar {
   static Future<http.Response?> addBusinessTime(
       Map<String, String> body) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}add24Hours.php'),
         headers: headers,
         body: jsonEncode(body),
       );
-      if (response.statusCode == 200) return response;
+      if (response.statusCode == 200) {
+        invalidateBusinessCompletionCache(body['business_id']);
+        return response;
+      }
       throw Exception('Failed: ${response.statusCode}');
     } catch (e) {
       debugPrint('Error making request: $e');
@@ -1531,37 +2111,67 @@ class SrankBazaar {
         }
       }
 
-      http.StreamedResponse response = await request.send();
+      final httpResponse = await ApiClient.instance.sendAndRead(request);
 
-      if (response.statusCode == 200) {
-        return await http.Response.fromStream(response);
-      } else {}
-    } catch (e) {}
+      if (httpResponse.statusCode == 200) {
+        invalidateBusinessCompletionCache(file.businessId);
+        return httpResponse;
+      }
+    } catch (e) {
+      ApiClient.instance.logError('addBusinessImageUpload', e);
+    }
     return null;
   }
 
   static Future<http.Response?> addBusinessServices(
       UpdateFlowProvider file) async {
     try {
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse('${serverURL}AddBusinessService.php'),
-      );
-
-      for (var list in file.selectedServices) {
-        request.fields.addAll({
-          "businessId": file.businessId ?? "",
-          "serviceName": list['name'] ?? "",
-          "service_price": list['fee'] ?? ""
-        });
+      final pending = file.selectedServices
+          .where((item) => _uploadedBatchItem[item] != true)
+          .toList();
+      if (pending.isEmpty) {
+        return http.Response('{"status":true}', 200);
       }
 
-      http.StreamedResponse response = await request.send();
+      http.Response? lastResponse;
+      const int batchSize = 3;
+      for (int i = 0; i < pending.length; i += batchSize) {
+        final chunk = pending.sublist(
+          i,
+          (i + batchSize < pending.length) ? i + batchSize : pending.length,
+        );
+        final responses = await Future.wait<http.Response?>(
+          chunk.map((item) async {
+            final request = http.MultipartRequest(
+              'POST',
+              Uri.parse('${serverURL}AddBusinessService.php'),
+            );
+            request.fields.addAll({
+              "businessId": file.businessId ?? "",
+              "serviceName": item['name']?.toString() ?? "",
+              "service_price": item['fee']?.toString() ?? "",
+            });
 
-      if (response.statusCode == 200) {
-        return await http.Response.fromStream(response);
-      } else {}
-    } catch (e) {}
+            final response = await ApiClient.instance.sendAndRead(request);
+            if (response.statusCode == 200) {
+              _uploadedBatchItem[item] = true;
+            }
+            return response;
+          }),
+        );
+
+        for (final response in responses) {
+          if (response == null || response.statusCode != 200) {
+            return response;
+          }
+          lastResponse = response;
+        }
+      }
+      invalidateBusinessCompletionCache(file.businessId);
+      return lastResponse;
+    } catch (e) {
+      ApiClient.instance.logError('addBusinessServices', e);
+    }
     return null;
   }
 
@@ -1582,8 +2192,7 @@ class SrankBazaar {
       request.fields['service_price'] = servicePrice;
 
       // ✅ send request
-      final streamedResponse = await request.send();
-      final response = await http.Response.fromStream(streamedResponse);
+      final response = await ApiClient.instance.sendAndRead(request);
 
       if (response.statusCode == 200) {
         debugPrint('Response: ${response.body}');
@@ -1609,7 +2218,7 @@ class SrankBazaar {
     const String url = '${serverURL}DeleteService.php';
 
     try {
-      final response = await http.delete(
+      final response = await ApiClient.instance.delete(
         Uri.parse(url),
         headers: headers,
         body: jsonEncode({'serviceID': serviceId}),
@@ -1635,47 +2244,67 @@ class SrankBazaar {
   static Future<http.Response?> addBusinessProduct(
       UpdateFlowProvider file) async {
     try {
-      var request = http.MultipartRequest(
-        'POST',
-        Uri.parse('${serverURL}addproduct.php'),
-      );
-
-      for (var product in file.products) {
-        final String name = product['name']?.toString() ?? '';
-        final String desc = product['description']?.toString() ?? '';
-        final String mrp = product['price']?.toString() ?? '0';
-        final String discount = product['discount']?.toString() ?? '0';
-        final String imagePath = product['image']?.toString() ?? '';
-
-        request.fields.addAll({
-          "businessId": file.businessId ?? "",
-          "productName": name,
-          "productDesc": desc,
-          "productMrp": mrp,
-          "productDiscount": discount,
-          "productDprice": discountPrice(mrp, discount),
-          "productQuantity": "2", // Static quantity
-        });
-
-        // Safely add image file
-        if (imagePath.isNotEmpty && File(imagePath).existsSync()) {
-          request.files.add(
-              await http.MultipartFile.fromPath('productImage', imagePath));
-        } else {}
+      final pending = file.products
+          .where((item) => _uploadedBatchItem[item] != true)
+          .toList();
+      if (pending.isEmpty) {
+        return http.Response('{"status":true}', 200);
       }
 
-      // Send the request
-      http.StreamedResponse streamedResponse = await request.send();
+      http.Response? lastResponse;
+      const int batchSize = 2;
+      for (int i = 0; i < pending.length; i += batchSize) {
+        final chunk = pending.sublist(
+          i,
+          (i + batchSize < pending.length) ? i + batchSize : pending.length,
+        );
+        final responses = await Future.wait<http.Response?>(
+          chunk.map((product) async {
+            final request = http.MultipartRequest(
+              'POST',
+              Uri.parse('${serverURL}addproduct.php'),
+            );
 
-      // Only listen to stream ONCE
-      final response = await http.Response.fromStream(streamedResponse);
+            final String name = product['name']?.toString() ?? '';
+            final String desc = product['description']?.toString() ?? '';
+            final String mrp = product['price']?.toString() ?? '0';
+            final String discount = product['discount']?.toString() ?? '0';
+            final String imagePath = product['image']?.toString() ?? '';
 
-      if (response.statusCode == 200) {
-        return response;
-      } else {
-        return response;
+            request.fields.addAll({
+              "businessId": file.businessId ?? "",
+              "productName": name,
+              "productDesc": desc,
+              "productMrp": mrp,
+              "productDiscount": discount,
+              "productDprice": discountPrice(mrp, discount),
+              "productQuantity": "2", // Static quantity
+            });
+
+            if (imagePath.isNotEmpty && await File(imagePath).exists()) {
+              request.files.add(
+                  await http.MultipartFile.fromPath('productImage', imagePath));
+            }
+
+            final response = await ApiClient.instance.sendAndRead(request);
+            if (response.statusCode == 200) {
+              _uploadedBatchItem[product] = true;
+            }
+            return response;
+          }),
+        );
+
+        for (final response in responses) {
+          if (response == null || response.statusCode != 200) {
+            return response;
+          }
+          lastResponse = response;
+        }
       }
+      invalidateBusinessCompletionCache(file.businessId);
+      return lastResponse;
     } catch (e) {
+      ApiClient.instance.logError('addBusinessProduct', e);
       return null;
     }
   }
@@ -1717,8 +2346,8 @@ class SrankBazaar {
       }
 
       // Send request
-      final response = await request.send();
-      final respStr = await response.stream.bytesToString();
+      final response = await ApiClient.instance.sendAndRead(request);
+      final respStr = response.body;
 
       if (response.statusCode == 200) {
         final jsonResp = jsonDecode(respStr);
@@ -1739,7 +2368,7 @@ class SrankBazaar {
     const String url = '${serverURL}DeleteProduct.php';
 
     try {
-      final response = await http.delete(
+      final response = await ApiClient.instance.delete(
         Uri.parse(url),
         headers: headers,
         body: jsonEncode({'product_id': productId}),
@@ -1775,7 +2404,7 @@ class SrankBazaar {
 
   static Future<http.Response?> businessModel(String id) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}mybusinesslist.php'),
         headers: headers,
         body: jsonEncode(<String, dynamic>{"id": id}),
@@ -1802,7 +2431,7 @@ class SrankBazaar {
     required String phoneNo,
   }) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}v1/addjobseekerprofile.php'),
         headers: headers,
         body: jsonEncode({
@@ -1822,7 +2451,7 @@ class SrankBazaar {
 
   static Future<http.Response?> hrmsUserDetails(String srankId) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}v1/job_user.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -1941,7 +2570,7 @@ class SrankBazaar {
         } else {}
       }
 
-      final response = await request.send();
+      final response = await ApiClient.instance.send(request);
 
       if (response.statusCode == 200) {
       } else {}
@@ -1954,7 +2583,7 @@ class SrankBazaar {
 
   static Future<http.Response?> JobSeeeker(String srankId) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}fetchjobs.php'),
         headers: headers,
         body: jsonEncode(<String, String>{"srank_id": srankId, "district": ""}),
@@ -1979,7 +2608,7 @@ class SrankBazaar {
     };
 
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}jobapplication.php'),
         headers: headers,
         body: json.encode(requestBody),
@@ -2000,7 +2629,7 @@ class SrankBazaar {
   // Job Hiriring
   static Future<http.Response?> jobAdd(JobModelHire job) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}addjob.php'),
         headers: headers,
         body: jsonEncode(job.toJson()),
@@ -2019,7 +2648,7 @@ class SrankBazaar {
 
   static Future<http.Response?> jobEdit(JobModelHire job) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}editjob.php'),
         headers: headers,
         body: jsonEncode(job.toJson()),
@@ -2043,7 +2672,11 @@ class SrankBazaar {
         "srank_id": srank_id,
         "job_id": jobId,
       });
-      final response = await http.post(uri, headers: headers, body: body);
+      final response = await ApiClient.instance.post(
+        uri,
+        headers: headers,
+        body: body,
+      );
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> responseData = json.decode(response.body);
@@ -2065,7 +2698,7 @@ class SrankBazaar {
   static Future<http.Response?> shortlistCandidate(
       String jobId, String jobseekerSrankId) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}shortlistedprofile.php'),
         headers: headers,
         body: json.encode({
@@ -2089,7 +2722,7 @@ class SrankBazaar {
   static Future<http.Response?> rejectCandidate(
       String jobId, String jobseekerSrankId) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}rejectedprofile.php'),
         headers: headers,
         body: json.encode({
@@ -2112,7 +2745,7 @@ class SrankBazaar {
 
   static Future<http.Response?> adSetPrice() async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('${serverURL}adsetprice.php'),
         headers: headers,
       );
@@ -2155,8 +2788,7 @@ class SrankBazaar {
       request.fields.addAll(model.toMap());
 
       // Send the multipart request
-      var streamedResponse = await request.send();
-      var response = await http.Response.fromStream(streamedResponse);
+      var response = await ApiClient.instance.sendAndRead(request);
 
       if (response.statusCode == 200) {
         return response;
@@ -2170,7 +2802,7 @@ class SrankBazaar {
 
   static Future<http.Response?> adsetHistoryPage() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}fetch_adset.php'),
         headers: headers,
         body: json.encode({"id": UserRepository.getSUID()}),
@@ -2184,7 +2816,7 @@ class SrankBazaar {
   static Future<http.Response?> support(
       User user, String busines, String title, String msg) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}feedback.php'),
         headers: headers,
         body: jsonEncode(<String, String>{
@@ -2205,7 +2837,7 @@ class SrankBazaar {
 
   static Future<http.Response?> jobCategory() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}job_categories_api.php'),
         headers: headers,
       );
@@ -2224,7 +2856,7 @@ class SrankBazaar {
   // job List
   static Future<http.Response?> jobAddList() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}jobapplicationsstatus.php'),
         headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
@@ -2237,7 +2869,7 @@ class SrankBazaar {
 
   static Future<http.Response?> chatList() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}chatuser_list.php'),
         headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
@@ -2256,7 +2888,7 @@ class SrankBazaar {
       "business_id": businessId
     };
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}chatting.php'),
         headers: headers,
         body: jsonEncode(data),
@@ -2270,7 +2902,7 @@ class SrankBazaar {
   static Future<http.Response?> chatSendMessage(
       ChatMessageModel chatMessageModel) async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}chatInsert.php'),
         headers: headers,
         body: jsonEncode(chatMessageModel.toJson()),
@@ -2283,7 +2915,7 @@ class SrankBazaar {
 
   static Future<http.Response?> NotificationPublic() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}allnotification.php'),
         headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
@@ -2296,7 +2928,7 @@ class SrankBazaar {
 
   static Future<http.Response?> NotificationPrivate() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}get_notification.php'),
         headers: headers,
         body: json.encode({"srank_id": UserRepository.getSUID()}),
@@ -2309,7 +2941,7 @@ class SrankBazaar {
 
   static Future<http.Response?> NotificationEnquiry() async {
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse('${serverURL}enquiryList.php'),
         headers: headers,
         body: json.encode({"id": UserRepository.getSUID()}),
@@ -2322,9 +2954,10 @@ class SrankBazaar {
 
   static Future<String?> SrankAi(String question) async {
     try {
-      final response = await http.get(
+      final response = await ApiClient.instance.get(
         Uri.parse('http://192.168.113.83:5000/ask?prompt=$question'),
         headers: headers,
+        timeout: ApiClient.externalTimeout,
       );
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -2351,7 +2984,10 @@ class UpdateProvider with ChangeNotifier {
       currentVersion = Platform.isIOS ? "3.2" : packageInfo.version;
 
       if (Platform.isAndroid) {
-        final responseAndroid = await http.get(Uri.parse(playStoreUrl));
+        final responseAndroid = await ApiClient.instance.get(
+          Uri.parse(playStoreUrl),
+          timeout: ApiClient.externalTimeout,
+        );
         if (responseAndroid.statusCode == 200) {
           final jsonData = json.decode(responseAndroid.body);
           String latestVersion = jsonData['version'] ?? "0.0.0";
@@ -2360,7 +2996,10 @@ class UpdateProvider with ChangeNotifier {
           _isUpdateAvailable = latest > current;
         }
       } else if (Platform.isIOS) {
-        final responseIos = await http.get(Uri.parse(iosUrl));
+        final responseIos = await ApiClient.instance.get(
+          Uri.parse(iosUrl),
+          timeout: ApiClient.externalTimeout,
+        );
         if (responseIos.statusCode == 200) {
           final jsonData = json.decode(responseIos.body);
           if (jsonData["resultCount"] > 0) {

@@ -14,11 +14,23 @@ import 'AdsetProvider/AdsetProvider.dart';
 import 'AdsetProvider/AdsetProviderHome.dart';
 import 'Model/AdSetUpload.dart';
 
-class AdsetUploadPage extends StatelessWidget {
-   AdsetUploadPage({super.key});
+class AdsetUploadPage extends StatefulWidget {
+  const AdsetUploadPage({super.key});
 
+  @override
+  State<AdsetUploadPage> createState() => _AdsetUploadPageState();
+}
+
+class _AdsetUploadPageState extends State<AdsetUploadPage> {
   final FocusNode addFocus = FocusNode();
   final FocusNode otpFocus = FocusNode();
+
+  @override
+  void dispose() {
+    addFocus.dispose();
+    otpFocus.dispose();
+    super.dispose();
+  }
 
 
   @override
@@ -354,11 +366,12 @@ class AdsetUploadPage extends StatelessWidget {
             clearError();
             if (st.length == 6) {
               final result = await SrankBazaar.getDistrictState(pinCode: st);
+              if (provider.pincodeController.text != st) return;
               if (result != null) {
                 provider.stateController.text = result['state'].toString();
                 provider.districtController.text =
                     result['district'].toString();
-              } else {}
+              }
             } else {
               provider.stateController.clear();
               provider.districtController.clear();

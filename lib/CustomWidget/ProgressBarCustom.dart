@@ -36,8 +36,8 @@ class Progressbar {
   void hide() {
     if (_isShowing && (Get.isDialogOpen ?? false)) {
       Get.back();
-      _isShowing = false;
     }
+    _isShowing = false;
   }
 }
 

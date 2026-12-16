@@ -260,9 +260,12 @@ class _OtpVerifyState extends State<OtpVerify> {
         var data = jsonDecode(response.body);
         if (data['status'] == true) {
           String token = data['user']['user_id'].toString();
+          final accessToken = data['access_token']?.toString() ?? '';
           await UserRepository.setSUID(token);
-          UserRepository.setToken(data['access_token']);
-          debugPrint("Token: $token");
+          if (accessToken.isNotEmpty) {
+            AuthStore.token = accessToken;
+            await UserRepository.setToken(accessToken);
+          }
           progress.hide();
           Get.offAllNamed('/home');
           if (context.mounted) {
@@ -302,27 +305,39 @@ class _OtpVerifyState extends State<OtpVerify> {
       otp: pin, // use entered OTP
     ).then((response) async {
       if (response == null) {
-        print("❌ API call failed (null response)");
         return;
       }
+      if (!context.mounted) return;
       final home = Provider.of<AddressProvider>(context, listen: false).placemark;
       try {
         final data = jsonDecode(response.body);
-        final address = await  getDeviceInfoString();
+        final address = await getDeviceInfoString();
         if (data["status"] == true || data["status"] == "200") {
-          SrankBazaar.completeRegistration(name:widget.data['name'],mobile:  widget.data['number'], email: widget.data['email'], signupAddress: '${home!.name}, ${home.subLocality}, ${home.locality}, ${home.administrativeArea}, ${home.country}, ${home.postalCode}', deviceId: address,referCode: widget.data['refer']).then((response){
+          SrankBazaar.completeRegistration(
+                  name: widget.data['name'],
+                  mobile: widget.data['number'],
+                  email: widget.data['email'],
+                  signupAddress:
+                      '${home?.name ?? ''}, ${home?.subLocality ?? ''}, ${home?.locality ?? ''}, ${home?.administrativeArea ?? ''}, ${home?.country ?? ''}, ${home?.postalCode ?? ''}',
+                  deviceId: address,
+                  referCode: widget.data['refer'])
+              .then((response) async {
             if (response == null) {
-              print("❌ API call failed (null response)");
               return;
             }
             var data = jsonDecode(response.body);
             if (data['status'] == true) {
               progress.hide();
-              print(response.body);
-              UserRepository.setSUID(data['user']['user_id']);
-              UserRepository.setToken(data['access_token']);
+              final accessToken = data['access_token']?.toString() ?? '';
+              await UserRepository.setSUID(data['user']['user_id'].toString());
+              if (accessToken.isNotEmpty) {
+                AuthStore.token = accessToken;
+                await UserRepository.setToken(accessToken);
+              }
               Get.offAllNamed('/home');
-              context.read<UserProvider>().initFCMToken();
+              if (context.mounted) {
+                context.read<UserProvider>().initFCMToken();
+              }
             } else {
               progress.hide();
               Navigator.pushReplacementNamed(context, '/login');

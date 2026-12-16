@@ -27,6 +27,7 @@ class ServicesPage extends StatefulWidget {
 class _ServicesPageState extends State<ServicesPage> {
   late Category categories;
   late Future<List<BusinessProfile>> _futureBusinessList;
+  List<BusinessProfile>? _appliedItems;
 
   @override
   void initState() {
@@ -54,103 +55,110 @@ class _ServicesPageState extends State<ServicesPage> {
         title: Text(capitalizeFirstLetter(str: categories.categoryName.tr)),
         backgroundColor: Colors.green,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Consumer<UserProvider>(
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(
+            child: Consumer<UserProvider>(
               builder: (context, provider, child) {
                 return provider.showSubCategoryBanners(categories.id, context);
               },
             ),
-            SizedBox(
-              height: 8,
-            ),
-            _buildFilters(),
-            FutureBuilder<List<BusinessProfile>>(
-              future: _futureBusinessList,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child:PlatformProgress());
-                } else if (snapshot.hasError) {
-                  return Center(child: Text("something_went_wrong".tr));
-                } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return Center(
+          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 8)),
+          SliverToBoxAdapter(child: _buildFilters()),
+          FutureBuilder<List<BusinessProfile>>(
+            future: _futureBusinessList,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(child: PlatformProgress()),
+                );
+              } else if (snapshot.hasError) {
+                return SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(child: Text("something_went_wrong".tr)),
+                );
+              } else if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                return SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
                     child: Column(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         const SizedBox(height: 30),
                         Image.asset('assets/images/not-founds.png'),
-                        SranKText(TxtName: "noBusinessAvailable".tr)
+                        SranKText(TxtName: "noBusinessAvailable".tr),
                       ],
                     ),
-                  );
-                } else {
+                  ),
+                );
+              } else {
+                if (!identical(_appliedItems, snapshot.data)) {
+                  _appliedItems = snapshot.data;
                   WidgetsBinding.instance.addPostFrameCallback((_) {
+                    if (!mounted) return;
                     Provider.of<FilteredBusinessProvider>(context,
                             listen: false)
                         .setAllItems(snapshot.data!, context);
                   });
-
-                  return Consumer<FilteredBusinessProvider>(
-                    builder: (context, provider, child) {
-                      return ListView.builder(
-                        itemCount: provider.filteredItems.length,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemBuilder: (context, index) {
-                          final item = provider.filteredItems[index];
-
-                          return GestureDetector(
-                            onTap: () async {
-                              if (UserRepository.getSUID() == null) {
-                                Get.toNamed('/login');
-                                return;
-                              }
-                              SrankBazaar.championUpdate(
-                                  businessId: item.businessId!,
-                                  clickedSrankId: UserRepository.getSUID());
-                              final scrollProvider =
-                                  Provider.of<ScrollStateProvider>(context,
-                                      listen: false);
-                              scrollProvider
-                                  .reviewModelMessFun(item.businessId!);
-                              scrollProvider.reviewCountFun(item.businessId!);
-                              Provider.of<CustomProvider>(context,
-                                      listen: false)
-                                  .resetAll();
-                              Provider.of<TabProvider>(context, listen: false)
-                                  .resetIndex();
-
-                              final results = await Future.wait([
-                                SrankBazaar.businessShowImage(item.businessId!),
-                                SrankBazaar.businessViewService(
-                                    item.businessId!),
-                                SrankBazaar.businessViewProduct(
-                                    item.businessId!),
-                              ]);
-
-                              Get.toNamed(
-                                '/showBusinessDetails/${Uri.encodeComponent(item.businessName.toString())}',
-                                arguments: {
-                                  '/businessProfile': item,
-                                  '/businessImage': results[0],
-                                  '/businessViewService': results[1],
-                                  '/businessProduct': results[2],
-                                },
-                              );
-                            },
-                            child: BusinessCardWidget(
-                              list: item, // pass it down
-                            ),
-                          );
-                        },
-                      );
-                    },
-                  );
                 }
-              },
-            ),
-          ],
-        ),
+
+                return Consumer<FilteredBusinessProvider>(
+                  builder: (context, provider, child) {
+                    return SliverList.builder(
+                      itemCount: provider.filteredItems.length,
+                      itemBuilder: (context, index) {
+                        final item = provider.filteredItems[index];
+
+                        return GestureDetector(
+                          onTap: () async {
+                            if (UserRepository.getSUID() == null) {
+                              Get.toNamed('/login');
+                              return;
+                            }
+                            SrankBazaar.championUpdate(
+                                businessId: item.businessId!,
+                                clickedSrankId: UserRepository.getSUID());
+                            final scrollProvider =
+                                Provider.of<ScrollStateProvider>(context,
+                                    listen: false);
+                            scrollProvider
+                                .reviewModelMessFun(item.businessId!);
+                            scrollProvider.reviewCountFun(item.businessId!);
+                            Provider.of<CustomProvider>(context, listen: false)
+                                .resetAll();
+                            Provider.of<TabProvider>(context, listen: false)
+                                .resetIndex();
+
+                            final results = await Future.wait([
+                              SrankBazaar.businessShowImage(item.businessId!),
+                              SrankBazaar.businessViewService(item.businessId!),
+                              SrankBazaar.businessViewProduct(item.businessId!),
+                            ]);
+
+                            Get.toNamed(
+                              '/showBusinessDetails/${Uri.encodeComponent(item.businessName.toString())}',
+                              arguments: {
+                                '/businessProfile': item,
+                                '/businessImage': results[0],
+                                '/businessViewService': results[1],
+                                '/businessProduct': results[2],
+                              },
+                            );
+                          },
+                          child: BusinessCardWidget(
+                            list: item, // pass it down
+                          ),
+                        );
+                      },
+                    );
+                  },
+                );
+              }
+            },
+          ),
+        ],
       ),
     );
   }

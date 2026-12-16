@@ -12,20 +12,15 @@ class ProfileCircleProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final double progress = percentage / 100;
 
-    String message;
     Color progressColor;
 
     if (percentage == 100) {
-      message = "Profile Complete";
       progressColor = Colors.green;
     } else if (percentage >= 80) {
-      message = "Almost Done";
       progressColor = Colors.blue;
     } else if (percentage >= 50) {
-      message = "Keep Going";
       progressColor = Colors.orange;
     } else {
-      message = "Incomplete";
       progressColor = Colors.red;
     }
 
@@ -54,7 +49,6 @@ class ProfileCircleProgress extends StatelessWidget {
             ],
           ),
         ),
-
       ],
     );
   }

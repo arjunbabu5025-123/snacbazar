@@ -1,7 +1,12 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter/material.dart';
 import '../Model/Static/StateModel.dart';
+
+List<StateModel> _parseStatesResponseJson(String response) {
+  final data = json.decode(response);
+  return StatesResponse.fromJson(data).states;
+}
 
 class StateProvider with ChangeNotifier {
   List<StateModel> _states = [];
@@ -24,13 +29,12 @@ class StateProvider with ChangeNotifier {
     return state.districts;
   }
 
-  // Load states + districts JSON
+  // Load states + districts JSON off the UI isolate
   Future<void> loadStatesFromAsset() async {
+    if (_states.isNotEmpty) return;
     final String response =
         await rootBundle.loadString('assets/states-and-districts.json');
-    final data = json.decode(response);
-    final statesResponse = StatesResponse.fromJson(data);
-    _states = statesResponse.states;
+    _states = await compute(_parseStatesResponseJson, response);
     notifyListeners();
   }
 

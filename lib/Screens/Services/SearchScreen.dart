@@ -1,6 +1,8 @@
 import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import 'package:srankbazaar/CustomWidget/CustomDivider.dart';
+import '../../Model/Dynamic/BusinessProfile.dart';
+import '../../Model/Dynamic/Category.dart';
 import '../../RenderWidget/CustomRender.dart';
 import '../../StateManagement/BusinessSubCategory.dart';
 import '../../StateManagement/CustomProvider.dart';
@@ -19,13 +21,20 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
+  List<Category>? _lastCategories;
+  Set<BusinessProfile>? _lastBusinesses;
+  List<Map<String, dynamic>> _cachedAllItems = const [];
+
   @override
   void initState() {
     super.initState();
     Future.microtask(() {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
-        Provider.of<UserProvider>(context, listen: false)
-            .fetchAllBusinessList();
+        if (!mounted) return;
+        final userProvider = Provider.of<UserProvider>(context, listen: false);
+        if (userProvider.allBusines.isEmpty) {
+          await userProvider.fetchAllBusinessList();
+        }
       });
     });
   }
@@ -129,16 +138,23 @@ class _SearchScreenState extends State<SearchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final allCategories = Provider.of<UserProvider>(context).category;
-    final allBusinesses = Provider.of<UserProvider>(context).allBusines;
+    final allCategories =
+        context.select<UserProvider, List<Category>>((p) => p.category);
+    final allBusinesses =
+        context.select<UserProvider, Set<BusinessProfile>>((p) => p.allBusines);
 
-    // Full list of items
-    final allItems = [
-      ...allCategories
-          .map((c) => {"type": "category", "title": c.categoryName, "data": c}),
-      ...allBusinesses.map((b) =>
-          {"type": "business", "title": b.businessName ?? "", "data": b}),
-    ];
+    if (!identical(_lastCategories, allCategories) ||
+        !identical(_lastBusinesses, allBusinesses)) {
+      _lastCategories = allCategories;
+      _lastBusinesses = allBusinesses;
+      _cachedAllItems = [
+        ...allCategories
+            .map((c) => {"type": "category", "title": c.categoryName, "data": c}),
+        ...allBusinesses.map((b) =>
+            {"type": "business", "title": b.businessName ?? "", "data": b}),
+      ];
+    }
+    final allItems = _cachedAllItems;
 
     return SearchAppBarPage<Map<String, dynamic>>(
       searchAppBarTitle: Text("explore".tr),

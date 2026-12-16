@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:iconsax/iconsax.dart';
 import 'package:srankbazaar/UserRepository.dart';
+import '../../service/media_recovery_service.dart';
 import '../../../CustomWidget/Modern.dart';
 import '../../Comptech.dart';
 import '../../CustomHelperClass/CustomWidget.dart';
@@ -1640,10 +1641,24 @@ class _HrmsProfilePageState extends State<HrmsProfilePage> {
 
 
   Future<String?> pickProfileImage() async {
-    final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-
-    return pickedFile?.path;
+    await MediaRecoveryService.instance
+        .markPendingMediaContext(MediaRecoveryContext.hrmsProfile);
+    try {
+      final picker = ImagePicker();
+      final pickedFile = await picker.pickImage(
+        source: ImageSource.gallery,
+        imageQuality: 75,
+        maxWidth: 1024,
+        maxHeight: 1024,
+      );
+      return pickedFile?.path;
+    } catch (e) {
+      debugPrint('HRMS profile image pick error: $e');
+      return null;
+    } finally {
+      await MediaRecoveryService.instance.clearPendingMediaContext();
+      await MediaRecoveryService.instance.discardNativePickerCache();
+    }
   }
 
   Future<void> pickResumeWithProvider(BuildContext context) async {

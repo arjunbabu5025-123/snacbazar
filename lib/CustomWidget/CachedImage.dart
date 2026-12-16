@@ -8,6 +8,8 @@ class CachedImage extends StatelessWidget {
   final double? width;
   final BoxFit fit;
   final BorderRadius? borderRadius;
+  final int? memCacheWidth;
+  final int? memCacheHeight;
 
   const CachedImage({
     super.key,
@@ -16,10 +18,21 @@ class CachedImage extends StatelessWidget {
     this.width,
     this.fit = BoxFit.cover,
     this.borderRadius,
+    this.memCacheWidth,
+    this.memCacheHeight,
   });
 
   @override
   Widget build(BuildContext context) {
+    final int? resolvedCacheWidth = memCacheWidth ??
+        (width != null && width!.isFinite
+            ? (width! * 2.5).round().clamp(64, 1200)
+            : null);
+    final int? resolvedCacheHeight = memCacheHeight ??
+        (height != null && height!.isFinite
+            ? (height! * 2.5).round().clamp(64, 1200)
+            : null);
+
     return ClipRRect(
       borderRadius: borderRadius ?? BorderRadius.circular(0),
       child: CachedNetworkImage(
@@ -27,6 +40,8 @@ class CachedImage extends StatelessWidget {
         height: height,
         width: width,
         fit: fit,
+        memCacheWidth: resolvedCacheWidth,
+        memCacheHeight: resolvedCacheHeight,
 
         // ✅ Skeleton Loader instead of progress
         placeholder: (context, url) => Shimmer.fromColors(

@@ -68,6 +68,20 @@
             <category android:name="android.intent.category.BROWSABLE"/>
             <data android:scheme="https"/>
         </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="upi"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="tez"/>
+        </intent>
+        <package android:name="com.google.android.apps.nbu.paisa.user"/>
+        <package android:name="com.phonepe.app"/>
+        <package android:name="net.one97.paytm"/>
+        <package android:name="in.org.npci.upiapp"/>
     </queries>
 
     <application
@@ -101,6 +115,12 @@
 
         </activity>
 
+        <!-- Razorpay CheckoutActivity: prevent recreation on Android 14+ config/insets changes -->
+        <activity
+            android:name="com.razorpay.CheckoutActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            tools:replace="android:configChanges" />
+
         <!-- UCropActivity -->
         <activity
             android:name="com.yalantis.ucrop.UCropActivity"
@@ -118,6 +138,12 @@
         </provider>
 
         <!-- Flutter -->
+        <meta-data
+            android:name="io.flutter.embedding.android.EnableImpeller"
+            android:value="false"/>
+        <meta-data
+            android:name="io.flutter.embedding.android.NormalTheme"
+            android:resource="@style/NormalTheme"/>
         <meta-data
             android:name="flutterEmbedding"
             android:value="2"/>

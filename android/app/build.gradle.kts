@@ -19,6 +19,7 @@ android {
     namespace = "com.SrankBazaar.BusinessListing"
     compileSdk = 36
     ndkVersion = flutter.ndkVersion
+    val isSplitPerAbi = project.findProperty("split-per-abi")?.toString()?.toBoolean() == true
 
     defaultConfig {
         applicationId = "com.SrankBazaar.BusinessListing"
@@ -29,15 +30,20 @@ android {
         multiDexEnabled = true
         vectorDrawables.useSupportLibrary = true
 
-        ndk {
-            // ✅ ARM only by default (release safe)
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+        if (!isSplitPerAbi) {
+            ndk {
+                // ✅ ARM only by default (release safe)
+                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            }
         }
     }
 
+    val hasReleaseKeystore = keystorePropertiesFile.exists() &&
+        !keystoreProperties.getProperty("storeFile").isNullOrBlank()
+
     signingConfigs {
-        create("release") {
-            if (keystorePropertiesFile.exists()) {
+        if (hasReleaseKeystore) {
+            create("release") {
                 keyAlias = keystoreProperties.getProperty("keyAlias")
                 keyPassword = keystoreProperties.getProperty("keyPassword")
                 storeFile = keystoreProperties.getProperty("storeFile")?.let { file(it) }
@@ -48,23 +54,31 @@ android {
 
     buildTypes {
         debug {
-            // ✅ Emulator ke liye x86 / x86_64 bhi allow
-            ndk {
-                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            if (!isSplitPerAbi) {
+                // ✅ Emulator ke liye x86 / x86_64 bhi allow
+                ndk {
+                    abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+                }
             }
             isDebuggable = true
         }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            ndk {
-                // ✅ Play Store ke liye sirf ARM ABIs
-                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            if (!isSplitPerAbi) {
+                ndk {
+                    // ✅ Play Store ke liye sirf ARM ABIs
+                    abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+                }
             }
         }
     }

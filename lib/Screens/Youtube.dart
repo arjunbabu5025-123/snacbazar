@@ -63,8 +63,8 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
 import 'package:srankbazaar/UserRepository.dart';
+import 'package:srankbazaar/service/api_client.dart';
 
 class UserMessage extends StatefulWidget {
   const UserMessage({super.key});
@@ -104,7 +104,7 @@ class _UserMessageState extends State<UserMessage> {
     String apiUrl = 'https://srankbazaar.com/API/chatuser_list.php';
 
     try {
-      final response = await http.post(
+      final response = await ApiClient.instance.post(
         Uri.parse(apiUrl),
         headers: <String, String>{
           'Content-Type': 'application/json; charset=UTF-8',
@@ -115,8 +115,10 @@ class _UserMessageState extends State<UserMessage> {
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
         data.sort((a, b) {
-          final timeA = DateTime.parse(a['time']);
-          final timeB = DateTime.parse(b['time']);
+          final timeA = DateTime.tryParse(a['time']?.toString() ?? '') ??
+              DateTime.fromMillisecondsSinceEpoch(0);
+          final timeB = DateTime.tryParse(b['time']?.toString() ?? '') ??
+              DateTime.fromMillisecondsSinceEpoch(0);
           return timeB.compareTo(timeA);
         });
 

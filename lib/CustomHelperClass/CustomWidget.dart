@@ -341,7 +341,10 @@ Widget buildServiceHeader({
 
 ImageProvider getImageProviderFromString(String? img) {
   if (img == null || img.isEmpty) {
-    return const AssetImage('assets/placeholder.png');
+    return ResizeImage(
+      const AssetImage('assets/images/logo1.jpeg'),
+      width: 200,
+    );
   }
   if (img.startsWith('http') || img.startsWith('https')) {
     return CachedNetworkImageProvider(img);

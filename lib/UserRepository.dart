@@ -57,6 +57,47 @@ class UserRepository {
       prefs.setString(GETADDBUSINESS, businessId);
   static Future<void> clearBusinessIdAdd() => prefs.remove(GETADDBUSINESS);
 
+  // 🧾 Pending Draft Token & Form Draft Snapshots (Process-Death Recovery)
+  static String? getPendingDraftToken() => prefs.getString(PENDING_DRAFT_TOKEN);
+  static Future<void> setPendingDraftToken(String token) =>
+      prefs.setString(PENDING_DRAFT_TOKEN, token);
+  static Future<void> clearPendingDraftToken() =>
+      prefs.remove(PENDING_DRAFT_TOKEN);
+
+  static String? getPendingBusinessDraftJson() =>
+      prefs.getString(PENDING_BUSINESS_DRAFT);
+  static Future<void> setPendingBusinessDraftJson(String jsonStr) =>
+      prefs.setString(PENDING_BUSINESS_DRAFT, jsonStr);
+  static Future<void> clearPendingBusinessDraftJson() =>
+      prefs.remove(PENDING_BUSINESS_DRAFT);
+
+  static String? getPendingMediaContextJson() =>
+      prefs.getString(PENDING_MEDIA_CONTEXT);
+  static Future<void> setPendingMediaContextJson(String jsonStr) =>
+      prefs.setString(PENDING_MEDIA_CONTEXT, jsonStr);
+  static Future<void> clearPendingMediaContextJson() =>
+      prefs.remove(PENDING_MEDIA_CONTEXT);
+
+  static String? getPendingAdsetDraftJson() =>
+      prefs.getString(PENDING_ADSET_DRAFT);
+  static Future<void> setPendingAdsetDraftJson(String jsonStr) =>
+      prefs.setString(PENDING_ADSET_DRAFT, jsonStr);
+  static Future<void> clearPendingAdsetDraftJson() =>
+      prefs.remove(PENDING_ADSET_DRAFT);
+
+  static String? getPendingBusinessSuccessOrder() =>
+      prefs.getString(PENDING_BUSINESS_SUCCESS_ORDER);
+  static Future<void> setPendingBusinessSuccessOrder(String orderId) =>
+      prefs.setString(PENDING_BUSINESS_SUCCESS_ORDER, orderId);
+  static Future<void> clearPendingBusinessSuccessOrder() =>
+      prefs.remove(PENDING_BUSINESS_SUCCESS_ORDER);
+
+  static Future<void> reloadPrefs() => prefs.reload();
+  static String? getPendingRazorpayNativeReply() =>
+      prefs.getString(PENDING_RZP_NATIVE_REPLY);
+  static Future<void> clearPendingRazorpayNativeReply() =>
+      prefs.remove(PENDING_RZP_NATIVE_REPLY);
+
   // 🧑‍💼 Job About Step
   static String? getJobAbout() => prefs.getString(GETJOBABOUT);
   static Future<void> setJobAbout(String step) =>

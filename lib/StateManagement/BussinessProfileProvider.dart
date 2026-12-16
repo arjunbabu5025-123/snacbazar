@@ -1,10 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:geolocator/geolocator.dart';
 
 import '../Model/Dynamic/BusinessProfile.dart';
 import '../SrankBazaar.dart';
+import '../utils/json_parsers.dart';
 
 class BusinessProfileProvider extends ChangeNotifier {
   Future<List<BusinessProfile>> fetchCategory(
@@ -13,10 +12,7 @@ class BusinessProfileProvider extends ChangeNotifier {
       final response = await SrankBazaar.categorywisebusinesslist(id, position);
 
       if (response != null && response.statusCode == 200) {
-        final List<dynamic> categoryList = jsonDecode(response.body);
-        return categoryList
-            .map((json) => BusinessProfile.fromJson(json))
-            .toList();
+        return await parseJsonPayload(response.body, parseBusinessProfileList);
       } else {
         print("Failed to load categories: ${response?.statusCode}");
         return [];

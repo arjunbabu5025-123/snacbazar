@@ -16,7 +16,8 @@ class BusinessImage {
       id: json['id'] as String,
       businessId: json['business_id'] as String,
       businessImage: json['business_image'] as String,
-      timeStamp: DateTime.parse(json['time_stamp'] as String),
+      timeStamp: DateTime.tryParse(json['time_stamp']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 
@@ -54,7 +55,8 @@ class BusinessService {
       serviceId: json['service_id'] as String,
       serviceName: json['service_name'] as String,
       servicePrice: json['service_price'] as String,
-      created: DateTime.parse(json['created'] as String),
+      created: DateTime.tryParse(json['created']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 
@@ -109,7 +111,8 @@ class BusinessProduct {
       productDiscountPrice: _parseDouble(json['product_discount_price']),
       productQuantity: json['product_qunatity'] as String,
       productImage: json['product_image'] as String,
-      createdAt: DateTime.parse(json['created_at']),
+      createdAt: DateTime.tryParse(json['created_at']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 

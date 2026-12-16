@@ -78,8 +78,10 @@ class BusinessCardScreen extends StatelessWidget {
                 children: [
                   CircleAvatar(
                     radius: 50,
-                    backgroundImage:
-                        NetworkImage(businessProfile.businessImage ?? ''),
+                    backgroundImage: ResizeImage(
+                      NetworkImage(businessProfile.businessImage ?? ''),
+                      width: 300,
+                    ),
                     backgroundColor: Colors.grey.shade200,
                   ),
                   const SizedBox(height: 12),

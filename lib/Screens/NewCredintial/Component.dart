@@ -16,7 +16,7 @@ Widget logo(double height_, double width_) {
         // ✅ Logo
         SizedBox(
           height: height_ / 16,
-          child: Image.asset('assets/SrankBazaar.png'),
+          child: Image.asset('assets/SrankBazaar.png', cacheWidth: 600),
         ),
 
         // ✅ Skip button

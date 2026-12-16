@@ -8,8 +8,21 @@ import '../RenderWidget/CustomRender.dart';
 import 'AdsetProvider/AdsetProvider.dart';
 import 'AdsetProvider/AdsetProviderHome.dart';
 
-class Adsethomepage extends StatelessWidget {
+class Adsethomepage extends StatefulWidget {
   const Adsethomepage({super.key});
+
+  @override
+  State<Adsethomepage> createState() => _AdsethomepageState();
+}
+
+class _AdsethomepageState extends State<Adsethomepage> {
+  late final Future<void> _adsetPriceFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _adsetPriceFuture = context.read<Adsetproviderhome>().fetchAdsetPrice();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -21,8 +34,8 @@ class Adsethomepage extends StatelessWidget {
         backgroundColor: greenColor,
         elevation: 2,
       ),
-      body: FutureBuilder(
-        future: context.read<Adsetproviderhome>().fetchAdsetPrice(),
+      body: FutureBuilder<void>(
+        future: _adsetPriceFuture,
         builder: (context, snapshot) {
           return SingleChildScrollView(
             child: SafeArea(

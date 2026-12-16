@@ -19,7 +19,6 @@ class _UserOfferState extends State<UserOffer> {
   @override
   void initState() {
     super.initState();
-    Provider.of<UserProvider>(context, listen: false).fetchAllBusinessList();
     futureProducts = SrankBazaar.fetchProducts();
   }
 
@@ -180,8 +179,14 @@ class _UserOfferState extends State<UserOffer> {
           child: Stack(
             children: [
               FadeInImage(
-                placeholder: const AssetImage('assets/images/logo1.jpeg'),
-                image: NetworkImage(product.productImage),
+                placeholder: ResizeImage(
+                  const AssetImage('assets/images/logo1.jpeg'),
+                  width: 200,
+                ),
+                image: ResizeImage(
+                  NetworkImage(product.productImage),
+                  width: 400,
+                ),
                 fit: BoxFit.cover,
                 width: double.infinity,
                 height: double.infinity,

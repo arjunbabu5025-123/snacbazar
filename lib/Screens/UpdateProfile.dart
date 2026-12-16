@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -6,6 +7,7 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:srankbazaar/SrankBazaar.dart';
+import '../service/media_recovery_service.dart';
 import '../CustomWidget/ProgressBarCustom.dart';
 import '../CustomWidget/SrankIconsButton.dart';
 import '../CustomWidget/SrankText.dart';
@@ -38,6 +40,54 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
     }
 
     _updatedProfile = args['userprofile'];
+
+    final recoveredPath = args['/recoveredImagePath']?.toString();
+    final recoveredFromCropper = args['/recoveredFromCropper'] == true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
+      if (recoveredPath != null &&
+          recoveredPath.isNotEmpty &&
+          File(recoveredPath).existsSync()) {
+        await _applyRecoveredProfileImage(
+          recoveredPath,
+          isFromCropper: recoveredFromCropper,
+        );
+        return;
+      }
+      final lost = await MediaRecoveryService.instance.consumeLostMedia(
+        allowedContexts: const {MediaRecoveryContext.updateProfile},
+      );
+      if (lost != null && lost.filePaths.isNotEmpty && mounted) {
+        await _applyRecoveredProfileImage(
+          lost.filePaths.first,
+          isFromCropper: lost.isFromCropper,
+        );
+      }
+    });
+  }
+
+  Future<void> _applyRecoveredProfileImage(
+    String path, {
+    required bool isFromCropper,
+  }) async {
+    try {
+      List<int>? bytes;
+      if (isFromCropper) {
+        bytes = await File(path).readAsBytes();
+      } else {
+        bytes = await _cropImage(path);
+      }
+      if (bytes != null && mounted) {
+        setState(() {
+          profilePictureBase64 = bytes;
+        });
+      }
+    } catch (e) {
+      debugPrint('Profile image recovery error: $e');
+    } finally {
+      await MediaRecoveryService.instance.discardNativeCropperCache();
+      await MediaRecoveryService.instance.discardNativePickerCache();
+    }
   }
 
   // 🔥 FULL SCREEN IMAGE PREVIEW
@@ -75,24 +125,47 @@ class _UpdateProfileFormState extends State<UpdateProfileForm> {
 
   Future<void> saveProfilePicture() async {
     final imagePicker = ImagePicker();
-    final pickedFile = await showDialog<XFile>(
-      context: context,
-      builder: (context) => CustomImageSourceDialog(imagePicker),
+    await MediaRecoveryService.instance.markPendingMediaContext(
+      MediaRecoveryContext.updateProfile,
+      extra: {
+        'profilePicture': _updatedProfile.profilePicture,
+        'name': _updatedProfile.name,
+        'email': _updatedProfile.email,
+        'mobile': _updatedProfile.mobile,
+        'address': _updatedProfile.address,
+        'occupation': _updatedProfile.occupation,
+      },
     );
+    try {
+      if (!mounted) return;
+      final pickedFile = await showDialog<XFile>(
+        context: context,
+        builder: (context) => CustomImageSourceDialog(imagePicker),
+      );
 
-    if (pickedFile != null) {
-      final croppedImage = await _cropImage(pickedFile.path);
-      if (croppedImage != null) {
-        setState(() {
-          profilePictureBase64 = croppedImage;
-        });
+      if (pickedFile != null) {
+        final croppedImage = await _cropImage(pickedFile.path);
+        if (croppedImage != null && mounted) {
+          setState(() {
+            profilePictureBase64 = croppedImage;
+          });
+        }
       }
+    } catch (e) {
+      debugPrint('saveProfilePicture error: $e');
+    } finally {
+      await MediaRecoveryService.instance.clearPendingMediaContext();
+      await MediaRecoveryService.instance.discardNativeCropperCache();
+      await MediaRecoveryService.instance.discardNativePickerCache();
     }
   }
 
   Future<List<int>?> _cropImage(String filePath) async {
     final CroppedFile? croppedFile = await ImageCropper().cropImage(
       sourcePath: filePath,
+      maxWidth: 1024,
+      maxHeight: 1024,
+      compressQuality: 80,
       aspectRatio: const CropAspectRatio(ratioX: 1, ratioY: 1),
       uiSettings: [
         AndroidUiSettings(
@@ -311,18 +384,44 @@ class CustomImageSourceDialog extends StatelessWidget {
             leading: const Icon(Icons.image,color: Colors.green),
             title: Text("gallery".tr,style: TextStyle(color: Colors.green),),
             onTap: () async {
-              final pickedFile =
-              await imagePicker.pickImage(source: ImageSource.gallery);
-              Navigator.of(context).pop(pickedFile);
+              try {
+                final pickedFile = await imagePicker.pickImage(
+                  source: ImageSource.gallery,
+                  imageQuality: 75,
+                  maxWidth: 1280,
+                  maxHeight: 1280,
+                );
+                if (context.mounted) {
+                  Navigator.of(context).pop(pickedFile);
+                }
+              } catch (e) {
+                debugPrint('Gallery pick error: $e');
+                if (context.mounted) {
+                  Navigator.of(context).pop(null);
+                }
+              }
             },
           ),
           ListTile(
             leading: const Icon(Icons.camera_alt,color: Colors.green),
             title: Text("camera".tr,style: TextStyle(color: Colors.green),),
             onTap: () async {
-              final pickedFile =
-              await imagePicker.pickImage(source: ImageSource.camera);
-              Navigator.of(context).pop(pickedFile);
+              try {
+                final pickedFile = await imagePicker.pickImage(
+                  source: ImageSource.camera,
+                  imageQuality: 75,
+                  maxWidth: 1280,
+                  maxHeight: 1280,
+                );
+                if (context.mounted) {
+                  Navigator.of(context).pop(pickedFile);
+                }
+              } catch (e) {
+                debugPrint('Camera pick error: $e');
+                if (context.mounted) {
+                  Navigator.of(context).pop(null);
+                }
+              }
             },
           ),
         ],

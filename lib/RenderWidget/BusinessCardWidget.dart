@@ -168,15 +168,19 @@ class BusinessCardWidget extends StatelessWidget {
           top: 10,
           left: -65,
           child: list.status != 'pending'
-              ? SizedBox(
-            height: 20,
-            child: Image.asset(
-              'assets/verified_2x.gif',
-              width: 200,
-              height: 200,
-              fit: BoxFit.contain,
-            ),
-          )
+              ? RepaintBoundary(
+                  child: SizedBox(
+                    height: 20,
+                    child: Image.asset(
+                      'assets/verified_2x.gif',
+                      width: 200,
+                      height: 200,
+                      cacheWidth: 120,
+                      cacheHeight: 54,
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                )
               : Row(
             children: [
               Icon(Icons.check_circle, size: 18, color: Colors.orange),

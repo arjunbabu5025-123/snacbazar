@@ -384,7 +384,7 @@ class AddBusinessDetails extends StatelessWidget {
             description: "shop_business_types".tr,
             onPressed: () {
               Provider.of<UpdateFlowProvider>(context, listen: false)
-                  .removeBusinessId;
+                  .removeBusinessId();
               Get.offNamed(Routes.addBusinessList);
             },
           ),
@@ -400,7 +400,7 @@ class AddBusinessDetails extends StatelessWidget {
             description: 'individual_service_types'.tr,
             onPressed: () {
               Provider.of<UpdateFlowProvider>(context, listen: false)
-                  .removeBusinessId;
+                  .removeBusinessId();
               Get.offNamed(Routes.addBusinessList, arguments: {"/data": true});
             },
           ),

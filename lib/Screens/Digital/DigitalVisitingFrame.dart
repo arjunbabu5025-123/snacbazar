@@ -65,8 +65,11 @@ class VisitingCardClassicGradient extends StatelessWidget {
                 CircleAvatar(
                   radius: 40,
                   backgroundColor: Colors.white,
-                  backgroundImage: NetworkImage(
-                    user?.profilePicture ?? 'https://via.placeholder.com/120',
+                  backgroundImage: ResizeImage(
+                    NetworkImage(
+                      user?.profilePicture ?? 'https://via.placeholder.com/120',
+                    ),
+                    width: 240,
                   ),
                 ),
               ],
@@ -166,9 +169,12 @@ class VisitingCardModernGradient extends StatelessWidget {
             children: [
               CircleAvatar(
                 radius: 40,
-                backgroundImage: NetworkImage(
-                  user?.profilePicture ??
-                      'https://via.placeholder.com/120', // Default profile
+                backgroundImage: ResizeImage(
+                  NetworkImage(
+                    user?.profilePicture ??
+                        'https://via.placeholder.com/120', // Default profile
+                  ),
+                  width: 240,
                 ),
                 backgroundColor: Colors.white,
               ),
@@ -306,9 +312,12 @@ class VisitingCardImageOverlay extends StatelessWidget {
                   backgroundColor: Colors.white,
                   child: CircleAvatar(
                     radius: 45,
-                    backgroundImage: NetworkImage(
-                      user?.profilePicture ??
-                          "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                    backgroundImage: ResizeImage(
+                      NetworkImage(
+                        user?.profilePicture ??
+                            "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                      ),
+                      width: 270,
                     ),
                   ),
                 ),
@@ -436,9 +445,12 @@ class VisitingCardCenteredGradient extends StatelessWidget {
                       backgroundColor: Colors.white,
                       child: CircleAvatar(
                         radius: 55,
-                        backgroundImage: NetworkImage(
-                          user?.profilePicture ??
-                              "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                        backgroundImage: ResizeImage(
+                          NetworkImage(
+                            user?.profilePicture ??
+                                "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                          ),
+                          width: 330,
                         ),
                       ),
                     ),
@@ -652,9 +664,12 @@ class VisitingCardDiagonalGradient extends StatelessWidget {
                           backgroundColor: Colors.white,
                           child: CircleAvatar(
                             radius: 36,
-                            backgroundImage: NetworkImage(
-                              user?.profilePicture ??
-                                  "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                            backgroundImage: ResizeImage(
+                              NetworkImage(
+                                user?.profilePicture ??
+                                    "https://srankbazaar.com//API/profilephotos/748744927_profilePicture.jpg",
+                              ),
+                              width: 216,
                             ),
                           ),
                         ),
@@ -770,8 +785,11 @@ class VisitingCardColorBlocks extends StatelessWidget {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 image: DecorationImage(
-                  image: NetworkImage(user?.profilePicture ??
-                      'https://via.placeholder.com/100'),
+                  image: ResizeImage(
+                    NetworkImage(user?.profilePicture ??
+                        'https://via.placeholder.com/100'),
+                    width: 300,
+                  ),
                   fit: BoxFit.cover,
                 ),
                 boxShadow: [
@@ -919,8 +937,11 @@ class VisitingCardSunsetBottom extends StatelessWidget {
                 CircleAvatar(
                   radius: 40,
                   backgroundColor: Colors.white,
-                  backgroundImage: NetworkImage(user?.profilePicture ??
-                      'https://via.placeholder.com/100'),
+                  backgroundImage: ResizeImage(
+                    NetworkImage(user?.profilePicture ??
+                        'https://via.placeholder.com/100'),
+                    width: 240,
+                  ),
                 ),
               ],
             ),
@@ -1156,8 +1177,11 @@ class VisitingCardMinimalGradient extends StatelessWidget {
                 CircleAvatar(
                   radius: 45,
                   backgroundColor: Colors.white,
-                  backgroundImage: NetworkImage(
-                    user?.profilePicture ?? 'https://via.placeholder.com/100',
+                  backgroundImage: ResizeImage(
+                    NetworkImage(
+                      user?.profilePicture ?? 'https://via.placeholder.com/100',
+                    ),
+                    width: 270,
                   ),
                 ),
               ],
@@ -1364,7 +1388,10 @@ class VisitingCardDiagonalGradient10 extends StatelessWidget {
             child: CircleAvatar(
               radius: 60,
               backgroundColor: Colors.white,
-              backgroundImage: NetworkImage(user.profilePicture),
+              backgroundImage: ResizeImage(
+                NetworkImage(user.profilePicture),
+                width: 360,
+              ),
             ),
           ),
         ],

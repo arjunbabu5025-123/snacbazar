@@ -83,7 +83,8 @@ class BusinessTiming {
       satClose: json['sat_closetime'],
       sunClose: json['sun_closetime'],
       customTime: json['twentyhour_customtime'],
-      createDate: DateTime.parse(json['createDate']),
+      createDate: DateTime.tryParse(json['createDate']?.toString() ?? '') ??
+          DateTime.fromMillisecondsSinceEpoch(0),
     );
   }
 

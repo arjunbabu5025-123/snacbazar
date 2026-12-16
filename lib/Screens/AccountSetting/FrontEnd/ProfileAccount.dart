@@ -55,10 +55,15 @@ class _ProfileAccountState extends State<ProfileAccount> {
                 child: CircleAvatar(
                   radius: 22,
                   backgroundImage: user.profilePicture != null &&
-                      user.profilePicture.isNotEmpty
-                      ? NetworkImage(user.profilePicture)
-                      : const AssetImage("assets/images/7309681.jpg")
-                  as ImageProvider,
+                          user.profilePicture.isNotEmpty
+                      ? ResizeImage(
+                          NetworkImage(user.profilePicture),
+                          width: 132,
+                        )
+                      : ResizeImage(
+                          const AssetImage("assets/images/7309681.jpg"),
+                          width: 132,
+                        ) as ImageProvider,
                 ),
               ),
               const SizedBox(width: 12),
@@ -346,6 +351,7 @@ class _ProfileAccountState extends State<ProfileAccount> {
                     'assets/verified.png',
                     height: 14,
                     width: 14,
+                    cacheWidth: 48,
                     fit: BoxFit.contain,
                   ),
                   const SizedBox(width: 3),
@@ -534,7 +540,7 @@ Widget checkVerified(String value, {VoidCallback? onTap}) {
       children: [
         SizedBox(
           height: 15,
-          child: Image.asset('assets/verified.png'),
+          child: Image.asset('assets/verified.png', cacheWidth: 48),
         ),
         const SizedBox(width: 4),
         Text(
@@ -553,7 +559,7 @@ Widget checkVerified(String value, {VoidCallback? onTap}) {
         children: [
           SizedBox(
             height: 15,
-            child: Image.asset('assets/warning.png'),
+            child: Image.asset('assets/warning.png', cacheWidth: 48),
           ),
           const SizedBox(width: 4),
           Text(

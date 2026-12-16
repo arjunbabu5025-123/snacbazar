@@ -78,8 +78,12 @@ Widget boxCategoryContainer(
               child: AspectRatio(
                 aspectRatio: 1,
                 child: imageUrl.endsWith('.json')
-                    ? Lottie.asset(imageUrl)
-                    : Image.asset(imageUrl, fit: BoxFit.contain),
+                    ? RepaintBoundary(child: Lottie.asset(imageUrl))
+                    : Image.asset(
+                        imageUrl,
+                        fit: BoxFit.contain,
+                        cacheWidth: (width * 3).round().clamp(96, 360),
+                      ),
               ),
             ),
           ),
@@ -165,8 +169,12 @@ Widget bannerTextShowOnHome({
             child: AspectRatio(
               aspectRatio: 1,
               child: imageUrl.endsWith('.json')
-                  ? Lottie.asset(imageUrl)
-                  : Image.asset(imageUrl, fit: BoxFit.contain),
+                  ? RepaintBoundary(child: Lottie.asset(imageUrl))
+                  : Image.asset(
+                      imageUrl,
+                      fit: BoxFit.contain,
+                      cacheWidth: ((imageSize ?? 80) * 3).round().clamp(96, 360),
+                    ),
             ),
           ),
         ),
@@ -269,6 +277,7 @@ Widget freeHalfToolsCard({
                 child: Image.asset(
                   imageUrl,
                   fit: BoxFit.contain,
+                  cacheWidth: (width * 3).round().clamp(96, 360),
                 ),
               ),
             ),
@@ -387,7 +396,7 @@ Widget freeToolsCard({
               width: width,
               child: AspectRatio(
                 aspectRatio: 1,
-                child: Lottie.asset(imageUrl),
+                child: RepaintBoundary(child: Lottie.asset(imageUrl)),
               ),
             ),
           ),

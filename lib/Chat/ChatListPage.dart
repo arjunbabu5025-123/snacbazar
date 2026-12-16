@@ -27,16 +27,6 @@ class _ChatlistpageState extends State<Chatlistpage> {
     final provider = Provider.of<UserProvider>(context);
     final List<MessageModel> chatList = provider.chatList;
 
-    if (chatList.isNotEmpty) {
-      chatList.sort((a, b) {
-        final aDate = DateTime.tryParse(a.timestamp ?? "") ?? DateTime(1970);
-        final bDate = DateTime.tryParse(b.timestamp ?? "") ?? DateTime(1970);
-        return bDate.compareTo(aDate); // ✅ Latest first
-      });
-    }
-
-    final theme = Theme.of(context);
-
     return Scaffold(
       backgroundColor: const Color(0xFFF8F9FA),
       appBar: AppBar(

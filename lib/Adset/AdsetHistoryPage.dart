@@ -4,6 +4,7 @@ import 'package:srankbazaar/Comptech.dart';
 import 'package:srankbazaar/CustomWidget/CachedImage.dart';
 import '../CustomWidget/BottomSheets.dart';
 import '../StateManagement/PaymentRazopay.dart';
+import '../service/payment_recovery_service.dart';
 import 'AdsetProvider/AdsetProviderHome.dart';
 import 'Model/AdsetUploadResponseModel.dart';
 
@@ -306,7 +307,15 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
           const SizedBox(height: 22),
           Center(
             child: ElevatedButton.icon(
-              onPressed: () {
+              onPressed: () async {
+                final localKey = PaymentRecoveryService.adsetKey(ad.id);
+                await PaymentRecoveryService.instance.recordPendingAdsetPayment(
+                  adsetId: ad.id,
+                  userId: ad.userId,
+                  payerName: ad.fullname,
+                  amount: total.toString(),
+                );
+                if (!context.mounted) return;
                 Navigator.push(
                   context,
                   MaterialPageRoute(
@@ -315,25 +324,36 @@ class _AdsetHistoryPageState extends State<AdsetHistoryPage> {
                       username: ad.fullname,
                       email: ad.email,
                       phone: ad.mobile,
-                      onSuccess: (res) {
-                        SrankBazaar.savePayment(
+                      adsetId: ad.id,
+                      onSuccess: (res) async {
+                        final paymentId = res.paymentId ?? '';
+                        final orderId = res.orderId ?? '';
+                        final saved = await PaymentRecoveryService.instance
+                            .saveAndCompleteAdsetPayment(
+                          localKey: localKey,
                           adsetId: ad.id,
                           userId: ad.userId,
                           name: ad.fullname,
                           amount: total.toString(),
-                          paymentId: res.paymentId!,
-                          razorpayId: res.orderId!,
-                          sendConfirmationEmail: (paymentId, orderId) =>
-                              SrankBazaar.sendConfirmationEmail(
-                                  paymentId, orderId),
+                          paymentId: paymentId,
+                          razorpayId: orderId,
+                          adsetProvider: adset,
                         );
 
-                        Get.snackbar("wow".tr, "payment_successful".tr,
+                        if (saved) {
+                          Get.snackbar("wow".tr, "payment_successful".tr,
+                              snackPosition: SnackPosition.BOTTOM,
+                              backgroundColor: Colors.green.shade100,
+                              colorText: Colors.green.shade900);
+                        } else {
+                          Get.snackbar(
+                            "Pending Verification",
+                            "Payment received ($paymentId). Syncing with server...",
                             snackPosition: SnackPosition.BOTTOM,
-                            backgroundColor: Colors.green.shade100,
-                            colorText: Colors.green.shade900);
-
-                        adset.adsetHistory();
+                            backgroundColor: Colors.orange.shade100,
+                            colorText: Colors.orange.shade900,
+                          );
+                        }
                       },
                       onFailure: (res) {
                         Get.snackbar("payment_failed".tr,

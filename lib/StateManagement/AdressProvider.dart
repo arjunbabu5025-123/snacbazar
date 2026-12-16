@@ -24,6 +24,7 @@ class AddressProvider with ChangeNotifier {
   bool _isLoading = false;
   String? _error;
   Future<void>? _inFlightUpdate;
+  String? _lastResolvedPin;
 
   WeatherModel? get weather => _weather;
   Placemark? get placemark => _placemark;
@@ -153,20 +154,30 @@ class AddressProvider with ChangeNotifier {
     required double lat,
     required double lng,
   }) async {
-    await fetchWeather(lat, lng);
+    final weatherFuture = fetchWeather(lat, lng);
 
     try {
-      List<Placemark> placemarks =
+      final List<Placemark> placemarks =
           await placemarkFromCoordinates(lat, lng);
 
       if (placemarks.isNotEmpty) {
         _placemark = placemarks.first;
 
         final String? pin = _placemark?.postalCode;
-        final String city =
-            _placemark?.locality ??
-                _placemark?.subAdministrativeArea ??
-                '';
+        final String city = _placemark?.locality ??
+            _placemark?.subAdministrativeArea ??
+            '';
+
+        /// Skip redundant pincode network lookup if the same pincode was already resolved cleanly
+        final savedDistrict = UserRepository.getDistrict();
+        if (pin != null &&
+            pin.isNotEmpty &&
+            pin == _lastResolvedPin &&
+            savedDistrict != null &&
+            savedDistrict.isNotEmpty) {
+          await weatherFuture;
+          return;
+        }
 
         /// 3️⃣ Try PIN → District API without letting a lookup failure reset live placemark
         if (pin != null && pin.isNotEmpty) {
@@ -174,11 +185,12 @@ class AddressProvider with ChangeNotifier {
             final res = await SrankBazaar.getDistrict(pinCode: pin);
             if (res != null && res.statusCode == 200) {
               final decoded = jsonDecode(res.body);
-              final Map<String, dynamic>? root = decoded is List && decoded.isNotEmpty
-                  ? (decoded.first is Map<String, dynamic>
-                      ? decoded.first as Map<String, dynamic>
-                      : null)
-                  : (decoded is Map<String, dynamic> ? decoded : null);
+              final Map<String, dynamic>? root =
+                  decoded is List && decoded.isNotEmpty
+                      ? (decoded.first is Map<String, dynamic>
+                          ? decoded.first as Map<String, dynamic>
+                          : null)
+                      : (decoded is Map<String, dynamic> ? decoded : null);
 
               final postOffices = root?['PostOffice'];
               if (postOffices is List && postOffices.isNotEmpty) {
@@ -187,8 +199,10 @@ class AddressProvider with ChangeNotifier {
                   final district = firstOffice['District']?.toString() ?? '';
                   final state = firstOffice['State']?.toString() ?? '';
                   if (district.isNotEmpty) {
+                    _lastResolvedPin = pin;
                     UserRepository.setDistrict(district);
                     UserRepository.setState(state);
+                    await weatherFuture;
                     return;
                   }
                 }
@@ -203,13 +217,17 @@ class AddressProvider with ChangeNotifier {
         if (city.isNotEmpty) {
           UserRepository.setDistrict(city);
           UserRepository.setState(_placemark?.administrativeArea ?? '');
+          await weatherFuture;
           return;
         }
+        await weatherFuture;
         return;
       }
     } catch (e) {
       if (kDebugMode) print("Placemark error: $e");
     }
+
+    await weatherFuture;
 
     /// 5️⃣ FINAL FALLBACK (only if reverse geocoding failed completely)
     if (_placemark == null) {
